@@ -1,0 +1,25 @@
+{
+  "files": {
+    "movements.jsonl": {
+      "sha256": "a08d2f998aef72adbc7188874c10d51e7eb51eb092144c6d41cafab895d96bcd",
+      "rows": 2
+    },
+    "artists.jsonl": {
+      "sha256": "62aa8fe3555b471679fc6136fdef554305a7e226f96e1d0b15283e551c23e5e4",
+      "rows": 2
+    },
+    "artworks.jsonl": {
+      "sha256": "1deb3227fee6885babb8fa1c1480f6b613fe2f6aedc2711e4885a19a1f4e5417",
+      "rows": 57
+    },
+    "documents.jsonl": {
+      "sha256": "10dfbb604016d76617c88a7468c382cf7cc7e3a3be48ceb74add598c604b83bc",
+      "rows": 65
+    },
+    "artist_aliases.jsonl": {
+      "sha256": "f341460acc7ce8c0df63a4271f103cf04a31d81b0c12fdce2757ba5ff5838a42",
+      "rows": 10
+    }
+  },
+  "needs_review_documents": 0
+}

@@ -1,0 +1,245 @@
+{
+  "_note": "scripts/build_image_thumbnails.py 가 만든다. 원천 이미지 주소(source)가 그대로일 때만 전처리가 Commons API 썸네일(thumb)로 바꾼다.",
+  "width": 1280,
+  "generated": "2026-10-14",
+  "artworks": {
+    "a-morning-by-the-pond": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg/1280px-Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg"
+    },
+    "adam-and-eve-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_001.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gustav_Klimt_001.jpg/500px-Gustav_Klimt_001.jpg"
+    },
+    "after-the-rain-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_033.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Gustav_Klimt_033.jpg/960px-Gustav_Klimt_033.jpg"
+    },
+    "allegory-of-sacred-music": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Orgelspielerin.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Klimt_-_Orgelspielerin.jpg/1280px-Klimt_-_Orgelspielerin.jpg"
+    },
+    "autumn-tree-in-stirred-air": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Autumn_Tree_in_Stirred_Air_%28Winter_Tree%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Egon_Schiele_-_Autumn_Tree_in_Stirred_Air_%28Winter_Tree%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Autumn_Tree_in_Stirred_Air_%28Winter_Tree%29_-_Google_Art_Project.jpg"
+    },
+    "avenue-to-schloss-kammer": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Allee_vor_Schloss_Kammer.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Klimt_-_Allee_vor_Schloss_Kammer.jpeg/1280px-Klimt_-_Allee_vor_Schloss_Kammer.jpeg"
+    },
+    "beethoven-frieze": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg/1280px-Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg"
+    },
+    "blind-mother-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Die_blinde_Mutter.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Egon_Schiele_-_Die_blinde_Mutter.jpg/1280px-Egon_Schiele_-_Die_blinde_Mutter.jpg"
+    },
+    "calvary-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg/1280px-Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg"
+    },
+    "caress-cardinal-and-nun": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg"
+    },
+    "cottage-garden-with-sunflowers": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Bauerngarten_mit_Sonnenblumen_-_ca1907.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Klimt_-_Bauerngarten_mit_Sonnenblumen_-_ca1907.jpeg/1280px-Klimt_-_Bauerngarten_mit_Sonnenblumen_-_ca1907.jpeg"
+    },
+    "crescent-of-houses-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg"
+    },
+    "dead-city-iii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Dead_City_III_(City_on_the_Blue_River_III)_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Egon_Schiele_-_Dead_City_III_%28City_on_the_Blue_River_III%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Dead_City_III_%28City_on_the_Blue_River_III%29_-_Google_Art_Project.jpg"
+    },
+    "dead-mother-i": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Dead_Mother_I_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Egon_Schiele_-_Dead_Mother_I_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Dead_Mother_I_-_Google_Art_Project.jpg"
+    },
+    "death-and-life": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg/1280px-Gustav_Klimt_-_Death_and_Life_-_Google_Art_Project.jpg"
+    },
+    "death-and-the-maiden-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg/1280px-Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg"
+    },
+    "dusk-lady-at-fireplace": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "flowering-poppies": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_043.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gustav_Klimt_043.jpg/1280px-Gustav_Klimt_043.jpg"
+    },
+    "forest-floor-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg/960px-Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg"
+    },
+    "house-wall-on-the-river": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_House_Wall_on_the_River_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Egon_Schiele_-_House_Wall_on_the_River_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_House_Wall_on_the_River_-_Google_Art_Project.jpg"
+    },
+    "house-with-shingle-roof": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/House_with_Shingles_Egon_Schiele_1915.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/House_with_Shingles_Egon_Schiele_1915.jpeg/500px-House_with_Shingles_Egon_Schiele_1915.jpeg"
+    },
+    "houses-by-the-sea": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg/1280px-Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg"
+    },
+    "josef-lewinsky-as-carlos": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg/1280px-Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg"
+    },
+    "judith-i": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Judith_1_(cropped).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Judith_1_%28cropped%29.jpg/1280px-Judith_1_%28cropped%29.jpg"
+    },
+    "krumau-on-the-vltava": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg/1280px-Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg"
+    },
+    "lady-in-white-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "landscape-with-ravens": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg"
+    },
+    "lyricist-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg"
+    },
+    "male-nude-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "mother-and-child-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Schiele_-_Mutter_und_Kind_%28Mother_and_Child%29_%281912%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Schiele_-_Mutter_und_Kind_%28Mother_and_Child%29_%281912%29.jpg/1280px-Schiele_-_Mutter_und_Kind_%28Mother_and_Child%29_%281912%29.jpg"
+    },
+    "mother-with-two-children-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Mother_with_two_children_II_Egon_Schiele_1915.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mother_with_two_children_II_Egon_Schiele_1915.jpg/1280px-Mother_with_two_children_II_Egon_Schiele_1915.jpg"
+    },
+    "mother-with-two-children-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "mourning-woman": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg"
+    },
+    "old-man-on-deathbed": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg/1280px-Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg"
+    },
+    "on-lake-attersee": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg/1280px-Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg"
+    },
+    "orchard-in-the-evening": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Orchard_in_the_Evening_Klimt.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Orchard_in_the_Evening_Klimt.jpg/960px-Orchard_in_the_Evening_Klimt.jpg"
+    },
+    "portrait-of-amalie-zuckerkandl": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_070.JPG",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustav_Klimt_070.JPG/330px-Gustav_Klimt_070.JPG"
+    },
+    "portrait-of-fritza-riedler": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_052.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Gustav_Klimt_052.jpg/1280px-Gustav_Klimt_052.jpg"
+    },
+    "portrait-of-johanna-staude": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "portrait-of-sonja-knips": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Bildnis_Sonja_Knips.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Klimt_-_Bildnis_Sonja_Knips.jpeg/1280px-Klimt_-_Bildnis_Sonja_Knips.jpeg"
+    },
+    "portrait-of-wally": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg"
+    },
+    "reclining-woman-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg"
+    },
+    "schloss-kammer-at-attersee-iii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_065.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gustav_Klimt_065.jpg/1280px-Gustav_Klimt_065.jpg"
+    },
+    "seated-male-nude-self-portrait": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg"
+    },
+    "self-portrait-with-chinese-lantern-plant": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg"
+    },
+    "self-portrait-with-lowered-head": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Selbstportr%C3%A4t_mit_gesenktem_Kopf%2C_1912.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Egon_Schiele_-_Selbstportr%C3%A4t_mit_gesenktem_Kopf%2C_1912.jpg/1280px-Egon_Schiele_-_Selbstportr%C3%A4t_mit_gesenktem_Kopf%2C_1912.jpg"
+    },
+    "self-seers-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Self-Seer_II_%28Death_and_Man%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Egon_Schiele_-_Self-Seer_II_%28Death_and_Man%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Self-Seer_II_%28Death_and_Man%29_-_Google_Art_Project.jpg"
+    },
+    "setting-sun-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg"
+    },
+    "stein-on-the-danube-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg/1280px-Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg"
+    },
+    "sunflower-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunflower_-_Gustav_Klimt.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sunflower_-_Gustav_Klimt.jpg/1280px-Sunflower_-_Gustav_Klimt.jpg"
+    },
+    "the-family-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "the-hermits-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg"
+    },
+    "the-kiss": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1280px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
+    },
+    "the-large-poplar-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_022.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gustav_Klimt_022.jpg/1280px-Gustav_Klimt_022.jpg"
+    },
+    "transfiguration-the-blind-ii": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg"
+    },
+    "upper-austrian-farmhouse": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg/1280px-Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg"
+    },
+    "water-serpents-i": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg/1280px-Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg"
+    }
+  },
+  "artists": {
+    "egon-schiele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_photo.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Egon_Schiele_photo.jpg/960px-Egon_Schiele_photo.jpg"
+    },
+    "gustav-klimt": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg/250px-Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "artists": [
+    {
+      "id": "klimt",
+      "slug": "klimt",
+      "name": "구스타프 클림트",
+      "name_en": "Gustav Klimt",
+      "years": "1862–1918",
+      "movement_name": "빈 분리파",
+      "movement_id": "vienna-secession",
+      "summary": "구스타프 클림트(1862~1918)는 역사주의 장식화에서 출발해 1897년 빈 분리파의 창립과 초대 회장을 맡으며 오스트리아 근대미술을 이끈 화가입니다."
+    },
+    {
+      "id": "schiele",
+      "slug": "schiele",
+      "name": "에곤 실레",
+      "name_en": "Egon Schiele",
+      "years": "1890–1918",
+      "movement_name": "표현주의",
+      "movement_id": "expressionism",
+      "summary": "에곤 실레(1890~1918)는 빈 미술학교에서 공부한 뒤 1909년 신미술가 그룹을 결성하며 독자적인 길을 연 오스트리아 화가입니다."
+    }
+  ],
+  "artworks": [
+    {
+      "id": "klimt-kiss",
+      "slug": "klimt-kiss",
+      "title": "키스",
+      "title_en": "The Kiss",
+      "artist_id": "klimt",
+      "artist_name": "구스타프 클림트",
+      "artist_name_en": "Gustav Klimt",
+      "year_label": "1907–1908",
+      "movement_id": "vienna-secession",
+      "movement_name": "빈 분리파",
+      "image_url": "public/artworks/klimt-kiss.jpg",
+      "is_asset": true,
+      "description": "금빛 옷을 입은 두 인물이 꽃이 핀 들판 끝에서 포옹한다. 몸의 경계는 흐려지지만 옷에 쓰인 서로 다른 무늬가 두 사람을 구분한다.",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+      "image_license": "Public domain; Google Cultural Institute reproduction of a public-domain painting (Wikimedia Commons PD-Art / Public Domain Mark 1.0).",
+      "image_aspect_ratio": 0.996885
+    },
+    {
+      "id": "schiele-wally",
+      "slug": "schiele-wally",
+      "title": "발리의 초상",
+      "title_en": "Portrait of Wally Neuzil",
+      "artist_id": "schiele",
+      "artist_name": "에곤 실레",
+      "artist_name_en": "Egon Schiele",
+      "year_label": "1912",
+      "movement_id": "expressionism",
+      "movement_name": "표현주의",
+      "image_url": "public/artworks/schiele-wally.jpg",
+      "is_asset": true,
+      "description": "실레는 오랜 동반자 발리 노이칠을 상반신 초상으로 그렸다. 붉은빛 머리와 푸른 눈을 가진 인물은 고개를 조금 기울인 채 화면 밖을 바라본다.",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg",
+      "image_license": "Public domain; Google Art Project reproduction of a public-domain painting (Wikimedia Commons PD-Art).",
+      "image_aspect_ratio": 1.231717
+    }
+  ],
+  "movements": [
+    {
+      "id": "vienna-secession",
+      "name": "빈 분리파"
+    },
+    {
+      "id": "expressionism",
+      "name": "표현주의"
+    }
+  ]
+}

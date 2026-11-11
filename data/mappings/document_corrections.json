@@ -1,0 +1,4 @@
+{
+  "_comment": "수집 원문을 바꾸지 않고 RAG가 함께 읽어야 할 최신 사실, 불확실성, 원문 절단 주의를 덧붙인다. basis_doc_keys와 basis_external_sources는 보정 근거이며 최종 documents.jsonl에도 보존된다.",
+  "documents": {}
+}

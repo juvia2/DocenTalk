@@ -1,0 +1,6 @@
+{
+  "_note": "scripts/build_local_images.py 가 만든다. 원천 이미지 주소(source)가 그대로일 때만 전처리가 프론트 정적 사본(thumb)으로 바꾼다.",
+  "long_side": 1280,
+  "generated": "2026-10-14",
+  "artworks": {}
+}
