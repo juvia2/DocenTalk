@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 import numpy as np
-from langchain_openai import ChatOpenAI
+from langchain_anthropic import ChatAnthropic
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import undefer
@@ -246,17 +246,17 @@ def run_overlap(session, cases: list[dict], truth: dict[str, set[tuple[str, int]
 
 def _judge_llm():
     settings = get_settings()
-    return ChatOpenAI(
+    return ChatAnthropic(
         model=settings.assistant_model,
-        api_key=settings.openai_api_key,
-        temperature=0,
+        api_key=settings.anthropic_api_key,
         timeout=45,
         max_retries=2,
+        max_tokens=8192,
     )
 
 
 def judge_one(row: dict, contexts: list[str]) -> RagJudge:
-    llm = _judge_llm().with_structured_output(RagJudge)
+    llm = _judge_llm().with_structured_output(RagJudge, method="json_schema")
     data = {
         "question": row["question"],
         "answer": row["answer"],

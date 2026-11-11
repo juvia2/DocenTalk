@@ -36,7 +36,7 @@ def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids
     monkeypatch.setattr(docent_stream, "retrieve", lambda *args: [doc])
     monkeypatch.setattr(
         docent_stream, "get_settings",
-        lambda: SimpleNamespace(openai_api_key="test", assistant_model="mock"),
+        lambda: SimpleNamespace(anthropic_api_key="test", assistant_model="mock"),
     )
     styles = []
     monkeypatch.setattr(
@@ -70,7 +70,7 @@ def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids
             yield {"answer": "근거 있는 답변", "refused": False, "used_document_ids": used_ids}
 
     monkeypatch.setattr(docent_stream, "JsonOutputParser", FakeParser)
-    monkeypatch.setattr(docent_stream, "ChatOpenAI", FakeModel)
+    monkeypatch.setattr(docent_stream, "ChatAnthropic", FakeModel)
 
     async def collect():
         return [

@@ -2,12 +2,13 @@
 
 import json
 
+from anthropic import APIError as GenerationAPIError
 from chromadb.errors import ChromaError
 from fastapi import HTTPException
 from httpx import HTTPError
+from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import OutputParserException
-from langchain_openai import ChatOpenAI
-from openai import APIError
+from openai import APIError  # retrieve() embeds the question with OpenAI
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -39,20 +40,20 @@ def instructions(db, user_id, explanation_style=None):
 
 def generate(schema, instruction, data):
     settings = get_settings()
-    if settings.openai_api_key is None:
+    if settings.anthropic_api_key is None:
         raise HTTPException(503, "AI 연결 설정이 필요해요.")
     try:
-        llm = ChatOpenAI(
+        llm = ChatAnthropic(
             model=settings.assistant_model,
-            api_key=settings.openai_api_key,
+            api_key=settings.anthropic_api_key,
             timeout=25,
             max_retries=0,
-            temperature=0.3,
+            max_tokens=8192,
         )
-        return llm.with_structured_output(schema).invoke(
+        return llm.with_structured_output(schema, method="json_schema").invoke(
             [("system", instruction), ("human", json.dumps(data, ensure_ascii=False))]
         )
-    except (APIError, OutputParserException, ValidationError, TimeoutError):
+    except (GenerationAPIError, OutputParserException, ValidationError, TimeoutError):
         raise HTTPException(503, "AI 응답을 완료하지 못했어요. 다시 시도해 주세요.") from None
 
 

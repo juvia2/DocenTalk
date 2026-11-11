@@ -3,11 +3,11 @@
 import json
 from typing import Literal
 
+from anthropic import APIError
 from fastapi import HTTPException
 from httpx import HTTPError
+from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import OutputParserException
-from langchain_openai import ChatOpenAI
-from openai import APIError
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.core.config import get_settings
@@ -35,7 +35,7 @@ kind만 반환하세요."""
 def is_artwork_request(artwork: object, body: ChatRequest) -> bool:
     """Independent scope decision; retrieved documents never justify an unrelated reply."""
     settings = get_settings()
-    if settings.openai_api_key is None:
+    if settings.anthropic_api_key is None:
         raise HTTPException(503, "AI 연결 설정이 필요해요.")
     data = {
         "selected_artwork": {
@@ -49,13 +49,13 @@ def is_artwork_request(artwork: object, body: ChatRequest) -> bool:
         ],
     }
     try:
-        decision = ChatOpenAI(
+        decision = ChatAnthropic(
             model=settings.assistant_model,
-            api_key=settings.openai_api_key,
+            api_key=settings.anthropic_api_key,
             timeout=25,
             max_retries=0,
-            temperature=0,
-        ).with_structured_output(ScopeDecision).invoke(
+            max_tokens=8192,
+        ).with_structured_output(ScopeDecision, method="json_schema").invoke(
             [("system", SCOPE_INSTRUCTION), ("human", json.dumps(data, ensure_ascii=False))]
         )
     except (APIError, HTTPError, OutputParserException, ValidationError, TimeoutError, ValueError):

@@ -26,6 +26,11 @@ Railway 환경변수:
 | `AUTH_MODE` | 개발은 `dev`, Firebase 검증 코드 배포와 서버 인증 정보 설정 후 `firebase` |
 | `FIREBASE_PROJECT_ID` | `<your-firebase-project-id>` |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | 서비스 계정 JSON 전체를 Railway 비밀 환경변수로 주입. 대안은 `GOOGLE_APPLICATION_CREDENTIALS`로 서버에 마운트한 JSON 파일 지정 |
+| `ANTHROPIC_API_KEY` | Claude API 키 (도슨트 답변·범위 판단·컬렉션 도우미). 없으면 생성 요청은 503 안내 |
+| `ASSISTANT_MODEL` | `claude-haiku-5-5`(기본) 또는 `claude-sonnet-5-5` |
+| `OPENAI_API_KEY` | 임베딩 전용 (`text-embedding-3-small`, 질문 임베딩·청크 적재) |
+| `CHROMA_API_KEY`, `CHROMA_TENANT`, `CHROMA_DATABASE` | Chroma Cloud 접속 정보 (또는 `CHROMA_HOST`/`CHROMA_PORT`/`CHROMA_SSL`) |
+| `MCP_ALLOWED_HOSTS` | 백엔드 호스트 이름 (스킴·경로 없이) |
 
 Firebase 모드에서는 Admin SDK가 서명·만료·프로젝트를 검증한 ID 토큰의 UID만 TiDB 사용자로 매핑합니다. 검증 실패는 401이며 개발 사용자로 대체하지 않습니다. 관리자 JSON은 서버에서만 사용하고 Vercel 또는 Git에 넣지 않습니다. `AUTH_MODE` 전환은 이 코드가 dev에 병합되어 Railway에 배포된 뒤 진행합니다.
 

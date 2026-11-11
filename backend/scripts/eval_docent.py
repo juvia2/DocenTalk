@@ -1,6 +1,6 @@
 """Capture real docent answers for the 30 general and 9 accuracy review cases.
 
-Run from backend/ with configured TiDB, Chroma, embeddings, and OpenAI access::
+Run from backend/ with configured TiDB, Chroma, OpenAI embeddings, and Anthropic (Claude) access::
 
     python -m scripts.eval_docent --out ../docs/eval-runs/2026-10-14
 
@@ -141,8 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     settings = get_settings()
-    if settings.openai_api_key is None:
-        parser.error("OPENAI_API_KEY가 없어 실제 도슨트 평가를 실행할 수 없습니다.")
+    if settings.openai_api_key is None or settings.anthropic_api_key is None:
+        parser.error("OPENAI_API_KEY(임베딩)와 ANTHROPIC_API_KEY(답변)가 모두 있어야 실제 도슨트 평가를 실행할 수 있습니다.")
 
     from app.db.session import SessionLocal
 
@@ -169,7 +169,6 @@ def main(argv: list[str] | None = None) -> int:
         "prompt_version": PROMPT_VERSION,
         "prompt_sha256": hashlib.sha256(instruction.encode()).hexdigest(),
         "model": settings.assistant_model,
-        "generation_temperature": 0.3,
         "embedding_model": settings.embedding_model,
         "chroma_chunks_collection": settings.chroma_chunks_collection,
         "retrieval": {"top_k": TOP_K, "own_k": OWN_K, "comparison_k": COMPARISON_K},

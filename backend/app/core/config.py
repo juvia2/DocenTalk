@@ -71,8 +71,11 @@ class Settings(BaseSettings):
 
     # 임베딩: 차원 수는 DB 컬럼(app.models.base.EMBEDDING_DIMENSION)이 기준이다.
     # 모델을 바꾸면 차원도 맞춰 Alembic 으로 컬럼을 바꾸고 청크·Chroma 를 전부 다시 만들어야 한다.
+    # OPENAI_API_KEY 는 임베딩 전용이다. 답변 생성은 Claude(ANTHROPIC_API_KEY)를 쓴다.
     openai_api_key: SecretStr | None = Field(default=None, validation_alias="OPENAI_API_KEY")
-    assistant_model: str = Field(default="gpt-4.1-mini", validation_alias="ASSISTANT_MODEL")
+    anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
+    # 근거·거절 품질이 부족하면 ASSISTANT_MODEL=claude-sonnet-5-5 로 올린다.
+    assistant_model: str = Field(default="claude-haiku-5-5", validation_alias="ASSISTANT_MODEL")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="text-embedding-3-small", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")

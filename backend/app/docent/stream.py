@@ -7,9 +7,9 @@ from typing import Literal
 from chromadb.errors import ChromaError
 from fastapi import HTTPException
 from httpx import HTTPError
+from langchain_anthropic import ChatAnthropic
 from langchain_core.output_parsers import JsonOutputParser
-from langchain_openai import ChatOpenAI
-from openai import APIError
+from openai import APIError  # retrieve() embeds the question with OpenAI
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
@@ -111,7 +111,7 @@ async def answer_events(
             yield "token", response.answer
         else:
             settings = get_settings()
-            if settings.openai_api_key is None:
+            if settings.anthropic_api_key is None:
                 raise HTTPException(503, "AI 연결 설정이 필요해요.")
 
             parser = JsonOutputParser(pydantic_object=docent_service.GroundedAnswer)
@@ -119,12 +119,12 @@ async def answer_events(
                 docent_service.instructions, db, user_id, body.explanation_style
             )
             instruction = preferences + "\n\n" + parser.get_format_instructions()
-            model = ChatOpenAI(
+            model = ChatAnthropic(
                 model=settings.assistant_model,
-                api_key=settings.openai_api_key,
+                api_key=settings.anthropic_api_key,
                 timeout=25,
                 max_retries=0,
-                temperature=0.3,
+                max_tokens=8192,
             )
             latest: dict | None = None
             shown = ""

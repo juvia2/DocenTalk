@@ -18,22 +18,24 @@ def test_scope_decision_uses_current_question_and_only_reference_history(monkeyp
     monkeypatch.setattr(
         docent_scope,
         "get_settings",
-        lambda: SimpleNamespace(openai_api_key="test", assistant_model="test-model"),
+        lambda: SimpleNamespace(anthropic_api_key="test", assistant_model="test-model"),
     )
 
     class FakeModel:
         def __init__(self, **kwargs):
             calls["settings"] = kwargs
 
-        def with_structured_output(self, schema):
+        def with_structured_output(self, schema, method):
             assert schema is docent_scope.ScopeDecision
+            # Native structured output: forced tool calls are rejected on newer Claude models.
+            assert method == "json_schema"
             return self
 
         def invoke(self, messages):
             calls["messages"] = messages
             return docent_scope.ScopeDecision(kind=kind)
 
-    monkeypatch.setattr(docent_scope, "ChatOpenAI", FakeModel)
+    monkeypatch.setattr(docent_scope, "ChatAnthropic", FakeModel)
     body = ChatRequest(
         question="나 기분나빠",
         history=[
@@ -44,7 +46,8 @@ def test_scope_decision_uses_current_question_and_only_reference_history(monkeyp
     art = SimpleNamespace(title="대수욕도", artist_name="세잔")
 
     assert docent_scope.is_artwork_request(art, body) is expected
-    assert calls["settings"]["temperature"] == 0
+    # Claude Haiku/Sonnet 5.5 return 400 for non-default sampling parameters.
+    assert "temperature" not in calls["settings"]
     system, user = calls["messages"]
     assert "나 기분나빠" in system[1]
     assert "이 그림에 대해 비난해봐" in system[1]

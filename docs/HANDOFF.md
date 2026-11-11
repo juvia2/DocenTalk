@@ -1,4 +1,4 @@
-# HANDOFF — Docentalk 솔로 포크 (2026-11-11)
+# HANDOFF — Docentalk 솔로 포크 (2026-11-11 갱신: A·B 완료)
 
 ## 바로 실행 (Claude Code)
 ```bash
@@ -11,19 +11,25 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 스택: Flutter Web(`frontend/`), FastAPI(`backend/`, Railway), TiDB Cloud, Chroma, Firebase Auth, Vercel.
 
 ## 현재 상태
-- 로컬 `main`, 커밋 1개(`c19923d chore: initial commit`, 팀 히스토리는 제거하고 새로 시작), `origin` 없음.
+- 로컬 `main`, `origin` 없음. 커밋: `c19923d` initial → `486cbe0` 핸드오프 문서(A) → `feat: switch answer generation to Claude API`(B).
 - 팀 값 교체(Firebase 기본 프로젝트 ID 제거, User-Agent, 평가 URL, 패키지명 `docentalk`, `.env.example`·설정 문서의 자리표시자)는 initial commit에 이미 포함돼 있다.
-- 미커밋: 새 파일 `CLAUDE.md`, `docs/HANDOFF.md`, `docs/DECISIONS.md`.
-- 검증: ruff 통과, `pytest` 158개 통과 (백엔드, Python 3.12).
+- 답변 생성(도슨트 JSON·SSE, 범위 판단, 컬렉션 도우미, 평가 Judge)은 `ChatAnthropic`(`langchain-anthropic` 1.7.10, `anthropic` 2.8.0), 임베딩은 OpenAI 그대로.
+- 검증(B 이후): ruff 통과. `pytest` 161개 중 146개 통과·15개 실패. 실패 15개는 전부 `tests/test_classifier.py`이고 **B 이전 코드에서도 똑같이 실패**한다(git stash로 확인). 이전 문서의 "158개 통과"는 이 클론에서 재현되지 않는다 — 아래 미완료 참고.
 - 이 컴퓨터에는 `flutter`가 없다(프론트 빌드·테스트 미실행). `gh` 설치 여부는 확인 필요.
 - 자리표시자 `<your-firebase-project-id>`, `<your-web-domain>`, `<your-api-domain>`, `<your-vercel-project>`는 계정 생성 후 실제 값으로 바꾼다.
 
 ## 다음 작업
 
-### A. 핸드오프 문서 커밋
-`git add CLAUDE.md docs/HANDOFF.md docs/DECISIONS.md && git commit -m "docs: add solo-fork handoff and decisions"`
+### A. 핸드오프 문서 커밋 — ✅ 완료 (`486cbe0`)
 
-### B. 답변 생성 OpenAI → Claude (코드 작업, 승인 없이 진행 가능)
+### B. 답변 생성 OpenAI → Claude — ✅ 완료 (8번 품질 평가만 미실행)
+결과 요약:
+- 바뀐 파일: `config.py`(`anthropic_api_key` 추가, `assistant_model` 기본값 `claude-haiku-5-5`), `docent/service.py`·`stream.py`·`scope.py`, `services/collection_assistant.py`, `scripts/eval_docent.py`(두 키 모두 요구, `generation_temperature` 기록 제거)·`eval_round3.py`(Judge), `.env.example`, `infra/README.md`, `pyproject.toml`·`uv.lock`.
+- 테스트: `test_docent_scope.py`·`test_docent_stream.py`를 ChatAnthropic 기준으로 수정. 새 `tests/test_generation_keys.py` — OpenAI 키만 있고 Anthropic 키가 없으면 생성 세 곳이 503을 내고 모델을 호출하지 않는지 확인.
+- 요청 본문 확인(네트워크 없이 `_get_request_payload`): `temperature` 미전송, `max_tokens=8192`, 구조화 출력은 `output_config.format`(json_schema), `tool_choice` 없음.
+- 8번 품질 평가: **미실행** (API 키 없음). 키를 넣은 뒤 아래 E 다음에 실행한다.
+
+원래 계획:
 대상(챗 모델 사용처): `backend/app/docent/service.py`, `stream.py`, `scope.py`, `backend/app/services/collection_assistant.py`, `backend/app/core/config.py`, 평가 스크립트 `backend/scripts/eval_docent.py`, `eval_round3.py`.
 1. `uv add langchain-anthropic` (pyproject/uv.lock 갱신).
 2. `config.py`: `anthropic_api_key`(`ANTHROPIC_API_KEY`) 추가. `assistant_model` 기본값을 `claude-haiku-5-5`로 변경. `openai_api_key`는 **임베딩 전용**으로 남긴다.
@@ -56,6 +62,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 `README.md`는 팀 소개문이고 스크린샷 URL이 팀 레포 커밋에 고정돼 있어 새 레포용으로 다시 쓴다(이미지는 레포 안으로 옮기거나 제거).
 
 ## 미완료·위험
+- `tests/test_classifier.py` 15개 실패(기존 문제): 분류기가 다른 작가 질문에 `('refuse', 'unselected_artist')`를 돌려주는데 테스트는 `('other_artist', None)`을 기대한다. 분류기 코드와 테스트 중 어느 쪽이 최신 의도인지 확인 후 한쪽을 맞춰야 한다. 원본 폴더(`/Users/ju/Documents/chat with Docent`)에서 같은 테스트가 통과하는지 비교하면 빠르다.
+- Claude 전환 후 실제 응답 미검증: 타임아웃 25초 유지(Haiku 5.5는 기본으로 thinking이 켜져 있어 지연이 늘 수 있음). 첫 실호출에서 P95를 보고 필요하면 범위 판단만 `effort` low 적용을 검토.
+- 루트 `README.md`·`docs/architecture.md`에는 아직 `gpt-4.1-mini` 표기가 남아 있다(F에서 정리).
 - Flutter 테스트·웹 빌드 미실행(이 컴퓨터에 flutter 없음). `ARTLOG_DEMO` 기본값이 `true`라 프로덕션 빌드는 `ARTLOG_DEMO=false`와 `https://` `API_BASE_URL`이 필요하다.
 - Claude 크레딧 소진 시 다음 결제 주기까지 도슨트 답변이 중단된다 → 호출 횟수 제한과 지출 한도 설정을 권장한다.
 - 이 클론이 `/Users/ju/Documents/chat with Docent`(기존 로컬 원본)와 같은 버전이라고 가정하지 않는다. 필요하면 두 폴더의 `git log`를 비교한다.

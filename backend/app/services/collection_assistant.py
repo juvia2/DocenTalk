@@ -4,10 +4,10 @@ import json
 from datetime import UTC
 from typing import Literal
 
+from anthropic import APIError
 from fastapi import HTTPException
+from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import OutputParserException
-from langchain_openai import ChatOpenAI
-from openai import APIError
 from pydantic import BaseModel, Field, ValidationError
 
 from app.core.config import get_settings
@@ -36,19 +36,19 @@ class Intent(BaseModel):
 
 def generate(schema, instruction, data):
     settings = get_settings()
-    if settings.openai_api_key is None:
+    if settings.anthropic_api_key is None:
         raise HTTPException(
             503, "AI 연결 설정이 필요해요. 컬렉션은 직접 만들고 편집할 수 있어요."
         )
     try:
-        llm = ChatOpenAI(
+        llm = ChatAnthropic(
             model=settings.assistant_model,
-            api_key=settings.openai_api_key,
+            api_key=settings.anthropic_api_key,
             timeout=25,
             max_retries=0,
-            temperature=0.3,
+            max_tokens=8192,
         )
-        return llm.with_structured_output(schema).invoke(
+        return llm.with_structured_output(schema, method="json_schema").invoke(
             [
                 (
                     "system",
