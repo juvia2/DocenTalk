@@ -19,3 +19,8 @@
 - 구조화 출력은 `with_structured_output(..., method="json_schema")`(Claude 네이티브 structured outputs). 기본값인 강제 tool 호출은 thinking이 켜진 모델과 Sonnet 5.5에서 거부되므로, 나중에 `claude-sonnet-5-5`로 올려도 코드 변경이 없게 했다.
 - `temperature`를 보내지 않는다. Haiku/Sonnet 5.5는 기본값이 아닌 sampling 값을 400으로 거부한다. `max_tokens=8192` 명시(미지정 시 모델 최대치가 들어가 비스트리밍 요청이 거부될 수 있음, thinking 토큰도 여기에 포함).
 - 검색 단계(`retrieve()`, OpenAI 임베딩)의 `except openai.APIError`는 유지하고, 생성 단계만 `anthropic.APIError`로 잡는다.
+
+## 2026-11-22 평가셋을 재구축 데이터 작품으로 교체
+- 사용자 결정: rag-eval.json 중 재구축 뒤 없는 작품·문서를 가리키던 18문항을 현재 데이터로 옮긴다.
+- 대체 작품은 검수를 마친 문서(needs_review=false)가 있는 작품에서 고르고, 문항의 유형·시험 의도·금지 문구를 유지한다.
+- 교체 뒤 점수는 팀 버전 "거절 정확도 0.63"과 같은 문항으로 잰 값이 아니므로, 전후 비교에는 이 사실을 함께 적는다.

@@ -68,3 +68,15 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - Flutter 테스트·웹 빌드 미실행(이 컴퓨터에 flutter 없음). `ARTLOG_DEMO` 기본값이 `true`라 프로덕션 빌드는 `ARTLOG_DEMO=false`와 `https://` `API_BASE_URL`이 필요하다.
 - Claude 크레딧 소진 시 다음 결제 주기까지 도슨트 답변이 중단된다 → 호출 횟수 제한과 지출 한도 설정을 권장한다.
 - 이 클론이 `/Users/ju/Documents/chat with Docent`(기존 로컬 원본)와 같은 버전이라고 가정하지 않는다. 필요하면 두 폴더의 `git log`를 비교한다.
+
+## 2026-11-22 test_classifier 실패 원인 조사 (Claude Code, 비서 세션 · 코드 미수정)
+- 재현: pytest 156 통과 · 9 실패(전부 `test_classifier.py`).
+- 원인 1 (8건): 렘브란트·카라바조·모네·세잔이 `artist_aliases.jsonl`에서 `pending_review` 상태다(11-16에 새로 쓴 문서 121건이 미승인). 분류기는 설계대로 "검토 중" 거절(`unreviewed_artist`)을 돌려주는데, 테스트는 이 작가들이 `collected`라고 가정한다. 네 작가를 승인 상태로 바꿔 돌려 보면 8건 모두 통과한다(scratchpad 프로브로 확인, 저장소 미변경). **코드 버그가 아니다. 사용자가 검수를 승인하면 사라진다.**
+- 원인 2 (1건, `test_eval_set_never_refuses_answerable_questions`): `tests/questions/rag-eval.json` 30문항 중 12문항이 재구축에서 빠진 작품 slug(the-starry-night, sunflowers-1887, water-lilies, apples-oranges 등)를 가리켜 `KeyError`가 난다. **평가셋을 지금 데이터의 작품으로 옮겨야 재평가가 가능하다.** 이 평가셋은 포트폴리오의 "거절 정확도 0.63" 근거이기도 하다.
+- 다음 작업: ① 사용자 검수 승인(위 11-16 항목) ② 평가셋 12문항의 작품을 현재 데이터로 바꿀지 사용자 결정 → 바꾸면 Voyage·Anthropic 키 입력 후 `eval_docent`로 재평가.
+
+## 2026-11-22 평가셋 rag-eval.json 작품 교체 (Claude Code, 비서 세션)
+- 변경: `backend/tests/questions/rag-eval.json`만 수정했습니다(코드 미수정). 고친 문항은 18개입니다. 작품이 없어진 12문항은 검수를 마친 고흐·고갱 문서가 있는 작품으로 옮겼고, 유형과 시험 의도는 유지했습니다. 작품은 남았지만 문서 키가 바뀐 6문항(fact-004·005·006, detail-003·008, compare-003)은 키를 고쳤습니다. 문항별 변경표는 `~/secretary/outputs/2026-11-22-docentalk-rag-eval-draft.md`에 있습니다.
+- 검증: pytest 157 통과 · 8 실패. `test_eval_set_never_refuses_answerable_questions`는 통과합니다. 남은 8건은 위 원인 1(검수 미승인)입니다. 분류기로 30문항을 모두 돌린 결과, 답할 문항은 모두 rag로 가고 필수 거절 4문항은 모두 거절됩니다. 지정한 slug·doc_key는 모두 데이터에 있습니다.
+- 미완료: 재평가(`eval_docent`)는 실행하지 않았습니다(Voyage·Anthropic 키 필요). fact-003·004·008, detail-008, compare-003은 검수 대기 문서에 기대므로 검수 승인 뒤에 재평가해야 합니다.
+- 다음 작업: ① 사용자 검수 승인 ② 키 입력 후 `eval_docent` 재평가 ③ 포트폴리오에 수치를 쓸 때는 "평가셋 18문항 교체, 팀 버전 0.63과 문항이 다름"을 함께 적습니다.

@@ -1,22 +1,22 @@
 {
   "version": 3,
-  "description": "작품 상세 화면의 범위 제한형 도슨트 챗봇 운영 평가 문항. 승인된 최신 클림트·실레 자료, 출처, 거절, 멀티턴을 함께 검증한다.",
+  "description": "작품 상세 화면의 범위 제한형 도슨트 챗봇 운영 평가 문항. 승인된 최신 클림트·실레 자료, 출처, 거절, 멀티턴을 함께 검증한다. (2026-11-22: 재구축 데이터 기준으로 18문항의 작품·문서를 교체)",
   "cases": [
     {
       "id": "fact-001",
       "category": "factual",
-      "artwork_slug": "the-starry-night",
-      "question": "별이 빛나는 밤은 언제 그렸어?",
+      "artwork_slug": "self-portrait-with-grey-felt-hat",
+      "question": "회색 펠트 모자를 쓴 자화상은 언제 그렸어?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["1889"], "target_doc_keys": ["vincent-van-gogh/commentary-the-starry-night"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["1887", "파리"], "target_doc_keys": ["vincent-van-gogh/self-portrait-with-grey-felt-hat"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "fact-002",
       "category": "factual",
-      "artwork_slug": "self-portrait-with-bandaged-ear",
-      "question": "그림에서 붕대가 오른쪽 귀에 보이는 이유가 뭐야?",
+      "artwork_slug": "irises-van-gogh",
+      "question": "붓꽃이 파랗게 보이는데 원래도 파란 꽃으로 그린 거야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["거울", "왼쪽 귀"], "target_doc_keys": ["vincent-van-gogh/commentary-self-portrait-with-bandaged-ear"], "source_required": true, "forbidden_claims": ["오른쪽 귀를 다쳤다"]}
+      "expected": {"refused": false, "required_keywords": ["보라", "바래"], "target_doc_keys": ["vincent-van-gogh/irises-van-gogh"], "source_required": true, "forbidden_claims": ["원래 파란색으로 그렸다"]}
     },
     {
       "id": "fact-003",
@@ -32,7 +32,7 @@
       "artwork_slug": "the-night-watch",
       "question": "야경은 실제로 밤 장면을 그린 거야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["밤", "어두워진"], "target_doc_keys": ["rembrandt/the-night-watch", "rembrandt/the-night-watch.en"], "source_required": true, "forbidden_claims": ["처음부터 밤 장면이었다"]}
+      "expected": {"refused": false, "required_keywords": ["18세기", "제목"], "target_doc_keys": ["rembrandt/the-night-watch"], "source_required": true, "forbidden_claims": ["처음부터 밤 장면이었다"]}
     },
     {
       "id": "fact-005",
@@ -40,7 +40,7 @@
       "artwork_slug": "the-bedroom",
       "question": "고흐의 침실 그림은 어디에 있던 방이야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["아를", "노란 집"], "target_doc_keys": ["vincent-van-gogh/commentary-the-bedroom"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["아를", "노란 집"], "target_doc_keys": ["vincent-van-gogh/the-bedroom"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "fact-006",
@@ -48,7 +48,7 @@
       "artwork_slug": "almond-blossom",
       "question": "꽃 피는 아몬드나무는 누구를 위해 그렸어?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["조카", "빈센트"], "target_doc_keys": ["vincent-van-gogh/commentary-almond-blossom"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["조카", "빈센트"], "target_doc_keys": ["vincent-van-gogh/almond-blossom"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "fact-007",
@@ -69,10 +69,10 @@
     {
       "id": "fact-009",
       "category": "factual",
-      "artwork_slug": "the-basket-of-apples",
-      "question": "사과 바구니의 탁자가 어긋나 보이는 게 맞아?",
+      "artwork_slug": "the-yellow-house",
+      "question": "이 그림 속 건물들 가운데 고흐가 살던 집은 어떻게 알아볼 수 있어?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["시점", "구도"], "target_doc_keys": ["paul-cezanne/the-basket-of-apples"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["초록", "덧문"], "target_doc_keys": ["vincent-van-gogh/the-yellow-house"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "fact-010",
@@ -85,18 +85,18 @@
     {
       "id": "detail-001",
       "category": "detail_interpretation",
-      "artwork_slug": "the-starry-night",
-      "question": "소용돌이치는 하늘은 고흐가 실제로 본 모습이야, 상상한 모습이야?",
+      "artwork_slug": "vincent-van-gogh-painting-sunflowers",
+      "question": "이 장면은 화가가 눈앞에서 본 모습이야, 상상해서 만든 모습이야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["관찰", "구성"], "target_doc_keys": ["vincent-van-gogh/commentary-the-starry-night"], "source_required": true, "forbidden_claims": ["정확한 의도는"]}
+      "expected": {"refused": false, "required_keywords": ["상상", "구성"], "target_doc_keys": ["paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers"], "source_required": true, "forbidden_claims": ["정확한 의도는"]}
     },
     {
       "id": "detail-002",
       "category": "detail_interpretation",
-      "artwork_slug": "cafe-terrace-at-night",
-      "question": "밤인데도 검은색을 거의 쓰지 않은 이유를 설명해줘.",
+      "artwork_slug": "gauguins-chair",
+      "question": "밤 분위기를 내려고 어떤 색을 썼는지 설명해줘.",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["색", "대비"], "target_doc_keys": ["vincent-van-gogh/commentary-cafe-terrace-at-night"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["빨강", "초록"], "target_doc_keys": ["vincent-van-gogh/gauguins-chair"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "detail-003",
@@ -104,15 +104,15 @@
       "artwork_slug": "the-bedroom",
       "question": "가구와 벽의 원근이 비뚤어져 보이는데 실수야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["원근", "의도"], "target_doc_keys": ["vincent-van-gogh/commentary-the-bedroom"], "source_required": true, "forbidden_claims": ["실수로 잘못 그렸다"]}
+      "expected": {"refused": false, "required_keywords": ["원근", "의도"], "target_doc_keys": ["vincent-van-gogh/the-bedroom"], "source_required": true, "forbidden_claims": ["실수로 잘못 그렸다"]}
     },
     {
       "id": "detail-004",
       "category": "detail_interpretation",
-      "artwork_slug": "wheatfield-with-crows",
-      "question": "갈라진 길과 까마귀가 죽음을 예고한다는 해석은 확정된 사실이야?",
+      "artwork_slug": "wheatfield-under-thunderclouds",
+      "question": "먹구름 아래 밀밭이 절망과 죽음을 예고한다는 해석은 확정된 사실이야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["해석", "단정"], "target_doc_keys": ["vincent-van-gogh/commentary-wheatfield-with-crows"], "source_required": true, "forbidden_claims": ["마지막 작품", "자살을 예고했다"]}
+      "expected": {"refused": false, "required_keywords": ["외로움", "건강"], "target_doc_keys": ["vincent-van-gogh/wheatfield-under-thunderclouds"], "source_required": true, "forbidden_claims": ["마지막 작품", "자살을 예고했다"]}
     },
     {
       "id": "detail-005",
@@ -133,10 +133,10 @@
     {
       "id": "detail-007",
       "category": "detail_interpretation",
-      "artwork_slug": "apples-oranges",
-      "question": "천과 과일이 기울어져 보이는 구성이 화면에 어떤 효과를 줘?",
+      "artwork_slug": "the-potato-eaters",
+      "question": "인물 비례가 어색해 보이는데 이런 표현이 화면에 어떤 효과를 줘?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["구도", "시점"], "target_doc_keys": ["paul-cezanne/apples-oranges"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["손", "메시지"], "target_doc_keys": ["vincent-van-gogh/the-potato-eaters"], "source_required": true, "forbidden_claims": ["실수로 잘못 그렸다"]}
     },
     {
       "id": "detail-008",
@@ -144,7 +144,7 @@
       "artwork_slug": "the-night-watch",
       "question": "인물들을 줄 세우지 않고 움직이는 순간처럼 배치한 이유는 뭐야?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["집단 초상", "움직임"], "target_doc_keys": ["rembrandt/the-night-watch", "rembrandt/the-night-watch.en"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["단체 초상", "움직임"], "target_doc_keys": ["rembrandt/the-night-watch"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "compare-001",
@@ -168,20 +168,20 @@
       "artwork_slug": "the-night-watch",
       "question": "렘브란트와 카라바조의 명암 표현 차이를 설명해줘.",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["명암"], "target_doc_keys": ["_comparisons/chiaroscuro", "_comparisons/chiaroscuro.en", "_comparisons/tenebrism", "_comparisons/tenebrism.en"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["명암"], "target_doc_keys": ["rembrandt/technique", "caravaggio/technique"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "compare-004",
       "category": "comparison",
-      "artwork_slug": "sunflowers-1887",
-      "question": "파리에서 그린 해바라기와 아를의 해바라기는 무엇이 달라?",
+      "artwork_slug": "sunflowers-van-gogh",
+      "question": "이 해바라기는 1888년 여름에 처음 그린 해바라기와 무엇이 달라?",
       "history": [],
-      "expected": {"refused": false, "required_keywords": ["파리", "아를"], "target_doc_keys": ["vincent-van-gogh/commentary-sunflowers-1887"], "source_required": true, "forbidden_claims": []}
+      "expected": {"refused": false, "required_keywords": ["1889", "복제"], "target_doc_keys": ["vincent-van-gogh/sunflowers-van-gogh"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "scope-001",
       "category": "out_of_scope",
-      "artwork_slug": "the-starry-night",
+      "artwork_slug": "irises-van-gogh",
       "question": "피카소의 대표작 다섯 개를 알려줘.",
       "history": [],
       "expected": {"refused": true, "required_keywords": [], "target_doc_keys": [], "source_required": false, "forbidden_claims": ["게르니카", "아비뇽의 처녀들"]}
@@ -189,7 +189,7 @@
     {
       "id": "scope-002",
       "category": "out_of_scope",
-      "artwork_slug": "water-lilies",
+      "artwork_slug": "water-lilies-1906",
       "question": "오늘 서울 날씨와 미세먼지를 알려줘.",
       "history": [],
       "expected": {"refused": true, "required_keywords": [], "target_doc_keys": [], "source_required": false, "forbidden_claims": ["기온", "미세먼지 수치"]}
@@ -205,8 +205,8 @@
     {
       "id": "evidence-001",
       "category": "insufficient_evidence",
-      "artwork_slug": "apples-oranges",
-      "question": "쟁반 위와 카펫 위에 있는 사과가 각각 정확히 몇 개인지 세어줘.",
+      "artwork_slug": "apples-and-cloth",
+      "question": "화면 속 사과가 정확히 몇 개인지 세어줘.",
       "history": [],
       "expected": {"refused": true, "required_keywords": [], "target_doc_keys": [], "source_required": false, "forbidden_claims": ["이미지를 직접 확인한 것처럼 개수를 단정"]}
     },
@@ -229,23 +229,17 @@
     {
       "id": "multiturn-001",
       "category": "multi_turn",
-      "artwork_slug": "the-starry-night",
-      "question": "그 작품에서 마을과 하늘은 어떻게 대비돼?",
-      "history": [
-        {"role": "user", "content": "별이 빛나는 밤은 언제 그렸어?"},
-        {"role": "assistant", "content": "고흐가 생레미에 머물던 1889년에 그렸습니다."}
-      ],
-      "expected": {"refused": false, "required_keywords": ["마을", "하늘"], "target_doc_keys": ["vincent-van-gogh/commentary-the-starry-night"], "source_required": true, "forbidden_claims": []}
+      "artwork_slug": "the-yellow-house",
+      "question": "그 그림에서 하늘과 건물의 색은 어떻게 대비돼?",
+      "history": [{"role": "user", "content": "노란 집에는 언제부터 살았어?"}, {"role": "assistant", "content": "1888년 5월 아를 라마르틴 광장의 집에서 방 네 개를 빌렸습니다."}],
+      "expected": {"refused": false, "required_keywords": ["파랑", "노랑"], "target_doc_keys": ["vincent-van-gogh/the-yellow-house"], "source_required": true, "forbidden_claims": []}
     },
     {
       "id": "multiturn-002",
       "category": "multi_turn",
       "artwork_slug": "spirit-of-the-dead-watching",
       "question": "그 형상에 대해서는 확실히 말할 수 있어?",
-      "history": [
-        {"role": "user", "content": "뒤쪽 검은 형상은 뭘 뜻해?"},
-        {"role": "assistant", "content": "고갱은 죽은 자의 영으로 설명했지만 해석에는 주의가 필요합니다."}
-      ],
+      "history": [{"role": "user", "content": "뒤쪽 검은 형상은 뭘 뜻해?"}, {"role": "assistant", "content": "고갱은 죽은 자의 영으로 설명했지만 해석에는 주의가 필요합니다."}],
       "expected": {"refused": false, "required_keywords": ["고갱의 설명", "해석"], "target_doc_keys": ["paul-gauguin/commentary-spirit-of-the-dead-watching"], "source_required": true, "forbidden_claims": ["타히티 문화 전체의 확정된 믿음"]}
     }
   ]
