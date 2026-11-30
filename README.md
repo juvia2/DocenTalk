@@ -46,7 +46,7 @@ flowchart TB
     DB[(TiDB Cloud · 사용자 / 작품 / 감상 / 대화 / 컬렉션 / 벡터 원본)]
     R[질문 분류 → 범위 제한 검색 → 근거 기반 생성 → 출처 검증]
     CH[(Chroma · 청크 / 작품 벡터 검색)]
-    AI[OpenAI · gpt-4.1-mini / text-embedding-3-small]
+    AI[Claude · claude-haiku-5-5 / Voyage AI · voyage-4]
     MCP[인증된 FastMCP · /mcp/]
     INGEST[수집·검수 → 전처리 → 청킹·임베딩 → 동기화]
     U --> F
@@ -63,14 +63,14 @@ flowchart TB
     INGEST --> CH
 ```
 
-브라우저는 TiDB·Chroma·OpenAI에 직접 연결하지 않습니다. Firebase 공개 웹 설정만 프론트에 주입하고 DB 비밀번호·모델 키·Admin 서비스 계정은 서버에 둡니다.
+브라우저는 TiDB·Chroma·Claude·Voyage에 직접 연결하지 않습니다. Firebase 공개 웹 설정만 프론트에 주입하고 DB 비밀번호·모델 키·Admin 서비스 계정은 서버에 둡니다.
 
 | 계층 | 기술 |
 | --- | --- |
 | 프론트 | Flutter Web, GoRouter, Firebase Auth |
 | API | FastAPI, Pydantic, SQLAlchemy, Alembic |
 | DB·검색 | TiDB Cloud, Chroma |
-| AI | OpenAI `gpt-4.1-mini`, `text-embedding-3-small`(1536차원), LangChain |
+| AI | Claude `claude-haiku-5-5`(답변), Voyage AI `voyage-4`(임베딩 1024차원), LangChain |
 | 외부 도구 | MCP Python SDK / FastMCP |
 | 배포 | Vercel, Railway, Docker |
 | 품질 | pytest, Ruff |

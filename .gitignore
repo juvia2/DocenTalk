@@ -37,3 +37,6 @@ docs/eval-runs/
 data/processed/.staging/
 data/processed/_FAILED.json
 data/processed/*.tmp
+
+# 비즈니스 제안 문서 (저장소에 올리지 않음)
+proposals/
