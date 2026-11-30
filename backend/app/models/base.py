@@ -23,7 +23,7 @@ TABLE_OPTIONS = {
     "mysql_collate": "utf8mb4_general_ci",
 }
 
-EMBEDDING_DIMENSION = 1536
+EMBEDDING_DIMENSION = 1024
 
 
 class Base(DeclarativeBase):

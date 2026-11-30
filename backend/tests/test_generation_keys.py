@@ -1,4 +1,4 @@
-"""Answer generation needs ANTHROPIC_API_KEY; the OpenAI key alone (embeddings) is not enough."""
+"""Answer generation needs ANTHROPIC_API_KEY; the Voyage key alone (embeddings) is not enough."""
 
 from types import SimpleNamespace
 
@@ -11,7 +11,7 @@ from app.schemas.chat import ChatRequest
 from app.services import collection_assistant
 
 EMBEDDING_ONLY = SimpleNamespace(
-    openai_api_key="embeddings", anthropic_api_key=None, assistant_model="claude-haiku-5-5"
+    voyage_api_key="embeddings", anthropic_api_key=None, assistant_model="claude-haiku-5-5"
 )
 
 

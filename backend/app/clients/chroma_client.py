@@ -2,7 +2,7 @@
 
 Chroma 는 TiDB 벡터의 검색용 사본이다. id 는 TiDB 행 id 를 문자열로 바꾼 값이고
 (청크: document_chunks.id, 작품: artwork_embeddings.artwork_id), 벡터는 TiDB 에서 옮겨 온다.
-Chroma 가 비거나 날아가면 sync_chroma 만 다시 돌리면 OpenAI 호출 없이 복원된다.
+Chroma 가 비거나 날아가면 sync_chroma 만 다시 돌리면 임베딩 API 호출 없이 복원된다.
 """
 
 from functools import lru_cache

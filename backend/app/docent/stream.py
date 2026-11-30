@@ -9,7 +9,6 @@ from fastapi import HTTPException
 from httpx import HTTPError
 from langchain_anthropic import ChatAnthropic
 from langchain_core.output_parsers import JsonOutputParser
-from openai import APIError  # retrieve() embeds the question with OpenAI
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
@@ -92,7 +91,6 @@ async def answer_events(
             )[:40]
         except (
             ChromaError,
-            APIError,
             HTTPError,
             ConnectionError,
             TimeoutError,

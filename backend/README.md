@@ -20,7 +20,7 @@ FastAPI 서버입니다. API, TiDB 연동, RAG, 추천, 테스트를 담습니�
 
 ## 필요한 패키지
 
-정확한 의존성은 루트 `pyproject.toml`과 `uv.lock`이 기준입니다. FastAPI·SQLAlchemy·TiDB Vector·Alembic·Firebase Admin·LangChain/OpenAI·Chroma·MCP SDK를 사용합니다.
+정확한 의존성은 루트 `pyproject.toml`과 `uv.lock`이 기준입니다. FastAPI·SQLAlchemy·TiDB Vector·Alembic·Firebase Admin·LangChain/Claude·Voyage AI(httpx)·Chroma·MCP SDK를 사용합니다.
 
 현재 코드의 Alembic head는 `20261014_0011`(서비스 테이블 22개)입니다. 새 환경은 전체 이력을 적용합니다. `docs/db/01_schema_mvp.sql`은 이전 스냅샷입니다.
 

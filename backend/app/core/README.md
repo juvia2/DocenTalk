@@ -4,7 +4,7 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `config.py` | 저장소 루트 `.env`와 환경변수에서 TiDB·Firebase·OpenAI·Chroma·CORS·MCP·시간대 설정 로드 |
+| `config.py` | 저장소 루트 `.env`와 환경변수에서 TiDB·Firebase·Claude·Voyage·Chroma·CORS·MCP·시간대 설정 로드 |
 | `auth.py` | Firebase ID 토큰 검증, 내부 사용자 조회·최초 등록, `CurrentUser`·`OptionalUser` 의존성 |
 | `exceptions.py` | 도메인 예외와 FastAPI 예외 처리기 |
 | `timeutil.py` | UTC 시각과 `APP_TIMEZONE`(기본 `Asia/Seoul`) 날짜 계산 |

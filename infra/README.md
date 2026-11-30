@@ -28,7 +28,7 @@ Railway 환경변수:
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | 서비스 계정 JSON 전체를 Railway 비밀 환경변수로 주입. 대안은 `GOOGLE_APPLICATION_CREDENTIALS`로 서버에 마운트한 JSON 파일 지정 |
 | `ANTHROPIC_API_KEY` | Claude API 키 (도슨트 답변·범위 판단·컬렉션 도우미). 없으면 생성 요청은 503 안내 |
 | `ASSISTANT_MODEL` | `claude-haiku-5-5`(기본) 또는 `claude-sonnet-5-5` |
-| `OPENAI_API_KEY` | 임베딩 전용 (`text-embedding-3-small`, 질문 임베딩·청크 적재) |
+| `VOYAGE_API_KEY` | 임베딩 전용 (Voyage AI `voyage-4`, 1024차원, 질문 임베딩·청크 적재) |
 | `CHROMA_API_KEY`, `CHROMA_TENANT`, `CHROMA_DATABASE` | Chroma Cloud 접속 정보 (또는 `CHROMA_HOST`/`CHROMA_PORT`/`CHROMA_SSL`) |
 | `MCP_ALLOWED_HOSTS` | 백엔드 호스트 이름 (스킴·경로 없이) |
 

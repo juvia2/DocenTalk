@@ -4,7 +4,7 @@ TiDB 테이블에 대응하는 SQLAlchemy 모델입니다. 최신 스키마 기�
 
 | 파일 | 모델·테이블 |
 | --- | --- |
-| `base.py` | `Base`, 테이블 옵션, `EMBEDDING_DIMENSION=1536` |
+| `base.py` | `Base`, 테이블 옵션, `EMBEDDING_DIMENSION=1024` |
 | `user.py` | `User` → `users` (공개용 `public_id`, 팔로우 목록 공개 설정 포함) |
 | `user_profile.py` | `SocialAccount`, `UserPreference` → `social_accounts`, `user_preferences` |
 | `catalog.py` | `ArtMovement`, `Artist`, `Artwork` |

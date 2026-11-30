@@ -141,8 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     settings = get_settings()
-    if settings.openai_api_key is None or settings.anthropic_api_key is None:
-        parser.error("OPENAI_API_KEY(임베딩)와 ANTHROPIC_API_KEY(답변)가 모두 있어야 실제 도슨트 평가를 실행할 수 있습니다.")
+    if settings.voyage_api_key is None or settings.anthropic_api_key is None:
+        parser.error("VOYAGE_API_KEY(임베딩)와 ANTHROPIC_API_KEY(답변)가 모두 있어야 실제 도슨트 평가를 실행할 수 있습니다.")
 
     from app.db.session import SessionLocal
 

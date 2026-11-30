@@ -8,7 +8,6 @@ from fastapi import HTTPException
 from httpx import HTTPError
 from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import OutputParserException
-from openai import APIError  # retrieve() embeds the question with OpenAI
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
@@ -126,7 +125,6 @@ def answer(db: Session, artwork_id, body, user_id=None):
         docs = retrieve(db, artwork_id, retrieval_question(body))[:40]
     except (
         ChromaError,
-        APIError,
         HTTPError,
         ConnectionError,
         TimeoutError,

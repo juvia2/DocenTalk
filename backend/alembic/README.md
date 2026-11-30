@@ -9,7 +9,7 @@ uv run alembic upgrade head   # 전체 이력 적용
 uv run alembic check          # 연결한 DB와 모델 차이 확인
 ```
 
-현재 코드 head는 `20261014_0011`이며 서비스 테이블 22개를 정의합니다. 실제 DB 적용 상태는 `current`로 별도 확인합니다.
+현재 코드 head는 `20261116_0012`이며 서비스 테이블 22개를 정의합니다. 실제 DB 적용 상태는 `current`로 별도 확인합니다.
 
 | revision | 변경 |
 | --- | --- |
@@ -24,6 +24,7 @@ uv run alembic check          # 연결한 DB와 모델 차이 확인
 | `20261014_0009` | 공개 회원 ID·회원 팔로우·목록 공개 설정 |
 | `20261014_0010` | 감상평 UNIQUE를 사용자×날짜에서 사용자×작품으로 변경 |
 | `20261014_0011` | 사용자별 AI 감성 테마 캐시 |
+| `20261116_0012` | 임베딩을 Voyage AI로 교체, VECTOR(1536)→VECTOR(1024) (기존 벡터 삭제) |
 
 `env.py`는 `app.models`의 metadata와 `core/config.py`의 DB 설정을 사용합니다. 새 변경은 `uv run alembic revision --autogenerate -m "describe change"`로 초안을 만들고 검토합니다. 특히 DROP·제약 변경·데이터 백필은 직접 확인합니다.
 
