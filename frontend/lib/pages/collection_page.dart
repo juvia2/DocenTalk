@@ -102,7 +102,7 @@ class _CollectionPageState extends State<CollectionPage> {
       await load(reset: true);
       if (!mounted || identity != owner) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(remove ? '컬렉션에서 꺼냈어요.' : '컬렉션에 담았어요.')),
+        SnackBar(content: Text(remove ? '전시에서 꺼냈어요.' : '전시에 담았어요.')),
       );
     } catch (e) {
       if (mounted && identity == owner) showError(context, e);
@@ -126,7 +126,7 @@ class _CollectionPageState extends State<CollectionPage> {
       return PageWidth(
         vertical: 40,
         child: EmptyView(
-          '나만의 전시는 로그인 후 볼 수 있어요.',
+          '내가 만든 전시는 로그인 후 볼 수 있어요.',
           action: ArtButton('로그인', onTap: () => ensureLogin(context)),
         ),
       );
@@ -137,10 +137,10 @@ class _CollectionPageState extends State<CollectionPage> {
         child: loading
             ? const Center(child: CircularProgressIndicator())
             : EmptyView(
-                error ?? '컬렉션을 찾을 수 없어요.',
-                description: error == null ? '삭제되었거나 이 계정의 컬렉션이 아닐 수 있어요.' : '',
+                error ?? '전시를 찾을 수 없어요.',
+                description: error == null ? '삭제되었거나 이 계정의 전시가 아닐 수 있어요.' : '',
                 action: ArtButton(
-                  error == null ? '내 컬렉션으로' : '다시 불러오기',
+                  error == null ? '아카이브 폴더로' : '다시 불러오기',
                   onTap: error == null
                       ? () => context.go('/library?tab=collections')
                       : () => load(reset: true),
@@ -174,7 +174,7 @@ class _CollectionPageState extends State<CollectionPage> {
                   ? context.pop()
                   : context.go('/library?tab=collections'),
               icon: const Icon(Icons.arrow_back, size: 17),
-              label: const Text('내 컬렉션'),
+              label: const Text('아카이브 폴더'),
             ),
           ),
           const SizedBox(height: 20),
@@ -259,7 +259,7 @@ class _CollectionPageState extends State<CollectionPage> {
             runSpacing: 10,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('컬렉션에 담긴 그림', style: serif(24)),
+              Text('전시에 담긴 그림', style: serif(24)),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -300,7 +300,7 @@ class _CollectionPageState extends State<CollectionPage> {
           if (works.isEmpty && !loading)
             EmptyView(
               '첫 그림을 기다리는 전시예요.',
-              description: '아래에서 작품을 찾아 컬렉션에 담아 보세요.',
+              description: '아래에서 작품을 찾아 전시에 담아 보세요.',
             ),
           LayoutBuilder(
             builder: (context, bounds) {
@@ -338,7 +338,7 @@ class _CollectionPageState extends State<CollectionPage> {
                                   size: 17,
                                 ),
                                 label: Text(
-                                  busy.contains(art.id) ? '변경 중…' : '컬렉션에서 꺼내기',
+                                  busy.contains(art.id) ? '변경 중…' : '전시에서 꺼내기',
                                 ),
                               ),
                           ],
@@ -363,7 +363,7 @@ class _CollectionPageState extends State<CollectionPage> {
           const SizedBox(height: 24),
           Text('전시에 다음 그림을 더해보세요', style: serif(24)),
           const SizedBox(height: 10),
-          Text('작품이나 작가를 검색해 컬렉션에 담을 수 있어요.', style: sans(12, color: muted)),
+          Text('작품이나 작가를 검색해 전시에 담을 수 있어요.', style: sans(12, color: muted)),
           const SizedBox(height: 20),
           TextField(
             key: searchKey,
@@ -441,7 +441,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('‘${saved.name}’ 컬렉션으로 저장했어요.')));
+      ).showSnackBar(SnackBar(content: Text('‘${saved.name}’ 전시로 저장했어요.')));
       context.go('/collection/${Uri.encodeComponent(saved.id)}');
     } catch (e) {
       if (mounted) showError(context, e);
@@ -465,13 +465,13 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                   ? context.pop()
                   : context.go('/library?tab=collections'),
               icon: const Icon(Icons.arrow_back, size: 17),
-              label: const Text('내 컬렉션'),
+              label: const Text('아카이브 폴더'),
             ),
           ),
           const SizedBox(height: 20),
           if (!s.authenticated)
             EmptyView(
-              '감상 기록 컬렉션은 로그인 후 볼 수 있어요.',
+              '감상 기록 폴더는 로그인 후 볼 수 있어요.',
               action: ArtButton('로그인', onTap: () => ensureLogin(context)),
             )
           else
@@ -557,7 +557,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                     const SizedBox(height: 24),
                     if (works.isEmpty)
                       EmptyView(
-                        '아직 이 컬렉션에 해당하는 감상 기록이 없어요.',
+                        '아직 이 폴더에 해당하는 감상 기록이 없어요.',
                         action: ArtButton(
                           '작품 둘러보기',
                           onTap: () => context.go('/artworks'),
@@ -567,7 +567,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: ArtButton(
-                          saving ? '저장 중…' : '내 컬렉션으로 저장',
+                          saving ? '저장 중…' : '내가 만든 전시로 저장',
                           key: const ValueKey('auto-collection-save'),
                           icon: Icons.bookmark_add_outlined,
                           onTap: saving ? null : () => save(c, works),

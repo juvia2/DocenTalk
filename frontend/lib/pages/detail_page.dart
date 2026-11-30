@@ -334,7 +334,7 @@ class _DetailPageState extends State<DetailPage> {
                 OutlinedButton.icon(
                   onPressed: () => pickCollectionForArtwork(context, s, art),
                   icon: const Icon(Icons.bookmark_border, size: 18),
-                  label: const Text('컬렉션에 저장'),
+                  label: const Text('내 전시에 담기'),
                 ),
                 if (compact(context))
                   TextButton(

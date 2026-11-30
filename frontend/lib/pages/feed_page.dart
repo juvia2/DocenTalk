@@ -11,7 +11,7 @@ import '../ui/diary_feed.dart';
 
 const feedTabs = [
   ('posts', '공개 감상'),
-  ('collections', '내 컬렉션'),
+  ('collections', '아카이브 폴더'),
   ('artists', '관심 작가'),
   ('calendar', '감상 캘린더'),
 ];
@@ -619,10 +619,10 @@ class LikedCollectionPage extends StatelessWidget {
           TextButton.icon(
             onPressed: () => context.go('/library?tab=collections'),
             icon: const Icon(Icons.arrow_back, size: 16),
-            label: const Text('내 컬렉션'),
+            label: const Text('아카이브 폴더'),
           ),
           const SizedBox(height: 18),
-          const Eyebrow('DEFAULT COLLECTION'),
+          const Eyebrow('DEFAULT FOLDER'),
           const SizedBox(height: 8),
           Text('좋아요한 작품', style: serif(32)),
           const SizedBox(height: 6),

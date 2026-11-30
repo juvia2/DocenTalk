@@ -130,7 +130,10 @@ class _AppPageState extends State<AppPage> {
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [widget.child, const _Footer()],
+                children: [
+                  Entrance(rise: 22, child: widget.child),
+                  const _Footer(),
+                ],
               ),
             ),
           ),
@@ -264,34 +267,11 @@ class _Header extends StatelessWidget {
                 for (final item in _menu)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: DecoratedBox(
-                      position: DecorationPosition.foreground,
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(
-                            color: active == item.$1
-                                ? Colors.white
-                                : Colors.transparent,
-                            width: 2,
-                          ),
-                        ),
-                      ),
-                      child: TextButton(
-                        key: ValueKey('navigation-${item.$1}'),
-                        style: white,
-                        onPressed: () => context.go(item.$1),
-                        child: Text(
-                          item.$2,
-                          style: sans(
-                            14,
-                            height: 1.2,
-                            color: Colors.white,
-                            weight: active == item.$1
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                          ),
-                        ),
-                      ),
+                    child: _NavLink(
+                      path: item.$1,
+                      label: item.$2,
+                      active: active == item.$1,
+                      style: white,
                     ),
                   ),
               const SizedBox(width: 8),
@@ -337,6 +317,77 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// Desktop menu entry. The underline draws out from the centre when the entry
+/// becomes active, and a fainter one answers the pointer.
+class _NavLink extends StatefulWidget {
+  const _NavLink({
+    required this.path,
+    required this.label,
+    required this.active,
+    required this.style,
+  });
+  final String path, label;
+  final bool active;
+  final ButtonStyle style;
+  @override
+  State<_NavLink> createState() => _NavLinkState();
+}
+
+class _NavLinkState extends State<_NavLink> {
+  bool hover = false;
+  @override
+  Widget build(BuildContext context) {
+    final reduced = reduceMotion(context);
+    return Stack(
+      children: [
+        TextButton(
+          key: ValueKey('navigation-${widget.path}'),
+          style: widget.style,
+          onHover: (value) => setState(() => hover = value),
+          onPressed: () => context.go(widget.path),
+          child: Text(
+            widget.label,
+            style: sans(
+              14,
+              height: 1.2,
+              color: Colors.white,
+              weight: widget.active ? FontWeight.w600 : FontWeight.w400,
+            ),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: IgnorePointer(
+            child: AnimatedOpacity(
+              opacity: widget.active
+                  ? 1
+                  : hover
+                  ? .45
+                  : 0,
+              duration: reduced
+                  ? Duration.zero
+                  : const Duration(milliseconds: 240),
+              child: AnimatedScale(
+                scale: widget.active || hover || reduced ? 1 : 0,
+                duration: reduced
+                    ? Duration.zero
+                    : const Duration(milliseconds: 520),
+                curve: museumEase,
+                child: const ColoredBox(
+                  color: Colors.white,
+                  child: SizedBox(height: 2, width: double.infinity),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _MobileNavigation extends StatelessWidget {
   const _MobileNavigation({required this.location});
   final String location;
@@ -371,12 +422,32 @@ class _MobileNavigation extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          item.$3,
-                          size: 21,
-                          color: _activeRoute(location) == item.$1
-                              ? ink
-                              : muted,
+                        AnimatedSlide(
+                          offset: Offset(
+                            0,
+                            _activeRoute(location) == item.$1 &&
+                                    !reduceMotion(context)
+                                ? -.08
+                                : 0,
+                          ),
+                          duration: const Duration(milliseconds: 420),
+                          curve: museumEase,
+                          child: AnimatedScale(
+                            scale:
+                                _activeRoute(location) == item.$1 &&
+                                    !reduceMotion(context)
+                                ? 1.14
+                                : 1,
+                            duration: const Duration(milliseconds: 420),
+                            curve: museumEase,
+                            child: Icon(
+                              item.$3,
+                              size: 21,
+                              color: _activeRoute(location) == item.$1
+                                  ? ink
+                                  : muted,
+                            ),
+                          ),
                         ),
                         const SizedBox(height: 3),
                         Text(
@@ -469,7 +540,7 @@ class _AccountDrawerState extends State<AccountDrawer> {
                   const SizedBox(height: 20),
                   if (!s.authenticated) ...[
                     Text(
-                      '로그인하고 감상과 컬렉션을 모아 보세요.',
+                      '로그인하고 감상과 그림을 아카이브해 보세요.',
                       style: sans(13, color: muted),
                     ),
                     const SizedBox(height: 18),

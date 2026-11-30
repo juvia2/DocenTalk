@@ -48,7 +48,7 @@ extension MyPageState on ArtlogState {
       _localKey('collections'),
       jsonEncode(rows.map((c) => c.toJson()).toList()),
     )) {
-      throw const ApiException('컬렉션을 저장하지 못했어요.');
+      throw const ApiException('전시를 저장하지 못했어요.');
     }
   }
 
@@ -74,12 +74,12 @@ extension MyPageState on ArtlogState {
     if (name.trim().isEmpty ||
         name.trim().length > 80 ||
         description.length > 500) {
-      throw const ApiException('컬렉션 이름은 1~80자, 소개는 500자까지 입력해 주세요.');
+      throw const ApiException('전시 이름은 1~80자, 소개는 500자까지 입력해 주세요.');
     }
     late ArtCollection result;
     if (id == null && artworkIds.toSet().length > maxCollectionArtworks) {
       throw const ApiException(
-        '컬렉션에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
+        '전시에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
       );
     }
     if (config.demo) {
@@ -87,13 +87,13 @@ extension MyPageState on ArtlogState {
       if (rows.any(
         (c) => c.id != id && c.name.toLowerCase() == name.trim().toLowerCase(),
       )) {
-        throw const ApiException('같은 이름의 컬렉션이 있어요.');
+        throw const ApiException('같은 이름의 전시가 있어요.');
       }
       if (id != null && !rows.any((c) => c.id == id)) {
-        throw const ApiException('컬렉션을 찾을 수 없어요.');
+        throw const ApiException('전시를 찾을 수 없어요.');
       }
       if (id == null && rows.length >= maxSavedCollections) {
-        throw const ApiException('컬렉션은 $maxSavedCollections개까지 만들 수 있어요.');
+        throw const ApiException('전시는 $maxSavedCollections개까지 만들 수 있어요.');
       }
       final old = rows.where((c) => c.id == id).firstOrNull;
       final initial = old == null
@@ -149,7 +149,7 @@ extension MyPageState on ArtlogState {
       final rows = _demoCollections();
       final old = rows.where((c) => c.id == id).firstOrNull;
       if (old == null || workFor(artworkId) == null) {
-        throw const ApiException('작품이나 컬렉션을 찾을 수 없어요.');
+        throw const ApiException('작품이나 전시를 찾을 수 없어요.');
       }
       final ids = old.artworkIds.toSet();
       if (remove) {
@@ -157,7 +157,7 @@ extension MyPageState on ArtlogState {
       } else {
         if (ids.length >= maxCollectionArtworks && !ids.contains(artworkId)) {
           throw const ApiException(
-            '컬렉션에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
+            '전시에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
           );
         }
         ids.add(artworkId);
@@ -185,7 +185,7 @@ extension MyPageState on ArtlogState {
     _requireMember();
     if (!config.demo) return api.collectionItems(id, cursor: cursor);
     final row = _demoCollections().where((c) => c.id == id).firstOrNull;
-    if (row == null) throw const ApiException('컬렉션을 찾을 수 없어요.');
+    if (row == null) throw const ApiException('전시를 찾을 수 없어요.');
     final works = row.artworkIds.map(workFor).whereType<Artwork>().toList();
     final offset = int.tryParse(cursor ?? '0') ?? 0;
     return ArtworkPage(
@@ -260,7 +260,7 @@ extension MyPageState on ArtlogState {
     }
     if (config.demo) {
       return const CollectionReply(
-        '미리보기에서는 AI 채팅을 호출하지 않아요. 위의 컬렉션 만들기와 작품 담기는 직접 사용해 볼 수 있어요.',
+        '미리보기에서는 AI 채팅을 호출하지 않아요. 위의 전시 만들기와 작품 담기는 직접 사용해 볼 수 있어요.',
       );
     }
     return api.collectionChat(message, collectionId: collectionId);
@@ -315,7 +315,7 @@ extension MyPageState on ArtlogState {
     return (
       AutoCollection(
         key: key,
-        name: works.isEmpty ? '자동 컬렉션' : _autoName(key, works.first),
+        name: works.isEmpty ? '자동 폴더' : _autoName(key, works.first),
         description: _autoDescriptions[key.split('-').first] ?? '',
         count: works.length,
         cover: works.firstOrNull,

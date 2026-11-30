@@ -338,8 +338,9 @@ class ArtImage extends StatelessWidget {
                 (_) => onAspectRatio!(ratio),
               );
             }
-            return sync || frame != null
-                ? child
+            if (sync) return child;
+            return frame != null
+                ? ImageFadeIn(child: child)
                 : ColoredBox(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? museumLine
@@ -969,29 +970,32 @@ class _ArtworkCardState extends State<ArtworkCard> {
                             setState(() => focused = value),
                         onTap: () => context.go('/artwork/${a.id}'),
                         child: AnimatedScale(
-                          scale: hover && !reduceMotion(context) ? 1.035 : 1,
+                          scale: hover && !reduceMotion(context) ? 1.06 : 1,
                           duration: reduceMotion(context)
                               ? Duration.zero
-                              : const Duration(milliseconds: 250),
-                          child: ArtImage(
-                            a.image,
-                            label: '${s.artistName(a)}, ${a.title}',
-                            fit: museum ? BoxFit.contain : BoxFit.cover,
-                            onAspectRatio: museum
-                                ? (value) {
-                                    if (!mounted ||
-                                        widget.art.image != a.image ||
-                                        (value -
-                                                    (resolvedRatio ??
-                                                        a.imageAspectRatio ??
-                                                        1.2))
-                                                .abs() <
-                                            .01) {
-                                      return;
+                              : const Duration(milliseconds: 900),
+                          curve: museumEase,
+                          child: RevealSettle(
+                            child: ArtImage(
+                              a.image,
+                              label: '${s.artistName(a)}, ${a.title}',
+                              fit: museum ? BoxFit.contain : BoxFit.cover,
+                              onAspectRatio: museum
+                                  ? (value) {
+                                      if (!mounted ||
+                                          widget.art.image != a.image ||
+                                          (value -
+                                                      (resolvedRatio ??
+                                                          a.imageAspectRatio ??
+                                                          1.2))
+                                                  .abs() <
+                                              .01) {
+                                        return;
+                                      }
+                                      setState(() => resolvedRatio = value);
                                     }
-                                    setState(() => resolvedRatio = value);
-                                  }
-                                : null,
+                                  : null,
+                            ),
                           ),
                         ),
                       ),
@@ -1035,21 +1039,33 @@ class _ArtworkCardState extends State<ArtworkCard> {
                         left: 12,
                         child: IgnorePointer(
                           child: ExcludeSemantics(
-                            child: AnimatedOpacity(
-                              opacity: hover || focused ? 1 : 0,
+                            child: AnimatedSlide(
+                              offset: Offset(
+                                0,
+                                hover || focused || reduceMotion(context)
+                                    ? 0
+                                    : .5,
+                              ),
                               duration: reduceMotion(context)
                                   ? Duration.zero
-                                  : const Duration(milliseconds: 180),
-                              child: ColoredBox(
-                                color: museumBlack,
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  child: Text(
-                                    '작품 보기 ↗',
-                                    style: sans(11, color: museumText),
+                                  : const Duration(milliseconds: 520),
+                              curve: museumEase,
+                              child: AnimatedOpacity(
+                                opacity: hover || focused ? 1 : 0,
+                                duration: reduceMotion(context)
+                                    ? Duration.zero
+                                    : const Duration(milliseconds: 260),
+                                child: ColoredBox(
+                                  color: museumBlack,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 8,
+                                    ),
+                                    child: Text(
+                                      '작품 보기 ↗',
+                                      style: sans(11, color: museumText),
+                                    ),
                                   ),
                                 ),
                               ),

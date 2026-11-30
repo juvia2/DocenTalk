@@ -55,8 +55,8 @@ class _GalleryPageState extends State<GalleryPage> {
                   SectionTitle(
                     key: collectionKey,
                     inverse: true,
-                    eyebrow: 'ON VIEW',
-                    title: '지금 전시 중인 그림',
+                    eyebrow: 'COLLECTION',
+                    title: '둘러볼 수 있는 작품',
                     subtitle: '작가와 사조를 따라, 다음 그림을 찾아보세요.',
                     trailing: Column(
                       children: [

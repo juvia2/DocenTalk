@@ -138,7 +138,7 @@ class _ScrollRevealState extends State<ScrollReveal>
   late final animation = AnimationController(vsync: this, value: 1);
   PageMotionController? motion;
   bool initialized = false, revealed = false;
-  double distance = 24;
+  double distance = 32;
   late Animation<double> eased;
 
   @override
@@ -147,17 +147,13 @@ class _ScrollRevealState extends State<ScrollReveal>
     final next = PageMotionScope.maybeOf(context);
     final reduced = reduceMotion(context);
     final mobile = MediaQuery.sizeOf(context).width < 850;
-    distance = mobile ? 12 : 24;
-    final delay = widget.order.clamp(0, 3) * (mobile ? 30 : 45);
-    final duration = mobile ? 380 : 540;
+    distance = mobile ? 16 : 32;
+    final delay = widget.order.clamp(0, 3) * (mobile ? 50 : 80);
+    final duration = mobile ? 560 : 860;
     animation.duration = Duration(milliseconds: duration + delay);
     eased = animation.drive(
       CurveTween(
-        curve: Interval(
-          delay / (duration + delay),
-          1,
-          curve: Curves.easeOutCubic,
-        ),
+        curve: Interval(delay / (duration + delay), 1, curve: museumEase),
       ),
     );
     if (motion != next) {
@@ -210,9 +206,10 @@ class _ScrollRevealState extends State<ScrollReveal>
     },
     child: AnimatedBuilder(
       animation: animation,
-      child: widget.child,
+      child: RevealProgress(animation: eased, child: widget.child),
       builder: (context, child) => Opacity(
-        opacity: eased.value,
+        // The fade finishes early so the last stretch is pure movement.
+        opacity: (eased.value * 1.6).clamp(0, 1),
         alwaysIncludeSemantics: true,
         child: Transform.translate(
           offset: Offset(0, distance * (1 - eased.value)),
@@ -245,5 +242,248 @@ Widget buttonMotionBuilder(
       curve: Curves.easeOutCubic,
       child: child,
     ),
+  );
+}
+
+/// One soft landing shared by every entrance, so the whole site moves with the
+/// same hand: quick to leave, slow to settle.
+const museumEase = Cubic(.16, 1, .3, 1);
+
+/// Lets descendants follow the progress of the [ScrollReveal] around them.
+class RevealProgress extends InheritedWidget {
+  const RevealProgress({
+    super.key,
+    required this.animation,
+    required super.child,
+  });
+  final Animation<double> animation;
+  static Animation<double>? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<RevealProgress>()?.animation;
+  @override
+  bool updateShouldNotify(RevealProgress oldWidget) =>
+      animation != oldWidget.animation;
+}
+
+/// An artwork starts slightly enlarged inside its frame and settles to its
+/// true size while the surrounding reveal fades in. The frame itself (and the
+/// hit area) never moves.
+class RevealSettle extends StatelessWidget {
+  const RevealSettle({super.key, required this.child, this.amount = .09});
+  final Widget child;
+  final double amount;
+  @override
+  Widget build(BuildContext context) {
+    final animation = RevealProgress.maybeOf(context);
+    if (animation == null || reduceMotion(context)) return child;
+    return AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (context, child) => Transform.scale(
+        scale: 1 + amount * (1 - animation.value),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Plays once when the widget is first built: a fade with a short rise.
+/// [delay] staggers siblings; [animate] false shows the child immediately
+/// (used for items that were already seen, e.g. recycled list rows).
+class Entrance extends StatefulWidget {
+  const Entrance({
+    super.key,
+    required this.child,
+    this.delay = Duration.zero,
+    this.duration = const Duration(milliseconds: 720),
+    this.rise = 18,
+    this.animate = true,
+  });
+  final Widget child;
+  final Duration delay, duration;
+  final double rise;
+  final bool animate;
+  @override
+  State<Entrance> createState() => _EntranceState();
+}
+
+class _EntranceState extends State<Entrance>
+    with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: widget.delay + widget.duration,
+    value: widget.animate ? 0 : 1,
+  );
+  late final Animation<double> eased = CurvedAnimation(
+    parent: controller,
+    curve: Interval(
+      widget.delay.inMicroseconds /
+          (widget.delay + widget.duration).inMicroseconds,
+      1,
+      curve: museumEase,
+    ),
+  );
+  bool started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (started) return;
+    started = true;
+    if (!widget.animate || reduceMotion(context)) {
+      controller.value = 1;
+    } else {
+      controller.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: eased,
+    alwaysIncludeSemantics: true,
+    child: AnimatedBuilder(
+      animation: eased,
+      child: widget.child,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, widget.rise * (1 - eased.value)),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// A column whose lines arrive one after another.
+class StaggeredColumn extends StatelessWidget {
+  const StaggeredColumn({
+    super.key,
+    required this.children,
+    this.step = const Duration(milliseconds: 90),
+    this.start = Duration.zero,
+    this.crossAxisAlignment = CrossAxisAlignment.start,
+  });
+  final List<Widget> children;
+  final Duration step, start;
+  final CrossAxisAlignment crossAxisAlignment;
+  @override
+  Widget build(BuildContext context) {
+    var line = 0;
+    return Column(
+      crossAxisAlignment: crossAxisAlignment,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final child in children)
+          // Spacers keep their place in the rhythm without taking a beat.
+          child is SizedBox && child.child == null
+              ? child
+              : Entrance(delay: start + step * line++, child: child),
+      ],
+    );
+  }
+}
+
+/// A slow, one-shot drift toward the picture while it is the selected slide.
+/// It runs once per selection and then rests; nothing loops.
+class SlowZoom extends StatefulWidget {
+  const SlowZoom({super.key, required this.active, required this.child});
+  final bool active;
+  final Widget child;
+  @override
+  State<SlowZoom> createState() => _SlowZoomState();
+}
+
+class _SlowZoomState extends State<SlowZoom>
+    with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 12),
+  );
+  late final Animation<double> eased = CurvedAnimation(
+    parent: controller,
+    curve: Curves.easeOutSine,
+  );
+  bool started = false;
+
+  void sync() {
+    if (widget.active && !reduceMotion(context)) {
+      controller.forward(from: 0);
+    } else {
+      controller.value = 0;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!started) {
+      started = true;
+      sync();
+    }
+  }
+
+  @override
+  void didUpdateWidget(SlowZoom oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.active != widget.active) sync();
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: eased,
+    child: widget.child,
+    builder: (context, child) =>
+        Transform.scale(scale: 1 + .06 * eased.value, child: child),
+  );
+}
+
+/// Fades a decoded image in once instead of popping it over its placeholder.
+class ImageFadeIn extends StatefulWidget {
+  const ImageFadeIn({super.key, required this.child});
+  final Widget child;
+  @override
+  State<ImageFadeIn> createState() => _ImageFadeInState();
+}
+
+class _ImageFadeInState extends State<ImageFadeIn>
+    with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
+  bool started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (started) return;
+    started = true;
+    if (reduceMotion(context)) {
+      controller.value = 1;
+    } else {
+      controller.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: CurvedAnimation(parent: controller, curve: Curves.easeOut),
+    alwaysIncludeSemantics: true,
+    child: widget.child,
   );
 }

@@ -16,6 +16,8 @@ class _DocentChatState extends State<DocentChat> {
   final input = TextEditingController(), scroll = ScrollController();
   DocentConversation? conversation;
   String identity = '';
+  // Message rows that have already played their entrance.
+  final entered = <int>{};
   List<ChatTurn> get messages => conversation!.messages;
   bool get busy => !conversation!.canSend;
   String? get error => conversation!.error;
@@ -34,6 +36,7 @@ class _DocentChatState extends State<DocentChat> {
       identity = conversation!.identity;
       input.clear();
     }
+    entered.removeWhere((i) => i >= messages.length);
     setState(() {});
     bottom();
   }
@@ -164,7 +167,7 @@ class _DocentChatState extends State<DocentChat> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 4, 22, 8),
                 child: Text(
-                  '같은 작품에 3번 이상 질문하고 답변을 받으면 컬렉션 담기를 제안해요. '
+                  '같은 작품에 3번 이상 질문하고 답변을 받으면 내가 만든 전시에 담기를 제안해요. '
                   '이미 담은 작품은 제외해요. '
                   '제안은 대화마다 한 번이며, 제안만으로 저장되지는 않아요.',
                   style: sans(11, color: muted),
@@ -205,95 +208,102 @@ class _DocentChatState extends State<DocentChat> {
                         ),
                       ],
                     ),
-                  for (final m in messages)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        bottom: m.role == 'user' ? 14 : 22,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: m.role == 'user'
-                            ? CrossAxisAlignment.end
-                            : CrossAxisAlignment.start,
-                        children: [
-                          if (m.role != 'user') ...[
-                            Text(
-                              '✳  Docentalk 도슨트',
-                              style: sans(11, color: muted),
-                            ),
-                            const SizedBox(height: 7),
-                          ],
-                          m.role == 'user'
-                              ? ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 420,
-                                  ),
-                                  child: Container(
-                                    key: const ValueKey('user-bubble'),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 8,
+                  for (final (i, m) in messages.indexed)
+                    Entrance(
+                      key: ValueKey('message-$i'),
+                      // Rows rebuilt after scrolling away do not replay.
+                      animate: entered.add(i),
+                      rise: 12,
+                      duration: const Duration(milliseconds: 520),
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: m.role == 'user' ? 14 : 22,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: m.role == 'user'
+                              ? CrossAxisAlignment.end
+                              : CrossAxisAlignment.start,
+                          children: [
+                            if (m.role != 'user') ...[
+                              Text(
+                                '✳  Docentalk 도슨트',
+                                style: sans(11, color: muted),
+                              ),
+                              const SizedBox(height: 7),
+                            ],
+                            m.role == 'user'
+                                ? ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 420,
                                     ),
-                                    decoration: const BoxDecoration(
-                                      color: ink,
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(16),
-                                        topRight: Radius.circular(16),
-                                        bottomLeft: Radius.circular(16),
-                                        bottomRight: Radius.circular(4),
+                                    child: Container(
+                                      key: const ValueKey('user-bubble'),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 8,
+                                      ),
+                                      decoration: const BoxDecoration(
+                                        color: ink,
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(16),
+                                          topRight: Radius.circular(16),
+                                          bottomLeft: Radius.circular(16),
+                                          bottomRight: Radius.circular(4),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        m.content,
+                                        style: sans(
+                                          13,
+                                          color: Colors.white,
+                                          height: 1.5,
+                                        ),
                                       ),
                                     ),
+                                  )
+                                : Container(
+                                    padding: const EdgeInsets.all(15),
+                                    decoration: surfaceDecoration(radius: 16),
                                     child: Text(
                                       m.content,
                                       style: sans(
                                         13,
-                                        color: Colors.white,
-                                        height: 1.5,
+                                        color: m.refused ? muted : ink,
+                                        height: 1.9,
                                       ),
                                     ),
                                   ),
-                                )
-                              : Container(
-                                  padding: const EdgeInsets.all(15),
-                                  decoration: surfaceDecoration(radius: 16),
-                                  child: Text(
-                                    m.content,
-                                    style: sans(
-                                      13,
-                                      color: m.refused ? muted : ink,
-                                      height: 1.9,
+                            if (m.suggestion case final offer?) ...[
+                              const SizedBox(height: 10),
+                              _CollectOffer(
+                                offer: offer,
+                                onClose: () => conversation!.closeSuggestion(m),
+                              ),
+                            ],
+                            if (m.sources.isNotEmpty) ...[
+                              const SizedBox(height: 9),
+                              Wrap(
+                                spacing: 7,
+                                runSpacing: 7,
+                                children: [
+                                  for (var i = 0; i < m.sources.length; i++)
+                                    SourceChip(
+                                      avatar: const Icon(
+                                        Icons.article_outlined,
+                                        size: 13,
+                                      ),
+                                      label: Text(
+                                        '${i + 1} · ${m.sources[i].name.isEmpty ? m.sources[i].title : m.sources[i].name}',
+                                        style: sans(11, color: muted),
+                                      ),
+                                      onPressed: () =>
+                                          _showSources(context, m.sources),
                                     ),
-                                  ),
-                                ),
-                          if (m.suggestion case final offer?) ...[
-                            const SizedBox(height: 10),
-                            _CollectOffer(
-                              offer: offer,
-                              onClose: () => conversation!.closeSuggestion(m),
-                            ),
+                                ],
+                              ),
+                            ],
                           ],
-                          if (m.sources.isNotEmpty) ...[
-                            const SizedBox(height: 9),
-                            Wrap(
-                              spacing: 7,
-                              runSpacing: 7,
-                              children: [
-                                for (var i = 0; i < m.sources.length; i++)
-                                  SourceChip(
-                                    avatar: const Icon(
-                                      Icons.article_outlined,
-                                      size: 13,
-                                    ),
-                                    label: Text(
-                                      '${i + 1} · ${m.sources[i].name.isEmpty ? m.sources[i].title : m.sources[i].name}',
-                                      style: sans(11, color: muted),
-                                    ),
-                                    onPressed: () =>
-                                        _showSources(context, m.sources),
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ],
+                        ),
                       ),
                     ),
                   if (conversation!.busy || conversation!.resetting)
@@ -641,7 +651,7 @@ class _CollectOfferState extends State<_CollectOffer> {
                             '',
                             artworkIds: offer.artworkIds,
                           );
-                          return '‘${c.name}’ 컬렉션을 만들었어요.';
+                          return '‘${c.name}’ 전시를 만들었어요.';
                         }),
                 )
               else ...[
@@ -657,7 +667,7 @@ class _CollectOfferState extends State<_CollectOffer> {
                   ),
                 SourceChip(
                   avatar: const Icon(Icons.add, size: 13),
-                  label: Text('새 컬렉션', style: sans(11)),
+                  label: Text('새 전시', style: sans(11)),
                   onPressed: busy
                       ? null
                       : () => run(() async {

@@ -74,8 +74,8 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
     } else {
       pages.animateToPage(
         index,
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeOutCubic,
+        duration: const Duration(milliseconds: 900),
+        curve: museumEase,
       );
     }
   }
@@ -112,29 +112,23 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
         ),
       ],
     );
-    final description = ScrollReveal(
+    // Re-keyed per artwork so the caption lines arrive again, one by one.
+    final description = StaggeredColumn(
       key: ValueKey('daily-caption-${current.id}'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Eyebrow('A RANDOM ENCOUNTER', color: Color(0xffc1c5bc)),
-          const SizedBox(height: 12),
-          Text('우연히 만난 그림', style: sans(12, color: const Color(0xffc1c5bc))),
-          const SizedBox(height: 5),
-          Text(
-            current.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: serif(mobile ? 30 : 42, color: Colors.white, height: 1.3),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '${s.artistName(current)} · ${current.year}',
-            style: sans(13, color: const Color(0xffc1c5bc)),
-          ),
-        ],
-      ),
+      start: const Duration(milliseconds: 120),
+      children: [
+        Text(
+          current.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: serif(mobile ? 30 : 42, color: Colors.white, height: 1.3),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '${s.artistName(current)} · ${current.year}',
+          style: sans(13, color: const Color(0xffc1c5bc)),
+        ),
+      ],
     );
     final information = Container(
       color: museumBlack,
@@ -192,9 +186,14 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
               itemBuilder: (context, i) => Semantics(
                 label: '오늘의 그림 ${i + 1}, ${widget.works[i].title}',
                 image: true,
-                child: ArtImage(
-                  widget.works[i].image,
-                  label: widget.works[i].title,
+                child: ClipRect(
+                  child: SlowZoom(
+                    active: i == selected,
+                    child: ArtImage(
+                      widget.works[i].image,
+                      label: widget.works[i].title,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -256,7 +255,8 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                                   ),
                                   duration: reduced
                                       ? Duration.zero
-                                      : const Duration(milliseconds: 200),
+                                      : const Duration(milliseconds: 520),
+                                  curve: museumEase,
                                   margin: const EdgeInsets.symmetric(
                                     horizontal: 3,
                                   ),

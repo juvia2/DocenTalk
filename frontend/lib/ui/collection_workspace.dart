@@ -111,7 +111,7 @@ class _CollectionEditorState extends State<_CollectionEditor> {
   @override
   Widget build(BuildContext context) => SurfaceDialog(
     title: Text(
-      widget.collection == null ? '새 컬렉션 만들기' : '컬렉션 편집',
+      widget.collection == null ? '새 전시 만들기' : '전시 편집',
       style: serif(22),
     ),
     content: SizedBox(
@@ -122,7 +122,7 @@ class _CollectionEditorState extends State<_CollectionEditor> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '나만 볼 수 있는 작은 전시를 만들어 보세요. 최대 $maxSavedCollections개, 각 $maxCollectionArtworks점까지 저장할 수 있어요.',
+              '나만의 기준으로 작은 전시를 꾸려 보세요. 지금은 나만 볼 수 있어요. 최대 $maxSavedCollections개, 각 $maxCollectionArtworks점까지 저장할 수 있어요.',
               style: sans(12, color: muted),
             ),
             const SizedBox(height: 20),
@@ -131,7 +131,7 @@ class _CollectionEditorState extends State<_CollectionEditor> {
               enabled: !busy,
               maxLength: 80,
               decoration: const InputDecoration(
-                labelText: '컬렉션 이름',
+                labelText: '전시 이름',
                 hintText: '예: 비 오는 날의 풍경',
               ),
             ),
@@ -155,7 +155,7 @@ class _CollectionEditorState extends State<_CollectionEditor> {
         onPressed: busy ? null : () => Navigator.pop(context),
         child: const Text('취소'),
       ),
-      ArtButton(busy ? '저장 중…' : '컬렉션 저장', onTap: busy ? null : save),
+      ArtButton(busy ? '저장 중…' : '전시 저장', onTap: busy ? null : save),
     ],
   );
 }
@@ -246,7 +246,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
       builder: (_) => AccountGuard(
         state: s,
         child: SurfaceDialog(
-          title: Text('컬렉션을 삭제할까요?', style: serif(21)),
+          title: Text('전시를 삭제할까요?', style: serif(21)),
           content: Text(
             '‘${c.name}’의 묶음이 삭제돼요. 좋아요와 다이어리 기록은 그대로 남아요.',
             style: sans(13),
@@ -287,7 +287,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         runSpacing: 12,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text('나만의 컬렉션', style: serif(26)),
+          Text('아카이브 폴더', style: serif(26)),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -296,7 +296,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                 height: 44,
                 child: IconButton(
                   key: const ValueKey('collections-refresh'),
-                  tooltip: '컬렉션 새로고침',
+                  tooltip: '아카이브 새로고침',
                   onPressed: loading || themeLoading ? null : load,
                   style: editorialButtonStyle(
                     minimumSize: const Size(44, 44),
@@ -320,7 +320,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '새 컬렉션',
+                        '새 전시',
                         style: sans(
                           13,
                           height: 1.2,
@@ -341,20 +341,20 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
       const SizedBox(height: 18),
       Text(
         '그림을 둘러보고 마음에 드는 작품에 좋아요해 보세요. AI가 끌린 그림들의 분위기를 읽고 '
-        '‘잔잔한 저녁에 어울리는 그림’ 같은 감성 컬렉션을 만들어 드려요.',
+        '‘잔잔한 저녁에 어울리는 그림’ 같은 감성 폴더를 만들어 드려요.',
         style: sans(12, color: muted),
       ),
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        title: Text('AI 취향 컬렉션은 언제 생기나요?', style: sans(12)),
+        title: Text('AI 취향 폴더는 언제 생기나요?', style: sans(12)),
         childrenPadding: const EdgeInsets.only(bottom: 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '작품 3점 정도를 감상하거나 좋아요하면 분위기가 다른 2~4개의 컬렉션이 생기고, '
+            '작품 3점 정도를 감상하거나 좋아요하면 분위기가 다른 2~4개의 폴더가 생기고, '
             '아직 보지 않은 어울리는 그림도 함께 담겨요.\n'
             '좋아요가 바뀌거나 새 작품을 3점 이상 더 보면 새로 꾸며져요.\n'
-            '마음에 드는 컬렉션은 상세에서 ‘내 컬렉션으로 저장’을 눌러 직접 편집할 수 있어요.',
+            '마음에 드는 폴더는 상세에서 ‘내가 만든 전시로 저장’을 눌러 직접 편집할 수 있어요.',
             style: sans(12, color: muted, height: 1.8),
           ),
         ],
@@ -393,7 +393,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         ),
       if (error != null)
         EmptyView(
-          '저장한 컬렉션을 불러오지 못했어요. $error',
+          '내가 만든 전시를 불러오지 못했어요. $error',
           action: ArtButton('다시 불러오기', onTap: load),
         ),
       LayoutBuilder(
@@ -492,7 +492,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                             ),
                             const Spacer(),
                             IconButton(
-                              tooltip: '${group.name} 컬렉션 삭제',
+                              tooltip: '${group.name} 전시 삭제',
                               onPressed: () => remove(group),
                               icon: const Icon(Icons.delete_outline, size: 18),
                             ),
@@ -655,7 +655,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
         Navigator.pop(context);
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('내 컬렉션에 담았어요.')));
+        ).showSnackBar(const SnackBar(content: Text('내가 만든 전시에 담았어요.')));
       }
     } catch (e) {
       if (mounted) setState(() => error = ArtlogState.message(e));
@@ -702,7 +702,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
               if (snap.data!.isEmpty)
                 const Padding(
                   padding: EdgeInsets.all(20),
-                  child: Text('컬렉션을 먼저 만들어 보세요.'),
+                  child: Text('전시를 먼저 만들어 보세요.'),
                 ),
             ],
           );
@@ -715,7 +715,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
         child: const Text('닫기'),
       ),
       ArtButton(
-        '새 컬렉션',
+        '새 전시',
         onTap: busy
             ? null
             : () async {
