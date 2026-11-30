@@ -360,6 +360,1347 @@
         "gustav-klimt/orchard-in-the-evening"
       ],
       "content": "중앙 나무줄기와 높은 지평선이 화면을 어떻게 나누는지 확인해 보세요. 저녁의 색과 정돈된 구조가 함께 만드는 분위기를 느낄 수 있습니다."
+    },
+    "vincent-van-gogh/the-potato-eaters": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-potato-eaters"
+      ],
+      "content": "접시로 뻗은 손과 등불에 비친 얼굴을 차례로 보세요. 흙빛 한 가지 계열 안에서 밝고 어두운 차이만으로 다섯 사람이 어떻게 구분되는지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/the-old-church-tower-at-nuenen": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-old-church-tower-at-nuenen"
+      ],
+      "content": "첨탑이 사라진 탑의 윗부분과 그 아래 낮게 깔린 묘지의 십자가들을 번갈아 보세요. 큰 건물과 작은 무덤의 크기 차이가 화가가 말한 대비를 어떻게 만드는지 느낄 수 있습니다."
+    },
+    "vincent-van-gogh/still-life-with-bible": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/still-life-with-bible"
+      ],
+      "content": "큰 성경의 회백색 지면과 작은 책의 노란 표지를 비교해 보세요. 검은 배경 속에서 노란색 한 점이 시선을 얼마나 끄는지 확인할 수 있습니다."
+    },
+    "vincent-van-gogh/shoes-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/shoes-van-gogh"
+      ],
+      "content": "풀린 끈과 벌어진 구두 목, 가죽의 주름을 따라가 보세요. 두 짝이 놓인 방향과 닳은 정도가 서로 어떻게 다른지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/self-portrait-with-grey-felt-hat": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/self-portrait-with-grey-felt-hat"
+      ],
+      "content": "머리 둘레를 따라 도는 붓 자국과 얼굴 위의 붓 자국 방향을 비교해 보세요. 수염의 빨강과 초록, 배경의 파랑과 주황이 맞닿는 곳에서 색이 어떻게 진동하는지 볼 수 있습니다."
+    },
+    "vincent-van-gogh/in-the-cafe-agostina-segatori": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/in-the-cafe-agostina-segatori"
+      ],
+      "content": "잔 밑의 받침 접시 개수, 손의 담배, 배경의 판화를 순서대로 찾아보세요. 작은 단서들이 인물의 생활과 장소를 어떻게 알려 주는지 읽을 수 있습니다."
+    },
+    "vincent-van-gogh/self-portrait-as-a-painter": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/self-portrait-as-a-painter"
+      ],
+      "content": "그림 속 팔레트의 물감 색을 하나씩 확인한 뒤 같은 색이 옷과 수염, 배경 어디에 쓰였는지 찾아보세요. 보색 쌍이 나란히 놓인 곳에서 색이 더 선명해 보입니다."
+    },
+    "vincent-van-gogh/piles-of-french-novels": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/piles-of-french-novels"
+      ],
+      "content": "앞쪽에 펼쳐진 책에서 시작해 뒤로 쌓인 더미들을 따라가 보세요. 노란 표지들이 화면 안에서 어떤 리듬을 만드는지 볼 수 있습니다."
+    },
+    "vincent-van-gogh/bridge-in-the-rain-after-hiroshige": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/bridge-in-the-rain-after-hiroshige"
+      ],
+      "content": "화면을 가로지르는 가는 빗줄기와 다리의 대각선을 먼저 보고, 테두리의 글자와 색으로 시선을 옮겨 보세요. 유화 물감으로 판화의 평평한 색면을 어떻게 흉내 냈는지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/the-langlois-bridge": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-langlois-bridge"
+      ],
+      "content": "앞쪽 길이 만드는 대각선을 따라 다리까지 시선을 옮겨 보세요. 건너편 둑에 펼쳐진 흰 천이 어디에 있는지도 찾아볼 수 있습니다."
+    },
+    "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries"
+      ],
+      "content": "배의 윤곽선과 그 안의 색면을 본 다음 모래사장의 거친 붓질과 비교해 보세요. 배 아래에 그림자가 없다는 점도 확인할 수 있습니다."
+    },
+    "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer"
+      ],
+      "content": "파도 위에 두껍게 얹힌 초록과 노랑을 찾아보고, 왼쪽 아래의 빨간 서명이 주변의 초록과 어떻게 대비되는지 확인해 보세요."
+    },
+    "vincent-van-gogh/the-harvest-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-harvest-van-gogh"
+      ],
+      "content": "앞쪽 울타리에서 가운데의 파란 수레, 멀리 산자락까지 층층이 놓인 띠를 따라가 보세요. 뒤쪽에서 밀을 베는 작은 인물도 찾을 수 있습니다."
+    },
+    "vincent-van-gogh/the-zouave": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-zouave"
+      ],
+      "content": "붉은 모자, 군복의 장식, 초록 문과 오른쪽 벽돌의 색을 차례로 비교해 보세요. 어느 색이 서로를 더 강하게 만드는지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/the-yellow-house": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-yellow-house"
+      ],
+      "content": "초록 덧문이 달린 집을 먼저 찾고, 왼쪽의 식당과 오른쪽 멀리 철교를 지나는 기차를 차례로 확인해 보세요. 하늘의 파랑과 건물의 노랑이 맞닿는 경계도 눈여겨볼 만합니다."
+    },
+    "vincent-van-gogh/the-bedroom": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-bedroom"
+      ],
+      "content": "벽과 문의 색이 원래 보라색이었다고 상상하며 침대와 의자의 노랑과 맞대어 보세요. 가구 아래에 그림자가 없다는 점과 뒤쪽 벽의 비스듬한 각도도 확인할 수 있습니다."
+    },
+    "vincent-van-gogh/the-sower-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-sower-van-gogh"
+      ],
+      "content": "노란 해와 씨 뿌리는 사람의 머리가 겹치는 위치를 보세요. 하늘의 초록빛 노랑과 밭의 보라색이 서로 어떻게 맞서는지도 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/gauguins-chair": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/gauguins-chair"
+      ],
+      "content": "의자 위의 초와 책, 벽의 가스등을 찾아보세요. 광택 나는 나무에 비친 푸르스름한 빛이 어디에 칠해졌는지도 볼 수 있습니다."
+    },
+    "vincent-van-gogh/peach-tree-in-blossom": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/peach-tree-in-blossom"
+      ],
+      "content": "가는 줄기에 비해 꽃 핀 가지가 화면에서 얼마나 큰 자리를 차지하는지 보세요. 나무 뒤의 울타리와 하늘이 어떻게 단순하게 처리되었는지도 확인할 수 있습니다."
+    },
+    "vincent-van-gogh/sunflowers-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/sunflowers-van-gogh"
+      ],
+      "content": "꽃과 꽃병, 배경, 탁자가 모두 노랑인데도 서로 구분되는 까닭을 찾아보세요. 활짝 핀 꽃과 시든 꽃이 어떻게 섞여 있는지도 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/wheatfield-with-a-reaper": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/wheatfield-with-a-reaper"
+      ],
+      "content": "밀밭의 두꺼운 물감 결이 어느 방향으로 물결치는지 따라가 보세요. 노랑 일색인 화면에서 보랏빛 언덕의 선이 어디에 놓였는지도 찾을 수 있습니다."
+    },
+    "vincent-van-gogh/pieta-after-delacroix": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/pieta-after-delacroix"
+      ],
+      "content": "성모의 푸른 옷과 그리스도의 몸, 뒤쪽 하늘의 노란빛을 차례로 보세요. 흑백 판화에는 없던 색이 장면의 분위기를 어떻게 정하는지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/garden-of-the-asylum": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/garden-of-the-asylum"
+      ],
+      "content": "땅의 붉은 황토색, 나무의 회색빛 초록, 검은 윤곽선을 하나씩 구분해 보세요. 화가가 편지에서 말한 색의 조합이 어디에 쓰였는지 찾을 수 있습니다."
+    },
+    "vincent-van-gogh/almond-blossom": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/almond-blossom"
+      ],
+      "content": "가지의 굵은 윤곽선을 따라가며 꽃이 어디에 모여 있는지 보세요. 땅도 지평선도 없이 하늘만 배경으로 둔 구성이 어떤 느낌을 주는지 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/irises-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/irises-van-gogh"
+      ],
+      "content": "지금은 파랗게 보이는 꽃이 원래 보라색이었다고 생각하며 노란 배경과 맞대어 보세요. 꽃잎과 잎의 윤곽선이 얼마나 뚜렷한지도 확인할 수 있습니다."
+    },
+    "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt"
+      ],
+      "content": "라자로의 붉은 수염과 두 여인의 옷 색을 찾아보세요. 원작 판화에서 그리스도가 서 있던 자리에 무엇이 그려졌는지도 눈여겨볼 수 있습니다."
+    },
+    "vincent-van-gogh/daubignys-garden": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/daubignys-garden"
+      ],
+      "content": "짧은 초록 붓 자국 사이로 비치는 회색빛 바탕을 찾아보세요. 그 자리가 원래 분홍색이었다고 상상하면 화면의 색이 어떻게 달라지는지 가늠할 수 있습니다."
+    },
+    "vincent-van-gogh/wheatfield-under-thunderclouds": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/wheatfield-under-thunderclouds"
+      ],
+      "content": "화면을 위아래로 가르는 지평선의 높이를 먼저 보세요. 밀밭의 붓 자국과 하늘의 붓 자국이 각각 어느 방향으로 움직이는지 비교할 수 있습니다."
+    },
+    "vincent-van-gogh/tree-roots": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/tree-roots"
+      ],
+      "content": "먼저 색과 선의 덩어리로 보고, 그다음 어디가 줄기이고 어디가 뿌리인지 하나씩 찾아보세요. 덜 칠해진 듯한 부분이 어디인지도 살펴볼 수 있습니다."
+    },
+    "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh": {
+      "basis_doc_keys": [
+        "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh"
+      ],
+      "content": "두 눈의 색이 서로 다른지 가까이 확인해 보세요. 어깨 부분에 남은 희미한 분홍 붓 자국이 원래 배경색의 흔적입니다."
+    },
+    "jeong-seon/chongseokjeong": {
+      "basis_doc_keys": [
+        "jeong-seon/chongseokjeong",
+        "jeong-seon/artwork-world"
+      ],
+      "content": "정선은 높은 시점에서 해안의 절벽과 정자, 바다의 섬들을 한 화면에 압축해 총석정 일대의 지리적 관계를 보여준다. 네 개의 돌기둥은 장소를 알아보게 하는 표지처럼 강조되며, 환성전과 멀리 보이는 섬들은 시선을 화면 안쪽으로 이끈다. 명승의 특징과 이동 경로를 함께 기록하려 한 《신묘년풍악도첩》 초기 실경산수의 성격을 잘 보여주는 작품이다."
+    },
+    "jeong-seon/haeinsa": {
+      "basis_doc_keys": [
+        "jeong-seon/haeinsa",
+        "jeong-seon/technique",
+        "jeong-seon/jeongyangsa-deoksu-2292-curator",
+        "jeong-seon/naksansa",
+        "jeong-seon/jeongyangsa-deoksu-1191"
+      ],
+      "content": "[화면 관찰] 화가는 높은 곳에서 내려다보는 시점을 택해 깊은 산골짜기와 그 안에 자리한 사찰의 관계를 한눈에 파악하게 했다. 산등성이가 좌우에서 절을 감싸고, 건물들은 골짜기의 좁은 평지와 경사면을 따라 층층이 놓인다. 감상자는 한 건물 앞에 서기보다 산 위에서 사찰의 전체 배치를 살피는 듯한 시선을 갖게 된다.\n\n[형식과 구성] 부채의 휘어진 화면은 산세가 양쪽에서 안으로 모이는 흐름과 자연스럽게 맞물린다. 정선은 실제 지형과 건축의 위치를 알아볼 수 있게 하면서도, 제한된 선면 안에서 중요한 건물과 골짜기의 관계가 잘 드러나도록 크기와 거리를 조절했다. 따라서 이 그림은 정확한 평면도라기보다 장소의 핵심 인상을 재구성한 실경산수로 읽는 편이 적절하다. 건물의 반복되는 지붕선과 산등성이의 흐름을 함께 보면 자연 속에 사찰이 자리 잡는 방식이 더 선명하게 드러난다. 산과 건축 어느 한쪽만 떼어 보기보다 둘의 배치 관계를 함께 읽는 것이 핵심이다.\n\n[역사적 맥락] 화면에서 특히 눈에 띄는 2층 대적광전은 1817년 화재 뒤 1층으로 다시 지어지기 전의 모습이다. 작품은 정선의 회화적 시선을 보여주는 동시에 오늘날 달라진 해인사의 옛 건축을 확인하게 하는 시각 자료가 된다.\n\n[작품 정보와 부채 형식] 국립중앙박물관 소장품 정보에 따르면 이 작품은 종이에 그린 18세기 그림이며 크기는 23.6×67.6cm이다. 가로가 세로의 세 배에 가까운 선면이라 산세와 사찰을 옆으로 넓게 펼쳐 담기에 알맞다. 국립중앙박물관의 정양사도 해설은 부채 화면이 휘어진 윤곽 때문에 그리기 까다롭지만, 경관을 그 윤곽을 따라 아치 형태로 펼치면 열려 있으면서도 정돈된 구도를 얻는다고 설명한다. 기관 해설이 해인사에 대해 말한 ‘부채 모양으로 인해 산세가 자연스럽게 표현된 듯하다’는 평가도 같은 맥락에서 이해할 수 있다.\n\n[진경산수 속 위치] 한국민족문화대백과사전의 진경산수화 항목은 정선이 금강산뿐 아니라 영남 지방과 서울 근교를 다니며 산천의 특색을 남종화법으로 표현했다고 설명한다. 경남 합천의 해인사를 그린 이 작품은 금강산·관동 명승이 중심인 정선의 실경 그림 가운데 영남 지역 사찰을 다룬 예다. 같은 항목이 정선 화풍의 특징으로 꼽은 부감법, 곧 높은 곳에서 내려다보는 시각은 골짜기 속 사찰 배치를 한눈에 보여주는 이 그림의 구도를 설명하는 핵심 용어다.\n\n[함께 볼 작품] 같은 국립중앙박물관 소장 정선 그림 가운데 「낙산사」(23.0×63.0cm)와 「정양사」(덕수1191, 22.7×61.5cm)도 가로로 긴 비례의 종이 그림이며 모두 사찰이 있는 명승을 다룬다. 세 작품을 사찰 명승 그림으로 묶어 비교할 수는 있지만, 두 작품의 기관 해설에는 부채 그림이라는 언급이 없으므로 화면 형식이 같다고 단정하지 않는다. 또한 정선이 해인사를 언제 찾았는지, 이 그림을 언제 그렸는지는 수집 원문에서 확인되지 않으므로 제작 시기는 18세기로만 말한다.\n\n[질문에 답할 때] 이 그림의 가치는 ‘정선이 해인사를 그렸다’는 사실에만 있지 않다. 부채꼴이라는 물리적 형식, 위에서 내려다본 시점, 골짜기 속 건물 배치, 화재 이전 대적광전이라는 네 요소가 함께 작동한다. 현재 해인사의 모습과 차이를 물으면 1817년 화재를 기준으로 설명하되, 화면의 모든 세부가 당시 건축을 동일한 비례로 복원한 것은 아니라고 덧붙인다."
+    },
+    "jeong-seon/jeongmunipseoldo": {
+      "basis_doc_keys": [
+        "jeong-seon/jeongmunipseoldo"
+      ],
+      "content": "[이야기와 화면] 이 그림은 정이의 문밖에서 눈을 맞으며 기다린 유초와 양시의 고사를 한 장면으로 압축한다. 열린 사립문과 눈 속의 두 제자, 방 안의 스승을 함께 보여주어 긴 기다림의 전후 사정을 별도의 연속 장면 없이 이해하게 한다. 바깥의 차갑고 어두운 설경과 안쪽의 작은 실내가 대비되면서, 제자들이 넘지 않고 지킨 문턱이 이야기의 중심 장치가 된다.\n\n[색과 시선] 윤곽은 먹으로 간략히 처리했지만 방바닥의 노랑과 탁자의 갈색은 실내에 시선을 모으고 스승의 존재를 강조한다. 화면의 작은 크기와 절제된 색채는 눈의 깊이를 과장하기보다 인물들의 태도에 집중하게 한다.\n\n[해석상 주의] ‘정문입설’은 실제 겨울 풍경의 기록이 아니라 스승을 공경하고 배움을 구하는 자세를 전하는 고사인물화다. 그림 속 표정이나 대화를 임의로 만들어내기보다 문밖과 방 안의 거리, 기다리는 몸짓, 제한된 색채가 어떻게 존경과 인내를 전달하는지 설명하는 것이 좋다."
+    },
+    "jeong-seon/jeongyangsa-deoksu-1191": {
+      "basis_doc_keys": [
+        "jeong-seon/jeongyangsa-deoksu-1191",
+        "jeong-seon/places-geumgangsan",
+        "jeong-seon/jeongyangsa-deoksu-2292-curator"
+      ],
+      "content": "[장소의 의미] 정양사는 금강산의 주봉 비로봉에서 이어지는 산줄기에 자리하며, 망루 헐성루에서 금강산의 수많은 봉우리를 조망하는 곳으로 알려졌다. 정선은 이 작품에서 장대한 전경 전체를 펼치기보다 ‘금강대’와 ‘정양사’가 놓인 구역을 골라 보여준다. 사찰 자체뿐 아니라 금강산 유람 중 어디에서 경치를 바라보는가가 중요한 작품이다.\n\n[구성과 비교] 산수 표현을 절제하고 건물과 가까운 산세를 집중적으로 담았기 때문에, 같은 소장처의 부채 그림 정양사가 넓은 내금강 전망을 파노라마처럼 펼치는 방식과 차이가 난다. 하나는 사찰 주변의 구체적인 전경에, 다른 하나는 정양사에서 바라보는 산세의 확장에 무게를 둔다. 두 작품을 함께 보면 정선이 동일한 명승을 전경과 근경, 넓은 조망과 선택된 장소라는 서로 다른 문제로 다루었음을 알 수 있다.\n\n[유람의 관점] 정양사는 금강산 경관을 바라보는 전망 거점이자 산중 이동의 한 지점이었다. 따라서 화면의 건물은 단순한 건축 기록이 아니라 관람자가 어느 위치에서 산세를 경험하는지 알려주는 좌표 역할을 한다. 넓은 봉우리보다 전경이 강조된 것은 정선이 같은 장소도 관찰 위치와 화면 형식에 따라 다르게 구성했음을 보여준다.\n\n[금강전도와의 관계] 국립중앙박물관 큐레이터 글은 금강대와 정양사를 그린 정선의 <정양사도>를 두고, 내금강 전체를 담는 금강전도 형식에서 다른 명소를 지우고 금강대와 정양사만 남긴 그림이라고 설명한다. 건물군이 정양사라는 것은 화제와 화면 가운데의 금강대로 알 수 있고, 가운데 높이 솟은 봉우리는 금강산 주봉 비로봉이며, 암산과 토산으로 화면을 나누는 금강전도의 구성을 따른다는 것이다. 이 분석은 산수 표현을 절제하고 ‘금강대’와 ‘정양사’의 전경만 담았다는 이 작품의 기관 해설과 같은 방향이며, 정선의 ‘취사선택과 생략’ 화법을 보여주는 예로 제시된다.\n\n[유람과 반복 제작] 같은 글은 지금까지 확인된 정선의 금강산 여행이 1711년, 1712년, 1747년 세 차례뿐인 데 비해 그가 그린 금강산 그림은 매우 많다고 지적한다. 정선은 현장에서 본 경관을 바탕으로 같은 명소를 거듭 그렸고, 내금강 전모를 담은 금강전도뿐 아니라 정양사처럼 명소 하나를 가까이 당겨 그린 그림도 남겼다. 국립중앙박물관에 정양사도가 두 폭 전한다는 사실도 이런 반복 제작의 한 사례로 볼 수 있다.\n\n[장소의 현재] 큐레이터 글에 따르면 정양사라는 이름은 산의 정맥이 양지바른 곳에 놓였다는 데서 유래했다고 전하며, 한국전쟁 때 전각 대부분이 소실되어 지금은 약사전 등 일부만 남아 있다. 따라서 그림 속 사찰의 모습을 현재 정양사의 모습으로 설명하지 않는다.\n\n[출처 대응 주의] 큐레이터 글은 소장번호를 밝히지 않고, 같은 글에서 부채 그림 정양사의 특징(천일대 위 선비들, ‘겸로’ 관서, 파노라마 전경)도 함께 다룬다. 글에 실린 크기(22.1×61.0cm)도 이 작품의 소장품 정보(22.7×61.5cm, 종이, 18세기)와 다르다. 금강대·비로봉 분석은 이 작품의 기관 해설과 부합하는 범위에서만 참고하고, 그 밖의 세부 묘사를 이 작품에 그대로 옮기지 않는다.\n\n[해석상 주의] 태조와 담무갈 보살에 관한 이야기는 정양사의 창건 전설이다. 이를 역사적으로 확인된 건립 사실과 섞지 말고 장소에 부여된 종교적 기억으로 구분해야 한다. 또한 두 정양사 그림은 제목이 같아도 화면 형식과 시야가 다른 별개의 작품이므로 답변에서 소장번호나 ‘부채 그림’ 여부를 확인한다."
+    },
+    "jeong-seon/naeyeonsan-samyongchu": {
+      "basis_doc_keys": [
+        "jeong-seon/naeyeonsan-samyongchu"
+      ],
+      "content": "[화면과 지형] 화면에는 아래에서부터 무풍폭포, 관음폭포와 관음굴, 연산폭포가 높이 차를 두고 이어진다. 폭포를 하나의 장면으로 고립시키기보다 물길을 따라 여러 경관이 연결되는 내연산의 구조를 보여주는 방식이다. 정상부의 계조암과 층층이 갈라진 절벽은 시선을 아래에서 위로 끌어올린다.\n\n[필법] 정선은 길게 갈라져 내려오는 바위에 예리한 선을 수직으로 그어 내리는 수직준을 사용했다. 이는 모든 산에 동일하게 적용한 공식이 아니라 내연산 절벽의 높이와 방향을 살리기 위한 선택이다. 같은 경관을 그린 리움 소장본과 비교하면 이 작품은 시야가 더 넓고 폭포를 감상하는 인물이 없어, 자연의 구조 자체가 더 두드러진다.\n\n[제작 맥락] 정선은 청하현감으로 재직하던 시기에 내연산을 가까이에서 접했고 1734년 연산폭포 바위에 이름을 새겼다. 작품은 그 이후 제작된 것으로 보지만 정확한 제작 연도까지 확정되는 것은 아니다."
+    },
+    "jeong-seon/naksansa": {
+      "basis_doc_keys": [
+        "jeong-seon/naksansa",
+        "jeong-seon/technique",
+        "jeong-seon/jeongyangsa-deoksu-2292-curator",
+        "jeong-seon/munamgwan-ilchul"
+      ],
+      "content": "[화면 관찰] 낙산사는 동해를 내려다보는 절벽 위에 자리하고, 수평으로 펼쳐진 바다 위로 해가 떠오른다. 정선은 관동팔경의 하나인 낙산일출을 알아보게 하는 핵심 요소를 선택했지만, 실제 경관에서 중요하게 보일 수 있는 절벽 위 정자는 생략했다. 화면의 목적이 모든 건축물을 빠짐없이 기록하는 데 있지 않고 사찰과 해돋이가 만드는 장소의 인상을 전달하는 데 있었음을 보여준다.\n\n[구성과 의미] 육지의 높은 절벽과 넓은 바다, 떠오르는 해의 관계가 화면의 기본 축을 이룬다. 감상자는 절을 독립된 건물로 보기보다 동해의 수평선과 함께 관동 명승의 일부로 경험하게 된다. 여러 시인과 화가가 낙산사를 다룬 전통 속에서 정선 역시 반복해 이 장소를 그렸으므로, 이 작품은 특정 순간의 기록이면서 축적된 명승 이미지의 재구성이기도 하다.\n\n[명승을 그리는 방식] 관동팔경 그림에서는 장소를 알아보게 하는 표지와 오랫동안 전해진 시적 이미지가 함께 중요하다. 여기서는 사찰·절벽·동해·일출이 그 역할을 나누며, 정자의 생략은 정보 부족이라기보다 주제를 선명하게 만드는 선택으로 볼 수 있다. 정선의 진경산수는 눈앞의 모든 것을 동일하게 옮기기보다 장소를 대표하는 요소를 골라 화면의 리듬에 맞게 재배치한다. 바다의 넓은 빈 공간은 절벽과 사찰의 높이를 강조하고, 떠오르는 해는 관람 시점을 새벽으로 특정해 정적인 경관에 시간성을 부여한다.\n\n[낙산사도의 생략 전통] 국립중앙박물관 큐레이터 글은 조선 화가들이 그린 낙산사도 가운데 탑을 그리지 않은 그림이 더 많다는 점을 들어, 진경산수화에 경물의 ‘취사선택’과 ‘생략’ 화법이 있다고 설명한다. 화가가 탑이 있다는 것을 몰라서가 아니라 낙산사와 주변 산세, 떠오르는 해만으로 화면을 구성하기에 충분했기 때문에 일부러 뺐다는 해석이다. 이 작품에서 기관 해설이 확인해 주는 생략은 절벽 위 정자이며, 탑의 유무는 수집 원문에 적혀 있지 않다. 따라서 이 해석은 정자 생략을 이해하는 배경으로만 쓴다.\n\n[일출이라는 주제] 정선은 동해안의 일출 장면을 여러 차례 다루었다. 1711년 《신묘년풍악도첩》의 「문암관일출」은 문처럼 생긴 바위 위에 올라 동해 일출을 바라보는 인물들을 그려, 일출이 관동 유람에서 직접 체험하는 장면이었음을 보여준다. 이 작품은 관동팔경의 ‘낙산일출’을 소재로 삼아 사찰과 떠오르는 해를 중심 소재로 둔다. 같은 동해 일출이라도 「문암관일출」은 전망 바위와 유람객이, 이 작품은 사찰 명승이 장소를 알려주는 표지 역할을 한다.\n\n[관동팔경도의 흐름] 한국민족문화대백과사전은 진경산수화가 금강산·관동 지방·서울 근교의 경관을 가장 많이 다루었고, 정선파 화풍이 뒤에 민화 금강산도와 관동팔경도의 양식적 토대가 되었다고 설명한다. 낙산일출을 그린 이 작품은 그런 관동 명승 그림의 흐름 안에서 읽을 수 있다. 작품 정보는 종이, 23.0×63.0cm, 18세기이며, 기관 해설대로 정선이 낙산사를 여러 폭 그렸으므로 다른 낙산사 그림과 혼동하지 않도록 소장처와 크기를 함께 확인한다.\n\n[해석상 주의] 화면에 생략된 정자나 정확한 관람 위치를 임의로 복원하지 않는다. 보이는 요소와 기관 해설이 확인해 주는 낙산일출의 주제까지만 설명한다."
+    },
+    "jeong-seon/pagyoseolhudo": {
+      "basis_doc_keys": [
+        "jeong-seon/pagyoseolhudo",
+        "jeong-seon/technique"
+      ],
+      "content": "[고사와 장면] 눈 덮인 산과 다리를 건너는 나귀 탄 인물은 당나라 시인 맹호연이 이른 봄 눈 속에서 매화를 찾아 나섰다는 파교설후 고사를 가리킨다. 인물이 넓은 겨울 산수 속에 작게 놓이면서 여행의 고요함과 추위를 함께 느끼게 한다. 이 작품에서 자연은 실제 조선의 특정 장소라기보다 문인의 고결한 취향과 시흥을 불러오는 무대다.\n\n[도상과 전승] 화면의 화제는 맹호연 고사를 확인하게 하며, 중국 판화 화보집 《개자원화전》의 유사한 도상이 제작에 참고되었을 가능성을 보여준다. 정선이 실경만 그린 화가가 아니라 중국의 시문과 화보 전통을 이해하고 자기 방식으로 소화한 문인적 화가였다는 점도 읽을 수 있다.\n\n[해석상 주의] 그림 속 인물을 정선 자신으로 보거나 실제 여행 기록으로 설명할 근거는 없다. ‘눈 속에서 매화를 찾는 문인’이라는 전통 도상과 화면 구성의 관계를 중심으로 답한다."
+    },
+    "jeong-seon/segeomjeongdo": {
+      "basis_doc_keys": [
+        "jeong-seon/segeomjeongdo",
+        "jeong-seon/gyeonggyo-myeongseung-album"
+      ],
+      "content": "[화면 관찰] 정선은 세검정 주변 산세를 넓게 열거하기보다 정자와 그 아래 계곡을 중심으로 장면을 압축했다. 화면 전체에 번지는 푸른 바림은 물가와 숲의 청신한 기운을 만들고, 소나무에는 줄기와 가지 사이를 빠르게 잇는 분방한 선이 사용된다. 건물은 풍경의 주인공이면서 동시에 계곡을 바라보는 시점을 알려주는 표지가 된다.\n\n[형식과 화풍] 부채꼴 화면은 좌우로 퍼지는 산과 계류를 담기에 알맞고, 정선은 금강산뿐 아니라 한양 주변 명승에서도 이 형식을 활용했다. 인장 사용과 필치로 보아 노년작으로 추정되지만 정확한 제작 연도는 알 수 없다. 푸른색은 개별 사물을 채색하는 데만 쓰이지 않고 화면 전체의 공기와 계절감을 묶는 역할을 한다.\n\n[장소 맥락] 세검정은 한양 가까이에서 자연을 즐기고 시문을 나누던 장소였다. 이 작품은 먼 명산 유람과 달리 생활권 가까운 명승을 포착한 정선 진경산수의 또 다른 범위를 보여준다. 금강산 그림이 봉우리와 이동 경로를 장대하게 조직한다면, 세검정은 정자와 계곡 사이의 가까운 체험을 강조한다.\n\n[질문에 답할 때] 작품의 제작 시기는 인장과 화풍에 따른 노년작 추정으로 표현한다. 화면 밖의 산세나 당시 모임의 구체적인 인물을 임의로 덧붙이지 않고, 선면 형식·푸른 바림·소나무 필선이 장소의 청량감을 만드는 방식에 초점을 맞춘다."
+    },
+    "jeong-seon/seojeongbowoldo": {
+      "basis_doc_keys": [
+        "jeong-seon/seojeongbowoldo",
+        "jeong-seon/gyeonggyo-myeongseung-album"
+      ],
+      "content": "[화면 관찰] 늦봄 밤, 지팡이를 짚은 선비와 동자가 버드나무가 늘어진 길을 걷는다. 화면에 달이 직접 보이지 않는데도 성벽과 큰 저택, 소나무와 연둣빛 버드나무가 서로 다른 밝기로 드러나 달빛이 공간 전체에 퍼진 듯한 분위기를 만든다. 인물의 작은 움직임은 고요한 밤 풍경에 시간의 흐름을 더한다.\n\n[장소와 시점] 원경의 성곽과 인왕산 바위는 현재 종로구 옥인동 부근에서 서쪽을 바라본 경관으로 추정된다. 바위산에는 정선이 인왕산의 표면을 나타낼 때 사용한 거친 선이 보이며, 가까운 둔덕의 나무와 먼 성벽이 화면의 깊이를 나눈다.\n\n[빛과 색] 달을 직접 그리지 않고 달빛이 닿은 사물들의 밝기 차이로 밤을 표현한 점이 중요하다. 담장 안 버드나무의 연두색, 둔덕 위 소나무의 푸른색, 멀리 보이는 성벽의 밝은 면이 서로 다른 거리를 만든다. 따라서 이 작품은 장소를 기록한 진경산수이면서 보이지 않는 빛과 늦봄의 정서를 색조로 조직한 서정적 산수이기도 하다.\n\n[해석상 주의] ‘늦은 봄에 그렸다’는 글은 계절 정보를 주지만 산책하는 선비의 신원과 목적까지 알려주지는 않는다. 제목의 서정적 분위기는 색조와 인물 배치에서 설명하되 구체적인 이야기를 창작하지 않는다."
+    },
+    "jeong-seon/suseonggujido": {
+      "basis_doc_keys": [
+        "jeong-seon/suseonggujido",
+        "jeong-seon/gyeonggyo-myeongseung-album"
+      ],
+      "content": "[장소의 층위] 이 작품은 인왕산 기슭에서 옥류동 계류와 백운동천이 만나는 부근의 ‘수성 옛 터’를 그린 것으로 본다. 화면은 아름다운 계곡만 보여주는 것이 아니라 자수궁·수성궁·자수원, 안평대군의 옛 집터처럼 여러 시대의 기억이 겹친 장소를 불러낸다. 정선이 노년에 살았던 인곡정사도 가까운 곳에 있었다.\n\n[화면 읽기] 실제 건물이 이미 사라졌을 가능성이 큰 시점에도 화면 오른쪽 아래에는 자수원으로 생각되는 단정한 건물이 그려져 있다. 이는 그림을 특정 연도의 현장 사진처럼 읽기 어렵게 하는 부분이다. 정선은 눈앞의 경치와 문헌·전승으로 알고 있던 장소의 기억을 결합해 구체적인 장소성을 만들었다고 볼 수 있다.\n\n[해석상 주의] 화면의 건물을 자수원이나 안평대군의 집으로 확정할 수는 없다. ‘그 터로 추정된다’, ‘관련 기억을 환기한다’는 수준으로 설명하고, 서로 다른 명칭과 시대를 하나의 동일한 건물로 단정하지 않는다."
+    },
+    "jeong-seon/jeongyangsa-deoksu-2292": {
+      "basis_doc_keys": [
+        "jeong-seon/jeongyangsa-deoksu-2292"
+      ],
+      "content": "부채꼴 화면을 따라 금강내산의 봉우리들이 좌우로 펼쳐져, 정양사에서 바라보는 장대한 전망을 파노라마처럼 경험하게 한다. 사찰 한 곳만 강조하기보다 주변 산세를 넓게 담은 전경도 형식이어서 정양사가 금강산 경관 속 어디에 놓였는지도 함께 읽을 수 있다. ‘겸로’라는 관서와 힘차고 노련한 필치는 이 작품이 정선의 만년 화풍에 가깝다는 판단을 뒷받침한다."
+    },
+    "jeong-seon/munamgwan-ilchul": {
+      "basis_doc_keys": [
+        "jeong-seon/munamgwan-ilchul",
+        "jeong-seon/artwork-world"
+      ],
+      "content": "《신묘년풍악도첩》은 넓은 경관을 그린 그림과 그 안의 명소를 확대해 보여주는 그림을 함께 구성한다. 이 작품도 「사선정」에 작게 등장하는 문암을 독립된 장면으로 확대한 것이다. 문처럼 열린 바위 위의 인물과 동해를 향한 시선은 문암이 단순한 기암이 아니라 일출을 체험하는 전망 장소였음을 보여주며, 감상자가 그림 속 유람의 동선을 따라가게 한다."
+    },
+    "jeong-seon/ongcheon": {
+      "basis_doc_keys": [
+        "jeong-seon/ongcheon",
+        "jeong-seon/artwork-world"
+      ],
+      "content": "화면을 크게 차지한 둥근 절벽은 짙은 먹을 쓸어내린 붓질로 무게감 있게 표현되고, 그 곁의 바다와 좁은 길은 상대적으로 가늘고 섬세하게 처리된다. 절벽 중턱에 이어진 점들은 사람이 지나가는 길을 표시하여 거대한 자연과 위태로운 행로의 대비를 만든다. 실제 경관의 핵심 인상을 골라 과장하고 재구성한 정선 초기 진경산수의 실험성을 확인할 수 있다."
+    },
+    "kim-hong-do/byeotajak": {
+      "basis_doc_keys": [
+        "kim-hong-do/byeotajak",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "볏단을 털고 나르는 일꾼들의 분주한 동작과 돗자리 위에서 긴 담뱃대를 문 채 쉬는 인물이 한 화면에 대비된다. 배경을 거의 비운 구성은 노동하는 몸짓과 신분에 따른 자세의 차이에 시선을 집중시킨다. 계층 관계를 직접 고발하기보다 표정과 몸짓의 대비 속에 해학을 담았다는 점에서 김홍도 풍속화의 관찰 방식이 잘 드러난다."
+    },
+    "kim-hong-do/dambaesseolgi": {
+      "basis_doc_keys": [
+        "kim-hong-do/dambaesseolgi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "담뱃잎의 줄기를 고르고 작두로 써는 과정을 도구와 손동작까지 구체적으로 묘사해 당시 생업의 절차를 읽을 수 있다. 더위 속에서 힘을 쓰는 사람들과 책을 펼친 주인의 대비는 같은 공간에 있는 인물들의 역할 차이를 드러낸다. 앞쪽 기물을 크게 보이게 한 역원근법은 관람자가 작업장 가까이에 서 있는 듯한 현장감을 만든다."
+    },
+    "kim-hong-do/geurimgamsang": {
+      "basis_doc_keys": [
+        "kim-hong-do/geurimgamsang",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "인물들은 세로로 긴 그림을 중심으로 둥글게 모여 있어 감상 행위 자체가 화면의 중심이 된다. 정작 그림 속 종이는 비어 있지만, 고개를 기울이거나 부채로 입을 가리는 몸짓과 진지한 표정을 통해 토론의 열기를 상상하게 한다. 대상을 자세히 그리지 않고 인물의 반응만으로 사건을 전달하는 김홍도의 간결한 구성력이 돋보인다."
+    },
+    "kim-hong-do/gilssam": {
+      "basis_doc_keys": [
+        "kim-hong-do/gilssam",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "베틀에서 천을 짜는 사람, 실을 뽑는 사람, 아이를 돌보는 사람을 한 화면에 배치해 길쌈이 여러 노동과 돌봄이 함께 이루어지는 생활 현장이었음을 보여준다. 서로 다른 높이에 놓인 인물과 도구가 시선을 위아래로 움직이게 하며, 배경을 생략한 화면은 손과 몸의 반복적인 움직임에 집중하게 한다. 세대가 함께하는 일상의 분위기도 자연스럽게 전해진다."
+    },
+    "kim-hong-do/giwaigi": {
+      "basis_doc_keys": [
+        "kim-hong-do/giwaigi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "기와를 던지고 받아 올리는 사람, 흙을 끌어올리는 사람, 기둥을 살피고 대패질하는 목수를 높낮이가 다른 작업 위치에 나누어 배치했다. 인물들의 시선과 도구가 아래에서 지붕 위까지 이어져 건축 현장의 협업 과정을 한눈에 보여준다. 배경은 단순하지만 사선과 수직선이 교차하는 구성 덕분에 높은 지붕과 분주한 움직임이 생생하게 느껴진다."
+    },
+    "kim-hong-do/gogijabi": {
+      "basis_doc_keys": [
+        "kim-hong-do/gogijabi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "발로 둘러친 어장과 그물을 중심으로 고기를 잡는 사람, 물고기를 좇는 새, 독과 솥을 실은 배를 함께 그려 어획에서 운반까지 이어지는 현장을 압축했다. 여러 인물과 배의 방향은 물 위의 움직임을 만들고, 생활 도구의 세부는 잡은 생선이 곧바로 처리되고 유통되었음을 짐작하게 한다. 공동 노동의 활기와 풍성한 어장의 분위기가 화면 전체에 이어진다."
+    },
+    "kim-hong-do/gonunori": {
+      "basis_doc_keys": [
+        "kim-hong-do/gonunori",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "별도의 값비싼 도구 없이 땅에 판을 그리고 주변의 돌이나 나뭇가지를 말로 삼을 수 있었던 놀이를 소재로 삼았다. 놀이판에 집중한 사람들의 자세를 통해 서민의 여가와 경쟁의 긴장감을 전달한다. 다만 화첩의 이 장면을 고누가 아니라 윷놀이로 해석하는 견해도 있으므로, 작품명은 전통적으로 쓰인 명칭이라는 점을 함께 고려할 필요가 있다."
+    },
+    "kim-hong-do/hwalssogi": {
+      "basis_doc_keys": [
+        "kim-hong-do/hwalssogi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "활시위를 당기고 자세를 익히는 장정들과 이를 살피는 군관을 서로 다른 몸짓과 표정으로 구분했다. 과녁이나 넓은 훈련장을 자세히 그리지 않아도 활과 팔의 방향, 인물 사이의 시선만으로 교육 장면임을 알아볼 수 있다. 배경을 덜어내고 핵심 동작에 집중하는 《단원풍속도첩》 특유의 간결한 서술 방식이 잘 나타난다."
+    },
+    "kim-hong-do/jangteogil": {
+      "basis_doc_keys": [
+        "kim-hong-do/jangteogil",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "사람과 짐승의 행렬이 산모퉁이를 따라 길게 휘어지며 이동의 리듬을 만든다. 소와 말의 등에 짐이 보이지 않는다는 단서는 이들이 장사를 마치고 돌아가는 길이라는 해석으로 이어진다. 가벼워진 짐과 밝은 분위기를 통해 장터의 모습을 직접 보여주지 않고도 거래를 마친 뒤의 만족감과 조선 후기 상업 활동의 한 장면을 전달한다."
+    },
+    "kim-hong-do/jarijjagi": {
+      "basis_doc_keys": [
+        "kim-hong-do/jarijjagi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "아버지의 자리짜기, 어머니의 물레질, 아이의 글 읽기가 한 공간에서 동시에 이어진다. 막대기로 글자를 짚는 아이와 일을 멈추지 않은 채 귀 기울이는 부모의 모습은 생업과 교육이 분리되지 않았던 서민 가정의 일상을 보여준다. 세 인물의 시선과 동작이 서로 연결되어 고된 노동 속에서도 자녀의 배움을 소중히 여기는 가족의 정서를 강조한다."
+    },
+    "kim-hong-do/jeomsim": {
+      "basis_doc_keys": [
+        "kim-hong-do/jeomsim",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "식사하는 사람, 이미 먹고 쉬는 사람, 아이에게 젖을 먹이는 사람과 곁을 맴도는 개까지 서로 다른 행동을 한 장면에 담았다. 넓게 비운 배경은 일꾼들의 둥근 모임과 편안하게 풀어진 자세를 부각한다. 노동의 절정이 아니라 잠시 멈춘 점심시간을 포착함으로써, 김홍도는 생업 속 휴식과 돌봄까지 생활의 중요한 일부로 보여준다."
+    },
+    "kim-hong-do/jumak": {
+      "basis_doc_keys": [
+        "kim-hong-do/jumak",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "막걸리를 뜨는 주모, 음식을 먹는 여행객, 부뚜막의 밥 양푼과 술사발을 가까이 모아 간이주막의 기능을 짧은 장면 안에 설명한다. 앞쪽 기물을 크게 보이게 한 역원근법은 관람자가 손님과 같은 자리에 앉은 듯한 느낌을 준다. 배경보다 사람과 생활 도구를 강조하여 길 위에서 먹고 쉬던 조선 후기 여행 문화를 구체적으로 전한다."
+    },
+    "kim-hong-do/nadeuri": {
+      "basis_doc_keys": [
+        "kim-hong-do/nadeuri",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "서로 반대 방향으로 이동하는 선비 일행과 가족을 대각선으로 교차시켜 짧은 길 위의 만남을 극적인 사건으로 만들었다. 얼굴을 가린 여인과 곁눈질하는 선비의 시선은 말보다 먼저 상황을 설명하며 해학을 더한다. 배경을 최소화하고 말과 인물의 방향만으로 공간과 이야기의 흐름을 조직한 구성이 돋보인다."
+    },
+    "kim-hong-do/narutbae": {
+      "basis_doc_keys": [
+        "kim-hong-do/narutbae",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "두 척의 배에 신분과 차림이 다른 사람들, 시장에 내다 팔거나 사 온 것으로 보이는 짐을 빽빽하게 실어 이동의 목적을 짐작하게 한다. 사람과 물건이 한정된 배 안에 겹쳐 있는 구성은 나루의 혼잡함과 활기를 전달한다. 여러 계층이 같은 교통수단을 이용해 장터로 오가던 모습은 조선 후기 지역 간 이동과 상업 활동을 보여주는 생활사 자료이기도 하다."
+    },
+    "kim-hong-do/ppallaeteo": {
+      "basis_doc_keys": [
+        "kim-hong-do/ppallaeteo",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "빨래하는 여인들의 공개된 노동 공간과 바위 뒤에 몸을 숨긴 선비를 대비해 한눈에 상황을 알아보게 했다. 선비의 은밀한 시선과 이를 의식하지 못한 듯한 여인들의 동작 사이에서 긴장과 익살이 생긴다. 간략한 필선과 옅은 채색, 비어 있는 배경은 인물 관계에 집중하게 하며 김홍도 풍속화의 해학적 장면 연출을 잘 보여준다."
+    },
+    "kim-hong-do/pyeonjabakgi": {
+      "basis_doc_keys": [
+        "kim-hong-do/pyeonjabakgi",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "말을 눕혀 다리를 고정한 자세와 두 사람의 힘쓰는 동작을 중심에 두어 편자를 박는 작업의 긴장감을 보여준다. 바구니와 공구, 목을 축일 물까지 배치하여 작업에 필요한 준비와 노동 환경을 구체적으로 전한다. 인물과 말이 이루는 사선은 화면에 힘을 더하고, 배경을 비운 구성은 숙련된 손동작과 협업에 시선을 모은다."
+    },
+    "kim-hong-do/sinhaenggil": {
+      "basis_doc_keys": [
+        "kim-hong-do/sinhaenggil",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "청사초롱과 기럭아비, 백마를 탄 신랑, 매파로 보이는 인물을 차례로 배치하여 혼례 행렬의 역할과 순서를 읽게 한다. 화면 가운데의 언덕은 긴 행렬을 앞뒤로 나누면서도 하나의 흐름으로 이어주는 장치다. 화면 밖으로 계속되는 듯한 행렬은 제한된 화첩 면을 넘어 더 많은 수행원이 뒤따르는 공간을 상상하게 한다."
+    },
+    "kim-hong-do/umulga": {
+      "basis_doc_keys": [
+        "kim-hong-do/umulga",
+        "kim-hong-do/artwork-world",
+        "kim-hong-do/artwork-world-aks"
+      ],
+      "content": "물을 마시며 몸을 드러낸 남성과 시선을 피하거나 고개를 돌리는 여인들의 반응을 대비해 우물가에서 벌어진 불편한 순간을 포착했다. 인물들의 표정과 시선만으로 당시 남녀 사이의 예절과 그 경계를 어긴 행동을 드러낸다. 일상적인 공동 노동 공간을 배경으로 사회 규범과 인간의 익살스러운 모습을 함께 보여주는 장면이다."
+    },
+    "kim-hong-do/seoninyajeok": {
+      "basis_doc_keys": [
+        "kim-hong-do/seoninyajeok",
+        "kim-hong-do/bio-aks"
+      ],
+      "content": "[화면 관찰] 맨발의 인물이 바위 위에 비스듬히 앉아 피리를 불고, 뒤쪽 바구니에는 영지가 담겨 있다. 흘러내리는 옷자락은 길고 부드러운 선으로 처리한 반면 바위는 짧은 직선을 거듭 그어 단단한 부피를 만든다. 바위 아래 나뭇가지의 연둣빛 새순은 계절이 봄임을 알려주고, 인물의 휴식과 자연의 생동감을 연결한다.\n\n[인물과 도상] 화면 오른쪽 글에 따르면 인물은 피리로 신선 세계의 복숭아인 벽도를 빨리 피운다고 전하는 한상자로 해석된다. 약초 바구니와 영지, 피리, 맨발 차림은 일상의 나무꾼보다 속세를 벗어난 신선의 성격을 강화한다.\n\n[화풍과 연대] 유려한 인물선과 잔가지가 많은 나무는 김홍도의 전형적인 표현을 보여준다. 제시가 결합된 이런 고사인물화 형식은 전기 작품에서 확인되지 않아 안기 찰방과 연풍 현감을 지낸 40세 이후 제작으로 추정되지만, 정확한 연도는 확정할 수 없다."
+    },
+    "paul-gauguin/commentary-self-portrait-with-halo-and-snake": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-self-portrait-with-halo-and-snake"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Self-Portrait_with_Halo_and_Snake"
+        }
+      ],
+      "content": "[제작 장소와 짝 그림] 1889년 르풀뒤의 마리 앙리 여관 식당에서, 벽난로 옆 나무 찬장 문의 위쪽 패널에 그렸다. 벽난로 반대편에는 짝을 이루는 「야코프 메이에르 데 한의 초상」이 걸렸다. [해석과 소장 이력] 프랑수아즈 카생은 두 작품을 캐리커처로 보았고, 필립 코니스비는 사과와 뱀을 에덴동산과 타락에 연결했으며, 지라트바시우틴스키는 고갱을 ‘예언자이자 악마적 천사’인 마술사로 읽었다. 미국 은행가 체스터 데일이 1928년 입수했고, 그가 1962년 사망한 뒤 National Gallery of Art에 유증되었다."
+    },
+    "paul-gauguin/commentary-self-portrait-les-miserables": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-self-portrait-les-miserables"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Van Gogh Museum",
+          "source_url": "https://www.vangoghmuseum.nl/en/collection/s0224v1962"
+        },
+        {
+          "source_name": "Vincent van Gogh: The Letters",
+          "source_url": "https://vangoghletters.org/vg/letters/let697/artwork.html"
+        }
+      ],
+      "content": "[교환의 경위] 자화상 교환은 일본 판화가들의 관행을 본뜬 고흐의 제안이었고, 고흐는 고갱과 베르나르에게도 서로의 초상을 그려 보내자고 권했다. 고흐는 1888년 10월 7일 테오에게 고갱의 자화상과 베르나르의 자화상을 막 받았다고 알렸다. [평가의 차이] 고갱은 편지에서 이 그림을 사회에서 소외된 화가 집단의 초상이라고 설명했지만, 고흐는 그림이 고통만 드러낼 뿐 희망이나 위안을 주지 못한다며 만족하지 않았다. 반 고흐 미술관은 제작지를 퐁타벤, 크기를 44.5×50.3cm로 기록한다."
+    },
+    "paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Van Gogh Museum",
+          "source_url": "https://catalogues.vangoghmuseum.com/contemporaries-of-van-gogh-1/cat60"
+        }
+      ],
+      "content": "[제작 시기] 반 고흐 미술관 카탈로그에 따르면 고흐는 1888년 12월 첫 주 테오에게 고갱이 자기 초상을 그리고 있다고 알렸고, 고갱은 12월 20일 무렵 완성했다고 테오에게 전했다. [꽃의 출처] 화면 속 고흐는 야외용 이젤의 캔버스에 꽃병에 꽂힌 해바라기 다섯 송이를 그리고 있다. 해바라기는 12월에 피지 않으므로 고갱은 실물이 아니라 고흐가 8월 말에 그린 정물을 기억해 꽃을 그린 것으로 보인다. 가장 큰 꽃의 눈 같은 형태는 런던 내셔널 갤러리 판본을 가리키는 것으로 해석되지만, 미술관은 이것이 의도된 인용이라고 단정할 수는 없다고 덧붙인다."
+    },
+    "paul-gauguin/commentary-la-belle-angele": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-la-belle-angele"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/The_Beautiful_Angel"
+        }
+      ],
+      "content": "[모델의 반응] 마리앙젤리크 사트르(1868~1932)는 퐁타벤의 이름난 여관 주인 세 사람 가운데 한 명이었다. 그녀는 훗날 처음 초상을 보고 끔찍하니 가져가라고 말했다고 회상했고, 고갱은 이보다 나은 초상을 그린 적이 없다고 답했다고 전해진다. [소장 이력] 에드가 드가는 이 그림을 걸작으로 여겨 1891년에 사들였다. 오르세 미술관의 영문 목록은 1927년 앙브루아즈 볼라르의 기증으로 기록하지만 다른 페이지에는 다른 기증 정보가 있어, 소장 경위는 미술관 기록끼리도 완전히 일치하지 않는다."
+    },
+    "paul-gauguin/commentary-fatata-te-miti": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-fatata-te-miti"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "National Gallery of Art",
+          "source_url": "https://www.nga.gov/artworks/46624-fatata-te-miti-sea"
+        },
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Fatata_te_Miti_(By_the_Sea)"
+        }
+      ],
+      "content": "[소장 정보] National Gallery of Art는 이 작품을 1892년 첫 타히티 체류 중 그린 67.9×91.5cm의 유화로 기록한다. 체스터 데일이 1928년에 사들였고, NGA는 1963년 유증으로 입수했다고 기록한다(위키백과는 1962년으로 적어 차이가 있다). [해석] 등을 보인 두 여성과 화면 위 가장자리에서 머리가 잘린 어부는 개인의 초상보다 장면 전체의 움직임을 강조한다. 이 그림은 고갱이 실제로 본 장면의 기록이라기보다 평범한 일상을 이국적인 섬 생활의 이미지로 바꾼 예로 설명된다."
+    },
+    "paul-gauguin/commentary-mahana-no-atua": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-mahana-no-atua"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Mahana_no_atua"
+        },
+        {
+          "source_name": "Art Institute of Chicago",
+          "source_url": "https://api.artic.edu/api/v1/artworks/27943"
+        }
+      ],
+      "content": "[도상의 출처] 중앙의 조각상은 해변 바위 위에 선 여신 히나로 설명되며, 왼쪽의 두 여성은 공물을 나르고 오른쪽의 두 사람은 우파우파 춤을 춘다. 이 기념비적인 조각상은 타히티 종교가 아니라 자바 보로부두르 사원 부조의 사진에서 가져왔다. 아래 세 인물의 자세는 탄생·삶·죽음을 떠올리게 하지만 고갱은 그 뜻을 밝힌 적이 없다. [제작 맥락] 1893년 프랑스로 돌아온 고갱은 파리에서 작품을 알리고 『노아 노아』를 쓰고 삽화를 그리는 데 시간을 보냈으며, 이 그림은 그 시기에 완성한 드문 회화 가운데 하나로 그 문학 작업과 밀접하다. 시카고 미술관 헬렌 버치 바틀릿 기념 컬렉션(1926.198)에 속한다."
+    },
+    "paul-gauguin/commentary-the-seed-of-the-areoi": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-the-seed-of-the-areoi"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Museum of Modern Art",
+          "source_url": "https://www.moma.org/collection/works/83387"
+        }
+      ],
+      "content": "[신화와 모델] MoMA는 아레오이 결사의 기원 신화에서 남성 태양신이 가장 아름다운 여성 바이라우마티와 결합해 새로운 종족을 세운다고 설명한다. 고갱은 타히티의 연인 테후라를 바이라우마티로 그려 섬의 신화와 현재가 이어진다는 인상을 주었지만, 실제로 섬은 식민 지배로 크게 바뀌었고 아레오이 결사도 이미 사라진 뒤였다. [양식] MoMA는 인물의 엄숙한 자세에 고대 이집트, 그림자와 입체감이 적은 평평한 색면에 일본, 그리고 자바 미술의 영향이 섞여 있으며 피에르 퓌비 드 샤반의 그림에서 가져온 자세도 쓰였다고 본다. 황마 천에 그린 유화로 윌리엄 S. 페일리 컬렉션에 속한다."
+    },
+    "paul-gauguin/commentary-a-farm-in-brittany": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-a-farm-in-brittany"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/436448"
+        }
+      ],
+      "content": "[제작 시기] Met은 고갱이 두 차례의 열대 여행 사이인 1894년, 다섯 번째이자 마지막 브르타뉴 체류 중 이 그림을 그린 것으로 본다. 그가 초기부터 브르타뉴에 끌린 이유로는 비교적 외지고 덜 개발된 땅이라는 점과, 이교적 켈트 과거의 흔적이 원시적이고 이국적인 것을 좋아한 그의 취향에 맞았다는 점이 꼽힌다. [양식] Met은 붓질이 그의 초기 인상주의 그림을, 색채가 타히티 그림을 떠올리게 한다고 설명한다. 1954년 마거릿 셀리그먼 루이슨이 남편 샘 A. 루이슨을 기리며 유증했다(소장 번호 54.143.2)."
+    },
+    "paul-gauguin/commentary-words-of-the-devil": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-words-of-the-devil"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "National Gallery of Art",
+          "source_url": "https://www.nga.gov/artworks/53130-parau-na-te-varua-ino-words-devil"
+        }
+      ],
+      "content": "[서명과 소장 정보] 화면에는 ‘P Gauguin 92 Parau na te Varua ino’라는 서명과 제목이 적혀 있다. 제목의 ‘파라우’는 말, ‘바루아 이노’는 악한 영 또는 악마를 뜻한다. 이 작품은 1972년 W. 애버럴 해리먼 재단이 마리 N. 해리먼을 기려 National Gallery of Art에 기증했다(1972.9.12)."
+    },
+    "paul-gauguin/commentary-tehamana-has-many-parents": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-tehamana-has-many-parents"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Merahi_metua_no_Tehamana"
+        },
+        {
+          "source_name": "Art Institute of Chicago",
+          "source_url": "https://publications.artic.edu/gauguin/reader/gauguinart/section/140288"
+        }
+      ],
+      "content": "[소장처 설명] 시카고 미술관 카탈로그는 이 작품을 황마 천에 그린 유화(75×53cm, 1980.613)로 기록하고, 테하마나가 머리에 꽃을 꽂고 땋은 부채를 들었으며 선교사들이 현지인에게 입게 한 목이 높고 긴 드레스를 입었다고 설명한다. [제목과 기호] 벵트 다니엘손은 제목을 ‘테하마나에게는 부모가 많다’로 직역할 수 있다고 보았으며, 이는 친부모와 양부모가 아이를 함께 기르던 현지 관습을 가리킨다. 머리 뒤의 기호는 이스터섬의 롱고롱고 문자를 본뜬 것이지만 고갱이 그린 예는 상상으로 만든 것이며, 그는 1889년 파리 만국박람회와 파페에테에서 실제 예를 보았을 것으로 추정된다."
+    },
+    "paul-gauguin/commentary-the-bathers-gauguin": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-the-bathers-gauguin"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "National Gallery of Art",
+          "source_url": "https://www.nga.gov/artworks/39758-bathers"
+        },
+        {
+          "source_name": "The Barber Institute of Fine Arts",
+          "source_url": "https://barber.org.uk/paul-gauguin-1848-1903/"
+        }
+      ],
+      "content": "[소장처 기록] National Gallery of Art는 이 작품을 다채로운 풍경 속 올리브빛 초록 피부의 젊은 여성 네 명을 그린 가로형 그림으로 설명하며, 화면 중앙 약간 왼쪽에서 가느다란 청록색 나무가 화면을 나눈다고 기록한다. [혼동 주의] 같은 1897년작으로 영국 버밍엄 바버 미술연구소에 「타히티의 목욕하는 사람들」이 있다. 그 그림은 「우리는 어디서 왔는가? 우리는 무엇인가? 우리는 어디로 가는가?」와 관련된 여덟 점 가운데 하나로 이 작품과 별개이므로, 두 작품의 소장처와 크기 정보를 섞지 않는다."
+    },
+    "paul-gauguin/commentary-breton-girls-dancing-pont-aven": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-breton-girls-dancing-pont-aven"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "National Gallery of Art",
+          "source_url": "https://www.nga.gov/artworks/61369-breton-girls-dancing-pont-aven"
+        },
+        {
+          "source_name": "Van Gogh Museum",
+          "source_url": "https://catalogues.vangoghmuseum.com/contemporaries-of-van-gogh-1/cat55"
+        },
+        {
+          "source_name": "The Morgan Library & Museum",
+          "source_url": "https://www.themorgan.org/drawings/item/266238"
+        }
+      ],
+      "content": "[춤과 복장] 반 고흐 미술관 카탈로그에 따르면 고갱은 이 춤을 ‘가보트’라고 불렀다. 가보트는 프랑스 민속춤의 총칭이며, 퐁타벤 지역의 가보트 드 라벤에서는 두 사람 이상이 손을 잡고 느슨한 사슬을 이룬다. National Gallery of Art는 소녀들이 흰 머리쓰개와 긴 옷, 나막신 차림이며 앞모습이 보이는 두 소녀의 갈색 앞치마에 루비빛 붉은 꽃이 꽂혀 있다고 기록한다. [제작과 소장 이력] 고갱은 1888년 6월 중순 이 그림을 그리던 중 테오 반 고흐에게 작품을 설명하는 편지를 썼고, 관련 파스텔은 그해 가을 테오에게 보내졌다. 1889년 카페 볼피니 전시에 출품되었고, 1983년 폴 멜런이 NGA에 기증했다."
+    },
+    "paul-gauguin/commentary-ia-orana-maria": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-ia-orana-maria"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/438821"
+        }
+      ],
+      "content": "[구성의 출처] Met은 이 작품을 기독교 주제를 다룬 고갱의 첫 대형 타히티 회화로 설명한다. 구성의 상당 부분은 고갱이 가지고 있던 자바 보로부두르 사원 부조 사진에서 가져왔다. 고갱은 1892년 3월의 글에서 노란 날개의 천사가 두 타히티 여성에게 마리아와 예수를 보여 준다고 장면을 설명했다. [제목] 큐레이터 수전 스타인은 제목이 수태고지에서 천사 가브리엘이 성모에게 건넨 첫인사를 현지 말로 옮긴 것이라고 설명한다. 키스 크리스천슨은 후광 같은 몇 가지를 빼면 전통에 거의 양보하지 않았고, 맨 왼쪽의 천사는 이국적인 잎에 가려 있다고 지적한다. 1951년 샘 A. 루이슨의 유증으로 Met에 들어왔다."
+    },
+    "paul-gauguin/commentary-tahitian-landscape": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-tahitian-landscape"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/436451"
+        }
+      ],
+      "content": "[소장 이력과 연작] Met은 이 작품을 첫 타히티 체류기에 그린 풍경화 연작의 하나로 설명하며, 작은 인물들과 오두막이 열대 초목 사이에 놓인 그림이라고 기록한다. 1939년 익명 기증으로 들어왔고, Met 소장품이 된 첫 고갱 그림이다(39.182). [혼동 주의] 미니애폴리스 미술관에도 같은 제목의 「타히티 풍경」(1891)이 있지만 제작 연도와 크기가 다른 별개의 작품이다. 같은 제목의 질문을 받으면 소장처와 연도를 먼저 확인한다."
+    },
+    "paul-gauguin/commentary-the-siesta": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-the-siesta"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/436449"
+        }
+      ],
+      "content": "[소장 이력] Met 소장본(1993.400.3)은 월터·레오노어 애넌버그 부부가 1993년 기증하고 2002년 유증으로 확정된 작품이며, 이전 소장자로 일본의 수집가 마쓰카타 고지로와 이니드 하웁트가 기록되어 있다. [제작 연도] Met은 제작 연도를 1892~1894년경으로 넓게 잡는다. 고갱이 이 캔버스를 계속 고쳐 그렸다는 Met의 설명과 맞물리는 연대 표기이므로, 정확한 완성 연도를 물으면 단정하지 않는다."
+    },
+    "paul-gauguin/commentary-three-tahitian-women": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-three-tahitian-women"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/438000"
+        }
+      ],
+      "content": "[작가의 메모] Met에 따르면 이 패널에는 한때 고갱이 알지 못하는 미래의 소장자에게 남긴 메모가 붙어 있었다. 그는 작은 그림의 거친 모습을 자신의 정신 상태 탓으로 돌리며 용서를 구했고, 그림이 신선하게 보이도록 유리를 끼운 수수한 액자를 권했다. 메모가 패널 뒷면에 있었는지는 Met 설명만으로 확인되지 않는다. [소장 정보] 크기는 24.4×43.2cm이며, 1997년 월터·레오노어 애넌버그 부부의 기증과 2002년 유증으로 Met에 들어왔다."
+    },
+    "paul-gauguin/commentary-still-life-with-teapot-and-fruit": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-still-life-with-teapot-and-fruit"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/437999"
+        }
+      ],
+      "content": "[세잔 그림과의 관계] Met은 이 작품이 고갱이 소장한 세잔의 「과일 그릇이 있는 정물」(1879~80, 현재 뉴욕 MoMA)을 본떴다고 설명한다. 오른쪽 위 문이나 창 사이로 보이는 인물은 세잔의 그림에 없는 요소다. 이 그림을 완성한 이듬해 고갱은 생활고 때문에 아끼던 세잔 그림의 매각을 주선했다. 1997년 월터·레오노어 애넌버그 컬렉션으로 기증되었다(1997.391.2)."
+    },
+    "paul-gauguin/commentary-two-tahitian-women": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-two-tahitian-women"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "The Metropolitan Museum of Art",
+          "source_url": "https://www.metmuseum.org/art/collection/search/436446"
+        }
+      ],
+      "content": "[관련 작품] 같은 두 인물은 1898년 「파 이헤이헤(타히티의 목가)」(런던 테이트)에 처음 나오고, 1899년 「루페 루페(과일 수확)」(모스크바 푸시킨 미술관)에도 다시 등장한다. Met의 목탄 드로잉 「타히티 얼굴들」(1996.418)은 왼쪽 인물의 준비 습작으로 추정된다. [소장 이력] 그림은 다니엘 드 몽프레, 귀스타브 파예, 화상 빌덴슈타인을 거쳐 1949년 윌리엄 처치 오즈번이 Met에 기증했다. Met은 두 여성이 서로 속삭이며 이국적인 꽃이나 과일을 내미는 모습으로 설명한다."
+    },
+    "paul-gauguin/commentary-vision-after-the-sermon": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-vision-after-the-sermon"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "National Galleries of Scotland",
+          "source_url": "https://www.nationalgalleries.org/art-and-artists/4940"
+        },
+        {
+          "source_name": "Vincent van Gogh: The Letters",
+          "source_url": "https://vangoghletters.org/vg/letters/let688/notes.html"
+        },
+        {
+          "source_name": "Studio International",
+          "source_url": "https://www.studiointernational.com/gauguin-s-vision"
+        }
+      ],
+      "content": "[편지] 스코틀랜드 국립미술관은 고갱이 고흐에게 보낸 편지에서 풍경과 씨름은 설교 뒤 기도하는 사람들의 상상 속에만 존재한다고 썼다고 소개한다. [교회의 거절 일화] 에밀 베르나르의 1904년 회고에 따르면, 고갱은 퐁타벤 근처 마을 네베즈(Névez) 성당의 사제에게 이 그림을 주려 했으나 사제는 주제가 종교적이지 않고 씨름 장면이 너무 작게 보인다며 받지 않았다. 베르나르의 전언이므로 확정된 사실보다 전해지는 일화로 소개한다. [소장 이력] 스코틀랜드 국립미술관은 1925년 관장 제임스 코의 결정으로 1,150파운드에 이 그림을 구입했다."
+    },
+    "paul-gauguin/commentary-the-yellow-christ": {
+      "basis_doc_keys": [
+        "paul-gauguin/commentary-the-yellow-christ"
+      ],
+      "basis_external_sources": [
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/The_Yellow_Christ"
+        },
+        {
+          "source_name": "Buffalo AKG Art Museum",
+          "source_url": "https://buffaloakg.org/artworks/19464-le-christ-jaune-yellow-christ"
+        }
+      ],
+      "content": "[소장 이력] 그림은 에밀 슈페네케르, 귀스타브 파예를 거쳐 1928년 화상 폴 로젠버그의 소유가 되었고, 1940년 독일군에게 압수되었다. 1942년 주드폼을 거친 교환 기록이 있으며, 1944년에는 헤르만 괴링을 위해 바덴바덴으로 보내졌다. 전후 반환된 뒤 로젠버그는 1946년 이 그림을 버펄로의 올브라이트 미술관(현 버펄로 AKG 미술관)에 팔았다. [관련 작품] 연필 습작은 티센보르네미사 미술관, 수채 판본은 시카고 미술관에 있다. 고갱은 1890~1891년 「황색 그리스도가 있는 자화상」(오르세 미술관)에서 이 그림을 좌우가 뒤집힌 모습으로 배경에 다시 그렸다."
+    },
+    "rembrandt/the-night-watch": {
+      "basis_doc_keys": [
+        "rembrandt/the-night-watch"
+      ],
+      "content": "대장의 내민 손과 그 그림자가 부관의 노란 옷 위에 떨어지는 부분, 그리고 대원들 사이에서 유독 밝게 빛나는 어린 소녀를 찾아보세요. 정지된 단체 초상이 아니라 막 출발하는 행진의 순간이라는 점이 보입니다."
+    },
+    "rembrandt/the-jewish-bride": {
+      "basis_doc_keys": [
+        "rembrandt/the-jewish-bride"
+      ],
+      "content": "가슴에 얹은 남자의 손과 그 위에 포개진 여자의 손을 먼저 보세요. 이어서 남자의 금빛 소매를 가까이서 보면 두껍게 쌓고 긁어 낸 물감 덩어리가 그대로 드러납니다."
+    },
+    "rembrandt/syndics-of-the-drapers-guild": {
+      "basis_doc_keys": [
+        "rembrandt/syndics-of-the-drapers-guild"
+      ],
+      "content": "탁자 둘레의 남자들이 거의 모두 화면 밖의 우리를 동시에 바라보는 시선에 주목하세요. 마치 회의 중인 방에 우리가 막 들어선 듯한 효과가 생깁니다."
+    },
+    "rembrandt/self-portrait-as-the-apostle-paul": {
+      "basis_doc_keys": [
+        "rembrandt/self-portrait-as-the-apostle-paul"
+      ],
+      "content": "치켜 올라간 눈썹과 이마의 주름이 만드는 표정을 보고, 외투 사이로 비죽이 나온 칼자루와 손에 든 편지 묶음을 찾아보세요. 화가 자신의 얼굴이 성인의 얼굴이 되었습니다."
+    },
+    "rembrandt/self-portrait-1628": {
+      "basis_doc_keys": [
+        "rembrandt/self-portrait-1628"
+      ],
+      "content": "그늘 속에 숨은 눈이 우리를 보고 있다는 것을 알아차릴 때까지 잠시 기다려 보세요. 헝클어진 곱슬머리에는 붓 손잡이로 긁어 낸 가는 선이 남아 있습니다."
+    },
+    "rembrandt/jeremiah-lamenting-the-destruction-of-jerusalem": {
+      "basis_doc_keys": [
+        "rembrandt/jeremiah-lamenting-the-destruction-of-jerusalem"
+      ],
+      "content": "밝게 빛나는 노인의 이마와 금빛 그릇에서 시선을 왼쪽 아래 어둠으로 옮겨, 작게 그려진 불타는 도시를 찾아보세요. 슬픔의 이유가 그곳에 있습니다."
+    },
+    "rembrandt/old-woman-reading": {
+      "basis_doc_keys": [
+        "rembrandt/old-woman-reading"
+      ],
+      "content": "얼굴이 아니라 책장과 주름진 손이 가장 밝다는 점을 확인해 보세요. 빛이 등 뒤에서 들어와 읽는 행위 자체를 비춥니다."
+    },
+    "rembrandt/landscape-with-a-stone-bridge": {
+      "basis_doc_keys": [
+        "rembrandt/landscape-with-a-stone-bridge"
+      ],
+      "content": "햇빛을 받아 환하게 빛나는 나무들과 그 뒤의 어두운 폭풍 하늘이 맞붙는 경계를 보세요. 작은 화면 안에서 날씨가 막 바뀌려는 순간이 느껴집니다."
+    },
+    "rembrandt/titus-in-a-monks-habit": {
+      "basis_doc_keys": [
+        "rembrandt/titus-in-a-monks-habit"
+      ],
+      "content": "두건 그늘 아래 내리깐 눈과 수척한 얼굴에 시선을 두세요. 주변의 바위와 덤불은 일부러 대강 암시만 되어 있어 얼굴이 더 또렷해집니다."
+    },
+    "rembrandt/portrait-of-maria-trip": {
+      "basis_doc_keys": [
+        "rembrandt/portrait-of-maria-trip"
+      ],
+      "content": "넓은 레이스 칼라의 투명한 결과 진주의 광택, 그리고 왼손에 든 중국식 접이 부채를 찾아보세요. 당시로서는 모두 부를 드러내는 물건이었습니다."
+    },
+    "rembrandt/the-denial-of-st-peter": {
+      "basis_doc_keys": [
+        "rembrandt/the-denial-of-st-peter"
+      ],
+      "content": "촛불 빛에 드러난 베드로의 부인하는 손짓을 본 다음, 오른쪽 뒤 어둠 속에서 끌려가며 돌아보는 그리스도를 찾아보세요. 두 장면이 한 화면 안에서 이어집니다."
+    },
+    "rembrandt/the-standard-bearer": {
+      "basis_doc_keys": [
+        "rembrandt/the-standard-bearer"
+      ],
+      "content": "허리에 댄 팔꿈치가 우리 쪽으로 튀어나온 자세와 콧수염 아래의 얼굴을 보세요. 미술관은 이 얼굴을 렘브란트 자신의 얼굴로 봅니다."
+    },
+    "rembrandt/portrait-of-marten-soolmans": {
+      "basis_doc_keys": [
+        "rembrandt/portrait-of-marten-soolmans"
+      ],
+      "content": "검은 옷 위에서 반짝이는 레이스와 리본, 신발의 큰 장미 매듭 같은 세부를 살펴보세요. 실물 크기의 전신 초상이라 실제 사람 앞에 선 듯합니다."
+    },
+    "rembrandt/portrait-of-oopjen-coppit": {
+      "basis_doc_keys": [
+        "rembrandt/portrait-of-oopjen-coppit"
+      ],
+      "content": "검은 드레스와 베일 사이로 빛나는 진주와 보석, 오른손의 검은 타조 깃털 부채를 보세요. 남편의 초상과 짝을 이루는 그림이라는 점도 함께 떠올려 보세요."
+    },
+    "rembrandt/tobit-and-anna-with-the-kid": {
+      "basis_doc_keys": [
+        "rembrandt/tobit-and-anna-with-the-kid"
+      ],
+      "content": "기도하는 노인의 모은 손과 어리둥절한 아내의 얼굴을 번갈아 보세요. 양파 다발과 새장, 해진 옷 같은 가난한 살림의 세부도 이야기를 돕습니다."
+    },
+    "rembrandt/still-life-with-peacocks": {
+      "basis_doc_keys": [
+        "rembrandt/still-life-with-peacocks"
+      ],
+      "content": "거꾸로 매달린 공작의 깃털에 담긴 파랑, 초록, 황토색을 가까이서 보세요. 창가에 기댄 소녀와 바닥의 핏자국이 이것이 실제 저장실 장면임을 알려 줍니다."
+    },
+    "rembrandt/portrait-of-johannes-wtenbogaert": {
+      "basis_doc_keys": [
+        "rembrandt/portrait-of-johannes-wtenbogaert"
+      ],
+      "content": "가슴에 얹은 손과 꿰뚫어 보는 듯한 시선, 오른쪽에 기대 놓인 펼친 책을 함께 보세요. 화면의 'Aet:.76'은 그의 나이 76세를 뜻합니다."
+    },
+    "rembrandt/joseph-telling-his-dreams": {
+      "basis_doc_keys": [
+        "rembrandt/joseph-telling-his-dreams"
+      ],
+      "content": "요셉의 이야기를 듣는 가족들의 자세와 표정을 하나씩 보세요. 수군거리는 형들과 앉아 있는 아버지의 반응에서 믿지 않는 마음이 드러납니다."
+    },
+    "rembrandt/belshazzars-feast": {
+      "basis_doc_keys": [
+        "rembrandt/belshazzars-feast"
+      ],
+      "content": "몸을 비틀어 돌아보는 왕의 눈과 벽에 빛나는 히브리 글자를 연결해 보세요. 글자가 위에서 아래로 배열되어 있다는 점도 눈여겨볼 만합니다."
+    },
+    "rembrandt/a-woman-bathing-in-a-stream": {
+      "basis_doc_keys": [
+        "rembrandt/a-woman-bathing-in-a-stream"
+      ],
+      "content": "물을 내려다보는 여인의 작은 미소와 물에 비친 다리를 보세요. 속옷은 여러 흰색을 두껍고 빠르게 칠해 거친 천의 느낌을 냈습니다."
+    },
+    "rembrandt/self-portrait-at-the-age-of-63": {
+      "basis_doc_keys": [
+        "rembrandt/self-portrait-at-the-age-of-63"
+      ],
+      "content": "얼굴만 두껍게 칠해진 반면 손과 옷은 흐릿하게 처리된 차이를 비교해 보세요. 눈 밑 주름은 물감을 듬뿍 묻힌 붓을 휘감아 만든 것입니다."
+    },
+    "rembrandt/saskia-as-flora": {
+      "basis_doc_keys": [
+        "rembrandt/saskia-as-flora"
+      ],
+      "content": "꽃다발 속 튤립과 장미, 머리와 목의 작은 들꽃 장식을 찾아보세요. 지팡이를 꽉 쥔 손과 살짝 뒤로 젖힌 자세도 눈여겨보세요."
+    },
+    "rembrandt/self-portrait-at-the-age-of-34": {
+      "basis_doc_keys": [
+        "rembrandt/self-portrait-at-the-age-of-34"
+      ],
+      "content": "난간 위로 걸친 팔꿈치가 우리 쪽 공간으로 나온 듯한 착시를 확인해 보세요. 목덜미에는 붓 손잡이로 긁어 낸 밝은 줄이 숨어 있습니다."
+    },
+    "rembrandt/the-woman-taken-in-adultery": {
+      "basis_doc_keys": [
+        "rembrandt/the-woman-taken-in-adultery"
+      ],
+      "content": "한 줄기 빛이 골라 비춘 흰 옷의 여인과, 어둠 속에 거대하게 솟은 금빛 제단을 대비해 보세요. 작은 인물들과 높은 공간의 비례가 긴장을 만듭니다."
+    },
+    "rembrandt/the-abduction-of-europa": {
+      "basis_doc_keys": [
+        "rembrandt/the-abduction-of-europa"
+      ],
+      "content": "황소의 뿔을 움켜쥐고 뒤돌아보는 공주와 물가에서 넘어지는 친구들의 몸짓을 보세요. 화려한 옷과 마차에 찍힌 금빛 하이라이트도 가까이서 살펴볼 만합니다."
+    },
+    "rembrandt/the-raising-of-lazarus": {
+      "basis_doc_keys": [
+        "rembrandt/the-raising-of-lazarus"
+      ],
+      "content": "높이 든 그리스도의 손에서 무덤 속 창백한 나사로로 시선을 내려 보세요. 어둠 속에서도 오른쪽 벽의 화살통과 칼집이 반짝입니다."
+    },
+    "rembrandt/the-blinding-of-samson": {
+      "basis_doc_keys": [
+        "rembrandt/the-blinding-of-samson"
+      ],
+      "content": "동굴 입구로 쏟아지는 강한 빛과, 가위와 머리카락을 든 채 달아나며 돌아보는 들릴라의 표정을 보세요. 고통으로 비틀린 삼손의 발끝도 장면의 격렬함을 전합니다."
+    },
+    "caravaggio/supper-at-emmaus": {
+      "basis_doc_keys": [
+        "caravaggio/supper-at-emmaus"
+      ],
+      "content": "탁자 끝에 걸친 과일 바구니와 활짝 벌린 제자의 팔이 그림 밖 관람자의 공간까지 뻗어 나오는 느낌을 확인해 보세요. 그리스도 뒤 벽의 그림자도 거꾸로 된 후광처럼 보입니다."
+    },
+    "caravaggio/boy-bitten-by-a-lizard": {
+      "basis_doc_keys": [
+        "caravaggio/boy-bitten-by-a-lizard"
+      ],
+      "content": "놀라 움찔하는 순간의 표정과 손, 그리고 유리 꽃병 표면에 비친 방 안의 모습를 함께 보세요. 정물이 인물만큼 공들여 그려져 있습니다."
+    },
+    "caravaggio/salome-receives-the-head-of-saint-john-the-baptist": {
+      "basis_doc_keys": [
+        "caravaggio/salome-receives-the-head-of-saint-john-the-baptist"
+      ],
+      "content": "살로메의 곁눈질과 집행인의 무표정, 노파의 맞잡은 손을 차례로 보며 누가 이 죽음의 책임을 지는지 생각해 보세요. 어두운 바탕을 그대로 남긴 빠른 붓질도 후기 양식의 특징입니다."
+    },
+    "caravaggio/the-taking-of-christ": {
+      "basis_doc_keys": [
+        "caravaggio/the-taking-of-christ"
+      ],
+      "content": "오른쪽 끝에서 등불을 든 남자가 화가의 자화상으로 여겨집니다. 실제 빛은 달빛뿐이라는 점을 떠올리며 갑옷과 얼굴에 떨어진 빛을 따라가 보세요."
+    },
+    "caravaggio/the-crucifixion-of-saint-andrew": {
+      "basis_doc_keys": [
+        "caravaggio/the-crucifixion-of-saint-andrew"
+      ],
+      "content": "성 안드레아가 흔히 그려지는 X자 십자가가 아니라 곧은 십자가에 묶여 있습니다. 공개 처형 대신 몇 사람만 가까이 모인 사적인 장면으로 만든 구성을 눈여겨보세요."
+    },
+    "caravaggio/boy-with-a-basket-of-fruit": {
+      "basis_doc_keys": [
+        "caravaggio/boy-with-a-basket-of-fruit"
+      ],
+      "content": "바구니 속 과일의 흠집과 시든 잎까지 그대로 그린 사실성을 보세요. 빛이 소년 뒤에서 들어와 바구니에 반사되는 방향도 확인해 볼 만합니다."
+    },
+    "caravaggio/young-sick-bacchus": {
+      "basis_doc_keys": [
+        "caravaggio/young-sick-bacchus"
+      ],
+      "content": "싱싱한 청포도와 푸르스름한 피부색의 대비가 눈에 띕니다. 병든 화가의 자화상이라는 해석은 하나의 견해이니, 다른 해석들과 함께 열어 두고 보세요."
+    },
+    "caravaggio/david-with-the-head-of-goliath": {
+      "basis_doc_keys": [
+        "caravaggio/david-with-the-head-of-goliath"
+      ],
+      "content": "승리한 다윗의 얼굴에 기쁨 대신 연민이 서려 있고, 잘린 골리앗의 머리는 화가의 자화상으로 여겨집니다. 칼날에 새겨진 글자도 찾아보세요."
+    },
+    "caravaggio/saint-jerome-writing": {
+      "basis_doc_keys": [
+        "caravaggio/saint-jerome-writing"
+      ],
+      "content": "성인의 따뜻한 살빛과 붉은 망토, 반대편 해골과 흰 천의 차가운 색이 화면을 둘로 나눕니다. 삶과 죽음이 한 탁자 위에서 마주 보는 구성입니다."
+    },
+    "caravaggio/madonna-dei-palafrenieri": {
+      "basis_doc_keys": [
+        "caravaggio/madonna-dei-palafrenieri"
+      ],
+      "content": "성모와 아기 예수가 함께 뱀을 밟는 발 모양에 주목하세요. 성 베드로 대성당에 걸렸다가 곧 내려진 이 제단화가 왜 거절되었는지 여러 해석을 떠올리며 보면 좋습니다."
+    },
+    "caravaggio/bacchus": {
+      "basis_doc_keys": [
+        "caravaggio/bacchus"
+      ],
+      "content": "관람자에게 포도주 잔을 내미는 바쿠스의 손과 탁자 위 과일 바구니의 상한 과일을 함께 보세요. 고대 조각을 닮은 자세와 생생한 정물이 한 화면에 있습니다."
+    },
+    "caravaggio/medusa": {
+      "basis_doc_keys": [
+        "caravaggio/medusa"
+      ],
+      "content": "둥근 방패라는 형태 위에 비명을 지르는 순간이 그려져 있습니다. 머리카락 대신 뒤엉킨 뱀과 크게 벌린 입을 가까이 들여다보세요."
+    },
+    "caravaggio/the-sacrifice-of-isaac": {
+      "basis_doc_keys": [
+        "caravaggio/the-sacrifice-of-isaac"
+      ],
+      "content": "천사가 아브라함의 손목을 실제로 움켜쥐는 손에 주목하세요. 인물 뒤로 펼쳐진 넓은 언덕 풍경은 카라바조 그림에서 드문 요소입니다."
+    },
+    "caravaggio/judith-beheading-holofernes": {
+      "basis_doc_keys": [
+        "caravaggio/judith-beheading-holofernes"
+      ],
+      "content": "유디트의 집중한 얼굴, 아브라의 굳은 표정, 홀로페르네스의 비명을 나란히 비교해 보세요. 이미 끝난 승리가 아니라 목을 베는 순간 자체를 그린 점이 새로웠습니다."
+    },
+    "caravaggio/the-entombment-of-christ": {
+      "basis_doc_keys": [
+        "caravaggio/the-entombment-of-christ"
+      ],
+      "content": "무덤에 내려놓는 장면이 아니라 도유석 위에 몸을 내려놓는 순간입니다. 화면 앞으로 튀어나온 돌판 모서리와 하늘로 팔을 든 여인의 몸짓을 보세요."
+    },
+    "caravaggio/death-of-the-virgin": {
+      "basis_doc_keys": [
+        "caravaggio/death-of-the-virgin"
+      ],
+      "content": "천사나 영광의 빛 없이 슬퍼하는 사람들만으로 성모의 죽음을 그렸습니다. 교회가 거절한 그림이 곧 왕실 수집품이 된 내력도 함께 기억해 두세요."
+    },
+    "caravaggio/the-fortune-teller": {
+      "basis_doc_keys": [
+        "caravaggio/the-fortune-teller"
+      ],
+      "content": "젊은 남자와 점쟁이의 마주친 시선, 맞잡은 손이 화면의 중심입니다. 비슷한 구성의 카피톨리니 판본과 비교해 보는 것도 좋습니다."
+    },
+    "caravaggio/amor-vincit-omnia": {
+      "basis_doc_keys": [
+        "caravaggio/amor-vincit-omnia"
+      ],
+      "content": "아모르의 발치에 흩어진 악기, 악보, 갑옷, 왕관이 무엇을 뜻하는지 하나씩 짚어 보세요. 모든 것을 이긴 사랑의 신이 장난스럽게 웃고 있습니다."
+    },
+    "caravaggio/the-incredulity-of-saint-thomas": {
+      "basis_doc_keys": [
+        "caravaggio/the-incredulity-of-saint-thomas"
+      ],
+      "content": "네 사람의 머리가 화면 가운데 상처를 향해 모여 있습니다. 토마스의 손가락이 상처에 닿는 지점을 중심으로 시선이 어떻게 모이는지 따라가 보세요."
+    },
+    "caravaggio/the-seven-works-of-mercy": {
+      "basis_doc_keys": [
+        "caravaggio/the-seven-works-of-mercy"
+      ],
+      "content": "한 화면에 숨은 일곱 가지 자선 행위를 하나씩 찾아보세요. 감옥 창살 너머로 아버지에게 젖을 먹이는 딸, 망토를 나누는 기사, 시신을 나르는 사람들이 모두 그 일부입니다."
+    },
+    "caravaggio/the-calling-of-saint-matthew": {
+      "basis_doc_keys": [
+        "caravaggio/the-calling-of-saint-matthew"
+      ],
+      "content": "그리스도의 뻗은 손과 그 위로 방을 가로지르는 빛줄기를 함께 보세요. 누가 마태오인지에 대해서도 의견이 나뉘니, 앉은 사람들의 손과 시선을 직접 비교해 보세요."
+    },
+    "caravaggio/the-conversion-of-saint-paul": {
+      "basis_doc_keys": [
+        "caravaggio/the-conversion-of-saint-paul"
+      ],
+      "content": "하늘의 환영 없이 쓰러진 사울과 거대한 말, 빛만으로 회심의 순간을 표현했습니다. 화면 대부분을 차지한 말의 몸통이 만드는 긴장감을 느껴 보세요."
+    },
+    "caravaggio/the-martyrdom-of-saint-ursula": {
+      "basis_doc_keys": [
+        "caravaggio/the-martyrdom-of-saint-ursula"
+      ],
+      "content": "화살을 놓은 손, 상처를 감싸는 손, 너무 늦게 뻗은 손이 맞물린 장면입니다. 오른쪽에서 어깨너머로 지켜보는 화가의 자화상도 찾아보세요."
+    },
+    "caravaggio/supper-at-emmaus-brera": {
+      "basis_doc_keys": [
+        "caravaggio/supper-at-emmaus-brera"
+      ],
+      "content": "런던의 《엠마오의 저녁 식사》와 비교하면 몸짓이 훨씬 절제되고 색이 소박합니다. 같은 주제를 몇 해 사이에 어떻게 다르게 그렸는지 견주어 보세요."
+    },
+    "caravaggio/saint-catherine-of-alexandria": {
+      "basis_doc_keys": [
+        "caravaggio/saint-catherine-of-alexandria"
+      ],
+      "content": "부서진 바퀴, 칼, 종려나무 가지가 성녀를 알아보는 표지입니다. 카라바조에게 드물게 오른쪽에서 들어오는 빛과 정면을 향한 시선을 확인해 보세요."
+    },
+    "caravaggio/basket-of-fruit": {
+      "basis_doc_keys": [
+        "caravaggio/basket-of-fruit"
+      ],
+      "content": "싱싱한 과일과 상한 과일, 말라 가는 잎이 한 바구니에 있습니다. 선반 가장자리를 넘어 튀어나온 바구니와 아무것도 없는 배경의 대비를 보세요."
+    },
+    "caravaggio/the-beheading-of-saint-john-the-baptist": {
+      "basis_doc_keys": [
+        "caravaggio/the-beheading-of-saint-john-the-baptist"
+      ],
+      "content": "사람들이 왼쪽에 모여 있고 오른쪽은 넓게 비어 있는 구성을 살펴보세요. 카라바조가 남긴 가장 큰 그림이자 서명이 있는 유일한 작품입니다."
+    },
+    "claude-monet/the-cliff-walk-at-pourville": {
+      "basis_doc_keys": [
+        "claude-monet/the-cliff-walk-at-pourville"
+      ],
+      "content": "바람에 흔들리는 풀밭과 두 여성의 치맛자락, 출렁이는 바다를 번갈아 보세요. 비슷한 짧은 붓질이 인물과 풍경을 하나의 화면으로 묶는 방식을 확인할 수 있습니다."
+    },
+    "claude-monet/arrival-of-the-normandy-train-gare-saint-lazare": {
+      "basis_doc_keys": [
+        "claude-monet/arrival-of-the-normandy-train-gare-saint-lazare"
+      ],
+      "content": "유리 지붕 아래 갇힌 증기와 지붕 틈으로 들어오는 햇빛을 찾아보세요. 인공의 연기와 자연광이 한 공간에서 겹치는 순간을 모네가 어떻게 색으로 나누었는지 볼 수 있습니다."
+    },
+    "claude-monet/stacks-of-wheat-end-of-summer": {
+      "basis_doc_keys": [
+        "claude-monet/stacks-of-wheat-end-of-summer"
+      ],
+      "content": "밀짚더미의 뾰족한 꼭대기가 지평선 위로 솟아 하늘에 닿는 부분을 보세요. 겨울 장면과 달리 더미가 하늘을 향해 서 있는 가을·늦여름의 구성을 느낄 수 있습니다."
+    },
+    "claude-monet/stacks-of-wheat-sunset-snow-effect": {
+      "basis_doc_keys": [
+        "claude-monet/stacks-of-wheat-sunset-snow-effect"
+      ],
+      "content": "눈 위로 길게 뻗은 그림자의 색을 살펴보세요. 지는 해의 낮은 빛 하나로 흰 눈이 얼마나 여러 색으로 바뀌는지 확인할 수 있습니다."
+    },
+    "claude-monet/water-lily-pond": {
+      "basis_doc_keys": [
+        "claude-monet/water-lily-pond"
+      ],
+      "content": "위쪽의 나무다리에서 시선을 내려 수면에 비친 초목과 수련이 섞이는 부분을 보세요. 실제 꽃과 반영이 구별되지 않는 지점이 이 연작의 공통 주제입니다."
+    },
+    "claude-monet/water-lilies-1906": {
+      "basis_doc_keys": [
+        "claude-monet/water-lilies-1906"
+      ],
+      "content": "하늘도 둑도 없는 정사각형 화면에서 왼쪽 아래와 오른쪽 위의 수련 무리 사이로 열린 물길을 따라가 보세요. 수면에 비친 구름이 화면에 깊이를 만듭니다."
+    },
+    "claude-monet/the-beach-at-sainte-adresse": {
+      "basis_doc_keys": [
+        "claude-monet/the-beach-at-sainte-adresse"
+      ],
+      "content": "어선과 어부들 사이에 앉은 두 휴가객을 찾아보세요. 붉고 노란 몇 번의 붓질로 도드라진 이 인물들이 전통적인 해안 풍경을 현대 생활의 장면으로 바꿉니다."
+    },
+    "claude-monet/on-the-bank-of-the-seine-bennecourt": {
+      "basis_doc_keys": [
+        "claude-monet/on-the-bank-of-the-seine-bennecourt"
+      ],
+      "content": "둑에 앉은 카미유보다 넓게 펼쳐진 강물의 반영에 눈을 두어 보세요. 마을의 집과 나무가 물 위에서 흔들리는 모습에 모네의 오랜 관심이 담겨 있습니다."
+    },
+    "claude-monet/waterloo-bridge-gray-weather": {
+      "basis_doc_keys": [
+        "claude-monet/waterloo-bridge-gray-weather"
+      ],
+      "content": "안개 속에서 다리의 아치가 어디서 사라지는지 따라가 보세요. 모네가 런던을 아름답게 만든다고 말한 안개가 형태를 지우고 넓이를 만드는 모습을 볼 수 있습니다."
+    },
+    "claude-monet/bordighera": {
+      "basis_doc_keys": [
+        "claude-monet/bordighera"
+      ],
+      "content": "얽힌 소나무 줄기 사이로 겨우 보이는 바다를 찾아보세요. 무성한 식물과 강한 지중해 햇빛 앞에서 화가가 겪은 고민이 화면 구성에 드러납니다."
+    },
+    "claude-monet/the-artists-house-at-argenteuil": {
+      "basis_doc_keys": [
+        "claude-monet/the-artists-house-at-argenteuil"
+      ],
+      "content": "굴렁쇠를 든 장과 문간의 카미유가 정원 속에서 얼마나 작게 그려졌는지 보세요. 햇빛 받은 화분과 그늘진 집 벽의 대비가 평온한 분위기를 만듭니다."
+    },
+    "claude-monet/etretat-the-beach-and-the-falaise-d-amont": {
+      "basis_doc_keys": [
+        "claude-monet/etretat-the-beach-and-the-falaise-d-amont"
+      ],
+      "content": "절벽과 하늘, 물에 고루 퍼진 파랑·주황·분홍을 찾아보세요. 관광객 없는 한산한 해변에 남은 어선 몇 척이 계절의 분위기를 전합니다."
+    },
+    "claude-monet/poppy-field-giverny": {
+      "basis_doc_keys": [
+        "claude-monet/poppy-field-giverny"
+      ],
+      "content": "화면 가까이에서 들판과 나무, 하늘의 붓질 밀도를 비교해 보세요. 고르게 깔린 짧은 붓질이 태피스트리 같은 표면을 만듭니다."
+    },
+    "claude-monet/impression-sunrise": {
+      "basis_doc_keys": [
+        "claude-monet/impression-sunrise"
+      ],
+      "content": "안개 속 회색 항구 위에서 주황빛 해와 물 위의 짧은 반영을 먼저 보세요. 마지막에 더한 이 몇 번의 붓질이 흐릿한 화면 전체의 중심이 됩니다."
+    },
+    "claude-monet/the-train-in-the-snow": {
+      "basis_doc_keys": [
+        "claude-monet/the-train-in-the-snow"
+      ],
+      "content": "회갈색 기차와 울타리, 섬세한 흰색의 눈, 그리고 기관차 앞의 빨간 점과 노란 전조등 두 개를 차례로 보세요. 작은 색 몇 점이 화면을 어떻게 밝히는지 느낄 수 있습니다."
+    },
+    "claude-monet/the-pont-de-l-europe-gare-saint-lazare": {
+      "basis_doc_keys": [
+        "claude-monet/the-pont-de-l-europe-gare-saint-lazare"
+      ],
+      "content": "화면을 비스듬히 가로지르는 육교의 대각선을 따라가 보세요. 기관차와 사람은 작게 물러나고 하늘로 흩어지는 증기와 연기가 주인공이 됩니다."
+    },
+    "claude-monet/taking-a-walk-near-argenteuil": {
+      "basis_doc_keys": [
+        "claude-monet/taking-a-walk-near-argenteuil"
+      ],
+      "content": "작은 인물들보다 분홍·노랑·파랑 꽃이 흩어진 들판에 시선을 두어 보세요. 바람에 날리는 흰 드레스와 양산이 날씨를 전합니다."
+    },
+    "claude-monet/the-tuileries": {
+      "basis_doc_keys": [
+        "claude-monet/the-tuileries"
+      ],
+      "content": "왼쪽의 건물 덩어리와 높이 올라간 지평선이 만드는 틀 안에서 연못과 화단, 산책로의 선을 따라가 보세요. 황토색과 초록, 분홍의 팔레트가 정원을 감쌉니다."
+    },
+    "claude-monet/on-the-beach-at-trouville": {
+      "basis_doc_keys": [
+        "claude-monet/on-the-beach-at-trouville"
+      ],
+      "content": "앞쪽에 바짝 붙어 앉은 두 여성과 그 뒤로 비스듬히 뻗은 물가의 대각선을 보세요. 세부 없이 빠르게 잡은 형태에서 야외 작업의 속도를 느낄 수 있습니다."
+    },
+    "claude-monet/london-parliament-reflections-on-the-thames": {
+      "basis_doc_keys": [
+        "claude-monet/london-parliament-reflections-on-the-thames"
+      ],
+      "content": "수직선이 사라진 국회의사당의 실루엣과 물결 위에 흔들리는 그림자를 비교해 보세요. 네모난 빅토리아 타워가 차가운 색면 속에서 기준점이 됩니다."
+    },
+    "claude-monet/rouen-cathedral-sunlight-effect-end-of-day": {
+      "basis_doc_keys": [
+        "claude-monet/rouen-cathedral-sunlight-effect-end-of-day"
+      ],
+      "content": "돌 위의 분홍·베이지·노랑과 그늘진 부분의 보라·파랑을 번갈아 보세요. 단단한 석조 건물이 해 질 무렵의 빛으로 녹아드는 모습을 볼 수 있습니다."
+    },
+    "claude-monet/the-boat": {
+      "basis_doc_keys": [
+        "claude-monet/the-boat"
+      ],
+      "content": "오른쪽 위 구석의 보트보다 화면 대부분을 채운 물속 풀의 움직임을 보세요. 모네가 미칠 지경이라 했던 물 아래의 일렁임이 이 그림의 진짜 주제입니다."
+    },
+    "claude-monet/the-japanese-bridge": {
+      "basis_doc_keys": [
+        "claude-monet/the-japanese-bridge"
+      ],
+      "content": "짙은 색과 세로 붓질 사이에서 다리의 아치를 찾아보세요. 형태를 알아보기 어려울수록 빛과 공기, 보는 행위 자체가 화면에 남습니다."
+    },
+    "claude-monet/snow-at-argenteuil": {
+      "basis_doc_keys": [
+        "claude-monet/snow-at-argenteuil"
+      ],
+      "content": "왼쪽 나무의 빨간 점과 가운데 인물의 파랑이 화면 곳곳에서 되풀이되는 곳을 찾아보세요. 거의 단색에 가까운 눈 풍경을 작은 색들이 하나로 묶습니다."
+    },
+    "claude-monet/bathers-at-la-grenouillere": {
+      "basis_doc_keys": [
+        "claude-monet/bathers-at-la-grenouillere"
+      ],
+      "content": "정리되지 않은 빠른 붓질로 그린 배와 물, 사람들을 보세요. 작업실에서는 얻기 어려운 순간의 인상이 이 스케치에 그대로 남아 있습니다."
+    },
+    "claude-monet/the-thames-below-westminster": {
+      "basis_doc_keys": [
+        "claude-monet/the-thames-below-westminster"
+      ],
+      "content": "앞쪽 부두, 지평선의 다리, 국회의사당이 만드는 수평·수직 구조를 찾아보세요. 회색과 갈색의 안개 속에서도 화면이 흔들리지 않는 이유를 알 수 있습니다."
+    },
+    "claude-monet/water-lilies-setting-sun": {
+      "basis_doc_keys": [
+        "claude-monet/water-lilies-setting-sun"
+      ],
+      "content": "왼쪽 아래 풀 무더기를 기준으로 삼은 뒤 수평의 수련 잎과 수직의 버드나무 반영을 오가 보세요. 시선이 물 표면과 연못 속 사이를 오가는 경험을 할 수 있습니다."
+    },
+    "paul-cezanne/bathers-les-grandes-baigneuses": {
+      "basis_doc_keys": [
+        "paul-cezanne/bathers-les-grandes-baigneuses"
+      ],
+      "content": "인물들의 기울어진 몸이 만드는 큰 삼각형을 먼저 찾아보세요. 몸을 두른 파란 윤곽선이 인물과 나무, 하늘을 어떻게 한 덩어리로 묶는지 살펴볼 수 있습니다."
+    },
+    "paul-cezanne/the-large-bathers-barnes": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-large-bathers-barnes"
+      ],
+      "content": "하늘과 구름에 두껍게 솟은 물감 자국을 가까이 보세요. 잎 없는 나뭇가지와 얼굴이 지워진 인물에서 세잔이 오래 고쳐 그린 흔적을 찾을 수 있습니다."
+    },
+    "paul-cezanne/bathers-at-rest": {
+      "basis_doc_keys": [
+        "paul-cezanne/bathers-at-rest"
+      ],
+      "content": "네 남자가 각각 어디를 보고 있는지 따라가 보세요. 서로 눈을 맞추지 않는 인물들과 풀밭의 초록 삼각형 빛이 화면을 어떻게 나누는지 볼 수 있습니다."
+    },
+    "paul-cezanne/the-card-players": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-card-players"
+      ],
+      "content": "두 사람의 시선이 상대가 아니라 손에 든 카드로 향하는 것을 확인해 보세요. 탁자를 사이에 둔 두 몸이 좌우로 어떻게 균형을 이루는지 살펴볼 수 있습니다."
+    },
+    "paul-cezanne/the-card-players-barnes": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-card-players-barnes"
+      ],
+      "content": "사람 키에 가까운 크기로 그린 일꾼들의 존재감을 느껴 보세요. 뒤에 선 파이프 문 남자와 앉은 사람들이 어떻게 자리를 나눠 갖는지 볼 수 있습니다."
+    },
+    "paul-cezanne/man-with-a-pipe": {
+      "basis_doc_keys": [
+        "paul-cezanne/man-with-a-pipe"
+      ],
+      "content": "갈색 한 가지 계열 안에서 짧은 붓 자국이 어떻게 방향을 바꾸는지 보세요. 볕에 그을린 얼굴과 담담한 자세가 이름 없는 일꾼에게 어떤 무게를 주는지 느낄 수 있습니다."
+    },
+    "paul-cezanne/the-gardener": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-gardener"
+      ],
+      "content": "인물 뒤 덤불이 만든 타원형 틀과 오른쪽 나뭇가지가 몸의 윤곽을 따라 휘는 모습을 찾아보세요. 사람과 자연이 서로를 비추는 짜임새가 보입니다."
+    },
+    "paul-cezanne/peasant-standing-with-arms-crossed": {
+      "basis_doc_keys": [
+        "paul-cezanne/peasant-standing-with-arms-crossed"
+      ],
+      "content": "팔짱 낀 자세와 구겨진 옷자락, 긴 바지의 주름을 차례로 보세요. 같은 모자와 웃옷이 반스 재단의 대형 카드놀이 그림에서 어떻게 다시 나오는지 비교해 볼 수 있습니다."
+    },
+    "paul-cezanne/mont-sainte-victoire-with-large-pine": {
+      "basis_doc_keys": [
+        "paul-cezanne/mont-sainte-victoire-with-large-pine"
+      ],
+      "content": "소나무 가지가 산의 능선을 따라 휘는 모습을 찾아보세요. 오른쪽의 철도 고가교와 기차 증기, 화면 곳곳의 작은 빨간 점도 함께 찾아볼 수 있습니다."
+    },
+    "paul-cezanne/mont-sainte-victoire-barnes": {
+      "basis_doc_keys": [
+        "paul-cezanne/mont-sainte-victoire-barnes"
+      ],
+      "content": "초록, 황토, 보라 세 가지 색이 앞쪽 골짜기에서 먼 산까지 어떻게 이어지는지 보세요. 정면에 버틴 산이 화면의 중심을 얼마나 단단히 잡는지 느낄 수 있습니다."
+    },
+    "paul-cezanne/mount-sainte-victoire-cleveland": {
+      "basis_doc_keys": [
+        "paul-cezanne/mount-sainte-victoire-cleveland"
+      ],
+      "content": "왼쪽에서 하늘을 가로지르는 소나무 가지가 산의 경사를 어떻게 되풀이하는지 보세요. 가까운 나무와 먼 산이 한 선으로 이어지는 순간을 찾을 수 있습니다."
+    },
+    "paul-cezanne/self-portrait-cezanne": {
+      "basis_doc_keys": [
+        "paul-cezanne/self-portrait-cezanne"
+      ],
+      "content": "머리 뒤 벽지의 마름모 무늬가 둥근 정수리를 후광처럼 감싸는 모습을 찾아보세요. 귀와 정수리를 두른 파란 윤곽선과 서로 다른 두 눈도 함께 볼 수 있습니다."
+    },
+    "paul-cezanne/the-painters-father": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-painters-father"
+      ],
+      "content": "다리를 꼬고 고개를 숙인 채 읽기에 몰두한 아버지의 자세를 보세요. 원래 저택 응접실 벽에 그린 그림이었다는 점을 떠올리면 큰 화면과 단순한 배경이 다르게 보입니다."
+    },
+    "paul-cezanne/an-old-woman-with-a-rosary": {
+      "basis_doc_keys": [
+        "paul-cezanne/an-old-woman-with-a-rosary"
+      ],
+      "content": "묵주를 꼭 쥔 두 손과 초점 없는 눈을 번갈아 보세요. 왼쪽 아래 모서리에 남은 물 자국도 이 그림이 지나온 내력의 일부입니다."
+    },
+    "paul-cezanne/madame-cezanne-with-green-hat": {
+      "basis_doc_keys": [
+        "paul-cezanne/madame-cezanne-with-green-hat"
+      ],
+      "content": "불편하게 기울어진 몸과 의자의 긴 팔걸이가 이루는 각도를 보세요. 엄격한 표정과 이마가 비치는 투명한 모자 챙의 대조도 눈여겨볼 만합니다."
+    },
+    "paul-cezanne/rideau-cruchon-et-compotier": {
+      "basis_doc_keys": [
+        "paul-cezanne/rideau-cruchon-et-compotier"
+      ],
+      "content": "과일 접시와 물병, 천 위의 과일이 각각 다른 높이와 각도에서 본 것처럼 놓인 곳을 찾아보세요. 금방 굴러떨어질 듯한 긴장과 균형이 함께 느껴집니다."
+    },
+    "paul-cezanne/still-life-with-water-jug": {
+      "basis_doc_keys": [
+        "paul-cezanne/still-life-with-water-jug"
+      ],
+      "content": "묽은 청회색 밑그림 선이 남은 곳과 색이 거의 완성된 물병을 비교해 보세요. 한 화면 안에서 세잔의 작업 순서를 따라갈 수 있습니다."
+    },
+    "paul-cezanne/the-stove-in-the-studio": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-stove-in-the-studio"
+      ],
+      "content": "위에서 내려다보는 시점으로 그린 난로와 뒤에 기댄 캔버스를 보세요. 꽃 한 송이와 팔레트만으로 젊은 화가의 작업실 분위기가 전해집니다."
+    },
+    "paul-cezanne/still-life-with-skull": {
+      "basis_doc_keys": [
+        "paul-cezanne/still-life-with-skull"
+      ],
+      "content": "해골을 과일과 같은 둥근 덩어리로 보고, 다시 죽음의 상징으로 보며 두 읽기를 오가 보세요. 눈구멍 위의 주황색 자국도 찾아볼 수 있습니다."
+    },
+    "paul-cezanne/apples-and-cloth": {
+      "basis_doc_keys": [
+        "paul-cezanne/apples-and-cloth"
+      ],
+      "content": "따뜻한 과일 색과 차가운 파란 천의 대비를 먼저 보세요. 위쪽 모서리와 아래 가장자리에 칠하지 않고 드러난 밝은 바탕칠도 확인해 볼 수 있습니다."
+    },
+    "paul-cezanne/the-sea-at-l-estaque": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-sea-at-l-estaque"
+      ],
+      "content": "붉은 지붕과 파란 바다를 트럼프 카드처럼 하나씩 떼어 낼 수 있을 듯한 색면으로 바라보세요. 사람이 없는 마을이 주는 고요함도 함께 느낄 수 있습니다."
+    },
+    "paul-cezanne/the-avenue-at-the-jas-de-bouffan": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-avenue-at-the-jas-de-bouffan"
+      ],
+      "content": "나무줄기의 세로선과 길의 사선, 화면을 가로지르는 가로선을 찾아보세요. 꼭대기를 잘라 낸 밤나무가 실제보다 더 높아 보이는 효과도 확인할 수 있습니다."
+    },
+    "paul-cezanne/the-grounds-of-the-chateau-noir": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-grounds-of-the-chateau-noir"
+      ],
+      "content": "가파른 비탈 위 바위들이 떨어질 듯 버티는 모습을 보세요. 땅 위에 흩어진 파란 조각이 잎 사이로 스며든 빛을 어떻게 대신하는지 찾을 수 있습니다."
+    },
+    "paul-cezanne/in-the-bibemus-quarry": {
+      "basis_doc_keys": [
+        "paul-cezanne/in-the-bibemus-quarry"
+      ],
+      "content": "바위벽 아래의 작은 인물을 먼저 찾은 뒤 절벽을 올려다보세요. 세로로 긴 화면과 황토·파랑의 대비가 채석장의 높이를 어떻게 전하는지 느낄 수 있습니다."
+    },
+    "paul-cezanne/the-pigeon-tower-at-bellevue": {
+      "basis_doc_keys": [
+        "paul-cezanne/the-pigeon-tower-at-bellevue"
+      ],
+      "content": "하늘, 흰 건물, 주황빛 땅으로 나뉜 세 개의 가로 띠를 차례로 보세요. 상자처럼 정리된 탑과 건물에서 단순화된 형태를 확인할 수 있습니다."
     }
   }
 }

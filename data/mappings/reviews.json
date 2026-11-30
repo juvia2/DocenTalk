@@ -340,6 +340,821 @@
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
       "reviewed_on": "2026-10-13",
       "content_sha256": "953df64614aabcfe0bfcedb047cfd1feea02fc153d3cd770868a0d2a9df4bc10"
+    },
+    "vincent-van-gogh/almond-blossom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1a0e81ac042f8d6e99c27e85cfe88f42a369b895efd93587553441f767f327a3"
+    },
+    "vincent-van-gogh/bio": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "86ee22292a4a23de96db631a6ecfa27381de3b5248da70663fcad8e022c1b268"
+    },
+    "vincent-van-gogh/bridge-in-the-rain-after-hiroshige": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "33ddc670fb903f2a860386432e5a7ec455570b2f15dfda87c483d32823e6aedc"
+    },
+    "vincent-van-gogh/context": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "88318d4cf46ef4acab059f84aaf1b729eb8009e10e020fb378f55c2c6ae3537f"
+    },
+    "vincent-van-gogh/daubignys-garden": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "894befac86a408e53c860487f44860832d4f728c8596d67e72895bdd5bc5f5c5"
+    },
+    "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "11294059420373501ee457027bc5dc93ae482b1775ce97132d92d0a08fc001d5"
+    },
+    "vincent-van-gogh/garden-of-the-asylum": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "d6fb2c9962543767f488b3c85f6131f34e8af000d2b7fa5332b8fb0d9fab0afc"
+    },
+    "vincent-van-gogh/gauguins-chair": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "82ac308ba73fc22a448cbef4edc5396a9439b25cf57c1ce00cbb0f3d0d2df2bd"
+    },
+    "vincent-van-gogh/in-the-cafe-agostina-segatori": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "859504a17e3acf451d83c98f2bc02b9a4618aadfe7e4ed14330b6e76d200c072"
+    },
+    "vincent-van-gogh/irises-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "fab72cf26ee1ad198302909a5537c5cab759bb5f8c19760977eea2ce4c6287e2"
+    },
+    "vincent-van-gogh/landscape": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "35aef68b09fbac479039ab6a1632aff023f2cc356c190e9d6a8b67d657aabe5e"
+    },
+    "vincent-van-gogh/peach-tree-in-blossom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a08c56fa558fb918371caff1bee4da00d486c48bf56d0f7bca277cdf14213329"
+    },
+    "vincent-van-gogh/pieta-after-delacroix": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "08959016d14b342339e5d990e4e839d177d495482440f387cefb9268908d50fc"
+    },
+    "vincent-van-gogh/piles-of-french-novels": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "490687b95e18013bd05bc008df7c88a8a969e84e8526aa84275fc227de415f02"
+    },
+    "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "6629daad54dde064000fee120947b67d86dbc5e30d415223893105096092883e"
+    },
+    "vincent-van-gogh/self-portrait-as-a-painter": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a2b7f3c1ee2d0908b29e143d6604f4b2c3f54fe6405940aef694dd264cabbb68"
+    },
+    "vincent-van-gogh/self-portrait-with-grey-felt-hat": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "42105c099cfb9fde6263ec41cf1082605a0081b164187fa75212092bc7b2e95d"
+    },
+    "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "92eecea34b83161905bc0733cfa457f80c0aaaeb6c83630d1181efdb1476dc70"
+    },
+    "vincent-van-gogh/shoes-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a759c7c847e63a8ba9594cc727ff6ec31bc27fed7bf81ecc323df4a33cd8ac63"
+    },
+    "vincent-van-gogh/still-life-with-bible": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "637438f12904eb040a6fcf999b2984d10d3a78525956f14c0812600c5dd07df0"
+    },
+    "vincent-van-gogh/sunflowers-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "e3f39a61a8232a654558496e8abe40e20605d7d8b04462ed261300a49689f871"
+    },
+    "vincent-van-gogh/technique": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1ea977ba0677e51ae92fed2e851394393784ba2d22aa4b2916fbd0ecec61b73f"
+    },
+    "vincent-van-gogh/the-bedroom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "aff91b2094e9944acfed50f987f578e16ab9ec5f4f996036b8d7d6c7613c8d2f"
+    },
+    "vincent-van-gogh/the-harvest-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "137b5d8ec9d0bd937bce8a83f30ef6045367f8f0080e6b540b0fd8ff211627a4"
+    },
+    "vincent-van-gogh/the-langlois-bridge": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "b24c8af44da0f93aba74d76891abf4e929988e6b29d08c8959a40e99fa2c94ef"
+    },
+    "vincent-van-gogh/the-old-church-tower-at-nuenen": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a0215427b5639c9269d182be21ea4bae8c9747a404c6d96448aa212512469af5"
+    },
+    "vincent-van-gogh/the-potato-eaters": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "ecaa933ddbc290165ac7e5f0ea4667ca9ca37c8e3ef8784a7bef8d7900e53e9a"
+    },
+    "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "e51325a21ec42a36a45445e0230d83656249ed068ecbe9c78cafc567212a1f79"
+    },
+    "vincent-van-gogh/the-sower-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "10e11d52d501bd8fca5cc427d033856c06494f4e89db5cc57defe5ea374e453b"
+    },
+    "vincent-van-gogh/the-yellow-house": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "ff36ada6711f7a7124c3a6ad169a75da9a95750f79f3113490e82beb71df5198"
+    },
+    "vincent-van-gogh/the-zouave": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "b3dcd67ebb673966f4da68b0e46de916e7b6594f2ad96136f397588a6a3a4a9d"
+    },
+    "vincent-van-gogh/tree-roots": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "c85bf4edb5bca7c8662bc1e8581d06dbf9f19d47284cc945eb9b330fa1747595"
+    },
+    "vincent-van-gogh/wheatfield-under-thunderclouds": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1182d44e70fa328f8ff1ce8a6956ff7ba660f8e13e40aecef6d641ae99e160d7"
+    },
+    "vincent-van-gogh/wheatfield-with-a-reaper": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "c4cb92a5c9271ccd16b0f32d97b41e5712140a7f42cf0d997d55ad4e9e155686"
+    },
+    "_comparisons/comparison-van-gogh-and-gauguin-arles": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "15e65bc6d3fe6f9aeee7d7df113a1f7be6fc7abc2b369335cb34ef8997612991"
+    },
+    "jeong-seon/artwork-world": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "df8f24128d6220c381482b9ceaf25b80c20234273bad4d1e091c33c64a957d20"
+    },
+    "jeong-seon/artwork-world-curator": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "40ec64f0af138a745684eadcfc2e1d185ce4616c2a7671a52bbfaa53ea98bd3f"
+    },
+    "jeong-seon/baekcheongyo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "e190524c86589b5ca1fa74787276f8c601324a70226fc97b2b6c6351faa2470a"
+    },
+    "jeong-seon/bio": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "fdb9f73b5b5afb3489a35963052734718ad89affbfdd2fc6849e61868d61f4e4"
+    },
+    "jeong-seon/bodeokgul": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "b4def1c8e66ffe0e7790b879e5a35a1631ce79261af502d45630dd8542fff8e9"
+    },
+    "jeong-seon/buljeongdae": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "502254a9e9d276b85e0a4df0b96320c25a64c071d8063d305abc3d44491babc2"
+    },
+    "jeong-seon/cheongpunggye-gansong": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "cd57209bb31d1e92107c055594612c93142fd8e1cbb9a79b3b5670527775d1b6"
+    },
+    "jeong-seon/cheongpunggye-jigak": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "deb59713c7ec68d6e63c91fcc5a0ff2f219e5c3ffbcfd80426257a1dfbcb21d0"
+    },
+    "jeong-seon/chongseokjeong": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "537eb05a2a9e6837e3d09026fe4591d9006273a79f14305292f8f46c6dd3fb38"
+    },
+    "jeong-seon/danballyeong-manggeumgangsan": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "245014f70c00d93929a00ccd97783410d4bfaa60f5195abf0eb2204ee4588fc0"
+    },
+    "jeong-seon/geumgang-jeondo-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "e524409a40849861780a257d8a992993ed00d4af5783bb41005c61f045694c1a"
+    },
+    "jeong-seon/geumgang-naesan-chongdo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "1530e03a2608661114ad18c6228e57cb030559b2abb6ff73b1b03f095de5fb18"
+    },
+    "jeong-seon/gyeonggyo-myeongseung-album": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "89e2f6ab14c087dc6efd535ad31d6f4c165afdf5dd23eb4975613218663fe37c"
+    },
+    "jeong-seon/haeak-eight-views-album": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "2a6009e7fcaefe6db6ad60619b26a60195bab0810bc356867272600c348b99d5"
+    },
+    "jeong-seon/haeak-jeonsin-album": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "98e54beae88da609d16d01219f11d0a594fe2ab0b2154999c3a81dc612a38d82"
+    },
+    "jeong-seon/haeinsa": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 원문 근거 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "c8b24943cec1195dd879cde84950085f5878e68fb95fdc660f089e1e60a9e3e3"
+    },
+    "jeong-seon/haesanjeong": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "4231254a0c731aec7a3d9b1c18371929d2afb56cd201b391c703e85ca6c08ac6"
+    },
+    "jeong-seon/inwangjesaekdo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "e9206cb0548083d4d1537b875dae44e81f57329afdce3f3834359bb556e3959d"
+    },
+    "jeong-seon/inwangjesaekdo-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "97494deaf635967f6e54ad40b260425973cd7d2444c7a601669de4b38b5da8ce"
+    },
+    "jeong-seon/jangansa": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "cf2ad4311745cd7e68352a6f94308c248439170ddf6dee8de1b45fb769098c68"
+    },
+    "jeong-seon/jeongmunipseoldo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "8d60a59ace61b523e89716bb1ab2558cd472a7f62fbec47d61ce8b33e84955d5"
+    },
+    "jeong-seon/jeongyangsa-deoksu-1191": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 원문 근거 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "57e90e4d0a05a1b0475436a1d497007990e9a36db8403e0e2cc6cba3996cc7c4"
+    },
+    "jeong-seon/jeongyangsa-deoksu-2292": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "9771977452355d5e053ebeec054fb569791cd5eba4c29c038a231b115cca7968"
+    },
+    "jeong-seon/jeongyangsa-deoksu-2292-curator": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "c7d302e336b6af5383933a0583b08fe1c227b3a0c2d3df8d01e7acd1f9c8fd83"
+    },
+    "jeong-seon/munamgwan-ilchul": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "b808faed3c117efa6baebe65e50cb0042ddd5dd17b86f5c18ee1f0cf3820eb8f"
+    },
+    "jeong-seon/naeyeonsan-samyongchu": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "b6454bd6582f5fdd91a9451ebed0dfefa30f8840b9a11f17546f92bd86d9f583"
+    },
+    "jeong-seon/naksansa": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 원문 근거 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "0ed2582408c16bc9f3610d16118d422fa18baddb25d898943c27effa1e9fc36d"
+    },
+    "jeong-seon/ongcheon": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "a869867f30f22cdc5a28fbd96328f45154eb51e23babdb0623e26b461dadd064"
+    },
+    "jeong-seon/pagyoseolhudo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "448be1c064ec48c4d668feb08dcf1d6ccc7cac7c53fc4d2025beae33b8ed082d"
+    },
+    "jeong-seon/people-kim-chang-heup": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "ac63ffc3a3bf389924ba095cd39c598d78de1c94874c6e095816d6d1369c4a2a"
+    },
+    "jeong-seon/people-yi-byeong-yeon": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "dd06ef9279714b949a93ec10a1a9adeb61066d95179c7e9a0ebfc069d9c11eb9"
+    },
+    "jeong-seon/pigeumjeong": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "7493947eec84da102715c4c38c93f2b184d029fc6cf7d7b5a278e5903cf138f2"
+    },
+    "jeong-seon/places-geumgangsan": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "2f3162811b1e225de58456d5ce34ad76defc173de4b7c8fbade22b391d998797"
+    },
+    "jeong-seon/pungak-naesan-chongramdo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "84b3c5d5882113dabea7da3780af6609f9aa771e0e33b1ffe2e30a536fb94822"
+    },
+    "jeong-seon/saseonjeong": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "2bd2b87aa1433fbcd03c98099112091d1e0bcf468f99bd2dbd0fa491df8c00b2"
+    },
+    "jeong-seon/segeomjeongdo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d573cdfe906afe8aa0614deba742f3714c7f93caaf3e34cccfd181656372a27d"
+    },
+    "jeong-seon/seojeongbowoldo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "681082465783aaa4276b3be9948b52ac38d237462f24841772a9246a981f1dba"
+    },
+    "jeong-seon/sijungdae": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "28f0ef41d455d479354d3d49c22df11cb0a5621d90bc44a683a39f23123052d9"
+    },
+    "jeong-seon/suseonggujido": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "3b950b4ab7dbfce6ff9088ee9c0b2bca727d9381169883a9ee9cfe1cacb9b2de"
+    },
+    "jeong-seon/technique": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "2b158ef4406fd04ff941f989224cf78815f967dfa501eb68405aedad291fd725"
+    },
+    "jeong-seon/yeosan-chodangdo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "f4e66db88bda551a768378ca3756f2e28d671f8521f195fb104ea0695890f248"
+    },
+    "jeong-seon/yuksangmyodo": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "202babc8e86e4a66bc53d970a44b9b6ea74b4bdba7ab93d8444eb22afd169ffc"
+    },
+    "kim-hong-do/artwork-world": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "aa8e48ddbd7f87f9b66e85568921e8e9216240792fcf973b0e69b414190e0419"
+    },
+    "kim-hong-do/artwork-world-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "9c31e5b47951a4483ecd20f17bd4af2ec7e8225109cfef273d5338149717c09a"
+    },
+    "kim-hong-do/artwork-world-curator": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "91b6905ad24758a29b63a6a054d40f5164d131cb912852d19dde921a7a72380b"
+    },
+    "kim-hong-do/bio-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "4f3a75c68f6b1387c02cb74407828d759ba5cebe5c79048a95b67f07f209d427"
+    },
+    "kim-hong-do/byeongjin-year-album": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "3838ed6d688135c94f43624051f617d7c928d9b640a9fcbe09ee5eabfa27560e"
+    },
+    "kim-hong-do/byeotajak": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "4f6392db43ef01887705f1253327cdd13e7ab1cb1a42a52260c3262f07c2f008"
+    },
+    "kim-hong-do/chuseongbudo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "34858a557da30d4f796e1a508ff81753996c6ec75b9f366ea983055261752c36"
+    },
+    "kim-hong-do/chuseongbudo-inscription": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "a6903df16118330969b3f14884bbcef6a89fa76e0ecc0c2bacd94e5c4135bce5"
+    },
+    "kim-hong-do/daejanggan": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "451dfafe64b62279628752dc59c72221684f70516545a079279a704b3624c0c8"
+    },
+    "kim-hong-do/dambaesseolgi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "ab2bed924dbf2fc1aca4eb250f46a318bcc86d16df9127ea3b306bd849b5f0c9"
+    },
+    "kim-hong-do/genre-painting-history": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "e9cec8cdcfd1e2f5302f200b56bc10b8c028f82e5c8459a149b330f79688d357"
+    },
+    "kim-hong-do/geurimgamsang": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "f6a49465f6b092830b21a177ba1f5ac1557e16253e2566dc5e59446ee1fc60e5"
+    },
+    "kim-hong-do/gilssam": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "b5230c680eed8e282a5ce6f45a59f913f1c2075bded36a875d36c1710a27d0fb"
+    },
+    "kim-hong-do/giwaigi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d88f68173ad9b96bc08e3f10a34e4db7c93d139b268a32c23034d36e74cdc669"
+    },
+    "kim-hong-do/gogijabi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "862cfa7f78bdbfe534caeedd27ce9c5d1cb65b35313fd67316079f7735ac2352"
+    },
+    "kim-hong-do/gonunori": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d3bd44d479ec61f105df5efd1a41bf672d77d7ebd6c8720e2554943cb554dcf3"
+    },
+    "kim-hong-do/gunseondo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "ac7f23d91eeaacb00b049587be9ff07b801786dd87a2ffe4238824868242f190"
+    },
+    "kim-hong-do/gyujanggakdo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "72df9c41ed5da710f77350560e6c0ddc91cfedd9e5fc5b873becf2d733eb3d15"
+    },
+    "kim-hong-do/gyujanggakdo-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "b5c6808ecfbcc369cac02276f6c567b1866239cb61d29b8787e827eeee8377db"
+    },
+    "kim-hong-do/hwalssogi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "46394ca5ec671560d61a2d98c9ca5f0f8976574b2b6c3b0e53400e9e2e140d12"
+    },
+    "kim-hong-do/jangteogil": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "062923ae79b58103d5067e645bac6273a62b2fb579ce56743002f1ead9cd41eb"
+    },
+    "kim-hong-do/jarijjagi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "11356b00f0407e7ae2851ea940147dd30dba2f2dd24469f792fa68daa8130f6d"
+    },
+    "kim-hong-do/jeomsim": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "84db319585710b64bc8fef0ff7f000a0a992edb67e9d6f8d4f76777087324306"
+    },
+    "kim-hong-do/jumak": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "9466ba2c36da465dad4090129124b48e7670eaeb521d383f2a110ba36b5a40ce"
+    },
+    "kim-hong-do/maehaepahaengdo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "530d9d55da5c7f8dfe63f45340dbc17a043d072cbaf01854db2085f9c9a6158d"
+    },
+    "kim-hong-do/nadeuri": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "dcf6b52ae92abc21d7e7cac85d4849dfc38c6334f7c5dfe0126527f0337b407c"
+    },
+    "kim-hong-do/narutbae": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "63c15afe7b88f3890148a4cd6db8e300a63219591d39d2464a91b0e8aefd0bb9"
+    },
+    "kim-hong-do/nongari": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "fea031b41c85da19ea9a46f4686de6207d020d43f2c71dfd78ce0d6f6963b221"
+    },
+    "kim-hong-do/people": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "39898dddd716907745939b3e0bc39754dcbb68b6d9afb1048614bc94cf899f9d"
+    },
+    "kim-hong-do/ppallaeteo": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "f75021ff43131ee7b8d05899c1799a9e72e478c4d5256bc3dfa6c9c9af2ada01"
+    },
+    "kim-hong-do/pyeonjabakgi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "cdbaeaf4eb5943be90f44f5991ce96bb3933f34edb9893472c7cf6a64fc6f2b5"
+    },
+    "kim-hong-do/samgongbulhwando": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "6adf5238a69f2300dcefdeab9c4dbe652ff0210d60197d4c8ca33752e3b0b9ec"
+    },
+    "kim-hong-do/seo-jik-su-portrait": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "5efaec56f42ba33c86600e808b16f44c5e52e614af2af00cccac3a9e70825508"
+    },
+    "kim-hong-do/seo-jik-su-portrait-curator": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "01058ef129fc04e66581e02071b11d7e9f50b6e1b92ae8ceccc93d4c00921b79"
+    },
+    "kim-hong-do/seodang": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d34a2a408ac4ee669685485f43006396507531d57698a487a4e638a71224114d"
+    },
+    "kim-hong-do/seodang-context": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "df57658db36be4e2951f2a7c5d61cf4db03e4566e4b33e36a5437eceea66f6d2"
+    },
+    "kim-hong-do/seoninyajeok": {
+      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "906b2b5e4367af6db4a4b3d9c293ad7a0168278b43bb7cfb56f363b1172b2af0"
+    },
+    "kim-hong-do/siju": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "280430bf36dc63b90b31d49fdff76b45c88786fc647c984678375b4bc85867bb"
+    },
+    "kim-hong-do/sinhaenggil": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "fe3ed25eb116c9af951c3d81015348da4202129ade3da4ccef7c8c7f90e65c51"
+    },
+    "kim-hong-do/ssireum": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "6ed884df54e468a26d83277c58c48b449594028f6b742c151e080abd25bda982"
+    },
+    "kim-hong-do/ssireum-aks": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "59a103c64c6a9cd6494cc7ad2fd3ec22d2c363411c71b2ac880f6229a2cb74d1"
+    },
+    "kim-hong-do/ssireum-context": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "62409f6fe071ff1c21dafb2bcd7d1dd8506652382f888a5ca3bf0237518ff5c8"
+    },
+    "kim-hong-do/umulga": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "e616a4033d0735255fd95260522ed69bf90289e9fab9fff4941b62eec6fbbc3b"
+    },
+    "paul-gauguin/bio-paul-gauguin": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "4a128b9b44801bd7485f0b397f7d67ca2d2537a3977e78d4e11048230b2c310f"
+    },
+    "paul-gauguin/commentary-a-farm-in-brittany": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "282b4db2c43c52211a48f6bc5fafea6b3083332ba998d6dabe634344a5c0986b"
+    },
+    "paul-gauguin/commentary-arearea": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d583e1501380321059fd50fd08a6ccd73294314229c819118f0aef09494d1b9b"
+    },
+    "paul-gauguin/commentary-breton-girls-dancing-pont-aven": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "280c4fc1117b7401e77fef82cf817f6fb44ef3d6eb09b30e59227f1d844998b8"
+    },
+    "paul-gauguin/commentary-fatata-te-miti": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "5ddd40b336bd21f7963e953dd0f6602799c225962ed7b93580d9600176bb97cb"
+    },
+    "paul-gauguin/commentary-ia-orana-maria": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "d809868a08a74a2911133fe3ac9dadcebf423c64fd64c8bb72d59855c25b366a"
+    },
+    "paul-gauguin/commentary-la-belle-angele": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "325b223faf88adcfe66e63c05a18a974a473bc4b783621ed8b774e5b47335c31"
+    },
+    "paul-gauguin/commentary-mahana-no-atua": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "3697c727c924b4a932c3ef3501b3fe5af4d997b1decd2be07be4d25f7c45cbad"
+    },
+    "paul-gauguin/commentary-nevermore": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "92d56030a9d4224fb7741c633525f2b8a6a9a6fdbbc12d08e1a9cbcc66948b0f"
+    },
+    "paul-gauguin/commentary-self-portrait-les-miserables": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "50b19b863ec8f18cc9d10343a5371a0d0d92f062bbaae7821d049c7c868bc070"
+    },
+    "paul-gauguin/commentary-self-portrait-with-halo-and-snake": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "05f084cfa69603c7b7a72d2f3842549d2be195ea565418e30105f8f818db823f"
+    },
+    "paul-gauguin/commentary-spirit-of-the-dead-watching": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "41042dcf59ca5b883f3ebbe98820e86b1dd44439906cb603f2e238e55bf66319"
+    },
+    "paul-gauguin/commentary-still-life-with-teapot-and-fruit": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "fb2f8206f940c75ff0209e89c2ca7c5022dac884df63cf353181c567880ee89b"
+    },
+    "paul-gauguin/commentary-tahitian-landscape": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "bcef6927315d083489e278e14b9b427c15d4bf2419fb3cf2cc83ff7e6dc5e600"
+    },
+    "paul-gauguin/commentary-tehamana-has-many-parents": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "a9a35f105bfd8af93f8af057989cc008c7459da7aa9e0f61f951de96ad505043"
+    },
+    "paul-gauguin/commentary-the-bathers-gauguin": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "dc02fbb08d7ccd741d2542239f4ec3ec0327f3b0798f88a1972a99828f5054f8"
+    },
+    "paul-gauguin/commentary-the-seed-of-the-areoi": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "7f2ce7a37b48ba78e037a1c617a853ff265642741ae6b73e641d4fdea535e874"
+    },
+    "paul-gauguin/commentary-the-siesta": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "c0fd1371b9b78ee07a297547c663e0380ece0228d289a7b5b948d8190c105548"
+    },
+    "paul-gauguin/commentary-the-yellow-christ": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "934f75a2652aeeae03f2ae16806711eb2c6c372073849d1a9ee41a0409fa8eb7"
+    },
+    "paul-gauguin/commentary-three-tahitian-women": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "2190482f62c7abd6fc3fb28b1aa1ff48d0af59a73ae5c77e6b35d269379a4f8f"
+    },
+    "paul-gauguin/commentary-two-tahitian-women": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "8d6b288b1c7a9cc25f0cb63739ce87dc356639d9ad3cc00c9534b44d36dcee80"
+    },
+    "paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "4258e4cd110cbd3d6a052d04bf818b581786320ec7ba7becff38d72ebe58ca47"
+    },
+    "paul-gauguin/commentary-vision-after-the-sermon": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "6466f32379489091dd46be02b5e73a8fc08e7c304d683e9461bda3219ba524e8"
+    },
+    "paul-gauguin/commentary-when-will-you-marry": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "8246574c2d8385901a4357e3e8284f908edf899344f1de1761596ef00c78c43d"
+    },
+    "paul-gauguin/commentary-where-do-we-come-from": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "ee533615dbb0fa132bdd57a04dd6b0ad4fd500284dbc79150edd3409077089be"
+    },
+    "paul-gauguin/commentary-words-of-the-devil": {
+      "reviewer": "A(PM·전처리) 요청 / Claude AI 사실 확인·판본 대조·출처 보강",
+      "reviewed_on": "2026-10-12",
+      "content_sha256": "509e7d4f3010e0172d811e6854779b36993ad32eaf393224203ef59fefb23be1"
+    },
+    "paul-gauguin/gauguin-bio-family-separation": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "8e7adb978bbc4052a677ba09b9d5657ba95022fd8fbcfbc23af17809f778a02f"
+    },
+    "paul-gauguin/gauguin-bio-marquesas-final-years": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "c7e0bd2f368c015de70671ea744188e5e690a0b96a18c0ab7430b9dff514b471"
+    },
+    "paul-gauguin/gauguin-bio-pont-aven-brittany": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "9bc15386200f79fdf7adb800b2f700e34a4bc6bbd834bc96158debe2f0bf29da"
+    },
+    "paul-gauguin/gauguin-bio-stockbroker-artist": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "21ab54f4941bb64fe0fb731166d59074d07931d2e7cb7ba2d3faa0ef2022e44b"
+    },
+    "paul-gauguin/gauguin-bio-two-tahiti-stays": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "95a5a6bc7e8f337d56533a0721d9fe0dc44601cdc01c6159880773a570f914e7"
+    },
+    "paul-gauguin/timeline-00": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "c6f30de1d464e9e9d3719440100bda1c1f61f2183fa043b6c2163465d8d7c482"
+    },
+    "paul-gauguin/timeline-01": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "95ae53ea7d0fb78d77e4c46a967ab000a98a570012726b5dcafa59b9b5de59dc"
+    },
+    "paul-gauguin/timeline-02": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "50572268b712aab2c8cf2c60b7e74a2b7f6b91e4960fe28f3b4501f0a47ba04a"
+    },
+    "paul-gauguin/timeline-03": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "a7427291d03735e8ef0409a8246888b5921b7650da969cd6f43a3b74b7a79a2a"
+    },
+    "paul-gauguin/timeline-04": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "3d8a459868c3801fc3b250a4370e1e0a89a042eaaeb943cd9bb5357aca3cce9b"
+    },
+    "paul-gauguin/timeline-05": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "9d3831c5faf9619d89be157fd140039b5e8774275699edb2b151c1f9c29cdabb"
+    },
+    "paul-gauguin/timeline-06": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "2993420772fc09aa527523a43f119ce3d54113bc0d6f42e69c181d9c7107234f"
+    },
+    "paul-gauguin/timeline-07": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "734eef69cd45d9d5e62875f213d5cf8abc6807f27ca3a17dba900e27fdf2c912"
+    },
+    "paul-gauguin/timeline-08": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "4aa2ffe2e05ec2afbbdcb698cffe68b8cbdaa22866c03cc02fdde57735369680"
+    },
+    "paul-gauguin/timeline-09": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "191f8d1603fc3b4165fa00c4588aead3dd49f32228226a797eaac6ccd9f7a856"
+    },
+    "paul-gauguin/timeline-10": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "e7acd9f9a1a8623bde014842ea6dbaac34621344ec2a3bee6ff2dd25c5a06fee"
+    },
+    "paul-gauguin/timeline-11": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "0a7e89586e2001338e0ec3566aaed075c78160adf9856985afef90173163b187"
     }
   }
 }

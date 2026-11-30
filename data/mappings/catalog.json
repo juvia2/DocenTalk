@@ -17,6 +17,30 @@
       "name": "빈 분리파",
       "name_en": "Vienna Secession",
       "description": null
+    },
+    {
+      "slug": "post-impressionism",
+      "name": "후기 인상주의",
+      "name_en": "Post-Impressionism",
+      "description": null
+    },
+    {
+      "slug": "baroque",
+      "name": "바로크",
+      "name_en": "Baroque",
+      "description": null
+    },
+    {
+      "slug": "impressionism",
+      "name": "인상주의",
+      "name_en": "Impressionism",
+      "description": null
+    },
+    {
+      "slug": "joseon-late-painting",
+      "name": "조선 후기 회화",
+      "name_en": "Late Joseon Painting",
+      "description": "조선 후기에 전개된 회화로, 진경산수화·풍속화·도석인물화 등 한국의 자연과 생활상을 다룬 여러 흐름을 포함한다."
     }
   ],
   "artists": {
@@ -27,7 +51,394 @@
     "egon-schiele": {
       "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_photo.jpg",
       "summary": "에곤 실레(1890~1918)는 빈 미술학교에서 공부한 뒤 1909년 신미술가 그룹을 결성하며 독자적인 길을 연 오스트리아 화가입니다. 자화상과 인물화에서는 꺾인 자세와 날카로운 윤곽선, 비어 있는 배경으로 몸의 취약함과 심리적 긴장을 드러냈고, 도시와 나무를 그린 풍경에서도 비슷한 감정을 탐구했습니다. 클림트의 영향을 받으며 출발했지만 장식보다 인물의 존재와 불안, 삶과 죽음에 대한 질문에 집중한 표현으로 빈 근대미술에 뚜렷한 흔적을 남겼습니다."
+    },
+    "vincent-van-gogh": {
+      "portrait_url": "https://iiif.micr.io/pMtwg/full/1280,/0/default.jpg",
+      "summary": "빈센트 반 고흐(1853~1890)는 스물일곱 살에 화가가 되기로 결심한 뒤 뉘넌과 파리, 아를, 생레미, 오베르를 거치며 약 10년 동안 작업한 네덜란드 화가입니다. 초기의 어두운 흙빛 농민화에서 출발해 파리에서 보색 대비와 짧은 붓질을 익혔고, 일본 판화에서 배운 윤곽선과 과감한 구도를 남프랑스의 풍경과 정물, 자화상에 적용했습니다. 동생 테오에게 보낸 편지에 자신의 의도를 자세히 남겨, 《해바라기》와 《침실》 같은 작품을 화가 자신의 말과 함께 읽을 수 있습니다."
+    },
+    "paul-gauguin": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Gauguin_1891.png",
+      "summary": "증권 중개인으로 일하다 화가의 길을 택한 고갱은 인상주의의 자연 관찰에서 벗어나 강한 윤곽선과 넓고 평평한 색면, 현실과 기억이 섞인 상징적 장면을 발전시켰다. 브르타뉴와 프랑스령 폴리네시아에서 제작한 그림은 보이는 풍경을 그대로 기록하기보다 종교·신화·꿈의 이미지를 재구성하며, 색도 자연색보다 화면의 정서와 의미를 위해 선택된다. 다만 타히티와 마르키즈의 인물들을 ‘원시적 낙원’으로 연출한 시선은 프랑스 식민 지배와 작가 자신의 권력 관계 안에서 만들어졌으므로, 형식적 혁신과 식민주의적 왜곡을 함께 살펴봐야 한다."
+    },
+    "kim-hong-do": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Hongdo.jpg",
+      "summary": "도화서 화원 김홍도는 정조 시대의 궁중 행사와 왕명으로 제작한 기록화·초상화부터 산수화·도석인물화·풍속화까지 폭넓은 장르를 다뤘다. 풍속화에서는 씨름판의 원형 구도, 서당 아이들의 엇갈린 시선처럼 인물의 자세와 표정을 간결한 선으로 포착하고, 빈 공간까지 이용해 장면의 움직임과 관계를 읽게 한다. 서민 생활을 사실적으로 기록한 화가라는 설명만으로는 부족하며, 절제된 먹선과 과감한 생략, 익살스러운 관찰을 주제에 따라 달리 운용한 전문 화원의 구성력을 함께 봐야 한다."
+    },
+    "jeong-seon": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-Taking_a_reast_after_reading_books-1.jpg",
+      "summary": "정선은 금강산과 한양 일대의 실제 경관을 오래 관찰하고 여행하며, 중국 화보의 이상적 산수와 다른 조선의 산세를 화면의 언어로 바꾸었다. 진경산수는 눈앞의 풍경을 사진처럼 옮긴 것이 아니라 여러 시점과 이동 경험을 한 화면에 조직한 그림으로, 금강산의 날카로운 암봉에는 수직으로 내리긋는 선을, 흙산과 숲에는 먹을 겹쳐 쌓는 방식처럼 장소마다 다른 필법을 사용했다. 「금강전도」의 장대한 조망과 「인왕제색도」의 비 온 뒤 짙은 먹처럼 작품마다 거리·날씨·기억을 압축하는 방식을 비교하면 정선이 실제 경관을 어떻게 재구성했는지 볼 수 있다."
+    },
+    "rembrandt": {
+      "portrait_url": "https://iiif.micr.io/YfhED/full/1280,/0/default.jpg",
+      "summary": "렘브란트 판 레인(1606~1669)은 레이던에서 태어나 암스테르담에서 활동한 네덜란드 황금시대의 화가입니다. 극적인 빛과 그림자, 두껍게 쌓고 긁어 낸 물감으로 인물의 감정과 성경 이야기를 생생하게 그려 냈으며, 80점 남짓한 자화상으로 자신의 얼굴을 평생 탐구했습니다. 대표작으로 '야경', '유대인 신부', '벨사살의 연회', '63세의 자화상' 등이 있습니다."
+    },
+    "caravaggio": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild-Ottavio_Leoni,_Caravaggio.jpg",
+      "summary": "카라바조(1571~1610)는 롬바르디아에서 태어나 1590년대 로마에서 이름을 얻은 이탈리아 화가로, 본명은 미켈란젤로 메리시입니다. 델 몬테 추기경의 후원으로 첫 공공 주문을 얻은 뒤, 어둠 속에서 인물을 비추는 극적인 빛과 평범한 사람을 모델로 한 사실적인 성인 묘사로 로마 교회와 수집가들을 놀라게 했습니다. 1606년 결투로 사람을 죽인 뒤 나폴리, 몰타, 시칠리아를 떠돌며 대형 제단화를 남겼고, 그의 화법은 이후 유럽 전역의 화가들에게 큰 영향을 주었습니다."
+    },
+    "claude-monet": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_1899_Nadar_crop.jpg",
+      "summary": "클로드 모네(1840~1926)는 파리에서 태어나 르아브르에서 자란 프랑스 화가로, 1874년 첫 공동 전시에 내놓은 《인상, 해돋이》에서 인상주의라는 이름이 나왔습니다. 야외에서 빛과 대기를 관찰해 그리는 방식을 이어 가면서 생라자르역, 밀짚더미, 루앙 대성당, 런던의 템스강처럼 같은 대상을 시간과 계절에 따라 거듭 그리는 연작을 발전시켰습니다. 1883년 정착한 지베르니에 직접 물의 정원을 만들어 말년까지 수련 연작에 몰두했고, 그 결실인 대형 패널은 그의 뜻에 따라 오랑주리 미술관에 설치되었습니다."
+    },
+    "paul-cezanne": {
+      "portrait_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-portrait_by_Paul_C%C3%A9zanne.jpg",
+      "summary": "폴 세잔(1839~1906)은 엑상프로방스에서 태어나 파리와 프로방스를 오가며 작업한 프랑스 화가입니다. 인상주의 화가들과 함께 전시했지만 순간의 빛보다 견고한 구조를 추구해, 짧은 붓질을 쌓아 형태를 세우고 생트빅투아르산 풍경과 사과 정물, 카드놀이하는 일꾼, 목욕하는 사람들을 거듭 그렸습니다. 1890년대 파리의 젊은 미술가들이 그의 작품을 발견한 뒤 피카소와 입체주의를 비롯한 20세기 미술에 큰 영향을 주었습니다."
     }
   },
-  "artworks": {}
+  "artworks": {
+    "cheongpunggye-gansong": {
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-Cheongpunggye.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Jeong_Seon-Cheongpunggye.jpg",
+      "image_license": "Public domain",
+      "title_en": "Cheongpunggye Valley",
+      "description": "정선이 1739년 64세 때 후원자 김창흡·김창집 등 장동 김씨 집안이 대대로 살던 인왕산 청풍계를 그린 진경산수화로, 그의 진경산수화풍이 완성된 모습을 보여준다."
+    },
+    "cheongpunggye-jigak": {
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/정선_필_청풍계지각.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:정선_필_청풍계지각.jpg",
+      "image_license": "CC BY-SA 4.0",
+      "year_label": "18세기",
+      "title_en": "Cheongpung Jigak Pavilion in Cheongpunggye Valley"
+    },
+    "pungak-naesan-chongramdo": {
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-PungakNaesanChongramDo.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Jeong_Seon-PungakNaesanChongramDo.jpg",
+      "image_license": "Public domain",
+      "year_label": "1745년 무렵 (화풍 추정)",
+      "year_start": 1745,
+      "title_en": "Panoramic View of Inner Geumgangsan Mountain in Autumn",
+      "description": "정선이 가을철 내금강의 전경을 적색·녹색·황색·백색으로 채색해 한 화면에 담은 진경산수화로, 정선의 금강전도 가운데 가을을 그린 유일한 작품이다."
+    },
+    "yuksangmyodo": {
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/육상묘도.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:육상묘도.jpg",
+      "image_license": "Public domain",
+      "title_en": "Painting of Yuksangmyo Shrine",
+      "description": "정선이 1739년 영조의 생모 숙빈 최씨의 신주를 모신 서울 궁정동의 육상묘와 그 뒤의 백악산을 그린 기록화로, 보물로 지정되어 있다."
+    },
+    "gunseondo": {
+      "title_en": "Folding Screen of Daoist Immortals",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea-National.Treasure-139-Gunseondobyeong-Joseon-Leeum.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Korea-National.Treasure-139-Gunseondobyeong-Joseon-Leeum.jpg",
+      "image_license": "Public domain",
+      "description": "김홍도가 31세 때인 1776년 서왕모의 생일잔치에 초대받아 물을 건너는 신선들을 그린 도석인물화로, 원래 8폭 연결 병풍이었으나 지금은 3개의 족자로 나뉘어 있다."
+    },
+    "maehaepahaengdo-ewha": {
+      "year_label": "18세기",
+      "dimensions": "71.5 × 37.4 cm",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/김홍도_필_매해파행도.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:김홍도_필_매해파행도.jpg",
+      "image_license": "CC BY-SA 4.0",
+      "title_en": "Women Peddlers of Salted Seafood",
+      "description": "김홍도가 바닷가 여인들의 생활을 그린 풍속화로, 붉은 해가 떠오르는 바다를 배경으로 젓갈 항아리와 광주리를 머리에 인 여인들을 그렸다. 매해파행은 젓갈 파는 할미라는 뜻이다."
+    },
+    "baekcheongyo": {
+      "title_en": "\"Baekcheongyo Bridge\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "36.1 × 37.6 cm",
+      "medium": "비단에 채색"
+    },
+    "bodeokgul": {
+      "title_en": "\"Bodeokgul Cave\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "36.3 × 35.9 cm",
+      "medium": "비단에 채색"
+    },
+    "buljeongdae": {
+      "title_en": "\"Buljeongdae Cliffs\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "37.2 × 34.3 cm",
+      "medium": "비단에 채색"
+    },
+    "byeotajak": {
+      "title_en": "\"Rice Threshing\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "chongseokjeong": {
+      "title_en": "\"Chongseokjeong Pavilion\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "37.8 × 37.3 cm",
+      "medium": "비단에 채색"
+    },
+    "daejanggan": {
+      "title_en": "\"A Blacksmith's Workshop\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "27.9 × 24.0 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "dambaesseolgi": {
+      "title_en": "\"Shredding Tobacco Leaves\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "danballyeong-manggeumgangsan": {
+      "title_en": "\"Geumgangsan Mountain Seen from Danballyeong Pass\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "36.1 × 37.6 cm",
+      "medium": "비단에 채색"
+    },
+    "geumgang-naesan-chongdo": {
+      "title_en": "\"Geumgangsan Mountain\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "35.9 × 37.0 cm",
+      "medium": "비단에 채색"
+    },
+    "geurimgamsang": {
+      "title_en": "\"Appreciating a Painting\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.1 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "gilssam": {
+      "title_en": "\"Weaving\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "giwaigi": {
+      "title_en": "\"Roof Tiling\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 24.0 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "gogijabi": {
+      "title_en": "\"Fishing\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.8 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "gonunori": {
+      "title_en": "\"A Gonu Game\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "gyujanggakdo": {
+      "title_en": "Painting of Gyujanggak Pavilion",
+      "dimensions": "143.2 × 115.5 cm",
+      "medium": "비단에 채색"
+    },
+    "haeinsa": {
+      "title_en": "Painting of Haeinsa Temple",
+      "dimensions": "23.6 × 67.6 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "haesanjeong": {
+      "title_en": "\"Haesanjeong Pavilion\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "26.8 × 37.3 cm",
+      "medium": "비단에 채색"
+    },
+    "hwalssogi": {
+      "title_en": "\"Shooting an Arrow\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.7 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "jangansa": {
+      "title_en": "\"Jangansa Temple\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "35.6 × 36.0 cm",
+      "medium": "비단에 채색"
+    },
+    "jangteogil": {
+      "title_en": "\"On the Way to a Market\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 49.4 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "jarijjagi": {
+      "title_en": "\"Weaving a Mat\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "jeomsim": {
+      "title_en": "\"Lunch Time\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "jeongmunipseoldo": {
+      "title_en": "Painting of Scholars Standing in Snow to Wait for Master Cheng",
+      "dimensions": "18.7 × 14.9 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "jeongyangsa-deoksu-1191": {
+      "title_en": "Painting of Jeongyangsa Temple",
+      "dimensions": "22.7 × 61.5 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "jeongyangsa-deoksu-2292": {
+      "title_en": "Painting of Jeongyangsa Temple (Fan Painting)",
+      "medium": "종이",
+      "year_label": "18세기",
+      "title": "정양사 (부채 그림)",
+      "image_url": "https://www.museum.go.kr/files/zin/curator_15_1.jpg",
+      "image_source_url": "https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?relicRecommendId=16845&schM=view",
+      "image_license": "공공누리 제3유형 (출처표시+변경금지)"
+    },
+    "jumak": {
+      "title_en": "\"A Tavern\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "munamgwan-ilchul": {
+      "title_en": "\"Sunrise at Munam\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "35.9 × 37.6 cm",
+      "medium": "비단에 채색"
+    },
+    "nadeuri": {
+      "title_en": "\"Going out for a Picnic\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.1 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "naeyeonsan-samyongchu": {
+      "title_en": "Painting of Samyongchu Falls of Naeyeonsan Mountain",
+      "dimensions": "38.5 × 27.9 cm",
+      "medium": "비단"
+    },
+    "naksansa": {
+      "title_en": "Painting of Naksansa Temple",
+      "dimensions": "23.0 × 63.0 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "narutbae": {
+      "title_en": "\"Two Boats\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "nongari": {
+      "title_en": "\"Plowing a Rice Field\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "27.8 × 23.8 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "ongcheon": {
+      "title_en": "\"Ongcheon\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "26.6 × 37.4 cm",
+      "medium": "비단에 채색"
+    },
+    "pagyoseolhudo": {
+      "title_en": "Painting of a Man Crossing Pagyo Bridge in Snow",
+      "dimensions": "53.0 × 35.9 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "pigeumjeong": {
+      "title_en": "\"Pigeumjeong Pavilion\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "35.7 × 33.6 cm",
+      "medium": "비단에 채색"
+    },
+    "ppallaeteo": {
+      "title_en": "\"A Wash Place\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "pyeonjabakgi": {
+      "title_en": "\"Shoeing a Horse\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "saseonjeong": {
+      "title_en": "\"Saseonjeong Pavilion\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "36.0 × 37.0 cm",
+      "medium": "비단에 채색"
+    },
+    "seo-jik-su-portrait": {
+      "title_en": "Portrait of Seo Jik-su",
+      "dimensions": "148.8 × 72.4 cm",
+      "description": "1796년 62세의 서직수를 그린 전신입상으로, 이명기가 얼굴을, 김홍도가 몸체를 그린 합작이다. 동파관을 쓰고 두루마기 차림으로 서 있는 선비의 모습을 담았으며 보물로 지정되어 있다."
+    },
+    "seodang": {
+      "title_en": "\"A Village School\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "26.9 × 22.2 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "seojeongbowoldo": {
+      "title_en": "Painting of Moonlit Night on a Spring Day",
+      "dimensions": "21.0 × 27.7 cm",
+      "medium": "비단",
+      "year_label": "18세기"
+    },
+    "seoninyajeok": {
+      "title_en": "Painting of an Immortal Playing the Flute Late at Night",
+      "dimensions": "31.5 × 56.0 cm",
+      "medium": "종이"
+    },
+    "siju": {
+      "title_en": "\"Alms Gathering\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.0 × 24.0 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "sijungdae": {
+      "title_en": "\"Sijungdae\" from the Album of Paintings of Geumgangsan Mountain",
+      "dimensions": "36.5 × 26.4 cm",
+      "medium": "비단에 채색"
+    },
+    "sinhaenggil": {
+      "title_en": "\"On the Way to the Wedding\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.1 × 24.0 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "ssireum": {
+      "title_en": "\"Korean Traditional Wrestling\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "26.9 × 22.2 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "suseonggujido": {
+      "title_en": "Painting of the Presumed Site of the Buddhist Prayer Hall for Royal Ladies",
+      "dimensions": "52.9 × 87.2 cm",
+      "medium": "종이",
+      "year_label": "18세기"
+    },
+    "umulga": {
+      "title_en": "\"A Well\" from the Album of Genre Paintings by Kim Hong-do",
+      "dimensions": "28.1 × 23.9 cm",
+      "medium": "종이에 수묵담채",
+      "year_label": "18세기"
+    },
+    "segeomjeongdo": {
+      "medium": "종이",
+      "year_label": "18세기",
+      "dimensions": "23.0 × 62.4 cm",
+      "title_en": "Painting of Segeomjeong Pavilion"
+    },
+    "chuseongbudo": {
+      "medium": "종이",
+      "title_en": "Painting of the Ode on Autumn Sounds",
+      "description": "김홍도가 1805년 송나라 문인 구양수의 「추성부」를 소재로 그린 산수화로, 화면 왼쪽에 「추성부」 전문을 김홍도가 직접 써 넣었다. 보물로 지정되어 있다."
+    },
+    "yeosan-chodangdo": {
+      "year_label": "18세기",
+      "title_en": "Thatched Cottage on Mount Lu",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/정선_필_여산초당도.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:정선_필_여산초당도.jpg",
+      "image_license": "Public domain",
+      "description": "정선이 중국의 명산 여산에 초당을 짓고 은거한 인물의 고사를 그린 관념산수화로, 적묵법과 수직준 같은 진경산수화 기법을 관념산수에 응용했다."
+    },
+    "inwangjesaekdo": {
+      "medium": "종이에 수묵",
+      "dimensions": "79.2 × 138.2 cm",
+      "description": "정선이 76세 때인 1751년 비 온 뒤의 인왕산 경치를 그린 수묵 진경산수화로, 바위산을 화면 가득 배치하고 그 아래 안개와 수목을 그려 넣었다. 국보로 지정되어 있다."
+    },
+    "geumgang-jeondo": {
+      "dimensions": "130.8 × 94.5 cm"
+    },
+    "samgongbulhwando": {
+      "title_en": "Not Trading Rural Life for the Three High Offices",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/김홍도_필_삼공불환도.jpg",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:김홍도_필_삼공불환도.jpg",
+      "image_license": "공공누리 제1유형 (출처표시)",
+      "description": "김홍도가 1801년 순조의 병환이 나은 것을 기념해 그린 고사인물화로, 삼정승 벼슬과도 바꾸지 않을 전원생활을 노래한 후한 중장통의 「낙지론」을 그림으로 옮겼다."
+    }
+  }
 }

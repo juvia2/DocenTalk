@@ -1,0 +1,1108 @@
+{
+  "bathers-les-grandes-baigneuses.md": {
+    "doc_type": "artwork_commentary",
+    "title": "목욕하는 여인들 (대수욕도) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "bathers-les-grandes-baigneuses",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-bathers-les-grandes-baigneuses",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Bathers_(Les_Grandes_Baigneuses)_-_Google_Art_Project.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "bathers-les-grandes-baigneuses",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "목욕하는 여인들 (대수욕도)",
+      "title_en": "Bathers (Les Grandes Baigneuses)",
+      "year_label": "1894–1905년경",
+      "year_start": 1894,
+      "medium": "Oil on canvas",
+      "dimensions": "127.2 × 196.1 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Bathers_(Les_Grandes_Baigneuses)_-_Google_Art_Project.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://collection.barnesfoundation.org/objects/7004"
+    ],
+    "related_artwork_slugs": [
+      "the-large-bathers-barnes",
+      "bathers-at-rest"
+    ]
+  },
+  "the-large-bathers-barnes.md": {
+    "doc_type": "artwork_commentary",
+    "title": "대수욕도 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-large-bathers-barnes",
+    "source_url": "https://collection.barnesfoundation.org/objects/7004",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_The_Large_Bathers_(Les_Grandes_baigneuses)_-_BF934_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-large-bathers-barnes",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "대수욕도",
+      "title_en": "The Large Bathers (Les grandes baigneuses)",
+      "year_label": "1894–1906년경",
+      "year_start": 1894,
+      "medium": "Oil on canvas",
+      "dimensions": "132.5 × 219 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_The_Large_Bathers_(Les_Grandes_baigneuses)_-_BF934_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-bathers-les-grandes-baigneuses"
+    ],
+    "related_artwork_slugs": [
+      "bathers-les-grandes-baigneuses",
+      "bathers-at-rest"
+    ]
+  },
+  "bathers-at-rest.md": {
+    "doc_type": "artwork_commentary",
+    "title": "쉬고 있는 목욕하는 사람들 해설",
+    "artist_slugs": null,
+    "artwork_slug": "bathers-at-rest",
+    "source_url": "https://collection.barnesfoundation.org/objects/5003",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Bathers_at_Rest_(Baigneurs_au_repos)_-_BF906_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "bathers-at-rest",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "쉬고 있는 목욕하는 사람들",
+      "title_en": "Bathers at Rest (Baigneurs au repos)",
+      "year_label": "1876–1877년경",
+      "year_start": 1876,
+      "medium": "Oil on canvas",
+      "dimensions": "82.2 × 101.2 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Bathers_at_Rest_(Baigneurs_au_repos)_-_BF906_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "the-large-bathers-barnes",
+      "bathers-les-grandes-baigneuses"
+    ]
+  },
+  "the-card-players.md": {
+    "doc_type": "artwork_commentary",
+    "title": "카드놀이하는 사람들 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-card-players",
+    "source_url": "https://courtauld.ac.uk/highlights/the-card-players/",
+    "source_name": "코톨드 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_1892-95,_Les_joueurs_de_carte_(The_Card_Players),_60_x_73_cm,_oil_on_canvas,_Courtauld_Institute_of_Art,_London.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-card-players",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "카드놀이하는 사람들",
+      "title_en": "The Card Players",
+      "year_label": "1892–1896",
+      "year_start": 1892,
+      "medium": "Oil on canvas",
+      "dimensions": "60 × 73 cm",
+      "collection": "코톨드 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_1892-95,_Les_joueurs_de_carte_(The_Card_Players),_60_x_73_cm,_oil_on_canvas,_Courtauld_Institute_of_Art,_London.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://courtauld.ac.uk/terms-and-conditions/",
+    "related_source_urls": [
+      "https://gallerycollections.courtauld.ac.uk/object-p-1932-sc-57",
+      "https://courtauld.ac.uk/highlights/man-with-a-pipe/",
+      "https://collection.barnesfoundation.org/objects/6992",
+      "https://collection.barnesfoundation.org/objects/6942"
+    ],
+    "related_artwork_slugs": [
+      "the-card-players-barnes",
+      "man-with-a-pipe"
+    ]
+  },
+  "the-card-players-barnes.md": {
+    "doc_type": "artwork_commentary",
+    "title": "카드놀이하는 사람들 (반스 재단) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-card-players-barnes",
+    "source_url": "https://collection.barnesfoundation.org/objects/6992",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_The_Card_Players_Barnes.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-card-players-barnes",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "카드놀이하는 사람들 (반스 재단)",
+      "title_en": "The Card Players (Les Joueurs de cartes)",
+      "year_label": "1890–1892",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "135.3 × 181.9 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Cezanne_The_Card_Players_Barnes.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://collection.barnesfoundation.org/objects/4693",
+      "https://courtauld.ac.uk/highlights/the-card-players/"
+    ],
+    "related_artwork_slugs": [
+      "the-card-players",
+      "peasant-standing-with-arms-crossed"
+    ]
+  },
+  "man-with-a-pipe.md": {
+    "doc_type": "artwork_commentary",
+    "title": "파이프를 문 남자 해설",
+    "artist_slugs": null,
+    "artwork_slug": "man-with-a-pipe",
+    "source_url": "https://courtauld.ac.uk/highlights/man-with-a-pipe/",
+    "source_name": "코톨드 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homme_%C3%A0_la_pipe,_par_Paul_C%C3%A9zanne,_Institut_Courtauld.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "man-with-a-pipe",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "파이프를 문 남자",
+      "title_en": "Man with a Pipe",
+      "year_label": "1892–1896년경",
+      "year_start": 1892,
+      "medium": "Oil on canvas",
+      "dimensions": "73 × 60 cm",
+      "collection": "코톨드 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Homme_%C3%A0_la_pipe,_par_Paul_C%C3%A9zanne,_Institut_Courtauld.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://courtauld.ac.uk/terms-and-conditions/",
+    "related_source_urls": [
+      "https://gallerycollections.courtauld.ac.uk/object-p-1932-sc-58",
+      "https://collection.barnesfoundation.org/objects/6942"
+    ],
+    "related_artwork_slugs": [
+      "the-card-players",
+      "the-gardener"
+    ]
+  },
+  "the-gardener.md": {
+    "doc_type": "artwork_commentary",
+    "title": "정원사 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-gardener",
+    "source_url": "https://collection.barnesfoundation.org/objects/6942",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Gardener_(Le_Jardinier)_-_BF534_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-gardener",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "정원사",
+      "title_en": "Gardener (Le Jardinier)",
+      "year_label": "1885년경 (더 늦을 수 있음)",
+      "year_start": 1885,
+      "medium": "Oil on canvas",
+      "dimensions": "65 × 54 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Gardener_(Le_Jardinier)_-_BF534_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://collection.barnesfoundation.org/objects/6996",
+      "https://collection.barnesfoundation.org/objects/4693"
+    ],
+    "related_artwork_slugs": [
+      "peasant-standing-with-arms-crossed",
+      "man-with-a-pipe"
+    ]
+  },
+  "peasant-standing-with-arms-crossed.md": {
+    "doc_type": "artwork_commentary",
+    "title": "팔짱 낀 채 서 있는 농부 해설",
+    "artist_slugs": null,
+    "artwork_slug": "peasant-standing-with-arms-crossed",
+    "source_url": "https://collection.barnesfoundation.org/objects/4693",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Peasant_Standing_with_Arms_Crossed_(Paysan_debout,_les_bras_crois%C3%A9s)_-_BF209_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "peasant-standing-with-arms-crossed",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "팔짱 낀 채 서 있는 농부",
+      "title_en": "Peasant Standing with Arms Crossed (Paysan debout, les bras croisés)",
+      "year_label": "1895년경",
+      "year_start": 1895,
+      "medium": "Oil on canvas",
+      "dimensions": "82.5 × 59 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Peasant_Standing_with_Arms_Crossed_(Paysan_debout,_les_bras_crois%C3%A9s)_-_BF209_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://collection.barnesfoundation.org/objects/6992"
+    ],
+    "related_artwork_slugs": [
+      "the-card-players-barnes",
+      "the-gardener"
+    ]
+  },
+  "mont-sainte-victoire-with-large-pine.md": {
+    "doc_type": "artwork_commentary",
+    "title": "큰 소나무가 있는 생트빅투아르산 해설",
+    "artist_slugs": null,
+    "artwork_slug": "mont-sainte-victoire-with-large-pine",
+    "source_url": "https://courtauld.ac.uk/highlights/montagne-sainte-victoire-with-large-pine/",
+    "source_name": "코톨드 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_-_Mont_Sainte-Victoire,_Courtauld.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "mont-sainte-victoire-with-large-pine",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "큰 소나무가 있는 생트빅투아르산",
+      "title_en": "Montagne Sainte-Victoire with Large Pine",
+      "year_label": "1887년경",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "66.8 × 92.3 cm",
+      "collection": "코톨드 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Cezanne_-_Mont_Sainte-Victoire,_Courtauld.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://courtauld.ac.uk/terms-and-conditions/",
+    "related_source_urls": [
+      "https://gallerycollections.courtauld.ac.uk/object-p-1934-sc-55"
+    ],
+    "related_artwork_slugs": [
+      "mount-sainte-victoire-cleveland",
+      "mont-sainte-victoire-barnes"
+    ]
+  },
+  "mont-sainte-victoire-barnes.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생트빅투아르산 (반스 재단) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "mont-sainte-victoire-barnes",
+    "source_url": "https://collection.barnesfoundation.org/objects/4672",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_(La_Montagne_Sainte-Victoire)_-_BF13_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "mont-sainte-victoire-barnes",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "생트빅투아르산 (반스 재단)",
+      "title_en": "Mont Sainte-Victoire (La Montagne Sainte-Victoire)",
+      "year_label": "1892–1895",
+      "year_start": 1892,
+      "medium": "Oil on canvas",
+      "dimensions": "73 × 92 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_(La_Montagne_Sainte-Victoire)_-_BF13_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-in-the-bibemus-quarry"
+    ],
+    "related_artwork_slugs": [
+      "mont-sainte-victoire-with-large-pine",
+      "mount-sainte-victoire-cleveland"
+    ]
+  },
+  "mount-sainte-victoire-cleveland.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생트빅투아르산 (클리블랜드 미술관) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "mount-sainte-victoire-cleveland",
+    "source_url": "https://clevelandart.org/art/1958.21",
+    "source_name": "클리블랜드 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://openaccess-cdn.clevelandart.org/1958.21/1958.21_web.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: The Cleveland Museum of Art",
+    "needs_review": true,
+    "artwork": {
+      "slug": "mount-sainte-victoire-cleveland",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "생트빅투아르산 (클리블랜드 미술관)",
+      "title_en": "Mount Sainte-Victoire",
+      "year_label": "1904년경",
+      "year_start": 1904,
+      "medium": "Oil on fabric",
+      "dimensions": "72.2 × 92.4 cm",
+      "collection": "클리블랜드 미술관 (클리블랜드)",
+      "image_source_url": "https://clevelandart.org/art/1958.21",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.clevelandart.org/open-access",
+    "related_source_urls": [
+      "https://courtauld.ac.uk/highlights/montagne-sainte-victoire-with-large-pine/"
+    ],
+    "related_artwork_slugs": [
+      "mont-sainte-victoire-with-large-pine",
+      "mont-sainte-victoire-barnes"
+    ]
+  },
+  "self-portrait-cezanne.md": {
+    "doc_type": "artwork_commentary",
+    "title": "자화상 해설",
+    "artist_slugs": null,
+    "artwork_slug": "self-portrait-cezanne",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-self-portrait",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-portrait_by_Paul_C%C3%A9zanne.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "self-portrait-cezanne",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "자화상",
+      "title_en": "Self Portrait",
+      "year_label": "1880–1881년경",
+      "year_start": 1880,
+      "medium": "Oil on canvas",
+      "dimensions": "34.7 × 27 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Self-portrait_by_Paul_C%C3%A9zanne.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "madame-cezanne-with-green-hat",
+      "the-painters-father"
+    ]
+  },
+  "the-painters-father.md": {
+    "doc_type": "artwork_commentary",
+    "title": "화가의 아버지 루이오귀스트 세잔 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-painters-father",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-painter-s-father-louis-auguste-cezanne",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Louis-Auguste_C%C3%A9zanne,_p%C3%A8re_de_l'artiste,_par_Paul_C%C3%A9zanne.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-painters-father",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "화가의 아버지 루이오귀스트 세잔",
+      "title_en": "The Painter's Father, Louis-Auguste Cezanne",
+      "year_label": "1865년경",
+      "year_start": 1865,
+      "medium": "Oil on painted plaster, later mounted on canvas",
+      "dimensions": "167.6 × 114.3 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Portrait_de_Louis-Auguste_C%C3%A9zanne,_p%C3%A8re_de_l'artiste,_par_Paul_C%C3%A9zanne.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque"
+    ],
+    "related_artwork_slugs": [
+      "the-avenue-at-the-jas-de-bouffan",
+      "self-portrait-cezanne"
+    ]
+  },
+  "an-old-woman-with-a-rosary.md": {
+    "doc_type": "artwork_commentary",
+    "title": "묵주를 든 노파 해설",
+    "artist_slugs": null,
+    "artwork_slug": "an-old-woman-with-a-rosary",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-an-old-woman-with-a-rosary",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Cezanne_la_Vieille_au_chapelet.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "an-old-woman-with-a-rosary",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "묵주를 든 노파",
+      "title_en": "An Old Woman with a Rosary",
+      "year_label": "1895–1896년경",
+      "year_start": 1895,
+      "medium": "Oil on canvas (unlined)",
+      "dimensions": "80.6 × 65.5 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_Cezanne_la_Vieille_au_chapelet.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "man-with-a-pipe",
+      "mont-sainte-victoire-with-large-pine"
+    ]
+  },
+  "madame-cezanne-with-green-hat.md": {
+    "doc_type": "artwork_commentary",
+    "title": "초록 모자를 쓴 세잔 부인 해설",
+    "artist_slugs": null,
+    "artwork_slug": "madame-cezanne-with-green-hat",
+    "source_url": "https://collection.barnesfoundation.org/objects/6953",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_with_Green_Hat_(Madame_C%C3%A9zanne_au_chapeau_vert)_-_BF141_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "madame-cezanne-with-green-hat",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "초록 모자를 쓴 세잔 부인",
+      "title_en": "Madame Cézanne with Green Hat (Madame Cézanne au chapeau vert)",
+      "year_label": "1891–1892",
+      "year_start": 1891,
+      "medium": "Oil on canvas",
+      "dimensions": "100.3 × 81.3 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_with_Green_Hat_(Madame_C%C3%A9zanne_au_chapeau_vert)_-_BF141_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://collection.barnesfoundation.org/objects/4704"
+    ],
+    "related_artwork_slugs": [
+      "self-portrait-cezanne",
+      "the-sea-at-l-estaque"
+    ]
+  },
+  "rideau-cruchon-et-compotier.md": {
+    "doc_type": "artwork_commentary",
+    "title": "커튼, 물병, 과일 접시 해설",
+    "artist_slugs": null,
+    "artwork_slug": "rideau-cruchon-et-compotier",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-curtain-jug-and-dish-of-fruit",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A9zanne_-_Rideau,_Cruchon_et_Compotier_(Curtain,_Pitcher,_and_a_Fruit_Bowl)_1893-94_FWN_854.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "rideau-cruchon-et-compotier",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "커튼, 물병, 과일 접시",
+      "title_en": "Curtain, Jug and Dish of Fruit",
+      "year_label": "1893–1894",
+      "year_start": 1893,
+      "medium": "Oil on canvas",
+      "dimensions": "59 × 72.4 cm",
+      "collection": "케네스 C. 그리핀 컬렉션 (내셔널 갤러리 런던 대여)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:C%C3%A9zanne_-_Rideau,_Cruchon_et_Compotier_(Curtain,_Pitcher,_and_a_Fruit_Bowl)_1893-94_FWN_854.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-still-life-with-water-jug"
+    ],
+    "related_artwork_slugs": [
+      "still-life-with-water-jug",
+      "apples-and-cloth"
+    ]
+  },
+  "still-life-with-water-jug.md": {
+    "doc_type": "artwork_commentary",
+    "title": "물병이 있는 정물 해설",
+    "artist_slugs": null,
+    "artwork_slug": "still-life-with-water-jug",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-still-life-with-water-jug",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_Still_Life_With_Water_Jug,_c._1892-3.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "still-life-with-water-jug",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "물병이 있는 정물",
+      "title_en": "Still Life with Water Jug",
+      "year_label": "1892–1893년경",
+      "year_start": 1892,
+      "medium": "Oil on canvas",
+      "dimensions": "53 × 71.1 cm",
+      "collection": "테이트 (내셔널 갤러리 런던 대여)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_Still_Life_With_Water_Jug,_c._1892-3.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-curtain-jug-and-dish-of-fruit"
+    ],
+    "related_artwork_slugs": [
+      "rideau-cruchon-et-compotier",
+      "apples-and-cloth"
+    ]
+  },
+  "the-stove-in-the-studio.md": {
+    "doc_type": "artwork_commentary",
+    "title": "작업실의 난로 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-stove-in-the-studio",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-stove-in-the-studio",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_The_Stove_in_the_Studio,_ca._1865.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-stove-in-the-studio",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "작업실의 난로",
+      "title_en": "The Stove in the Studio",
+      "year_label": "1865년경",
+      "year_start": 1865,
+      "medium": "Oil on canvas",
+      "dimensions": "41 × 30 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_The_Stove_in_the_Studio,_ca._1865.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "still-life-with-water-jug",
+      "the-painters-father"
+    ]
+  },
+  "still-life-with-skull.md": {
+    "doc_type": "artwork_commentary",
+    "title": "해골이 있는 정물 해설",
+    "artist_slugs": null,
+    "artwork_slug": "still-life-with-skull",
+    "source_url": "https://collection.barnesfoundation.org/objects/4712",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Still_Life_with_Skull_(Nature_morte_au_cr%C3%A2ne)_-_BF329_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "still-life-with-skull",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "해골이 있는 정물",
+      "title_en": "Still Life with Skull (Nature morte au crâne)",
+      "year_label": "1890–1893",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "54.3 × 65.4 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Still_Life_with_Skull_(Nature_morte_au_cr%C3%A2ne)_-_BF329_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://www.atelier-cezanne.com/",
+      "https://www.cezanne-en-provence.com/L-Atelier-des-Lauves"
+    ],
+    "related_artwork_slugs": [
+      "apples-and-cloth",
+      "rideau-cruchon-et-compotier"
+    ]
+  },
+  "apples-and-cloth.md": {
+    "doc_type": "artwork_commentary",
+    "title": "사과와 천 해설",
+    "artist_slugs": null,
+    "artwork_slug": "apples-and-cloth",
+    "source_url": "https://collection.barnesfoundation.org/objects/5311",
+    "source_name": "반스 재단",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Apples_and_Cloth_(Pommes_et_tapis)_-_BF152_-_Barnes_Foundation.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "apples-and-cloth",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "사과와 천",
+      "title_en": "Apples and Cloth (Pommes et tapis)",
+      "year_label": "1893–1894",
+      "year_start": 1893,
+      "medium": "Oil on canvas",
+      "dimensions": "26 × 36.3 cm",
+      "collection": "반스 재단 (필라델피아)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Apples_and_Cloth_(Pommes_et_tapis)_-_BF152_-_Barnes_Foundation.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.barnesfoundation.org/copyright-and-image-licensing",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-still-life-with-water-jug"
+    ],
+    "related_artwork_slugs": [
+      "still-life-with-water-jug",
+      "rideau-cruchon-et-compotier"
+    ]
+  },
+  "the-sea-at-l-estaque.md": {
+    "doc_type": "artwork_commentary",
+    "title": "레스타크의 바다 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-sea-at-l-estaque",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-sea-at-l-estaque",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "레스타크의 바다",
+      "title_en": "The Sea at L'Estaque",
+      "year_label": "1876",
+      "year_start": 1876,
+      "medium": "Oil on canvas",
+      "dimensions": "42 × 59 cm",
+      "collection": "개인 소장 (내셔널 갤러리 런던 대여)",
+      "image_source_url": null,
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "madame-cezanne-with-green-hat",
+      "the-avenue-at-the-jas-de-bouffan"
+    ]
+  },
+  "the-avenue-at-the-jas-de-bouffan.md": {
+    "doc_type": "artwork_commentary",
+    "title": "자 드 부팡의 가로수 길 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-avenue-at-the-jas-de-bouffan",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-avenue-at-the-jas-de-bouffan",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_-_Allee_im_Jas_de_Bouffan.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-avenue-at-the-jas-de-bouffan",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "자 드 부팡의 가로수 길",
+      "title_en": "The Avenue at the Jas de Bouffan",
+      "year_label": "1868–1870년경 (더 늦을 수 있음)",
+      "year_start": 1868,
+      "medium": "Oil on canvas",
+      "dimensions": "38.1 × 46 cm",
+      "collection": "테이트 (내셔널 갤러리 런던 대여)",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Cezanne_-_Allee_im_Jas_de_Bouffan.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "the-painters-father",
+      "the-sea-at-l-estaque"
+    ]
+  },
+  "the-grounds-of-the-chateau-noir.md": {
+    "doc_type": "artwork_commentary",
+    "title": "샤토 누아르의 정원 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-grounds-of-the-chateau-noir",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-grounds-of-the-chateau-noir",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-grounds-of-the-chateau-noir",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "샤토 누아르의 정원",
+      "title_en": "The Grounds of the Château Noir",
+      "year_label": "1900–1904년경",
+      "year_start": 1900,
+      "medium": "Oil on canvas",
+      "dimensions": "90.7 × 71.4 cm",
+      "collection": "내셔널 갤러리 (런던)",
+      "image_source_url": null,
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "in-the-bibemus-quarry",
+      "rideau-cruchon-et-compotier"
+    ]
+  },
+  "in-the-bibemus-quarry.md": {
+    "doc_type": "artwork_commentary",
+    "title": "비베뮈 채석장에서 해설",
+    "artist_slugs": null,
+    "artwork_slug": "in-the-bibemus-quarry",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-in-the-bibemus-quarry",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "artwork": {
+      "slug": "in-the-bibemus-quarry",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "비베뮈 채석장에서",
+      "title_en": "In the Bibémus Quarry",
+      "year_label": "1900–1904",
+      "year_start": 1900,
+      "medium": "Oil on canvas",
+      "dimensions": "79 × 63.5 cm",
+      "collection": "개인 소장 (내셔널 갤러리 런던 대여)",
+      "image_source_url": null,
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.cezanne-en-provence.com/Les-Carrieres-de-Bibemus"
+    ],
+    "related_artwork_slugs": [
+      "the-grounds-of-the-chateau-noir",
+      "mont-sainte-victoire-barnes"
+    ]
+  },
+  "the-pigeon-tower-at-bellevue.md": {
+    "doc_type": "artwork_commentary",
+    "title": "벨뷔의 비둘기 탑 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-pigeon-tower-at-bellevue",
+    "source_url": "https://clevelandart.org/art/1936.19",
+    "source_name": "클리블랜드 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://openaccess-cdn.clevelandart.org/1936.19/1936.19_web.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: The Cleveland Museum of Art",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-pigeon-tower-at-bellevue",
+      "artist_slug": "paul-cezanne",
+      "movement_slug": "post-impressionism",
+      "title": "벨뷔의 비둘기 탑",
+      "title_en": "The Pigeon Tower at Bellevue",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on fabric",
+      "dimensions": "65.6 × 81.5 cm",
+      "collection": "클리블랜드 미술관 (클리블랜드)",
+      "image_source_url": "https://clevelandart.org/art/1936.19",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.clevelandart.org/open-access",
+    "related_source_urls": [
+      "https://clevelandart.org/art/1958.20",
+      "https://www.nationalgallery.org.uk/artists/paul-cezanne"
+    ],
+    "related_artwork_slugs": [
+      "mount-sainte-victoire-cleveland",
+      "the-avenue-at-the-jas-de-bouffan"
+    ]
+  },
+  "bio.md": {
+    "doc_type": "artist_bio",
+    "title": "폴 세잔의 생애",
+    "artist_slugs": [
+      "paul-cezanne"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.nationalgallery.org.uk/artists/paul-cezanne",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "생애 전체",
+    "artist": {
+      "slug": "paul-cezanne",
+      "name": "폴 세잔",
+      "name_en": "Paul Cézanne",
+      "movement_slug": "post-impressionism",
+      "birth_year": 1839,
+      "death_year": 1906,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-avenue-at-the-jas-de-bouffan",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-painter-s-father-louis-auguste-cezanne",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-stove-in-the-studio",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-self-portrait",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-grounds-of-the-chateau-noir",
+      "https://collection.barnesfoundation.org/objects/4704",
+      "https://collection.barnesfoundation.org/objects/5003",
+      "https://clevelandart.org/art/1958.20",
+      "https://www.atelier-cezanne.com/",
+      "https://collectionapi.metmuseum.org/public/collection/v1/objects/435868"
+    ]
+  },
+  "technique.md": {
+    "doc_type": "artist_bio",
+    "title": "세잔의 붓질과 구성 방식",
+    "artist_slugs": [
+      "paul-cezanne"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.nationalgallery.org.uk/paintings/paul-cezanne-bathers-les-grandes-baigneuses",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "기법·구성",
+    "artist": {
+      "slug": "paul-cezanne",
+      "name": "폴 세잔",
+      "name_en": "Paul Cézanne",
+      "movement_slug": "post-impressionism",
+      "birth_year": 1839,
+      "death_year": 1906,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-still-life-with-water-jug",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-curtain-jug-and-dish-of-fruit",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-grounds-of-the-chateau-noir",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-in-the-bibemus-quarry",
+      "https://collection.barnesfoundation.org/objects/5314",
+      "https://collection.barnesfoundation.org/objects/4672",
+      "https://collection.barnesfoundation.org/objects/7004",
+      "https://clevelandart.org/art/1958.20",
+      "https://clevelandart.org/art/1958.21"
+    ]
+  },
+  "places.md": {
+    "doc_type": "artist_bio",
+    "title": "엑상프로방스와 생트빅투아르산: 세잔의 장소들",
+    "artist_slugs": [
+      "paul-cezanne"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.cezanne-en-provence.com/L-Atelier-des-Lauves",
+    "source_name": "세잔 유적 공식 사이트 (엑상프로방스)",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "장소",
+    "artist": {
+      "slug": "paul-cezanne",
+      "name": "폴 세잔",
+      "name_en": "Paul Cézanne",
+      "movement_slug": "post-impressionism",
+      "birth_year": 1839,
+      "death_year": 1906,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.cezanne-en-provence.com/Mentions-legales",
+    "related_source_urls": [
+      "https://www.cezanne-en-provence.com/La-Bastidedu-Jas-de-Bouffan",
+      "https://www.cezanne-en-provence.com/Les-Carrieres-de-Bibemus",
+      "https://www.cezanne-en-provence.com/Le-Jardin-des-Peintres",
+      "https://www.atelier-cezanne.com/",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-avenue-at-the-jas-de-bouffan",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-in-the-bibemus-quarry",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-grounds-of-the-chateau-noir",
+      "https://collection.barnesfoundation.org/objects/4672",
+      "https://clevelandart.org/art/1958.21"
+    ]
+  },
+  "influence.md": {
+    "doc_type": "artist_bio",
+    "title": "세잔이 후대 미술에 남긴 영향",
+    "artist_slugs": [
+      "paul-cezanne"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.nationalgallery.org.uk/artists/paul-cezanne",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "후대 영향",
+    "artist": {
+      "slug": "paul-cezanne",
+      "name": "폴 세잔",
+      "name_en": "Paul Cézanne",
+      "movement_slug": "post-impressionism",
+      "birth_year": 1839,
+      "death_year": 1906,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-bathers-les-grandes-baigneuses",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-curtain-jug-and-dish-of-fruit",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-grounds-of-the-chateau-noir",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-in-the-bibemus-quarry",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-the-sea-at-l-estaque",
+      "https://www.nationalgallery.org.uk/paintings/paul-cezanne-hillside-in-provence",
+      "https://courtauld.ac.uk/highlights/montagne-sainte-victoire-with-large-pine/",
+      "https://collection.barnesfoundation.org/objects/7004",
+      "https://collection.barnesfoundation.org/objects/5003",
+      "https://clevelandart.org/art/1936.19",
+      "https://www.cezanne-en-provence.com/La-Bastidedu-Jas-de-Bouffan"
+    ]
+  }
+}

@@ -1,0 +1,1166 @@
+{
+  "the-cliff-walk-at-pourville.md": {
+    "doc_type": "artwork_commentary",
+    "title": "푸르빌의 절벽 산책 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-cliff-walk-at-pourville",
+    "source_url": "https://www.artic.edu/artworks/14620",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/b0effb1c-ff23-bbaa-f809-9fd94e31c1a0/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-cliff-walk-at-pourville",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "푸르빌의 절벽 산책",
+      "title_en": "Cliff Walk at Pourville",
+      "year_label": "1882",
+      "year_start": 1882,
+      "medium": "Oil on canvas",
+      "dimensions": "66.5 × 82.3 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/14620",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/14620"
+    ],
+    "related_artwork_slugs": [
+      "etretat-the-beach-and-the-falaise-d-amont",
+      "bordighera"
+    ]
+  },
+  "arrival-of-the-normandy-train-gare-saint-lazare.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생라자르역, 노르망디 열차의 도착 해설",
+    "artist_slugs": null,
+    "artwork_slug": "arrival-of-the-normandy-train-gare-saint-lazare",
+    "source_url": "https://www.artic.edu/artworks/16571",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/0f1cc0e0-e42e-be16-3f71-2022da38cb93/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "arrival-of-the-normandy-train-gare-saint-lazare",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "생라자르역, 노르망디 열차의 도착",
+      "title_en": "Arrival of the Normandy Train, Gare Saint-Lazare",
+      "year_label": "1877",
+      "year_start": 1877,
+      "medium": "Oil on canvas",
+      "dimensions": "60.3 × 80.2 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/16571",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/16571"
+    ],
+    "related_artwork_slugs": [
+      "the-pont-de-l-europe-gare-saint-lazare",
+      "stacks-of-wheat-end-of-summer"
+    ]
+  },
+  "stacks-of-wheat-end-of-summer.md": {
+    "doc_type": "artwork_commentary",
+    "title": "밀짚더미(늦여름) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "stacks-of-wheat-end-of-summer",
+    "source_url": "https://www.artic.edu/artworks/64818",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "stacks-of-wheat-end-of-summer",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "밀짚더미(늦여름)",
+      "title_en": "Stacks of Wheat (End of Summer)",
+      "year_label": "1890–1891",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "60 × 100.5 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/64818",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/64818"
+    ],
+    "related_artwork_slugs": [
+      "stacks-of-wheat-sunset-snow-effect",
+      "poppy-field-giverny"
+    ]
+  },
+  "stacks-of-wheat-sunset-snow-effect.md": {
+    "doc_type": "artwork_commentary",
+    "title": "밀짚더미(해 질 녘, 눈 효과) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "stacks-of-wheat-sunset-snow-effect",
+    "source_url": "https://www.artic.edu/artworks/81545",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/be0d3e50-a600-6f33-ea8f-16a34d892442/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "stacks-of-wheat-sunset-snow-effect",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "밀짚더미(해 질 녘, 눈 효과)",
+      "title_en": "Stacks of Wheat (Sunset, Snow Effect)",
+      "year_label": "1890–1891",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "65.3 × 100.4 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/81545",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/81545"
+    ],
+    "related_artwork_slugs": [
+      "stacks-of-wheat-end-of-summer"
+    ]
+  },
+  "water-lily-pond.md": {
+    "doc_type": "artwork_commentary",
+    "title": "수련 연못 해설",
+    "artist_slugs": null,
+    "artwork_slug": "water-lily-pond",
+    "source_url": "https://www.artic.edu/artworks/87088",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/8534685d-1102-e1e3-e194-94f6e925e8b0/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "water-lily-pond",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "수련 연못",
+      "title_en": "Water Lily Pond",
+      "year_label": "1900",
+      "year_start": 1900,
+      "medium": "Oil on canvas",
+      "dimensions": "89.8 × 101 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/87088",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/87088"
+    ],
+    "related_artwork_slugs": [
+      "water-lilies-1906",
+      "the-japanese-bridge"
+    ]
+  },
+  "water-lilies-1906.md": {
+    "doc_type": "artwork_commentary",
+    "title": "수련 해설",
+    "artist_slugs": null,
+    "artwork_slug": "water-lilies-1906",
+    "source_url": "https://www.artic.edu/artworks/16568",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/3c27b499-af56-f0d5-93b5-a7f2f1ad5813/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "water-lilies-1906",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "수련",
+      "title_en": "Water Lilies",
+      "year_label": "1906",
+      "year_start": 1906,
+      "medium": "Oil on canvas",
+      "dimensions": "89.9 × 94.1 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/16568",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/16568"
+    ],
+    "related_artwork_slugs": [
+      "water-lily-pond",
+      "water-lilies-setting-sun"
+    ]
+  },
+  "the-beach-at-sainte-adresse.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생타드레스 해변 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-beach-at-sainte-adresse",
+    "source_url": "https://www.artic.edu/artworks/14598",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/95be2572-b53d-8e7b-abc9-10eb48d4fa5d/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-beach-at-sainte-adresse",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "생타드레스 해변",
+      "title_en": "The Beach at Sainte-Adresse",
+      "year_label": "1867",
+      "year_start": 1867,
+      "medium": "Oil on canvas",
+      "dimensions": "75.8 × 102.5 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/14598",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/14598"
+    ],
+    "related_artwork_slugs": [
+      "on-the-beach-at-trouville",
+      "etretat-the-beach-and-the-falaise-d-amont"
+    ]
+  },
+  "on-the-bank-of-the-seine-bennecourt.md": {
+    "doc_type": "artwork_commentary",
+    "title": "센강 둑에서, 베네쿠르 해설",
+    "artist_slugs": null,
+    "artwork_slug": "on-the-bank-of-the-seine-bennecourt",
+    "source_url": "https://www.artic.edu/artworks/81539",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/66f95ea3-a11a-1cf4-6599-d0a49bb25744/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "on-the-bank-of-the-seine-bennecourt",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "센강 둑에서, 베네쿠르",
+      "title_en": "On the Bank of the Seine, Bennecourt",
+      "year_label": "1868",
+      "year_start": 1868,
+      "medium": "Oil on canvas",
+      "dimensions": "81.5 × 100.7 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/81539",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/81539"
+    ],
+    "related_artwork_slugs": [
+      "bathers-at-la-grenouillere"
+    ]
+  },
+  "waterloo-bridge-gray-weather.md": {
+    "doc_type": "artwork_commentary",
+    "title": "워털루 다리, 흐린 날 해설",
+    "artist_slugs": null,
+    "artwork_slug": "waterloo-bridge-gray-weather",
+    "source_url": "https://www.artic.edu/artworks/103139",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/6f61a6fc-dcd8-e801-0ad8-5f7e561d91b6/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "waterloo-bridge-gray-weather",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "워털루 다리, 흐린 날",
+      "title_en": "Waterloo Bridge, Gray Weather",
+      "year_label": "1900",
+      "year_start": 1900,
+      "medium": "Oil on canvas",
+      "dimensions": "65.4 × 92.6 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/103139",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/103139"
+    ],
+    "related_artwork_slugs": [
+      "london-parliament-reflections-on-the-thames",
+      "the-thames-below-westminster"
+    ]
+  },
+  "bordighera.md": {
+    "doc_type": "artwork_commentary",
+    "title": "보르디게라 해설",
+    "artist_slugs": null,
+    "artwork_slug": "bordighera",
+    "source_url": "https://www.artic.edu/artworks/81537",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/4d1b3ad0-14db-0d21-ad9f-17abb8bdfbb5/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "bordighera",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "보르디게라",
+      "title_en": "Bordighera",
+      "year_label": "1884",
+      "year_start": 1884,
+      "medium": "Oil on canvas",
+      "dimensions": "65 × 80.8 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/81537",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/81537"
+    ],
+    "related_artwork_slugs": [
+      "the-cliff-walk-at-pourville",
+      "etretat-the-beach-and-the-falaise-d-amont"
+    ]
+  },
+  "the-artists-house-at-argenteuil.md": {
+    "doc_type": "artwork_commentary",
+    "title": "아르장퇴유의 화가의 집 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-artists-house-at-argenteuil",
+    "source_url": "https://www.artic.edu/artworks/16554",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/7d533ed4-ff54-fa2c-64f4-2b16bfbb5880/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-artists-house-at-argenteuil",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "아르장퇴유의 화가의 집",
+      "title_en": "The Artist's House at Argenteuil",
+      "year_label": "1873",
+      "year_start": 1873,
+      "medium": "Oil on canvas",
+      "dimensions": "60.2 × 73.3 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/16554",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/16554"
+    ],
+    "related_artwork_slugs": [
+      "taking-a-walk-near-argenteuil",
+      "the-train-in-the-snow",
+      "snow-at-argenteuil"
+    ]
+  },
+  "etretat-the-beach-and-the-falaise-d-amont.md": {
+    "doc_type": "artwork_commentary",
+    "title": "에트르타: 해변과 아몽 절벽 해설",
+    "artist_slugs": null,
+    "artwork_slug": "etretat-the-beach-and-the-falaise-d-amont",
+    "source_url": "https://www.artic.edu/artworks/20535",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/350b7e7f-e1d8-e58b-8890-0ef6b04afe18/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "etretat-the-beach-and-the-falaise-d-amont",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "에트르타: 해변과 아몽 절벽",
+      "title_en": "Étretat: The Beach and the Falaise d'Amont",
+      "year_label": "1885",
+      "year_start": 1885,
+      "medium": "Oil on canvas",
+      "dimensions": "69.3 × 66.1 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/20535",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/20535"
+    ],
+    "related_artwork_slugs": [
+      "the-beach-at-sainte-adresse",
+      "the-cliff-walk-at-pourville",
+      "bordighera"
+    ]
+  },
+  "poppy-field-giverny.md": {
+    "doc_type": "artwork_commentary",
+    "title": "양귀비 들판(지베르니) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "poppy-field-giverny",
+    "source_url": "https://www.artic.edu/artworks/4783",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://www.artic.edu/iiif/2/db94c894-a24c-c2e0-9db9-0506567a0152/full/843,/0/default.jpg",
+    "image_license": "퍼블릭 도메인(CC0) · 출처: Art Institute of Chicago",
+    "needs_review": true,
+    "artwork": {
+      "slug": "poppy-field-giverny",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "양귀비 들판(지베르니)",
+      "title_en": "Poppy Field (Giverny)",
+      "year_label": "1890–1891",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "61.2 × 93.4 cm",
+      "collection": "시카고 미술관",
+      "image_source_url": "https://www.artic.edu/artworks/4783",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://api.artic.edu/api/v1/artworks/4783"
+    ],
+    "related_artwork_slugs": [
+      "stacks-of-wheat-end-of-summer"
+    ]
+  },
+  "impression-sunrise.md": {
+    "doc_type": "artwork_commentary",
+    "title": "인상, 해돋이 해설",
+    "artist_slugs": null,
+    "artwork_slug": "impression-sunrise",
+    "source_url": "https://www.marmottan.fr/en/notice/4014/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "impression-sunrise",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "인상, 해돋이",
+      "title_en": "Impression, Sunrise",
+      "year_label": "1872",
+      "year_start": 1872,
+      "medium": "Oil on canvas",
+      "dimensions": "50 × 65 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "the-tuileries",
+      "bathers-at-la-grenouillere"
+    ]
+  },
+  "the-train-in-the-snow.md": {
+    "doc_type": "artwork_commentary",
+    "title": "눈 속의 기차. 기관차 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-train-in-the-snow",
+    "source_url": "https://www.marmottan.fr/en/notice/4017/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet,_1875,_Train_in_the_Snow,_oil_on_canvas,_59_%C3%97_78_cm,_Mus%C3%A9e_Marmottan_Monet.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-train-in-the-snow",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "눈 속의 기차. 기관차",
+      "title_en": "The Train in the Snow. The Locomotive",
+      "year_label": "1875",
+      "year_start": 1875,
+      "medium": "Oil on canvas",
+      "dimensions": "59 × 78 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_1875,_Train_in_the_Snow,_oil_on_canvas,_59_%C3%97_78_cm,_Mus%C3%A9e_Marmottan_Monet.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "snow-at-argenteuil",
+      "the-pont-de-l-europe-gare-saint-lazare"
+    ]
+  },
+  "the-pont-de-l-europe-gare-saint-lazare.md": {
+    "doc_type": "artwork_commentary",
+    "title": "유럽교, 생라자르역 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-pont-de-l-europe-gare-saint-lazare",
+    "source_url": "https://www.marmottan.fr/en/notice/4015/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet-Le_Pont_de_l'Europe-Gare_Saint-Lazare-1877.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-pont-de-l-europe-gare-saint-lazare",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "유럽교, 생라자르역",
+      "title_en": "The Pont de l'Europe, Gare Saint-Lazare",
+      "year_label": "1877",
+      "year_start": 1877,
+      "medium": "Oil on canvas",
+      "dimensions": "65 × 81 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Le_Pont_de_l'Europe-Gare_Saint-Lazare-1877.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "arrival-of-the-normandy-train-gare-saint-lazare",
+      "the-train-in-the-snow"
+    ]
+  },
+  "taking-a-walk-near-argenteuil.md": {
+    "doc_type": "artwork_commentary",
+    "title": "아르장퇴유 근처 산책 해설",
+    "artist_slugs": null,
+    "artwork_slug": "taking-a-walk-near-argenteuil",
+    "source_url": "https://www.marmottan.fr/en/notice/5332/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/'En_promenade_pr%C3%A8s_d'Argenteuil'_by_Claude_Monet,_1875.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "taking-a-walk-near-argenteuil",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "아르장퇴유 근처 산책",
+      "title_en": "Taking a Walk near Argenteuil",
+      "year_label": "1875",
+      "year_start": 1875,
+      "medium": "Oil on canvas",
+      "dimensions": "61 × 81.4 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:'En_promenade_pr%C3%A8s_d'Argenteuil'_by_Claude_Monet,_1875.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "the-artists-house-at-argenteuil",
+      "the-tuileries"
+    ]
+  },
+  "the-tuileries.md": {
+    "doc_type": "artwork_commentary",
+    "title": "튈르리 정원 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-tuileries",
+    "source_url": "https://www.marmottan.fr/en/notice/4016/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet-Tuileries-Marmottan.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-tuileries",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "튈르리 정원",
+      "title_en": "The Tuileries",
+      "year_label": "1876",
+      "year_start": 1876,
+      "medium": "Oil on canvas",
+      "dimensions": "54 × 73 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet-Tuileries-Marmottan.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "taking-a-walk-near-argenteuil",
+      "impression-sunrise"
+    ]
+  },
+  "on-the-beach-at-trouville.md": {
+    "doc_type": "artwork_commentary",
+    "title": "트루빌 해변에서 해설",
+    "artist_slugs": null,
+    "artwork_slug": "on-the-beach-at-trouville",
+    "source_url": "https://www.marmottan.fr/en/notice/5016/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_paris_marmottan_strand_trouville.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "on-the-beach-at-trouville",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "트루빌 해변에서",
+      "title_en": "On the Beach at Trouville",
+      "year_label": "1870",
+      "year_start": 1870,
+      "medium": "Oil on canvas",
+      "dimensions": "38 × 46 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet_paris_marmottan_strand_trouville.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "the-beach-at-sainte-adresse",
+      "bathers-at-la-grenouillere"
+    ]
+  },
+  "london-parliament-reflections-on-the-thames.md": {
+    "doc_type": "artwork_commentary",
+    "title": "런던 국회의사당, 템스강에 비친 그림자 해설",
+    "artist_slugs": null,
+    "artwork_slug": "london-parliament-reflections-on-the-thames",
+    "source_url": "https://www.marmottan.fr/en/notice/5007/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet,_Londres,_Le_Parlement,_Reflets_sur_la_Tamise,_1905,_huile_sur_toile,_Mus%C3%A9e_Marmottan_Monet,_Paris.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "london-parliament-reflections-on-the-thames",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "런던 국회의사당, 템스강에 비친 그림자",
+      "title_en": "London, Houses of Parliament, Reflections on the Thames",
+      "year_label": "1905",
+      "year_start": 1905,
+      "medium": "Oil on canvas",
+      "dimensions": "81.5 × 92 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_Londres,_Le_Parlement,_Reflets_sur_la_Tamise,_1905,_huile_sur_toile,_Mus%C3%A9e_Marmottan_Monet,_Paris.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "the-thames-below-westminster",
+      "waterloo-bridge-gray-weather"
+    ]
+  },
+  "rouen-cathedral-sunlight-effect-end-of-day.md": {
+    "doc_type": "artwork_commentary",
+    "title": "루앙 대성당, 햇빛 효과, 해 질 무렵 해설",
+    "artist_slugs": null,
+    "artwork_slug": "rouen-cathedral-sunlight-effect-end-of-day",
+    "source_url": "https://www.marmottan.fr/en/notice/5174/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rouen_Cathedral,_Sunlight_Effect,_End_of_the_Day.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "rouen-cathedral-sunlight-effect-end-of-day",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "루앙 대성당, 햇빛 효과, 해 질 무렵",
+      "title_en": "Rouen Cathedral, Sunlight Effect, End of the Day",
+      "year_label": "1892",
+      "year_start": 1892,
+      "medium": "Oil on canvas",
+      "dimensions": "100 × 65 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Rouen_Cathedral,_Sunlight_Effect,_End_of_the_Day.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "stacks-of-wheat-end-of-summer"
+    ]
+  },
+  "the-boat.md": {
+    "doc_type": "artwork_commentary",
+    "title": "보트 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-boat",
+    "source_url": "https://www.marmottan.fr/en/notice/5082/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet-Barque-Marmottan.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-boat",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "보트",
+      "title_en": "The Boat",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "146 × 133 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet-Barque-Marmottan.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "water-lilies-1906",
+      "water-lilies-setting-sun"
+    ]
+  },
+  "the-japanese-bridge.md": {
+    "doc_type": "artwork_commentary",
+    "title": "일본식 다리 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-japanese-bridge",
+    "source_url": "https://www.marmottan.fr/en/notice/5106/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Le_Pont_japonais_W1933_-_Mus%C3%A9e_Marmottan-Monet.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-japanese-bridge",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "일본식 다리",
+      "title_en": "The Japanese Bridge",
+      "year_label": "1918–1924",
+      "year_start": 1918,
+      "medium": "Oil on canvas",
+      "dimensions": "89 × 116 cm",
+      "collection": "마르모탕 모네 미술관",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Le_Pont_japonais_W1933_-_Mus%C3%A9e_Marmottan-Monet.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.marmottan.fr/en/collections/claude-monet/"
+    ],
+    "related_artwork_slugs": [
+      "water-lily-pond"
+    ]
+  },
+  "snow-at-argenteuil.md": {
+    "doc_type": "artwork_commentary",
+    "title": "아르장퇴유의 눈 풍경 해설",
+    "artist_slugs": null,
+    "artwork_slug": "snow-at-argenteuil",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/claude-monet-snow-scene-at-argenteuil",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_Snow_at_Argenteuil_1875.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "snow-at-argenteuil",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "아르장퇴유의 눈 풍경",
+      "title_en": "Snow Scene at Argenteuil",
+      "year_label": "1875",
+      "year_start": 1875,
+      "medium": "Oil on canvas",
+      "dimensions": "71.1 × 91.4 cm",
+      "collection": "런던 내셔널 갤러리",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet_Snow_at_Argenteuil_1875.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "the-train-in-the-snow",
+      "the-artists-house-at-argenteuil"
+    ]
+  },
+  "bathers-at-la-grenouillere.md": {
+    "doc_type": "artwork_commentary",
+    "title": "라 그르누예르의 해수욕객들 해설",
+    "artist_slugs": null,
+    "artwork_slug": "bathers-at-la-grenouillere",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "bathers-at-la-grenouillere",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "라 그르누예르의 해수욕객들",
+      "title_en": "Bathers at La Grenouillère",
+      "year_label": "1869",
+      "year_start": 1869,
+      "medium": "Oil on canvas",
+      "dimensions": "73 × 92 cm",
+      "collection": "런던 내셔널 갤러리",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "on-the-bank-of-the-seine-bennecourt",
+      "on-the-beach-at-trouville"
+    ]
+  },
+  "the-thames-below-westminster.md": {
+    "doc_type": "artwork_commentary",
+    "title": "웨스트민스터 아래 템스강 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-thames-below-westminster",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/claude-monet-the-thames-below-westminster",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Thames_below_Westminster.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-thames-below-westminster",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "웨스트민스터 아래 템스강",
+      "title_en": "The Thames below Westminster",
+      "year_label": "1871년경",
+      "year_start": 1871,
+      "medium": "Oil on canvas",
+      "dimensions": "47 × 73 cm",
+      "collection": "런던 내셔널 갤러리",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Thames_below_Westminster.jpg",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "london-parliament-reflections-on-the-thames",
+      "waterloo-bridge-gray-weather"
+    ]
+  },
+  "water-lilies-setting-sun.md": {
+    "doc_type": "artwork_commentary",
+    "title": "수련, 지는 해 해설",
+    "artist_slugs": null,
+    "artwork_slug": "water-lilies-setting-sun",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/claude-monet-water-lilies-setting-sun",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Water-Lilies,_Setting_Sun.jpg",
+    "image_license": "Public domain",
+    "needs_review": true,
+    "artwork": {
+      "slug": "water-lilies-setting-sun",
+      "artist_slug": "claude-monet",
+      "movement_slug": "impressionism",
+      "title": "수련, 지는 해",
+      "title_en": "Water-Lilies, Setting Sun",
+      "year_label": "1907년경",
+      "year_start": 1907,
+      "medium": "Oil on canvas",
+      "dimensions": "73 × 92.7 cm",
+      "collection": "런던 내셔널 갤러리",
+      "image_source_url": "https://commons.wikimedia.org/wiki/File:Monet_-_Water-Lilies,_Setting_Sun.jpg",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "related_source_urls": [],
+    "related_artwork_slugs": [
+      "water-lilies-1906",
+      "the-boat"
+    ]
+  },
+  "bio.md": {
+    "doc_type": "artist_bio",
+    "title": "클로드 모네의 생애",
+    "artist_slugs": [
+      "claude-monet"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.musee-orangerie.fr/fr/collection/les-nympheas-de-claude-monet",
+    "source_name": "오랑주리 미술관",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "생애 전체",
+    "artist": {
+      "slug": "claude-monet",
+      "name": "클로드 모네",
+      "name_en": "Claude Monet",
+      "movement_slug": "impressionism",
+      "birth_year": 1840,
+      "death_year": 1926,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.musee-orangerie.fr/en/articles/legal-information-196019",
+    "related_source_urls": [
+      "https://www.artic.edu/artists/35809/claude-monet",
+      "https://www.marmottan.fr/en/collections/claude-monet/",
+      "https://www.musee-orangerie.fr/fr/collection/les-nympheas-de-claude-monet/histoire-du-cycle-des-nympheas",
+      "https://www.artic.edu/artworks/14620",
+      "https://www.nationalgallery.org.uk/paintings/claude-monet-the-thames-below-westminster",
+      "https://www.marmottan.fr/en/notice/5106/"
+    ]
+  },
+  "technique.md": {
+    "doc_type": "artist_bio",
+    "title": "모네의 야외 작업과 연작",
+    "artist_slugs": [
+      "claude-monet"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.artic.edu/artworks/81545",
+    "source_name": "시카고 미술관",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "기법",
+    "artist": {
+      "slug": "claude-monet",
+      "name": "클로드 모네",
+      "name_en": "Claude Monet",
+      "movement_slug": "impressionism",
+      "birth_year": 1840,
+      "death_year": 1926,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+    "related_source_urls": [
+      "https://www.artic.edu/artists/35809/claude-monet",
+      "https://www.artic.edu/artworks/16571",
+      "https://www.artic.edu/artworks/4783",
+      "https://www.artic.edu/artworks/103139",
+      "https://www.marmottan.fr/en/notice/5174/",
+      "https://www.marmottan.fr/en/notice/5082/",
+      "https://www.marmottan.fr/en/notice/5106/",
+      "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere"
+    ]
+  },
+  "giverny.md": {
+    "doc_type": "artist_bio",
+    "title": "모네의 장소: 아르장퇴유와 지베르니",
+    "artist_slugs": [
+      "claude-monet"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.musee-orangerie.fr/fr/collection/les-nympheas-de-claude-monet/histoire-du-cycle-des-nympheas",
+    "source_name": "오랑주리 미술관",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "작품 세계",
+    "artist": {
+      "slug": "claude-monet",
+      "name": "클로드 모네",
+      "name_en": "Claude Monet",
+      "movement_slug": "impressionism",
+      "birth_year": 1840,
+      "death_year": 1926,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.musee-orangerie.fr/en/articles/legal-information-196019",
+    "related_source_urls": [
+      "https://www.artic.edu/artworks/87088",
+      "https://www.artic.edu/artworks/16554",
+      "https://www.nationalgallery.org.uk/paintings/claude-monet-snow-scene-at-argenteuil",
+      "https://www.nationalgallery.org.uk/paintings/claude-monet-water-lilies-setting-sun",
+      "https://www.marmottan.fr/en/notice/5167/",
+      "https://www.marmottan.fr/en/notice/5124/",
+      "https://www.marmottan.fr/en/notice/5164/",
+      "https://www.marmottan.fr/en/notice/5089/"
+    ]
+  },
+  "context.md": {
+    "doc_type": "artist_bio",
+    "title": "모네와 인상주의",
+    "artist_slugs": [
+      "claude-monet"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.marmottan.fr/en/notice/4014/",
+    "source_name": "마르모탕 모네 미술관",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-16",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "영향",
+    "artist": {
+      "slug": "claude-monet",
+      "name": "클로드 모네",
+      "name_en": "Claude Monet",
+      "movement_slug": "impressionism",
+      "birth_year": 1840,
+      "death_year": 1926,
+      "nationality": "프랑스",
+      "wikidata": null
+    },
+    "usage_terms_url": "https://www.marmottan.fr/en/legal-notice/",
+    "related_source_urls": [
+      "https://www.musee-orangerie.fr/fr/collection/les-nympheas-de-claude-monet",
+      "https://www.musee-orangerie.fr/fr/collection/les-nympheas-de-claude-monet/histoire-du-cycle-des-nympheas",
+      "https://www.artic.edu/artworks/16571",
+      "https://www.artic.edu/artworks/14598",
+      "https://www.artic.edu/artworks/14620",
+      "https://www.nationalgallery.org.uk/paintings/claude-monet-bathers-at-la-grenouillere",
+      "https://www.marmottan.fr/en/notice/5016/"
+    ]
+  }
+}

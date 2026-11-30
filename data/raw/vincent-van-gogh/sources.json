@@ -1,0 +1,1194 @@
+{
+  "the-potato-eaters.md": {
+    "doc_type": "artwork_commentary",
+    "title": "감자 먹는 사람들 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-potato-eaters",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0005V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/yzksg/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-potato-eaters",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "감자 먹는 사람들",
+      "title_en": "The Potato Eaters",
+      "year_label": "1885",
+      "year_start": 1885,
+      "medium": "Oil on canvas",
+      "dimensions": "82 × 114 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0005V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0022V1962"
+    ],
+    "related_artwork_slugs": [
+      "self-portrait-as-a-painter"
+    ]
+  },
+  "the-old-church-tower-at-nuenen.md": {
+    "doc_type": "artwork_commentary",
+    "title": "뉘넌의 오래된 교회 탑 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-old-church-tower-at-nuenen",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0002V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/FqocZ/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-old-church-tower-at-nuenen",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "뉘넌의 오래된 교회 탑",
+      "title_en": "The Old Church Tower at Nuenen ('The Peasants' Churchyard')",
+      "year_label": "1885",
+      "year_start": 1885,
+      "medium": "Oil on canvas",
+      "dimensions": "65 × 80 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0002V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0008V1962"
+    ],
+    "related_artwork_slugs": [
+      "still-life-with-bible"
+    ]
+  },
+  "still-life-with-bible.md": {
+    "doc_type": "artwork_commentary",
+    "title": "성경이 있는 정물 해설",
+    "artist_slugs": null,
+    "artwork_slug": "still-life-with-bible",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/dGWrA/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "still-life-with-bible",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "성경이 있는 정물",
+      "title_en": "Still Life with Bible",
+      "year_label": "1885",
+      "year_start": 1885,
+      "medium": "Oil on canvas",
+      "dimensions": "65.7 × 78.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0021V1962"
+    ],
+    "related_artwork_slugs": [
+      "piles-of-french-novels"
+    ]
+  },
+  "shoes-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "구두 해설",
+    "artist_slugs": null,
+    "artwork_slug": "shoes-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0011V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/EJgic/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "shoes-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "구두",
+      "title_en": "Shoes",
+      "year_label": "1886",
+      "year_start": 1886,
+      "medium": "Oil on canvas",
+      "dimensions": "38.1 × 45.3 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0011V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0048V1962"
+    ],
+    "related_artwork_slugs": [
+      "gauguins-chair"
+    ]
+  },
+  "self-portrait-with-grey-felt-hat.md": {
+    "doc_type": "artwork_commentary",
+    "title": "회색 펠트 모자를 쓴 자화상 해설",
+    "artist_slugs": null,
+    "artwork_slug": "self-portrait-with-grey-felt-hat",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0016V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/pMtwg/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "self-portrait-with-grey-felt-hat",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "회색 펠트 모자를 쓴 자화상",
+      "title_en": "Self-Portrait with Grey Felt Hat",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on cotton",
+      "dimensions": "44.5 × 37.2 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0016V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0164V1962"
+    ],
+    "related_artwork_slugs": [
+      "self-portrait-with-straw-hat-van-gogh"
+    ]
+  },
+  "in-the-cafe-agostina-segatori.md": {
+    "doc_type": "artwork_commentary",
+    "title": "카페에서: 르 탕부랭의 아고스티나 세가토리 해설",
+    "artist_slugs": null,
+    "artwork_slug": "in-the-cafe-agostina-segatori",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0017V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/PDlcs/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "in-the-cafe-agostina-segatori",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "카페에서: 르 탕부랭의 아고스티나 세가토리",
+      "title_en": "In the Café: Agostina Segatori in Le Tambourin",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "55.5 × 47 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0017V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0114V1962"
+    ],
+    "related_artwork_slugs": [
+      "bridge-in-the-rain-after-hiroshige"
+    ]
+  },
+  "self-portrait-as-a-painter.md": {
+    "doc_type": "artwork_commentary",
+    "title": "화가로서의 자화상 해설",
+    "artist_slugs": null,
+    "artwork_slug": "self-portrait-as-a-painter",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0022V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/qDCTO/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "self-portrait-as-a-painter",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "화가로서의 자화상",
+      "title_en": "Self-Portrait as a Painter",
+      "year_label": "1887–1888",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "65.1 × 50 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0022V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0016V1962"
+    ],
+    "related_artwork_slugs": [
+      "self-portrait-with-grey-felt-hat"
+    ]
+  },
+  "piles-of-french-novels.md": {
+    "doc_type": "artwork_commentary",
+    "title": "프랑스 소설 더미 해설",
+    "artist_slugs": null,
+    "artwork_slug": "piles-of-french-novels",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0021V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/ZSDof/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "piles-of-french-novels",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "프랑스 소설 더미",
+      "title_en": "Piles of French Novels",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "54.4 × 73.6 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0021V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0008V1962"
+    ],
+    "related_artwork_slugs": [
+      "still-life-with-bible"
+    ]
+  },
+  "bridge-in-the-rain-after-hiroshige.md": {
+    "doc_type": "artwork_commentary",
+    "title": "비 내리는 다리(히로시게 모작) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "bridge-in-the-rain-after-hiroshige",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0114V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/jExtu/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "bridge-in-the-rain-after-hiroshige",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "비 내리는 다리(히로시게 모작)",
+      "title_en": "Bridge in the Rain (after Hiroshige)",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on canvas",
+      "dimensions": "73.3 × 53.8 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0114V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0027V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-langlois-bridge"
+    ]
+  },
+  "the-langlois-bridge.md": {
+    "doc_type": "artwork_commentary",
+    "title": "랑글루아 다리 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-langlois-bridge",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0027V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/rzhJC/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-langlois-bridge",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "랑글루아 다리",
+      "title_en": "The Langlois Bridge",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "59.6 × 73.6 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0027V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0114V1962"
+    ],
+    "related_artwork_slugs": [
+      "bridge-in-the-rain-after-hiroshige"
+    ]
+  },
+  "fishing-boats-on-the-beach-at-les-saintes-maries.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생트마리드라메르 해변의 고깃배 해설",
+    "artist_slugs": null,
+    "artwork_slug": "fishing-boats-on-the-beach-at-les-saintes-maries",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0028V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/pMywK/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "fishing-boats-on-the-beach-at-les-saintes-maries",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "생트마리드라메르 해변의 고깃배",
+      "title_en": "Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "65 × 81.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0028V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0117V1962"
+    ],
+    "related_artwork_slugs": [
+      "seascape-near-les-saintes-maries-de-la-mer"
+    ]
+  },
+  "seascape-near-les-saintes-maries-de-la-mer.md": {
+    "doc_type": "artwork_commentary",
+    "title": "생트마리드라메르 근처의 바다 풍경 해설",
+    "artist_slugs": null,
+    "artwork_slug": "seascape-near-les-saintes-maries-de-la-mer",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0117V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/hJrfZ/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "seascape-near-les-saintes-maries-de-la-mer",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "생트마리드라메르 근처의 바다 풍경",
+      "title_en": "Seascape near Les Saintes-Maries-de-la-Mer",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "50.5 × 64.3 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0117V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0028V1962"
+    ],
+    "related_artwork_slugs": [
+      "fishing-boats-on-the-beach-at-les-saintes-maries"
+    ]
+  },
+  "the-harvest-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "수확 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-harvest-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/JklTj/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-harvest-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "수확",
+      "title_en": "The Harvest",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "73.4 × 91.8 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0049V1962"
+    ],
+    "related_artwork_slugs": [
+      "wheatfield-with-a-reaper"
+    ]
+  },
+  "the-zouave.md": {
+    "doc_type": "artwork_commentary",
+    "title": "주아브 병사 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-zouave",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0067V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/cKCxC/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-zouave",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "주아브 병사",
+      "title_en": "The Zouave",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "65.8 × 55.7 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0067V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0030V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-harvest-van-gogh"
+    ]
+  },
+  "the-yellow-house.md": {
+    "doc_type": "artwork_commentary",
+    "title": "노란 집(거리) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-yellow-house",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0032V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/NyxcG/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-yellow-house",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "노란 집(거리)",
+      "title_en": "The Yellow House (The Street)",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "72 × 91.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0032V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0047V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-bedroom"
+    ]
+  },
+  "the-bedroom.md": {
+    "doc_type": "artwork_commentary",
+    "title": "침실 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-bedroom",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/ZKSPH/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-bedroom",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "침실",
+      "title_en": "The Bedroom",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "72.4 × 91.3 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0032V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-yellow-house"
+    ]
+  },
+  "the-sower-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "씨 뿌리는 사람 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-sower-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0029V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/PoVJv/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-sower-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "씨 뿌리는 사람",
+      "title_en": "The Sower",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "32.5 × 40.3 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0029V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0048V1962"
+    ],
+    "related_artwork_slugs": [
+      "gauguins-chair"
+    ]
+  },
+  "gauguins-chair.md": {
+    "doc_type": "artwork_commentary",
+    "title": "고갱의 의자 해설",
+    "artist_slugs": null,
+    "artwork_slug": "gauguins-chair",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/MIOan/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "gauguins-chair",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "고갱의 의자",
+      "title_en": "Gauguin's Chair",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "90.5 × 72.7 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0029V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-sower-van-gogh"
+    ]
+  },
+  "peach-tree-in-blossom.md": {
+    "doc_type": "artwork_commentary",
+    "title": "꽃 핀 복숭아나무 해설",
+    "artist_slugs": null,
+    "artwork_slug": "peach-tree-in-blossom",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0035V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/lDhqq/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "peach-tree-in-blossom",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "꽃 핀 복숭아나무",
+      "title_en": "Peach Tree in Blossom",
+      "year_label": "1888",
+      "year_start": 1888,
+      "medium": "Oil on canvas",
+      "dimensions": "50 × 37.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0035V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0176V1962"
+    ],
+    "related_artwork_slugs": [
+      "almond-blossom"
+    ]
+  },
+  "sunflowers-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "해바라기 해설",
+    "artist_slugs": null,
+    "artwork_slug": "sunflowers-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/TZCqF/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "sunflowers-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "해바라기",
+      "title_en": "Sunflowers",
+      "year_label": "1889",
+      "year_start": 1889,
+      "medium": "Oil on canvas",
+      "dimensions": "95 × 73 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0032V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-yellow-house"
+    ]
+  },
+  "wheatfield-with-a-reaper.md": {
+    "doc_type": "artwork_commentary",
+    "title": "수확하는 사람이 있는 밀밭 해설",
+    "artist_slugs": null,
+    "artwork_slug": "wheatfield-with-a-reaper",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0049V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/HDzja/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "wheatfield-with-a-reaper",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "수확하는 사람이 있는 밀밭",
+      "title_en": "Wheatfield with a Reaper",
+      "year_label": "1889",
+      "year_start": 1889,
+      "medium": "Oil on canvas",
+      "dimensions": "73.2 × 92.7 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0049V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0030V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-harvest-van-gogh"
+    ]
+  },
+  "pieta-after-delacroix.md": {
+    "doc_type": "artwork_commentary",
+    "title": "피에타(들라크루아 모작) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "pieta-after-delacroix",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0168V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/snjLE/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "pieta-after-delacroix",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "피에타(들라크루아 모작)",
+      "title_en": "Pietà (after Delacroix)",
+      "year_label": "1889",
+      "year_start": 1889,
+      "medium": "Oil on canvas",
+      "dimensions": "73 × 60.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0168V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0169V1962"
+    ],
+    "related_artwork_slugs": [
+      "the-raising-of-lazarus-after-rembrandt"
+    ]
+  },
+  "garden-of-the-asylum.md": {
+    "doc_type": "artwork_commentary",
+    "title": "요양원의 정원 해설",
+    "artist_slugs": null,
+    "artwork_slug": "garden-of-the-asylum",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0196V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/YnNez/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation, gift of Paul Gachet jr.)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "garden-of-the-asylum",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "요양원의 정원",
+      "title_en": "Garden of the Asylum",
+      "year_label": "1889",
+      "year_start": 1889,
+      "medium": "Oil on canvas",
+      "dimensions": "72 × 91 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0196V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0049V1962"
+    ],
+    "related_artwork_slugs": [
+      "wheatfield-with-a-reaper"
+    ]
+  },
+  "almond-blossom.md": {
+    "doc_type": "artwork_commentary",
+    "title": "꽃 피는 아몬드나무 해설",
+    "artist_slugs": null,
+    "artwork_slug": "almond-blossom",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0176V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/rAERt/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "almond-blossom",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "꽃 피는 아몬드나무",
+      "title_en": "Almond Blossom",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "73.3 × 92.4 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0176V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0035V1962"
+    ],
+    "related_artwork_slugs": [
+      "peach-tree-in-blossom"
+    ]
+  },
+  "irises-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "붓꽃 해설",
+    "artist_slugs": null,
+    "artwork_slug": "irises-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0050V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/HVTVF/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "irises-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "붓꽃",
+      "title_en": "Irises",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "92.7 × 73.9 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0050V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0031V1962"
+    ],
+    "related_artwork_slugs": [
+      "sunflowers-van-gogh"
+    ]
+  },
+  "the-raising-of-lazarus-after-rembrandt.md": {
+    "doc_type": "artwork_commentary",
+    "title": "라자로의 부활(렘브란트 모작) 해설",
+    "artist_slugs": null,
+    "artwork_slug": "the-raising-of-lazarus-after-rembrandt",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0169V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/dPaWc/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "the-raising-of-lazarus-after-rembrandt",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "라자로의 부활(렘브란트 모작)",
+      "title_en": "The Raising of Lazarus (after Rembrandt)",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on paper",
+      "dimensions": "50 × 65.5 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0169V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0168V1962"
+    ],
+    "related_artwork_slugs": [
+      "pieta-after-delacroix"
+    ]
+  },
+  "daubignys-garden.md": {
+    "doc_type": "artwork_commentary",
+    "title": "도비니의 정원 해설",
+    "artist_slugs": null,
+    "artwork_slug": "daubignys-garden",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0104V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/mgPaF/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "daubignys-garden",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "도비니의 정원",
+      "title_en": "Daubigny's Garden",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "51 × 51.2 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0104V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0106V1962"
+    ],
+    "related_artwork_slugs": [
+      "wheatfield-under-thunderclouds"
+    ]
+  },
+  "wheatfield-under-thunderclouds.md": {
+    "doc_type": "artwork_commentary",
+    "title": "먹구름 아래의 밀밭 해설",
+    "artist_slugs": null,
+    "artwork_slug": "wheatfield-under-thunderclouds",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0106V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/fhXoU/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "wheatfield-under-thunderclouds",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "먹구름 아래의 밀밭",
+      "title_en": "Wheatfield under Thunderclouds",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "50.4 × 101.3 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0106V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0195V1962"
+    ],
+    "related_artwork_slugs": [
+      "tree-roots"
+    ]
+  },
+  "tree-roots.md": {
+    "doc_type": "artwork_commentary",
+    "title": "나무뿌리 해설",
+    "artist_slugs": null,
+    "artwork_slug": "tree-roots",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0195V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/giZUM/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "tree-roots",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "나무뿌리",
+      "title_en": "Tree Roots",
+      "year_label": "1890",
+      "year_start": 1890,
+      "medium": "Oil on canvas",
+      "dimensions": "50.3 × 100.1 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0195V1962",
+      "wikidata": null,
+      "is_featured": true
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0106V1962"
+    ],
+    "related_artwork_slugs": [
+      "wheatfield-under-thunderclouds"
+    ]
+  },
+  "self-portrait-with-straw-hat-van-gogh.md": {
+    "doc_type": "artwork_commentary",
+    "title": "밀짚모자를 쓴 자화상 해설",
+    "artist_slugs": null,
+    "artwork_slug": "self-portrait-with-straw-hat-van-gogh",
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0164V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": "https://iiif.micr.io/Rgwlg/full/1280,/0/default.jpg",
+    "image_license": "비상업적 이용 · 출처: Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation)",
+    "needs_review": true,
+    "artwork": {
+      "slug": "self-portrait-with-straw-hat-van-gogh",
+      "artist_slug": "vincent-van-gogh",
+      "movement_slug": "post-impressionism",
+      "title": "밀짚모자를 쓴 자화상",
+      "title_en": "Self-Portrait with Straw Hat",
+      "year_label": "1887",
+      "year_start": 1887,
+      "medium": "Oil on cardboard",
+      "dimensions": "40.9 × 32.8 cm",
+      "collection": "반 고흐 미술관",
+      "image_source_url": "https://www.vangoghmuseum.nl/en/collection/s0164V1962",
+      "wikidata": null,
+      "is_featured": false
+    },
+    "display_full_description": true,
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
+    "related_source_urls": [
+      "https://www.vangoghmuseum.nl/en/collection/s0016V1962"
+    ],
+    "related_artwork_slugs": [
+      "self-portrait-with-grey-felt-hat"
+    ]
+  },
+  "bio.md": {
+    "doc_type": "artist_bio",
+    "title": "빈센트 반 고흐의 생애",
+    "artist_slugs": [
+      "vincent-van-gogh"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성한 한국어 소개. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "생애 전체",
+    "artist": {
+      "slug": "vincent-van-gogh",
+      "name": "빈센트 반 고흐",
+      "name_en": "Vincent van Gogh",
+      "movement_slug": "post-impressionism",
+      "birth_year": 1853,
+      "death_year": 1890,
+      "nationality": "네덜란드",
+      "wikidata": "https://www.wikidata.org/wiki/Q5582"
+    },
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/collection"
+  },
+  "technique.md": {
+    "doc_type": "artist_bio",
+    "title": "반 고흐의 색채와 붓질",
+    "artist_slugs": [
+      "vincent-van-gogh"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0016V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성 설명. 기관 원문·이미지의 복제 또는 재배포 허가를 뜻하지 않음; 게시 전 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "기법",
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/collection"
+  },
+  "landscape.md": {
+    "doc_type": "artist_bio",
+    "title": "반 고흐의 풍경과 농촌 주제",
+    "artist_slugs": [
+      "vincent-van-gogh"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성 설명. 기관 원문·이미지의 복제 또는 재배포 허가를 뜻하지 않음; 게시 전 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "작품 세계",
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/collection"
+  },
+  "context.md": {
+    "doc_type": "artist_bio",
+    "title": "반 고흐와 동시대 미술, 그리고 테오",
+    "artist_slugs": [
+      "vincent-van-gogh"
+    ],
+    "artwork_slug": null,
+    "source_url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/from-dark-to-light",
+    "source_name": "반 고흐 미술관",
+    "license": "직접 작성 설명. 기관 원문·이미지의 복제 또는 재배포 허가를 뜻하지 않음; 게시 전 검수 필요.",
+    "collected_at": "2026-11-12",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "영향",
+    "usage_terms_url": "https://www.vangoghmuseum.nl/en/collection"
+  }
+}
