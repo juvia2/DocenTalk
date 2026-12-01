@@ -296,3 +296,105 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 2. 사용자: 설계 문서 승인, `data/mappings/exhibitions.json` 새 파일 추가 허락, 예시 전시를 이인상 22점으로 할지 결정.
 3. 승인되면 구현 계획 작성 → 백엔드(마이그레이션 `0013`, API, 테스트) → 화면.
 4. 이인상 22점 해설 문서를 `data/raw/yi-in-sang/`에 작성하고 사용자가 검수한다.
+
+## 2026-12-01 전 페이지를 메인과 같은 전시장 톤으로 + 모션 보강 (Claude Code)
+사용자 요청: 화면 모션을 더하고, 채팅·내 피드 등 메인 외 페이지를 메인과 같은 결로 전면 정돈한다. 로컬 코드만 수정, 미커밋·미배포.
+
+### 변경 (`frontend/lib/`)
+- 색·테마: `ui/surfaces.dart`의 기본 색 이름(`paper`·`ink`·`muted`·`line`·`pearl`·`soft`)의 값을 메인의 어두운 전시장 색으로 바꿨다. `green`은 놋쇠색 포인트(#d5c4a5), 밝은 채움 위 글자는 새 상수 `onInk`, 오류 문구는 `warn`. `museum*` 상수는 같은 값의 별칭으로 남겼다. `ui/app_theme.dart`는 어두운 테마, 모서리 4px. `ui/museum_theme.dart`는 필요 없어져 삭제.
+- 작품 카드·그리드: 메인에서 쓰던 전시 벽 배치(원본 비율, 어긋난 3단)를 모든 페이지의 기본으로 했다. 예전 고정 비율 카드와 쓰이지 않던 `GoldFrame`은 삭제.
+- 공통 부품(`ui/design.dart`): `PageHeader`(작은 영문 표제·제목·설명이 차례로 등장하고 아래 선이 왼쪽에서 그어짐), `UnderlineTabs`(밑줄이 가운데에서 펼쳐지는 탭), `DrawnRule`. 작품 리스트·감상 피드·좋아요한 작품·내 피드·작품 상세의 제각각이던 머리말과 탭을 이 둘로 맞췄다.
+- 모션(`ui/motion.dart`): `Pop`(좋아요를 누르면 하트가 튀어 오름), `HoverLift`(카드가 포인터 아래에서 6px 떠오름), `TypingDots`(도슨트 답변 대기 중 점 세 개).
+- 도슨트 채팅(`ui/docent_chat.dart`): 머리말을 메인의 섹션 제목 형식으로, 도슨트 답변은 상자 대신 놋쇠색 세로선이 붙은 글로, 내 질문은 밝은 사각 말풍선으로, 대기 표시는 진행 막대 대신 점 세 개로.
+- 작품 상세: 그림이 살짝 큰 상태에서 제자리로 내려앉고, 채팅 패널이 조금 늦게 등장, 탭 내용이 바뀔 때 다시 떠오른다.
+- 내 피드·다른 감상가 화면: 원형 아바타 대신 액자형 이니셜, 줄 단위 순차 등장, 감상·관심 작가 목록이 한 줄씩 등장.
+- 감상 피드 카드·아카이브 폴더 카드·작가 카드: 호버 시 떠오름. 전시(컬렉션) 상세 머리말은 테두리 있는 패널 + 줄 단위 등장.
+- 헤더 아래와 푸터 위에 가는 선을 넣어 본문과 구분.
+
+### 검증
+- `flutter analyze` 문제 없음, `flutter build web --release`(미리보기 모드) 성공.
+- `http://localhost:5173`에서 발견하기·작품 리스트·작품 상세(도슨트 예시 질문·답변)·작가 상세·감상 피드·내 피드(공개 감상·아카이브 폴더·감상 캘린더)를 데스크톱 폭으로, 작품 상세를 모바일 폭(375px)으로 확인. 콘솔 오류 없음.
+- 미확인: 실제 API 모드(로그인·실제 답변·출처 대화상자), 감상 글이 있는 피드 카드, 전시(컬렉션) 상세, 로그인 대화상자, 날짜 선택 등 미리보기에서 열어 보지 않은 화면. `flutter test`는 test 폴더가 없어 미실행. Codex 리뷰 미실행(커밋 전에 실행).
+- 참고: 브라우저가 예전 `main.dart.js`를 붙잡고 있으면 새 화면이 안 보인다. 주소에 `?v=숫자`를 붙이거나 강력 새로고침한다.
+
+### 다음 작업
+- 사용자가 화면을 보고 어두운 톤·모션 강도를 조정. 색은 `ui/surfaces.dart` 위쪽, 모션 값은 `ui/motion.dart`에 모여 있다.
+- 마음에 들면 `/codex:review` 후 커밋: `git add frontend/lib docs && git commit -m "feat(web): gallery tone and motion on every page"`
+
+## 2026-12-01 전시 현장 가이드 구현 (Claude Code, 미커밋)
+### 변경 (저장소)
+- 백엔드: `exhibitions`·`exhibition_artworks` 모델과 마이그레이션 `20261201_0013`, `GET /api/exhibitions`(오늘 진행 중), `GET /api/exhibitions/{slug}`(관람 순서의 작품, 기간 밖이면 404, 교체 전시는 `on_view`), `GET /api/museums`, `GET /api/artworks?collection=`.
+- 적재: `scripts/load_exhibitions.py`(`<데이터 폴더>/mappings/exhibitions.json`, 파일이 없으면 아무것도 안 함). `scripts/preprocess.py`에 `DOCENTALK_DATA_DIR`(데이터 폴더 바꾸기)와 `check_database()`(전시 폴더가 다른 DB에 적재되는 것 차단) 추가, 적재 스크립트 6개가 호출한다.
+- 프론트: `lib/exhibition.dart`, `lib/pages/exhibition_page.dart`(`/exhibition/:slug` 현장 가이드, `/museum/:name` 미술관별), `artlog_api.dart`·`main.dart`에 메서드·라우트 추가.
+- 테스트 `tests/test_exhibitions.py` 11개.
+
+### 변경 (깃 밖, `proposals/`)
+- `proposals/yi-in-sang-2026/`: 제안서 초안, 이인상전 22점 해설 문서 23건(전부 검수 대기), 전시 정보·교체 일정, 이미지 12점. 구조·실행·삭제 방법은 `proposals/README.md`.
+- 전용 DB `docentalk_x_yi_in_sang_2026`(같은 TiDB 클러스터)에 적재. 본 DB `docentalk`는 그대로다(작품 278, 리비전 `0012`, 이인상 0건 확인).
+
+### 검증
+- pytest: 새 테스트 11개 통과, 전체는 기존 `test_classifier` 실패만. ruff 통과, `flutter analyze` 문제 없음, 미리보기 빌드 성공.
+- 전용 DB로 API 호출: 전시 1건, 작품 22점 순서대로, 12월 1일 기준 설송도만 `on_view`(수석도·구룡연은 false), 없는 전시 404, 미술관 1곳 22점.
+- 휴대폰 폭 화면 캡처로 현장 가이드 목록과 작품 상세가 뜨는 것 확인. 본 DB에 전시 폴더를 적재하려 하면 스크립트가 멈추는 것 확인.
+
+### 미완료
+- 도슨트 대화 미검증: 문서 23건이 검수 대기라 청크·임베딩을 만들지 않았고, `ANTHROPIC_API_KEY`도 비어 있다.
+- 메인 화면의 "진행 중인 전시"와 "발견하기"의 미술관별 진입을 넣지 않았다. `gallery_page.dart`·`state.dart` 등 프론트 19개 파일에 다른 작업의 미커밋 변경이 있어 건드리지 않았다. 지금은 주소로만 들어간다.
+- 본 DB에는 마이그레이션 `0013`을 적용하지 않았다(`alembic upgrade head` 필요, 빈 테이블 2개 추가).
+- 22점 중 10점은 박물관 공개 해설을 찾지 못해 기본 정보만 있다. 이미지는 12점만 있다. 관람 순서는 실제 진열 순서가 아니다. 이윤영 그림 1점과 작가 모름 초상 1점도 작가가 "이인상"으로 표시된다.
+- 미술관별 화면은 응답 200과 로딩 화면까지만 확인했다(목록이 뜬 화면은 캡처하지 못함).
+- 화면 글꼴에 겹화살괄호(《》)가 없어 빈칸으로 나온다. 전시 작품 제목에서는 뺐지만 본 데이터 설명문 177곳에도 같은 글자가 있다.
+
+### 다음 작업
+1. 사용자: `proposals/yi-in-sang-2026/data/raw/yi-in-sang/` 문서 검수·승인 → `build_chunks`·`build_artwork_embeddings`·`sync_chroma --reset`(전용 DB) → `ANTHROPIC_API_KEY` 입력 후 대화 확인.
+2. 프론트의 다른 미커밋 작업이 끝나면 메인 "진행 중인 전시" 섹션과 미술관별 진입 추가.
+3. 사용자 승인 뒤 커밋(백엔드·프론트 코드만, `proposals/`는 제외됨).
+
+## 2026-12-01 작가 원어 이름·장식 아이콘 제거·미리보기 데이터 10명 (Claude Code, 미커밋)
+### 변경
+- 작가명 표기: 원어 이름을 위에, 그 아래 "영어 · 한국어". 원어와 영어가 같으면(서양 작가 대부분) 영어를 한 번만 쓴다. 다른 경우만 `lib/models.dart`의 `_nativeNames`에 적었다(렘브란트 전체 이름, 정선 鄭敾, 김홍도 金弘道). 한국 작가(정선·김홍도)는 한국어 이름이 위, 영어가 아래(한자 표기는 사용자 요청으로 뺐다). 적용: 작품 카드, 작가 목록·상세, 작품 상세의 작가 줄, 메인 작가 줄, 좋아한 작가 목록.
+- 장식 아이콘 제거: AI 소개 문장 앞 반짝이, AI 취향 폴더 빈 표지 반짝이(사진 아이콘으로), 빈 화면 기본 꽃 아이콘, 감상 피드 빈 화면 말풍선, 그림 없는 감상 카드의 따옴표. 코드에 이모지 문자는 없었다.
+- 미리보기 데이터: `frontend/assets/catalog.json`이 팀 시절 샘플(클림트·실레 2점) 그대로였다. 새 스크립트 `backend/scripts/build_demo_catalog.py`로 `data/processed`에서 다시 만들어 작가 10명·작품 275점(이미지 없는 3점 제외).
+- 색상 기준표 제거: 국립중앙박물관 스캔 27점(김홍도 《단원 풍속도첩》 23점, 정선 등 4점)의 가장자리 색상 기준표·회색 단계표·검은 배경을 잘라냈다. `build_local_images.py`에 `trim_color_chart()`(새로 내려받을 때도 적용)와 `--trim-existing`(있는 사본만 다시 자름, 두 번 돌려도 바뀌지 않음) 추가. 화려한 그림·붉은 액자틀은 잘리지 않게 "색 칸이 4가지 색상 이상 + 띠 안쪽은 깨끗한 종이" 조건을 둔다. 대상 전부를 한 장에 모아 눈으로 확인했다.
+- 이미지 버그 수정(`ArtImage`): CORS가 막힌 이미지(위키미디어 `Special:FilePath`, 시카고 미술관 IIIF)는 `<img>`로 대체되어 그려지는데 로딩 자리표시가 계속 덮고 있었다. 실제 API 모드에도 있던 문제다.
+
+### 검증
+- `flutter analyze` 문제 없음, 웹 빌드 성공. 미리보기에서 작품 리스트(275점, 이미지 표시), 작가 리스트(원어/영어·한국어), 김홍도 상세(金弘道 / Kim Hong-do · 김홍도) 확인.
+
+### 미완료
+- 내 피드의 AI 소개 줄, 빈 화면들은 화면으로 열어 보지 않았다(코드만 수정).
+- 미리보기 데이터 이미지는 외부 주소라 느리고 위키미디어가 429로 막을 수 있다. 예전 샘플 이미지 `frontend/public/artworks/klimt-kiss.jpg`·`schiele-wally.jpg`는 이제 안 쓰지만 지우지 않았다.
+- 위키미디어 등 외부 주소 이미지(김홍도 군선도·삼공불환도 등)는 사본이 아니라 잘라낼 수 없다. 그중 기준표가 찍힌 것이 있는지는 확인하지 않았다.
+- 원어 이름은 작가 10명 기준이다. 작가가 늘면 `_nativeNames`에 추가해야 한다(DB 열은 만들지 않음).
+
+### 다음 작업
+1. 데이터를 다시 전처리하면 `uv run python -m scripts.build_demo_catalog`도 실행.
+
+## 2026-12-01 메인 화면에 미술관·전시 진입 (Claude Code, 미커밋)
+### 변경
+- 발견하기(`gallery_page.dart`) 작가 줄 아래에 `MuseumsAndExhibitions`(`pages/exhibition_page.dart`): 진행 중인 전시 카드(예시면 "예시" 표시) → `/exhibition/:slug`, 미술관 버튼(이름·작품 수) → `/museum/:name`. 두 요청은 각각 실패·빈 결과면 숨긴다.
+- 버그 수정: `Exhibition.fromJson`이 목록 응답(작품 없음)에서 예외를 내 전시 목록이 항상 실패하던 문제.
+
+### 검증
+- `flutter analyze` 문제 없음. 전용 DB 미리보기에서 메인에 전시 카드와 "국립중앙박물관 22" 버튼이 뜨는 것 캡처로 확인.
+
+### 주의
+- 본 DB에는 전시가 없어 공개 화면엔 전시 카드가 뜨지 않는다. 미술관 버튼(기존 소장처 3곳)은 공개 화면에도 뜬다.
+- 본 DB에 마이그레이션 `0013`을 적용하기 전에 배포하면 `/exhibitions`가 500을 낸다(화면은 숨김 처리, 로그엔 오류). 배포 전 `alembic upgrade head` 필요.
+
+## 2026-12-01 이인상 시연을 승인 전 사용 가능 자료 12점으로 축소 (Claude Code)
+- 변경(전부 `proposals/`, 깃 제외): `catalog.json`의 `excluded_artworks`에 10점을 넣었다. 대상은 전시 페이지에만 근거가 있는 9점과 이미지 없는 월령첩 수회도 1점이다. `exhibitions.json`은 12점과 요약 문구를, 제안서 초안은 시연 범위·요청 사항·일정을 고쳤다.
+- 전용 DB `docentalk_x_yi_in_sang_2026`을 DROP→CREATE하고 다시 적재했다. 결과는 작품 12, 문서 13(검수 대기).
+- 검증: API 기준 전시 12점·미술관 12점·작품 12점, 12점 모두 이미지가 있다. 미리보기 캡처를 확인했다. 본 DB `docentalk`은 278점 그대로이고 이인상 0건이다.
+- 미확인: 국립중앙박물관 소장품 페이지는 현재 자동 조회가 안 된다(빈 화면이나 404). 공공누리 유형은 수집 당시 기록 기준이다.
+- 남은 일: 12점 중 3점(초상, 화심유원도, 송변청폭도) 이미지에 색상 기준표가 찍혀 있다. `build_local_images.py --trim-existing` 같은 처리를 전시 폴더에 맞게 적용하지 않았다.
+
+## 2026-12-01 이인상 이미지 기준표·작품 설명·한국 작가 이름 순서 (Claude Code, 미커밋)
+- 이미지: 초상·화심유원도·송변청폭도 3점의 색상 기준표를 손으로 정한 범위로 잘라냈다(`proposals/yi-in-sang-2026/images/files/`). `trim_color_chart()`는 가장자리 전체 띠만 잡아서 그림 안쪽에 놓인 기준표는 못 자른다.
+- 작품 설명이 짧던 원인은 데이터였다. 본 데이터 문서에는 `display_full_description: true`가 있지만 전시 폴더 `sources.json`에는 없어 첫 두 문장만 카드 설명이 됐다. 작품 해설 문서 전부에 이 값을 넣고 preprocess와 load_catalog를 다시 돌렸다.
+- 이름 순서: `_koreanArtists`(정선·김홍도만 적힌 목록)를 지웠다. 이제 국적(조선·고려·한국·대한민국)으로 한국어 이름을 위에 둔다. `ArtistCard`에 `nationality`를 추가하고(`ArtistDetail`은 상속), `build_demo_catalog.py`도 국적을 내도록 고쳐 `frontend/assets/catalog.json`을 다시 만들었다(작가 10·작품 275 그대로).
+- 검증: 테스트는 168 통과·8 실패(기존 classifier 실패), ruff·flutter analyze 통과. 미리보기 상세에서 해설 전문과 "이인상 / Yi In-sang" 순서를 확인했다.
+- 남은 문제: 카드 설명은 `card_text()`가 줄바꿈을 지워 문단 구분 없이 한 덩어리로 보인다(본 서비스도 같다). 이인상 12점은 크기(dimensions)가 비어 있다(수집 때 못 얻음).
+- (추가) 문단 구분: `card_text()`가 빈 줄로 나뉜 문단을 `\n\n`으로 살리게 고쳤다. 테스트는 `tests/test_card_text.py`. 전시 폴더는 다시 적재해 상세에서 문단이 나뉘는 것을 확인했다.
+  본 서비스에 반영하려면 `preprocess` → `load_catalog`(본 DB) → `build_demo_catalog`를 실행해야 한다. `data/processed`와 본 DB를 바꾸는 일이라 사용자 승인을 기다린다.
+  → 사용자 승인으로 본 서비스에도 반영했다(2026-12-01). preprocess에서 `artworks.jsonl` 설명 193건의 줄바꿈만 바뀌었다(공백 외 차이 0, 작가·문서 변화 없음). 본 DB `load_catalog`로 작품 193건 갱신, `frontend/assets/catalog.json`을 다시 만들었다(공백 외 차이 없음). 문서·청크·임베딩은 바뀌지 않아 다시 만들 필요 없다.
