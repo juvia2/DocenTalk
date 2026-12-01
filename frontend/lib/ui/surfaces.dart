@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import 'motion.dart';
 
-const paper = Color(0xfff8f7f4);
-const ink = Color(0xff252823);
-const green = Color(0xff435247);
-const muted = Color(0xff6c7068);
-const line = Color(0xffdfE1d9);
+// One gallery-wall palette for every page. The names predate it: `paper` is
+// the wall, `ink` the text on it, `green` the brass accent.
+const paper = Color(0xff080808);
+const ink = Color(0xfff5f3ee);
+const green = Color(0xffd5c4a5);
+const muted = Color(0xffb6b5af);
+const line = Color(0xff333330);
 const sage = Color(0xff90998b);
-const pearl = Color(0xffffffff);
-const soft = Color(0xffeeefe9);
-const museumBlack = Color(0xff080808);
-const museumText = Color(0xfff5f3ee);
-const museumMuted = Color(0xffb6b5af);
-const museumLine = Color(0xff333330);
+const pearl = Color(0xff121211);
+const soft = Color(0xff1c1c1a);
+
+/// Text and icons on an `ink` or `green` fill.
+const onInk = Color(0xff080808);
+const warn = Color(0xffe6a08c);
+const museumBlack = paper;
+const museumText = ink;
+const museumMuted = muted;
+const museumLine = line;
 
 BoxDecoration surfaceDecoration({
-  double radius = 12,
+  double radius = 4,
   bool dark = false,
   bool tinted = false,
 }) => BoxDecoration(
@@ -24,11 +30,11 @@ BoxDecoration surfaceDecoration({
       : tinted
       ? soft
       : pearl,
-  borderRadius: BorderRadius.circular(radius.clamp(0, 12)),
+  borderRadius: BorderRadius.circular(radius.clamp(0, 4)),
   border: Border.all(color: dark ? ink : line),
 );
 
-/// Opaque paper surfaces keep artwork colours and text contrast predictable.
+/// One opaque wall colour keeps artwork colours and text contrast predictable.
 class AppBackdrop extends StatelessWidget {
   const AppBackdrop({super.key, required this.child});
   final Widget child;
@@ -41,7 +47,7 @@ class SurfacePanel extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = EdgeInsets.zero,
-    this.radius = 12,
+    this.radius = 4,
     this.dark = false,
     this.tinted = false,
   });
@@ -60,7 +66,7 @@ ButtonStyle editorialButtonStyle({
   bool dark = false,
   bool quiet = false,
   bool tinted = false,
-  double radius = 8,
+  double radius = 4,
   Size minimumSize = const Size(44, 46),
   EdgeInsetsGeometry padding = const EdgeInsets.symmetric(
     horizontal: 18,
@@ -91,20 +97,20 @@ ButtonStyle editorialButtonStyle({
         ? ink
         : tinted
         ? soft
-        : Colors.white,
+        : Colors.transparent,
   ),
   foregroundColor: WidgetStateProperty.resolveWith(
     (s) => s.contains(WidgetState.disabled)
         ? muted
-        : dark
-        ? Colors.white
+        : dark && !quiet
+        ? onInk
         : ink,
   ),
   overlayColor: WidgetStateProperty.resolveWith(
     (s) => s.contains(WidgetState.pressed)
-        ? (dark ? const Color(0x25ffffff) : const Color(0x17252823))
+        ? (dark && !quiet ? const Color(0x25080808) : const Color(0x25ffffff))
         : s.contains(WidgetState.hovered)
-        ? (dark ? const Color(0x15ffffff) : const Color(0x0a252823))
+        ? (dark && !quiet ? const Color(0x15080808) : const Color(0x12ffffff))
         : Colors.transparent,
   ),
   side: WidgetStateProperty.resolveWith(
@@ -133,12 +139,10 @@ class FilterPill extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     this.avatar,
-    this.inverse = false,
   });
   final Widget label;
   final Widget? avatar;
   final bool selected;
-  final bool inverse;
   final ValueChanged<bool>? onSelected;
   @override
   Widget build(BuildContext context) => Theme(
@@ -149,15 +153,9 @@ class FilterPill extends StatelessWidget {
       selected: selected,
       onSelected: onSelected,
       showCheckmark: false,
-      color: WidgetStatePropertyAll(
-        selected ? (inverse ? museumText : ink) : Colors.transparent,
-      ),
-      side: BorderSide(
-        color: selected
-            ? (inverse ? museumText : ink)
-            : (inverse ? museumLine : line),
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      color: WidgetStatePropertyAll(selected ? ink : Colors.transparent),
+      side: BorderSide(color: selected ? ink : line),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       elevation: 0,
       pressElevation: 0,
       shadowColor: Colors.transparent,
@@ -166,16 +164,9 @@ class FilterPill extends StatelessWidget {
         fontFamily: 'ChironSungHK',
         fontSize: 12,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-        color: inverse
-            ? (selected ? museumBlack : museumText)
-            : (selected ? Colors.white : ink),
+        color: selected ? onInk : ink,
       ),
-      iconTheme: IconThemeData(
-        color: inverse
-            ? (selected ? museumBlack : museumMuted)
-            : (selected ? Colors.white : muted),
-        size: 16,
-      ),
+      iconTheme: IconThemeData(color: selected ? onInk : muted, size: 16),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     ),
   );
@@ -201,7 +192,7 @@ class SourceChip extends StatelessWidget {
     side: const BorderSide(color: line),
     elevation: 0,
     pressElevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
   );
 }

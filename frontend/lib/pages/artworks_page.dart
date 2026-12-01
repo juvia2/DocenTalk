@@ -60,11 +60,11 @@ class _ArtworksPageState extends State<ArtworksPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Eyebrow('THE COLLECTION'),
-          const SizedBox(height: 12),
-          Text('작품 리스트', style: serif(compact(context) ? 30 : 36)),
-          const SizedBox(height: 10),
-          Text('그림과 작가를 한 번에 찾아보세요.', style: sans(14, color: muted)),
+          const PageHeader(
+            eyebrow: 'THE COLLECTION',
+            title: '작품 리스트',
+            subtitle: '그림과 작가를 한 번에 찾아보세요.',
+          ),
           const SizedBox(height: 26),
           TextField(
             key: const ValueKey('artworks-search'),
@@ -93,7 +93,8 @@ class _ArtworksPageState extends State<ArtworksPage> {
           _ViewToggle(artists: artistsView, onChanged: _setView),
           const SizedBox(height: 18),
           if (!artistsView)
-            _Tabs(
+            UnderlineTabs(
+              keyPrefix: 'artworks-tab-',
               items: [('', '전체'), for (final m in s.movements) (m.id, m.name)],
               selected: movement,
               onSelected: (id) => setState(() {
@@ -126,7 +127,7 @@ class _ArtworksPageState extends State<ArtworksPage> {
                 ),
               ),
           ] else
-            ArtistGrid(artists),
+            Entrance(child: ArtistGrid(artists)),
         ],
       ),
     );
@@ -141,8 +142,8 @@ class _ViewToggle extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(3),
     decoration: BoxDecoration(
-      color: soft,
-      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: line),
+      borderRadius: BorderRadius.circular(4),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -156,6 +157,7 @@ class _ViewToggle extends StatelessWidget {
               style: editorialButtonStyle(
                 dark: artists == item.$1,
                 quiet: artists != item.$1,
+                radius: 2,
                 minimumSize: const Size(120, 40),
                 padding: const EdgeInsets.symmetric(horizontal: 18),
               ),
@@ -164,7 +166,7 @@ class _ViewToggle extends StatelessWidget {
                 style: sans(
                   13,
                   height: 1.2,
-                  color: artists == item.$1 ? Colors.white : muted,
+                  color: artists == item.$1 ? onInk : muted,
                   weight: artists == item.$1
                       ? FontWeight.w600
                       : FontWeight.w400,
@@ -173,66 +175,6 @@ class _ViewToggle extends StatelessWidget {
             ),
           ),
       ],
-    ),
-  );
-}
-
-class _Tabs extends StatelessWidget {
-  const _Tabs({
-    required this.items,
-    required this.selected,
-    required this.onSelected,
-  });
-  final List<(String, String)> items;
-  final String selected;
-  final ValueChanged<String> onSelected;
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: line)),
-    ),
-    child: SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (final item in items)
-            DecoratedBox(
-              position: DecorationPosition.foreground,
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    color: selected == item.$1 ? ink : Colors.transparent,
-                    width: 2,
-                  ),
-                ),
-              ),
-              child: TextButton(
-                key: ValueKey('artworks-tab-${item.$1}'),
-                onPressed: () => onSelected(item.$1),
-                style: editorialButtonStyle(
-                  quiet: true,
-                  radius: 0,
-                  minimumSize: const Size(44, 46),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                ).copyWith(side: const WidgetStatePropertyAll(BorderSide.none)),
-                child: Text(
-                  item.$2,
-                  style: sans(
-                    13,
-                    color: selected == item.$1 ? ink : muted,
-                    weight: selected == item.$1
-                        ? FontWeight.w600
-                        : FontWeight.w400,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
     ),
   );
 }

@@ -487,3 +487,138 @@ class _ImageFadeInState extends State<ImageFadeIn>
     child: widget.child,
   );
 }
+
+/// A short overshoot when [active] turns on, e.g. a like landing. It never
+/// plays on first build, so a page of already-liked works stays still.
+class Pop extends StatefulWidget {
+  const Pop({super.key, required this.active, required this.child});
+  final bool active;
+  final Widget child;
+  @override
+  State<Pop> createState() => _PopState();
+}
+
+class _PopState extends State<Pop> with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 420),
+    value: 1,
+  );
+  late final Animation<double> scale = Tween<double>(
+    begin: .55,
+    end: 1,
+  ).animate(CurvedAnimation(parent: controller, curve: Curves.easeOutBack));
+
+  @override
+  void didUpdateWidget(Pop oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!oldWidget.active && widget.active && !reduceMotion(context)) {
+      controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      ScaleTransition(scale: scale, child: widget.child);
+}
+
+/// Cards rise a few pixels under the pointer; layout and hit area stay put.
+class HoverLift extends StatefulWidget {
+  const HoverLift({super.key, required this.child});
+  final Widget child;
+  @override
+  State<HoverLift> createState() => _HoverLiftState();
+}
+
+class _HoverLiftState extends State<HoverLift> {
+  bool hover = false;
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+    onEnter: (_) => setState(() => hover = true),
+    onExit: (_) => setState(() => hover = false),
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 520),
+      curve: museumEase,
+      transform: Matrix4.translationValues(
+        0,
+        hover && !reduceMotion(context) ? -6 : 0,
+        0,
+      ),
+      child: widget.child,
+    ),
+  );
+}
+
+/// Three dots breathing in turn while an answer is on its way. The one
+/// repeating motion on the site: it lasts only as long as the wait, and stays
+/// still under reduced motion.
+class TypingDots extends StatefulWidget {
+  const TypingDots({super.key, required this.color});
+  final Color color;
+  @override
+  State<TypingDots> createState() => _TypingDotsState();
+}
+
+class _TypingDotsState extends State<TypingDots>
+    with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      controller.stop();
+    } else if (!controller.isAnimating) {
+      controller.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: controller,
+    builder: (context, _) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < 3; i++)
+          Builder(
+            builder: (context) {
+              final wave =
+                  (math.sin((controller.value - i * .16) * 2 * math.pi) + 1) /
+                  2;
+              return Padding(
+                padding: const EdgeInsets.only(right: 5),
+                child: Transform.translate(
+                  offset: Offset(0, -3 * wave),
+                  child: Opacity(
+                    opacity: .3 + .7 * wave,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: widget.color,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const SizedBox(width: 6, height: 6),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+      ],
+    ),
+  );
+}

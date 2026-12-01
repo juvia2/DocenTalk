@@ -111,17 +111,16 @@ class ArtButton extends StatelessWidget {
     required this.onTap,
     this.icon = Icons.north_east,
     this.outline = false,
-    this.light = false,
   });
   final String label;
   final VoidCallback? onTap;
   final IconData icon;
-  final bool outline, light;
+  final bool outline;
   @override
   Widget build(BuildContext context) => FilledButton(
     onPressed: onTap,
     style: editorialButtonStyle(
-      dark: !outline && !light,
+      dark: !outline,
       minimumSize: const Size(44, 48),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
     ),
@@ -137,9 +136,9 @@ class ArtButton extends StatelessWidget {
               13,
               color: onTap == null
                   ? muted
-                  : outline || light
+                  : outline
                   ? ink
-                  : Colors.white,
+                  : onInk,
               weight: FontWeight.w600,
             ),
           ),
@@ -158,12 +157,10 @@ class SectionTitle extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.trailing,
-    this.inverse = false,
   });
   final String eyebrow, title;
   final String? subtitle;
   final Widget? trailing;
-  final bool inverse;
   @override
   Widget build(BuildContext context) => ScrollReveal(
     child: Row(
@@ -173,27 +170,161 @@ class SectionTitle extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Eyebrow(eyebrow, color: inverse ? museumMuted : muted),
+              Eyebrow(eyebrow, color: muted),
               const SizedBox(height: 9),
-              Text(
-                title,
-                style: serif(
-                  compact(context) ? 22 : 26,
-                  color: inverse ? museumText : ink,
-                ),
-              ),
+              Text(title, style: serif(compact(context) ? 22 : 26, color: ink)),
               if (subtitle != null) ...[
                 const SizedBox(height: 5),
-                Text(
-                  subtitle!,
-                  style: sans(12, color: inverse ? museumMuted : muted),
-                ),
+                Text(subtitle!, style: sans(12, color: muted)),
               ],
             ],
           ),
         ),
         if (trailing != null) ...[const SizedBox(width: 12), trailing!],
       ],
+    ),
+  );
+}
+
+/// A hairline that draws out from the left once, closing a page header.
+class DrawnRule extends StatelessWidget {
+  const DrawnRule({super.key});
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: reduceMotion(context) ? 1 : 0, end: 1),
+    duration: const Duration(milliseconds: 1100),
+    curve: museumEase,
+    builder: (context, value, _) => Align(
+      alignment: Alignment.centerLeft,
+      child: FractionallySizedBox(
+        widthFactor: value,
+        child: const ColoredBox(
+          color: line,
+          child: SizedBox(height: 1, width: double.infinity),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The opening of every page below the main one: its lines arrive one by one,
+/// then a rule draws out beneath them.
+class PageHeader extends StatelessWidget {
+  const PageHeader({
+    super.key,
+    required this.eyebrow,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+  });
+  final String eyebrow, title;
+  final String? subtitle;
+  final Widget? trailing;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: StaggeredColumn(
+              children: [
+                Eyebrow(eyebrow),
+                const SizedBox(height: 12),
+                Text(
+                  title,
+                  style: serif(compact(context) ? 30 : 40, height: 1.3),
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 10),
+                  Text(subtitle!, style: sans(14, color: muted)),
+                ],
+              ],
+            ),
+          ),
+          if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+        ],
+      ),
+      const SizedBox(height: 28),
+      const DrawnRule(),
+    ],
+  );
+}
+
+/// One tab strip for every page. The underline draws out from the centre of
+/// the chosen entry, the same gesture as the header menu.
+class UnderlineTabs extends StatelessWidget {
+  const UnderlineTabs({
+    super.key,
+    required this.items,
+    required this.selected,
+    required this.onSelected,
+    required this.keyPrefix,
+  });
+  final List<(String, String)> items;
+  final String selected, keyPrefix;
+  final ValueChanged<String> onSelected;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    decoration: const BoxDecoration(
+      border: Border(bottom: BorderSide(color: line)),
+    ),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final item in items)
+            Semantics(
+              selected: selected == item.$1,
+              child: Stack(
+                children: [
+                  TextButton(
+                    key: ValueKey('$keyPrefix${item.$1}'),
+                    onPressed: () => onSelected(item.$1),
+                    style: editorialButtonStyle(
+                      quiet: true,
+                      radius: 0,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                    ),
+                    child: Text(
+                      item.$2,
+                      style: sans(
+                        13,
+                        color: selected == item.$1 ? ink : muted,
+                        weight: selected == item.$1
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: IgnorePointer(
+                      child: AnimatedScale(
+                        scale: selected == item.$1 ? 1 : 0,
+                        duration: reduceMotion(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 520),
+                        curve: museumEase,
+                        child: const ColoredBox(
+                          color: ink,
+                          child: SizedBox(height: 2, width: double.infinity),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     ),
   );
 }
@@ -261,25 +392,20 @@ class ArtImage extends StatelessWidget {
   Widget failure() => LayoutBuilder(
     builder: (context, constraints) {
       final small = constraints.maxWidth < 90 || constraints.maxHeight < 80;
-      final dark = Theme.of(context).brightness == Brightness.dark;
       return Semantics(
         label: image.isEmpty ? '제공되는 작품 이미지 없음' : '이미지를 불러오지 못했어요',
         child: ColoredBox(
-          color: dark ? museumLine : soft,
+          color: line,
           child: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.image_outlined,
-                  color: dark ? museumMuted : sage,
-                  size: small ? 18 : 30,
-                ),
+                Icon(Icons.image_outlined, color: muted, size: small ? 18 : 30),
                 if (!small) ...[
                   const SizedBox(height: 8),
                   Text(
                     image.isEmpty ? '제공되는 작품 이미지 없음' : '이미지를 불러오지 못했어요',
-                    style: sans(11, color: dark ? museumMuted : muted),
+                    style: sans(11, color: muted),
                   ),
                 ],
               ],
@@ -339,12 +465,11 @@ class ArtImage extends StatelessWidget {
               );
             }
             if (sync) return child;
-            return frame != null
+            // CORS가 막힌 이미지는 <img> 요소(RawImage 아님)로 그려지고 frame 이 오지 않는다.
+            return frame != null || raw is! RawImage
                 ? ImageFadeIn(child: child)
                 : ColoredBox(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? museumLine
-                        : soft,
+                    color: line,
                     child: Center(
                       child: Icon(Icons.image_outlined, color: sage, size: 22),
                     ),
@@ -385,13 +510,11 @@ class EmptyView extends StatelessWidget {
     super.key,
     this.description = '',
     this.action,
-    this.icon = Icons.local_florist_outlined,
-    this.inverse = false,
+    this.icon,
   });
   final String title, description;
   final Widget? action;
-  final IconData icon;
-  final bool inverse;
+  final IconData? icon;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 62, horizontal: 20),
@@ -399,18 +522,20 @@ class EmptyView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 34, color: inverse ? museumMuted : sage),
-          const SizedBox(height: 22),
+          if (icon != null) ...[
+            Icon(icon, size: 34, color: sage),
+            const SizedBox(height: 22),
+          ],
           Text(
             title,
-            style: serif(21, color: inverse ? museumText : ink),
+            style: serif(21, color: ink),
             textAlign: TextAlign.center,
           ),
           if (description.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(
               description,
-              style: sans(12, color: inverse ? museumMuted : muted),
+              style: sans(12, color: muted),
               textAlign: TextAlign.center,
             ),
           ],
@@ -490,19 +615,17 @@ class LikeButton extends StatelessWidget {
     required this.liked,
     required this.subject,
     required this.onPressed,
-    this.light = false,
     this.compactIcon = false,
   });
-  final bool liked, light, compactIcon;
+  final bool liked, compactIcon;
   final String subject;
   final VoidCallback? onPressed;
   @override
   Widget build(BuildContext context) {
-    final color = light ? museumText : ink;
     final icon = Icon(
       liked ? Icons.favorite : Icons.favorite_border,
       size: 18,
-      color: liked ? likeRed : color,
+      color: liked ? likeRed : ink,
     );
     final tooltip = '$subject ${liked ? '좋아요 취소' : '좋아요'}';
     if (compactIcon) {
@@ -522,57 +645,11 @@ class LikeButton extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: color,
-          side: BorderSide(color: light ? museumLine : line),
+          foregroundColor: ink,
+          side: const BorderSide(color: line),
         ),
         icon: icon,
-        label: Text('좋아요', style: sans(12, color: color)),
-      ),
-    );
-  }
-}
-
-/// Gilded picture frame: a moulded gold border around a cream mat.
-class GoldFrame extends StatelessWidget {
-  const GoldFrame({super.key, required this.child});
-  final Widget child;
-  @override
-  Widget build(BuildContext context) {
-    final rail = compact(context) ? 14.0 : 20.0;
-    return Container(
-      key: const ValueKey('gold-frame'),
-      padding: EdgeInsets.all(rail),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xff8a6a2c),
-            Color(0xffe8c874),
-            Color(0xffb08a3e),
-            Color(0xfff3dc94),
-            Color(0xff7d5e24),
-          ],
-          stops: [0, .28, .52, .76, 1],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40000000),
-            blurRadius: 18,
-            offset: Offset(0, 8),
-          ),
-        ],
-        border: Border.all(color: const Color(0xff5f461a), width: 1.5),
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: const Color(0xff6b5020), width: 2),
-        ),
-        child: Container(
-          padding: EdgeInsets.all(rail * .9),
-          color: const Color(0xfff4efe3),
-          child: child,
-        ),
+        label: Text('좋아요', style: sans(12, color: ink)),
       ),
     );
   }
@@ -627,10 +704,13 @@ class _HoverLikeButtonState extends State<HoverLikeButton> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      widget.liked ? widget.icon : widget.outlineIcon,
-                      size: 18,
-                      color: widget.liked ? likeRed : ink,
+                    Pop(
+                      active: widget.liked,
+                      child: Icon(
+                        widget.liked ? widget.icon : widget.outlineIcon,
+                        size: 18,
+                        color: widget.liked ? likeRed : ink,
+                      ),
                     ),
                     AnimatedSize(
                       duration: reduceMotion(context)
@@ -761,7 +841,6 @@ class _LoginDialogState extends State<LoginDialog> {
   Widget build(BuildContext context) => PopScope(
     canPop: !busy,
     child: SurfaceDialog(
-      backgroundColor: paper,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       title: Text(signup ? '나만의 미술관 시작하기' : '나만의 미술관에 로그인', style: serif(21)),
       content: SizedBox(
@@ -871,12 +950,12 @@ class _LoginDialogState extends State<LoginDialog> {
                 if (!widget.state.canAuthenticate)
                   Text(
                     widget.state.authError ?? '로그인 서비스를 준비하고 있어요.',
-                    style: sans(12, color: Colors.brown),
+                    style: sans(12, color: warn),
                   ),
                 if (error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
-                    child: Text(error!, style: sans(12, color: Colors.brown)),
+                    child: Text(error!, style: sans(12, color: warn)),
                   ),
                 if (notice != null)
                   Padding(
@@ -921,9 +1000,8 @@ Future<void> logoutUser(BuildContext context) async {
 }
 
 class ArtworkCard extends StatefulWidget {
-  const ArtworkCard(this.art, {super.key, this.museum = false});
+  const ArtworkCard(this.art, {super.key});
   final Artwork art;
-  final bool museum;
   @override
   State<ArtworkCard> createState() => _ArtworkCardState();
 }
@@ -943,9 +1021,6 @@ class _ArtworkCardState extends State<ArtworkCard> {
   Widget build(BuildContext context) {
     final s = ArtlogScope.of(context), a = widget.art;
     final liked = s.likes.contains(a.id);
-    final museum = widget.museum;
-    final foreground = museum ? museumText : ink;
-    final secondary = museum ? museumMuted : muted;
     final ratio = (resolvedRatio ?? a.imageAspectRatio ?? 1.2).clamp(.55, 2.1);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -953,12 +1028,11 @@ class _ArtworkCardState extends State<ArtworkCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AspectRatio(
-            aspectRatio: museum ? ratio : 1.10,
+            aspectRatio: ratio,
             child: MouseRegion(
               onEnter: (_) => setState(() => hover = true),
               onExit: (_) => setState(() => hover = false),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(museum ? 0 : 4),
+              child: ClipRect(
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -979,22 +1053,20 @@ class _ArtworkCardState extends State<ArtworkCard> {
                             child: ArtImage(
                               a.image,
                               label: '${s.artistName(a)}, ${a.title}',
-                              fit: museum ? BoxFit.contain : BoxFit.cover,
-                              onAspectRatio: museum
-                                  ? (value) {
-                                      if (!mounted ||
-                                          widget.art.image != a.image ||
-                                          (value -
-                                                      (resolvedRatio ??
-                                                          a.imageAspectRatio ??
-                                                          1.2))
-                                                  .abs() <
-                                              .01) {
-                                        return;
-                                      }
-                                      setState(() => resolvedRatio = value);
-                                    }
-                                  : null,
+                              fit: BoxFit.contain,
+                              onAspectRatio: (value) {
+                                if (!mounted ||
+                                    widget.art.image != a.image ||
+                                    (value -
+                                                (resolvedRatio ??
+                                                    a.imageAspectRatio ??
+                                                    1.2))
+                                            .abs() <
+                                        .01) {
+                                  return;
+                                }
+                                setState(() => resolvedRatio = value);
+                              },
                             ),
                           ),
                         ),
@@ -1024,48 +1096,49 @@ class _ArtworkCardState extends State<ArtworkCard> {
                         onPressed: s.pendingLikes.contains(a.id)
                             ? null
                             : () => likeArtwork(context, a),
-                        icon: Icon(
-                          liked ? Icons.favorite : Icons.favorite_border,
-                          color: liked ? likeRed : Colors.white,
-                          shadows: const [
-                            Shadow(color: Color(0x99000000), blurRadius: 6),
-                          ],
+                        icon: Pop(
+                          active: liked,
+                          child: Icon(
+                            liked ? Icons.favorite : Icons.favorite_border,
+                            color: liked ? likeRed : Colors.white,
+                            shadows: const [
+                              Shadow(color: Color(0x99000000), blurRadius: 6),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                    if (museum)
-                      Positioned(
-                        bottom: 12,
-                        left: 12,
-                        child: IgnorePointer(
-                          child: ExcludeSemantics(
-                            child: AnimatedSlide(
-                              offset: Offset(
-                                0,
-                                hover || focused || reduceMotion(context)
-                                    ? 0
-                                    : .5,
-                              ),
+                    Positioned(
+                      bottom: 12,
+                      left: 12,
+                      child: IgnorePointer(
+                        child: ExcludeSemantics(
+                          child: AnimatedSlide(
+                            offset: Offset(
+                              0,
+                              hover || focused || reduceMotion(context)
+                                  ? 0
+                                  : .5,
+                            ),
+                            duration: reduceMotion(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 520),
+                            curve: museumEase,
+                            child: AnimatedOpacity(
+                              opacity: hover || focused ? 1 : 0,
                               duration: reduceMotion(context)
                                   ? Duration.zero
-                                  : const Duration(milliseconds: 520),
-                              curve: museumEase,
-                              child: AnimatedOpacity(
-                                opacity: hover || focused ? 1 : 0,
-                                duration: reduceMotion(context)
-                                    ? Duration.zero
-                                    : const Duration(milliseconds: 260),
-                                child: ColoredBox(
-                                  color: museumBlack,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    child: Text(
-                                      '작품 보기 ↗',
-                                      style: sans(11, color: museumText),
-                                    ),
+                                  : const Duration(milliseconds: 260),
+                              child: ColoredBox(
+                                color: museumBlack,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  child: Text(
+                                    '작품 보기 ↗',
+                                    style: sans(11, color: museumText),
                                   ),
                                 ),
                               ),
@@ -1073,6 +1146,7 @@ class _ArtworkCardState extends State<ArtworkCard> {
                           ),
                         ),
                       ),
+                    ),
                   ],
                 ),
               ),
@@ -1089,11 +1163,11 @@ class _ArtworkCardState extends State<ArtworkCard> {
                     a.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: sans(14, color: foreground, weight: FontWeight.w500),
+                    style: sans(14, weight: FontWeight.w500),
                   ),
                 ),
               ),
-              if (!museum || !compact(context)) ...[
+              if (!compact(context)) ...[
                 const SizedBox(width: 8),
                 Flexible(
                   flex: 0,
@@ -1101,7 +1175,7 @@ class _ArtworkCardState extends State<ArtworkCard> {
                     constraints: const BoxConstraints(maxWidth: 80),
                     child: Text(
                       a.year,
-                      style: sans(10, color: secondary),
+                      style: sans(10, color: muted),
                       textAlign: TextAlign.right,
                     ),
                   ),
@@ -1110,28 +1184,19 @@ class _ArtworkCardState extends State<ArtworkCard> {
             ],
           ),
           const SizedBox(height: 3),
-          Text(s.artistName(a), style: sans(12, color: secondary)),
+          Text(s.artistNamesOf(a).$1, style: english(15, color: muted)),
           const SizedBox(height: 2),
-          Text(
-            s.artistEnglish(a),
-            style: english(
-              15,
-              color: museum ? museumMuted : const Color(0xff929b85),
-            ),
-          ),
-          if (museum && compact(context))
+          Text(s.artistNamesOf(a).$2, style: sans(11, color: muted)),
+          if (compact(context))
             Text(
               a.year,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: sans(10, color: secondary),
+              style: sans(10, color: muted),
             ),
           if (a.reason.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(
-              a.reason,
-              style: sans(11, color: museum ? museumMuted : green),
-            ),
+            Text(a.reason, style: sans(11, color: muted)),
           ],
         ],
       ),
@@ -1140,118 +1205,80 @@ class _ArtworkCardState extends State<ArtworkCard> {
 }
 
 class ArtworkGrid extends StatelessWidget {
-  const ArtworkGrid(
-    this.works, {
-    super.key,
-    this.maxColumns = 4,
-    this.museum = false,
-  });
+  const ArtworkGrid(this.works, {super.key, this.maxColumns = 4});
   final List<Artwork> works;
   final int maxColumns;
-  final bool museum;
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, c) {
       if (c.maxWidth <= 0) return const SizedBox.shrink();
-      if (museum) {
-        final columns =
-            (c.maxWidth >= 1000
-                    ? 3
-                    : c.maxWidth >= 340
-                    ? 2
-                    : 1)
-                .clamp(1, maxColumns);
-        final gap = columns == 1
-            ? 0.0
-            : c.maxWidth >= 1000
-            ? 32.0
-            : compact(context)
-            ? 16.0
-            : 24.0;
-        final width = (c.maxWidth - gap * (columns - 1)) / columns;
-        return FocusTraversalGroup(
-          policy: OrderedTraversalPolicy(),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: columns > 1 ? 24 : 0),
-            child: Row(
-              key: const ValueKey('museum-artwork-wall'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var col = 0; col < columns; col++) ...[
-                  if (col > 0) SizedBox(width: gap),
-                  SizedBox(
-                    width: width,
-                    child: MuseumColumnMotion(
-                      column: col,
-                      enabled: columns >= 3,
-                      child: Column(
-                        children: [
-                          if (columns > 1 && works.length >= columns)
-                            SizedBox(
-                              height: col == 1
-                                  ? (columns == 3 ? 72 : 32)
-                                  : col == 2
-                                  ? 24
-                                  : 0,
-                            ),
-                          for (var i = col; i < works.length; i += columns)
-                            FocusTraversalOrder(
-                              order: NumericFocusOrder(i.toDouble()),
-                              child: Semantics(
-                                sortKey: OrdinalSortKey(i.toDouble()),
-                                child: Padding(
-                                  padding: EdgeInsets.only(
-                                    bottom: columns == 1 ? 28 : 36,
-                                  ),
-                                  child: ScrollReveal(
-                                    key: ValueKey(works[i].id),
-                                    order: col,
-                                    child: RepaintBoundary(
-                                      child: ArtworkCard(
-                                        works[i],
-                                        museum: true,
-                                      ),
-                                    ),
+      final columns =
+          (c.maxWidth >= 1000
+                  ? 3
+                  : c.maxWidth >= 340
+                  ? 2
+                  : 1)
+              .clamp(1, maxColumns);
+      final gap = columns == 1
+          ? 0.0
+          : c.maxWidth >= 1000
+          ? 32.0
+          : compact(context)
+          ? 16.0
+          : 24.0;
+      final width = (c.maxWidth - gap * (columns - 1)) / columns;
+      return FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: columns > 1 ? 24 : 0),
+          child: Row(
+            key: const ValueKey('museum-artwork-wall'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var col = 0; col < columns; col++) ...[
+                if (col > 0) SizedBox(width: gap),
+                SizedBox(
+                  width: width,
+                  child: MuseumColumnMotion(
+                    column: col,
+                    enabled: columns >= 3,
+                    child: Column(
+                      children: [
+                        if (columns > 1 && works.length >= columns)
+                          SizedBox(
+                            height: col == 1
+                                ? (columns == 3 ? 72 : 32)
+                                : col == 2
+                                ? 24
+                                : 0,
+                          ),
+                        for (var i = col; i < works.length; i += columns)
+                          FocusTraversalOrder(
+                            order: NumericFocusOrder(i.toDouble()),
+                            child: Semantics(
+                              sortKey: OrdinalSortKey(i.toDouble()),
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                  bottom: columns == 1 ? 28 : 36,
+                                ),
+                                child: ScrollReveal(
+                                  key: ValueKey(works[i].id),
+                                  order: col,
+                                  child: RepaintBoundary(
+                                    child: ArtworkCard(works[i]),
                                   ),
                                 ),
                               ),
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                   ),
-                ],
-              ],
-            ),
-          ),
-        );
-      }
-      final columns =
-          (c.maxWidth > 1000
-                  ? 4
-                  : c.maxWidth > 680
-                  ? 3
-                  : c.maxWidth >= 280
-                  ? 2
-                  : 1)
-              .clamp(1, maxColumns);
-      final gap = compact(context) ? 15.0 : 25.0;
-      final width = (c.maxWidth - gap * (columns - 1)) / columns;
-      return Wrap(
-        spacing: gap,
-        runSpacing: 32,
-        children: works.indexed
-            .map(
-              (item) => SizedBox(
-                key: ValueKey(item.$2.id),
-                width: width,
-                child: ScrollReveal(
-                  order: item.$1 % columns,
-                  child: RepaintBoundary(child: ArtworkCard(item.$2)),
                 ),
-              ),
-            )
-            .toList(),
+              ],
+            ],
+          ),
+        ),
       );
     },
   );

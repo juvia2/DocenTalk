@@ -94,12 +94,15 @@ class _DetailPageState extends State<DetailPage> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.zero,
-                      child: ArtImage(
-                        art.image,
-                        fit: BoxFit.contain,
-                        label: art.title,
+                    // The picture settles onto the wall as the page opens.
+                    ScrollReveal(
+                      child: RevealSettle(
+                        amount: .05,
+                        child: ArtImage(
+                          art.image,
+                          fit: BoxFit.contain,
+                          label: art.title,
+                        ),
                       ),
                     ),
                     Positioned(
@@ -112,7 +115,7 @@ class _DetailPageState extends State<DetailPage> {
                         onPressed: () => showDialog(
                           context: context,
                           builder: (c) => Dialog.fullscreen(
-                            backgroundColor: const Color(0xff141e25),
+                            backgroundColor: museumBlack,
                             child: Stack(
                               children: [
                                 Positioned.fill(
@@ -225,12 +228,9 @@ class _DetailPageState extends State<DetailPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Text(artist.names.$1, style: english(15)),
                           Text(
-                            s.artistName(art),
-                            style: sans(12, weight: FontWeight.w600),
-                          ),
-                          Text(
-                            '${artist.english} · ${artist.years}',
+                            '${artist.names.$2} · ${artist.years}',
                             style: sans(10, color: muted),
                           ),
                         ],
@@ -249,70 +249,81 @@ class _DetailPageState extends State<DetailPage> {
                 ],
               ),
             const SizedBox(height: 24),
-            Row(
-              children: [
-                _tab('감상 노트', !info, () => setState(() => info = false)),
-                const SizedBox(width: 26),
-                _tab('작품 정보 · 출처', info, () => setState(() => info = true)),
-              ],
+            UnderlineTabs(
+              keyPrefix: 'detail-tab-',
+              items: const [('note', '감상 노트'), ('info', '작품 정보 · 출처')],
+              selected: info ? 'info' : 'note',
+              onSelected: (v) => setState(() => info = v == 'info'),
             ),
-            const Divider(height: 1),
             const SizedBox(height: 23),
-            if (!info) ...[
-              Text(
-                '잠시 멈추어, 그림을 바라보세요.',
-                style: sans(13, weight: FontWeight.w600),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                art.description.isEmpty
-                    ? '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.'
-                    : art.description,
-                style: sans(14, color: muted, height: 2),
-              ),
-              const SizedBox(height: 17),
-              Text('작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.', style: sans(11, color: muted)),
-            ] else
-              Column(
+            Entrance(
+              key: ValueKey(info),
+              rise: 10,
+              duration: const Duration(milliseconds: 480),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final entry in [
-                    ('작가', s.artistName(art)),
-                    ('제작 시기', art.year),
-                    ('재료', art.medium),
-                    ('크기', art.dimensions),
-                    ('소장처', art.collection),
-                    ('이미지 이용', art.imageLicense),
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 80,
-                            child: Text(
-                              entry.$1,
-                              style: sans(11, color: muted),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              entry.$2.isEmpty ? '정보 확인 중' : entry.$2,
-                              style: sans(12),
-                            ),
-                          ),
-                        ],
-                      ),
+                  if (!info) ...[
+                    Text(
+                      '잠시 멈추어, 그림을 바라보세요.',
+                      style: sans(13, weight: FontWeight.w600),
                     ),
-                  if (art.sourceUrl.isNotEmpty)
-                    TextButton.icon(
-                      onPressed: () => openSource(context, art.sourceUrl),
-                      icon: const Icon(Icons.open_in_new, size: 14),
-                      label: const Text('원본 작품 정보와 이용 조건'),
+                    const SizedBox(height: 14),
+                    Text(
+                      art.description.isEmpty
+                          ? '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.'
+                          : art.description,
+                      style: sans(14, color: muted, height: 2),
+                    ),
+                    const SizedBox(height: 17),
+                    Text(
+                      '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.',
+                      style: sans(11, color: muted),
+                    ),
+                  ] else
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final entry in [
+                          ('작가', s.artistName(art)),
+                          ('제작 시기', art.year),
+                          ('재료', art.medium),
+                          ('크기', art.dimensions),
+                          ('소장처', art.collection),
+                          ('이미지 이용', art.imageLicense),
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: 80,
+                                  child: Text(
+                                    entry.$1,
+                                    style: sans(11, color: muted),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    entry.$2.isEmpty ? '정보 확인 중' : entry.$2,
+                                    style: sans(12),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        if (art.sourceUrl.isNotEmpty)
+                          TextButton.icon(
+                            onPressed: () => openSource(context, art.sourceUrl),
+                            icon: const Icon(Icons.open_in_new, size: 14),
+                            label: const Text('원본 작품 정보와 이용 조건'),
+                          ),
+                      ],
                     ),
                 ],
               ),
+            ),
           ],
         );
         return Column(
@@ -362,9 +373,12 @@ class _DetailPageState extends State<DetailPage> {
                         Expanded(child: left),
                         const SizedBox(width: 38),
                         Expanded(
-                          child: KeyedSubtree(
-                            key: chatKey,
-                            child: DocentChat(art, key: ValueKey(art.id)),
+                          child: Entrance(
+                            delay: const Duration(milliseconds: 220),
+                            child: KeyedSubtree(
+                              key: chatKey,
+                              child: DocentChat(art, key: ValueKey(art.id)),
+                            ),
                           ),
                         ),
                       ],
@@ -427,20 +441,6 @@ class _DetailPageState extends State<DetailPage> {
           ],
         );
       },
-    ),
-  );
-  Widget _tab(String label, bool selected, VoidCallback onTap) => InkWell(
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Text(
-        label,
-        style: sans(
-          12,
-          color: selected ? green : muted,
-          weight: selected ? FontWeight.w600 : FontWeight.w400,
-        ),
-      ),
     ),
   );
 }

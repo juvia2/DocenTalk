@@ -303,6 +303,14 @@ class ArtlogState extends ChangeNotifier {
   String artistEnglish(Artwork a) => a.artistEnglish.isNotEmpty
       ? a.artistEnglish
       : artistFor(a.artistId)?.english ?? '';
+  (String, String) artistNamesOf(Artwork a) =>
+      artistNames(
+        artistEnglish(a),
+        artistName(a),
+        koreanFirst: isKoreanNationality(
+          artistFor(a.artistId)?.nationality ?? '',
+        ),
+      );
   String movementName(Artwork a) => a.movement.isNotEmpty
       ? a.movement
       : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? '미분류';

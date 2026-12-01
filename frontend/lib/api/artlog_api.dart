@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models.dart';
 import '../diary.dart';
+import '../exhibition.dart';
 import '../mypage.dart';
 import '../member_profile.dart';
 import '../social.dart';
@@ -147,8 +148,15 @@ class ArtlogApi {
   Future<Artist> artist(String id) async => Artist.fromJson(
     object(await _request('GET', 'artists/${Uri.encodeComponent(id)}')),
   );
-  Future<List<Artwork>> artworks({String? artistId, String? movementId}) async {
+  Future<List<Artwork>> artworks({
+    String? artistId,
+    String? movementId,
+    String? collection,
+  }) async {
     final query = <String, String>{};
+    if (collection != null) {
+      query['collection'] = collection;
+    }
     if (artistId != null) {
       query['artist_id'] = artistId;
     }
@@ -160,6 +168,15 @@ class ArtlogApi {
     ).map((j) => Artwork.fromJson(object(j))).toList();
   }
 
+  Future<List<Museum>> museums() async => items(
+    await _request('GET', 'museums'),
+  ).map((j) => Museum.fromJson(object(j))).toList();
+  Future<List<Exhibition>> exhibitions() async => items(
+    await _request('GET', 'exhibitions'),
+  ).map((j) => Exhibition.fromJson(object(j))).toList();
+  Future<Exhibition> exhibition(String slug) async => Exhibition.fromJson(
+    object(await _request('GET', 'exhibitions/${Uri.encodeComponent(slug)}')),
+  );
   Future<Artwork> artwork(String id) async => Artwork.fromJson(
     object(await _request('GET', 'artworks/${Uri.encodeComponent(id)}')),
   );

@@ -22,6 +22,7 @@ import 'pages/feed_page.dart';
 import 'pages/artworks_page.dart';
 import 'pages/community_page.dart';
 import 'pages/collection_page.dart';
+import 'pages/exhibition_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -131,6 +132,26 @@ class _ArtlogAppState extends State<ArtlogApp> {
                 ArtistDetailPage(
                   key: ValueKey(state.pathParameters['id']),
                   id: state.pathParameters['id']!,
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/exhibition/:slug',
+              pageBuilder: (_, state) => _contentPage(
+                state,
+                ExhibitionPage(
+                  key: ValueKey(state.pathParameters['slug']),
+                  slug: state.pathParameters['slug']!,
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/museum/:name',
+              pageBuilder: (_, state) => _contentPage(
+                state,
+                MuseumPage(
+                  key: ValueKey(state.pathParameters['name']),
+                  name: state.pathParameters['name']!,
                 ),
               ),
             ),

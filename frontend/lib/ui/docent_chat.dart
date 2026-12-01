@@ -110,35 +110,20 @@ class _DocentChatState extends State<DocentChat> {
                   (MediaQuery.sizeOf(context).width < 850 ? 120 : 150))
               .clamp(560.0, 920.0),
       child: SurfacePanel(
-        radius: 12,
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.all(22),
               child: Row(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: green,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: const Icon(
-                      Icons.chat_bubble_outline,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'AI 도슨트',
-                          style: sans(14, weight: FontWeight.w600),
-                        ),
+                        const Eyebrow('AI DOCENT'),
+                        const SizedBox(height: 6),
+                        Text('도슨트와 대화', style: serif(20, height: 1.3)),
+                        const SizedBox(height: 4),
                         Text(
                           '설명 방식을 고르고 작품에 관해 물어보세요.',
                           style: sans(11, color: muted),
@@ -188,10 +173,15 @@ class _DocentChatState extends State<DocentChat> {
                     const SizedBox(height: 20),
                   ],
                   if (conversation!.loading) ...[
-                    const LinearProgressIndicator(color: sage, minHeight: 2),
-                    Text(
-                      '이 작품과 나눈 대화를 불러오고 있어요.',
-                      style: sans(11, color: muted),
+                    Row(
+                      children: [
+                        const TypingDots(color: muted),
+                        const SizedBox(width: 6),
+                        Text(
+                          '이 작품과 나눈 대화를 불러오고 있어요.',
+                          style: sans(11, color: muted),
+                        ),
+                      ],
                     ),
                   ],
                   if (conversation!.historyError != null)
@@ -225,10 +215,7 @@ class _DocentChatState extends State<DocentChat> {
                               : CrossAxisAlignment.start,
                           children: [
                             if (m.role != 'user') ...[
-                              Text(
-                                '✳  Docentalk 도슨트',
-                                style: sans(11, color: muted),
-                              ),
+                              Text('도슨트', style: sans(11, color: green)),
                               const SizedBox(height: 7),
                             ],
                             m.role == 'user'
@@ -244,26 +231,27 @@ class _DocentChatState extends State<DocentChat> {
                                       ),
                                       decoration: const BoxDecoration(
                                         color: ink,
-                                        borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(16),
-                                          topRight: Radius.circular(16),
-                                          bottomLeft: Radius.circular(16),
-                                          bottomRight: Radius.circular(4),
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(4),
                                         ),
                                       ),
                                       child: Text(
                                         m.content,
                                         style: sans(
                                           13,
-                                          color: Colors.white,
+                                          color: onInk,
                                           height: 1.5,
                                         ),
                                       ),
                                     ),
                                   )
                                 : Container(
-                                    padding: const EdgeInsets.all(15),
-                                    decoration: surfaceDecoration(radius: 16),
+                                    padding: const EdgeInsets.only(left: 14),
+                                    decoration: const BoxDecoration(
+                                      border: Border(
+                                        left: BorderSide(color: green),
+                                      ),
+                                    ),
                                     child: Text(
                                       m.content,
                                       style: sans(
@@ -308,14 +296,11 @@ class _DocentChatState extends State<DocentChat> {
                     ),
                   if (conversation!.busy || conversation!.resetting)
                     Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: Row(
                         children: [
-                          const LinearProgressIndicator(
-                            color: sage,
-                            minHeight: 2,
-                          ),
-                          const SizedBox(height: 8),
+                          const TypingDots(color: green),
+                          const SizedBox(width: 6),
                           Text(
                             conversation!.resetting
                                 ? '대화를 정리하고 있어요…'
@@ -328,7 +313,10 @@ class _DocentChatState extends State<DocentChat> {
                   if (error != null)
                     Container(
                       padding: const EdgeInsets.all(12),
-                      color: const Color(0xfff4eadc),
+                      decoration: const BoxDecoration(
+                        color: soft,
+                        border: Border(left: BorderSide(color: warn)),
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -347,7 +335,7 @@ class _DocentChatState extends State<DocentChat> {
             Container(
               padding: const EdgeInsets.all(17),
               decoration: const BoxDecoration(
-                border: Border(top: BorderSide(color: Color(0xffdce5f1))),
+                border: Border(top: BorderSide(color: line)),
               ),
               child: Column(
                 children: [
@@ -383,7 +371,6 @@ class _DocentChatState extends State<DocentChat> {
                             hintText: '이 그림에 대해 궁금한 점을 물어보세요.',
                             hintStyle: sans(11, color: muted),
                             counterText: '',
-                            fillColor: Colors.white,
                           ),
                         ),
                       ),
@@ -416,7 +403,6 @@ class _DocentChatState extends State<DocentChat> {
   void _showSources(BuildContext context, List<Source> sources) => showDialog(
     context: context,
     builder: (c) => SurfaceDialog(
-      backgroundColor: paper,
       title: Text('답변의 근거 자료', style: serif(22)),
       content: SizedBox(
         width: 450,
@@ -509,8 +495,8 @@ class _StyleTabs extends StatelessWidget {
         key: const ValueKey('docent-style-tabs'),
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: soft,
-          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: line),
+          borderRadius: BorderRadius.circular(4),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -527,25 +513,22 @@ class _StyleTabs extends StatelessWidget {
                     onPressed: onChanged == null
                         ? null
                         : () => onChanged!(s.$1),
-                    style:
-                        editorialButtonStyle(
-                          dark: value == s.$1,
-                          quiet: value != s.$1,
-                          radius: 999,
-                          minimumSize: const Size(0, 30),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 6,
-                          ),
-                        ).copyWith(
-                          shape: const WidgetStatePropertyAll(StadiumBorder()),
-                        ),
+                    style: editorialButtonStyle(
+                      dark: value == s.$1,
+                      quiet: value != s.$1,
+                      radius: 2,
+                      minimumSize: const Size(0, 30),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                    ),
                     child: Text(
                       s.$2,
                       style: sans(
                         12,
                         height: 1.2,
-                        color: value == s.$1 ? Colors.white : muted,
+                        color: value == s.$1 ? onInk : muted,
                         weight: value == s.$1
                             ? FontWeight.w600
                             : FontWeight.w400,
@@ -596,7 +579,7 @@ class _CollectOfferState extends State<_CollectOffer> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: soft,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

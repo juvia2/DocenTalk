@@ -96,11 +96,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
       spacing: 12,
       runSpacing: 12,
       children: [
-        ArtButton(
-          '작품 감상하기',
-          light: true,
-          onTap: () => context.go('/artwork/${current.id}'),
-        ),
+        ArtButton('작품 감상하기', onTap: () => context.go('/artwork/${current.id}')),
         TextButton(
           style: editorialButtonStyle(dark: true, quiet: true).copyWith(
             side: const WidgetStatePropertyAll(
@@ -151,7 +147,6 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                     children: [
                       ArtButton(
                         '작품 감상하기',
-                        light: true,
                         onTap: () => context.go('/artwork/${current.id}'),
                       ),
                       const SizedBox(height: 12),

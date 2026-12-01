@@ -51,37 +51,18 @@ class _MyFeedPageState extends State<MyFeedPage> {
             key: ValueKey('header/${s.userKey}/${s.socialRevision}'),
             child: const _MyHeader(),
           ),
-          const SizedBox(height: 28),
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              children: [
-                for (final t in feedTabs)
-                  TextButton(
-                    key: ValueKey('profile-tab-${t.$1}'),
-                    style: editorialButtonStyle(
-                      quiet: tab != t.$1,
-                      tinted: tab == t.$1,
-                    ),
-                    onPressed: () => setState(() => tab = t.$1),
-                    child: Text(
-                      t.$2,
-                      style: sans(
-                        13,
-                        color: tab == t.$1 ? ink : muted,
-                        weight: tab == t.$1 ? FontWeight.w600 : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+          const SizedBox(height: 32),
+          UnderlineTabs(
+            keyPrefix: 'profile-tab-',
+            items: feedTabs,
+            selected: tab,
+            onSelected: (v) => setState(() => tab = v),
           ),
-          const SizedBox(height: 16),
-          KeyedSubtree(
+          const SizedBox(height: 28),
+          Entrance(
             key: ValueKey('${s.userKey}/$tab'),
+            rise: 14,
+            duration: const Duration(milliseconds: 520),
             child: switch (tab) {
               'collections' => const CollectionWorkspace(),
               'artists' => const _LikedArtists(),
@@ -164,12 +145,6 @@ class _MyHeaderState extends State<_MyHeader> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Icon(
-                    Icons.auto_awesome_outlined,
-                    size: 14,
-                    color: green,
-                  ),
-                  const SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       intro ??
@@ -224,7 +199,7 @@ class _MyHeaderState extends State<_MyHeader> {
                 ],
               ),
               if (tasteError != null)
-                Text(tasteError!, style: sans(11, color: Colors.red.shade800)),
+                Text(tasteError!, style: sans(11, color: warn)),
             ],
           ),
         );
@@ -253,19 +228,25 @@ class MemberHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CircleAvatar(
-          radius: small ? 30 : 42,
-          backgroundColor: soft,
-          child: Text(
-            name.isEmpty ? 'D' : name.characters.first,
-            style: english(small ? 30 : 42),
+        Entrance(
+          child: Container(
+            width: small ? 60 : 84,
+            height: small ? 76 : 106,
+            alignment: Alignment.center,
+            decoration: surfaceDecoration(),
+            child: Text(
+              name.isEmpty ? 'D' : name.characters.first,
+              style: english(small ? 30 : 42),
+            ),
           ),
         ),
         SizedBox(width: small ? 18 : 28),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: StaggeredColumn(
+            start: const Duration(milliseconds: 100),
             children: [
+              const Eyebrow('VIEWER'),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 14,
                 runSpacing: 8,
@@ -493,55 +474,59 @@ class ImpressionRows extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 28),
             child: Text(emptyMessage, style: sans(13, color: muted)),
           ),
-        for (final e in entries)
-          Container(
+        for (final (i, e) in entries.indexed)
+          Entrance(
             key: ValueKey('impression-row-${e.id}'),
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: line)),
-            ),
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 4,
-                vertical: 6,
+            delay: Duration(milliseconds: 50 * i.clamp(0, 8)),
+            rise: 12,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: line)),
               ),
-              onTap: onOpen == null
-                  ? (e.artwork == null
-                        ? null
-                        : () => context.go('/artwork/${e.artwork!.id}'))
-                  : () => onOpen!(e),
-              title: Text(
-                e.artwork == null
-                    ? '작품 없이 남긴 감상'
-                    : '${e.artwork!.artistName.isEmpty ? s.artistName(e.artwork!) : e.artwork!.artistName} · ${e.artwork!.title}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: sans(12, color: muted),
-              ),
-              subtitle: Text(
-                e.content.replaceAll('\n', ' '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: sans(14, color: ink),
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (!e.isPublic)
-                    const Tooltip(
-                      message: '비공개 감상',
-                      child: Icon(Icons.lock_outline, size: 16, color: muted),
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 4,
+                  vertical: 6,
+                ),
+                onTap: onOpen == null
+                    ? (e.artwork == null
+                          ? null
+                          : () => context.go('/artwork/${e.artwork!.id}'))
+                    : () => onOpen!(e),
+                title: Text(
+                  e.artwork == null
+                      ? '작품 없이 남긴 감상'
+                      : '${e.artwork!.artistName.isEmpty ? s.artistName(e.artwork!) : e.artwork!.artistName} · ${e.artwork!.title}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: sans(12, color: muted),
+                ),
+                subtitle: Text(
+                  e.content.replaceAll('\n', ' '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: sans(14, color: ink),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!e.isPublic)
+                      const Tooltip(
+                        message: '비공개 감상',
+                        child: Icon(Icons.lock_outline, size: 16, color: muted),
+                      ),
+                    const SizedBox(width: 8),
+                    Text(
+                      e.date.replaceAll('-', '.'),
+                      style: sans(11, color: muted),
                     ),
-                  const SizedBox(width: 8),
-                  Text(
-                    e.date.replaceAll('-', '.'),
-                    style: sans(11, color: muted),
-                  ),
-                  ImpressionDeleteButton(
-                    entry: e,
-                    onDeleted: onRefresh,
-                    enabled: !loading,
-                  ),
-                ],
+                    ImpressionDeleteButton(
+                      entry: e,
+                      onDeleted: onRefresh,
+                      enabled: !loading,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -581,24 +566,29 @@ class _LikedArtists extends StatelessWidget {
     }
     return Column(
       children: [
-        for (final a in artists)
-          ListTile(
-            leading: SizedBox(
-              width: 46,
-              height: 52,
-              child: ArtImage(s.representativeImage(a)),
+        for (final (i, a) in artists.indexed)
+          Entrance(
+            key: ValueKey(a.id),
+            delay: Duration(milliseconds: 50 * i.clamp(0, 8)),
+            rise: 12,
+            child: ListTile(
+              leading: SizedBox(
+                width: 46,
+                height: 52,
+                child: ArtImage(s.representativeImage(a)),
+              ),
+              title: Text(a.names.$1, style: english(17)),
+              subtitle: Text(a.names.$2, style: sans(12, color: muted)),
+              trailing: LikeButton(
+                compactIcon: true,
+                liked: true,
+                subject: a.name,
+                onPressed: s.pendingFollows.contains(a.id)
+                    ? null
+                    : () => likeArtist(context, a),
+              ),
+              onTap: () => context.go('/artist/${a.id}'),
             ),
-            title: Text(a.name, style: sans(14)),
-            subtitle: Text(a.english, style: english(17, color: muted)),
-            trailing: LikeButton(
-              compactIcon: true,
-              liked: true,
-              subject: a.name,
-              onPressed: s.pendingFollows.contains(a.id)
-                  ? null
-                  : () => likeArtist(context, a),
-            ),
-            onTap: () => context.go('/artist/${a.id}'),
           ),
       ],
     );
@@ -622,11 +612,11 @@ class LikedCollectionPage extends StatelessWidget {
             label: const Text('아카이브 폴더'),
           ),
           const SizedBox(height: 18),
-          const Eyebrow('DEFAULT FOLDER'),
-          const SizedBox(height: 8),
-          Text('좋아요한 작품', style: serif(32)),
-          const SizedBox(height: 6),
-          Text('작품에 좋아요를 누르면 이곳에 자동으로 담겨요.', style: sans(13, color: muted)),
+          const PageHeader(
+            eyebrow: 'DEFAULT FOLDER',
+            title: '좋아요한 작품',
+            subtitle: '작품에 좋아요를 누르면 이곳에 자동으로 담겨요.',
+          ),
           const SizedBox(height: 28),
           if (!s.authenticated)
             EmptyView(
@@ -761,9 +751,9 @@ class _MemberPageState extends State<MemberPage> {
                       onTap: following ? null : () => toggleFollow(m),
                     ),
             ),
-            const SizedBox(height: 28),
-            const Divider(height: 1),
-            const SizedBox(height: 20),
+            const SizedBox(height: 32),
+            const DrawnRule(),
+            const SizedBox(height: 24),
             ImpressionRows(
               entries: entries,
               loading: loading,

@@ -144,8 +144,7 @@ class _CollectionEditorState extends State<_CollectionEditor> {
               maxLines: 4,
               decoration: const InputDecoration(labelText: '취향 한 줄 (선택)'),
             ),
-            if (error != null)
-              Text(error!, style: sans(12, color: Colors.red.shade800)),
+            if (error != null) Text(error!, style: sans(12, color: warn)),
           ],
         ),
       ),
@@ -324,7 +323,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                         style: sans(
                           13,
                           height: 1.2,
-                          color: Colors.white,
+                          color: onInk,
                           weight: FontWeight.w600,
                         ),
                       ),
@@ -418,7 +417,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                     badge: 'AI 취향',
                     subtitle: '${theme.count}점 · ${theme.description}',
                     cover: theme.cover,
-                    emptyIcon: Icons.auto_awesome_outlined,
+                    emptyIcon: Icons.photo_outlined,
                     onTap: () async {
                       await context.push(
                         '/collection/auto/${Uri.encodeComponent(theme.key)}',
@@ -431,74 +430,80 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                   in loading || error != null ? <ArtCollection>[] : rows)
                 SizedBox(
                   width: width,
-                  child: SurfacePanel(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        InkWell(
-                          borderRadius: BorderRadius.circular(4),
-                          onTap: () async {
-                            await context.push(
-                              '/collection/${Uri.encodeComponent(group.id)}',
-                            );
-                            if (mounted) await load();
-                          },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(4),
-                                child: CollectionCover(
-                                  group.previews.firstOrNull,
-                                  emptyIcon: Icons.add_photo_alternate_outlined,
+                  child: HoverLift(
+                    child: SurfacePanel(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            borderRadius: BorderRadius.circular(4),
+                            onTap: () async {
+                              await context.push(
+                                '/collection/${Uri.encodeComponent(group.id)}',
+                              );
+                              if (mounted) await load();
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(4),
+                                  child: CollectionCover(
+                                    group.previews.firstOrNull,
+                                    emptyIcon:
+                                        Icons.add_photo_alternate_outlined,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(group.name, style: serif(20)),
-                              const SizedBox(height: 5),
-                              Text(
-                                '${group.count}점 · 나만 보기',
-                                style: sans(11, color: muted),
-                              ),
-                              if (group.description.isNotEmpty) ...[
-                                const SizedBox(height: 9),
+                                const SizedBox(height: 16),
+                                Text(group.name, style: serif(20)),
+                                const SizedBox(height: 5),
                                 Text(
-                                  group.description,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: sans(12, color: muted),
+                                  '${group.count}점 · 나만 보기',
+                                  style: sans(11, color: muted),
                                 ),
+                                if (group.description.isNotEmpty) ...[
+                                  const SizedBox(height: 9),
+                                  Text(
+                                    group.description,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: sans(12, color: muted),
+                                  ),
+                                ],
                               ],
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              TextButton(
+                                onPressed: () async {
+                                  if (await editCollection(
+                                            context,
+                                            ArtlogScope.of(context),
+                                            collection: group,
+                                          ) !=
+                                          null &&
+                                      mounted) {
+                                    await load();
+                                  }
+                                },
+                                child: const Text('편집'),
+                              ),
+                              const Spacer(),
+                              IconButton(
+                                tooltip: '${group.name} 전시 삭제',
+                                onPressed: () => remove(group),
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  size: 18,
+                                ),
+                              ),
                             ],
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            TextButton(
-                              onPressed: () async {
-                                if (await editCollection(
-                                          context,
-                                          ArtlogScope.of(context),
-                                          collection: group,
-                                        ) !=
-                                        null &&
-                                    mounted) {
-                                  await load();
-                                }
-                              },
-                              child: const Text('편집'),
-                            ),
-                            const Spacer(),
-                            IconButton(
-                              tooltip: '${group.name} 전시 삭제',
-                              onPressed: () => remove(group),
-                              icon: const Icon(Icons.delete_outline, size: 18),
-                            ),
-                          ],
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -570,47 +575,52 @@ class _SpecialCollectionCard extends StatelessWidget {
   final IconData emptyIcon;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => SurfacePanel(
-    padding: const EdgeInsets.all(14),
-    child: InkWell(
-      borderRadius: BorderRadius.circular(4),
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: CollectionCover(cover, emptyIcon: emptyIcon),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: serif(20),
-                  overflow: TextOverflow.ellipsis,
+  Widget build(BuildContext context) => HoverLift(
+    child: SurfacePanel(
+      padding: const EdgeInsets.all(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(4),
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: CollectionCover(cover, emptyIcon: emptyIcon),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: serif(20),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  color: soft,
-                  borderRadius: BorderRadius.circular(4),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: soft,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(badge, style: sans(10, color: green)),
                 ),
-                child: Text(badge, style: sans(10, color: green)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 5),
-          Text(
-            subtitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: sans(11, color: muted),
-          ),
-          const SizedBox(height: 48),
-        ],
+              ],
+            ),
+            const SizedBox(height: 5),
+            Text(
+              subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: sans(11, color: muted),
+            ),
+            const SizedBox(height: 48),
+          ],
+        ),
       ),
     ),
   );
@@ -690,8 +700,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
           return ListView(
             children: [
               Text(widget.art.title, style: sans(12, color: muted)),
-              if (error != null)
-                Text(error!, style: sans(12, color: Colors.red.shade800)),
+              if (error != null) Text(error!, style: sans(12, color: warn)),
               for (final c in snap.data!)
                 ListTile(
                   title: Text(c.name),

@@ -206,7 +206,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.libraryError!, style: sans(12, color: Colors.brown)),
+                Text(s.libraryError!, style: sans(12, color: warn)),
                 TextButton(
                   onPressed: s.reloadLibrary,
                   child: const Text('다시 불러오기'),
@@ -471,11 +471,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
                 ),
                 child: Text(
                   '$d',
-                  style: sans(
-                    11,
-                    height: 1.2,
-                    color: today ? Colors.white : muted,
-                  ),
+                  style: sans(11, height: 1.2, color: today ? onInk : muted),
                 ),
               ),
               if (count > 1)

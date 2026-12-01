@@ -186,7 +186,7 @@ class _DiaryFeedViewState extends State<DiaryFeedView> {
             Expanded(
               child: Text(
                 comments ? '이 작품의 감상 ${entries.length}' : '최근 감상',
-                style: sans(15, weight: FontWeight.w600),
+                style: serif(20),
               ),
             ),
             IconButton(
@@ -234,7 +234,6 @@ class _DiaryFeedViewState extends State<DiaryFeedView> {
               : const EmptyView(
                   '아직 공개된 감상평이 없어요.',
                   description: '그림을 보고 떠오른 생각을 나눠보세요.',
-                  icon: Icons.chat_bubble_outline,
                 ),
         if (!loading && error == null && cursor != null)
           Center(
@@ -466,7 +465,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
               style: sans(
                 12,
                 height: 1.2,
-                color: Colors.white,
+                color: onInk,
                 weight: FontWeight.w600,
               ),
             ),
@@ -483,12 +482,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
           ),
           child: Text(
             busy ? '저장 중' : '게시',
-            style: sans(
-              13,
-              height: 1.2,
-              color: Colors.white,
-              weight: FontWeight.w600,
-            ),
+            style: sans(13, height: 1.2, color: onInk, weight: FontWeight.w600),
           ),
         ),
       ],
@@ -546,10 +540,14 @@ class _Collage extends StatelessWidget {
         key: const ValueKey('feed-collage'),
         spacing: gap,
         children: [
-          for (final entry in entries)
+          for (final (i, entry) in entries.indexed)
             SizedBox(
               width: width,
-              child: DiaryPostCard(key: ValueKey(entry.id), entry: entry),
+              child: DiaryPostCard(
+                key: ValueKey(entry.id),
+                entry: entry,
+                order: i % columns,
+              ),
             ),
         ],
       );
@@ -559,8 +557,9 @@ class _Collage extends StatelessWidget {
 
 /// One public impression: author line with follow, the artwork, the text.
 class DiaryPostCard extends StatefulWidget {
-  const DiaryPostCard({super.key, required this.entry});
+  const DiaryPostCard({super.key, required this.entry, this.order = 0});
   final DiaryEntry entry;
+  final int order;
   @override
   State<DiaryPostCard> createState() => _DiaryPostCardState();
 }
@@ -588,158 +587,156 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
     final mine = ownsImpression(s, e);
     final following = s.followingMembers.contains(e.authorId);
     return ScrollReveal(
-      child: Container(
-        key: ValueKey('feed-post-${e.id}'),
-        height: 520,
-        margin: const EdgeInsets.only(bottom: 20),
-        decoration: const BoxDecoration(
-          color: pearl,
-          border: Border.fromBorderSide(BorderSide(color: line)),
-          borderRadius: BorderRadius.all(Radius.circular(8)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
-              child: Row(
-                children: [
-                  InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: e.authorId.isEmpty
-                        ? null
-                        : () => openAuthor(context, e),
-                    child: AuthorAvatar(e.author, radius: 15),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: InkWell(
-                      key: ValueKey('feed-author-${e.id}'),
+      order: widget.order,
+      child: HoverLift(
+        child: Container(
+          key: ValueKey('feed-post-${e.id}'),
+          height: 520,
+          margin: const EdgeInsets.only(bottom: 20),
+          decoration: surfaceDecoration(),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                child: Row(
+                  children: [
+                    InkWell(
+                      customBorder: const CircleBorder(),
                       onTap: e.authorId.isEmpty
                           ? null
                           : () => openAuthor(context, e),
-                      child: Text(
-                        e.author,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: sans(13, height: 1.3, weight: FontWeight.w600),
-                      ),
+                      child: AuthorAvatar(e.author, radius: 15),
                     ),
-                  ),
-                  if (e.authorId.isNotEmpty && !mine)
-                    TextButton(
-                      key: ValueKey('feed-follow-${e.id}'),
-                      onPressed: s.pendingMemberFollows.contains(e.authorId)
-                          ? null
-                          : () => follow(s, !following),
-                      style: editorialButtonStyle(
-                        quiet: following,
-                        dark: !following,
-                        radius: 999,
-                        minimumSize: const Size(0, 30),
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                      ),
-                      child: Text(
-                        following ? '팔로잉' : '+ 팔로우',
-                        style: sans(
-                          12,
-                          height: 1.2,
-                          weight: FontWeight.w600,
-                          color: following ? muted : Colors.white,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: InkWell(
+                        key: ValueKey('feed-author-${e.id}'),
+                        onTap: e.authorId.isEmpty
+                            ? null
+                            : () => openAuthor(context, e),
+                        child: Text(
+                          e.author,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: sans(13, height: 1.3, weight: FontWeight.w600),
                         ),
                       ),
                     ),
-                  ImpressionDeleteButton(entry: e),
-                ],
+                    if (e.authorId.isNotEmpty && !mine)
+                      TextButton(
+                        key: ValueKey('feed-follow-${e.id}'),
+                        onPressed: s.pendingMemberFollows.contains(e.authorId)
+                            ? null
+                            : () => follow(s, !following),
+                        style: editorialButtonStyle(
+                          quiet: following,
+                          dark: !following,
+                          radius: 999,
+                          minimumSize: const Size(0, 30),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                        ),
+                        child: Text(
+                          following ? '팔로잉' : '+ 팔로우',
+                          style: sans(
+                            12,
+                            height: 1.2,
+                            weight: FontWeight.w600,
+                            color: following ? muted : onInk,
+                          ),
+                        ),
+                      ),
+                    ImpressionDeleteButton(entry: e),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(
-              height: 250,
-              child: art == null
-                  ? const ColoredBox(
-                      color: soft,
-                      child: Center(
-                        child: Icon(Icons.format_quote, size: 40, color: muted),
+              SizedBox(
+                height: 250,
+                child: art == null
+                    ? const ColoredBox(color: soft)
+                    : InkWell(
+                        onTap: () => context.go('/artwork/${art.id}'),
+                        child: ClipRect(
+                          child: RevealSettle(
+                            child: ArtImage(
+                              art.image,
+                              fit: BoxFit.cover,
+                              label: '${art.title} 작품 보기',
+                            ),
+                          ),
+                        ),
                       ),
-                    )
-                  : InkWell(
-                      onTap: () => context.go('/artwork/${art.id}'),
-                      child: ArtImage(
-                        art.image,
-                        fit: BoxFit.cover,
-                        label: '${art.title} 작품 보기',
-                      ),
-                    ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (art != null)
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (art != null)
+                        Text(
+                          '${art.artistName.isEmpty ? s.artistName(art) : art.artistName} · ${art.title}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: sans(11, color: muted),
+                        ),
+                      const SizedBox(height: 6),
                       Text(
-                        '${art.artistName.isEmpty ? s.artistName(art) : art.artistName} · ${art.title}',
-                        maxLines: 1,
+                        e.content,
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
+                        style: sans(13, height: 1.75),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 2, 14, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        e.date.replaceAll('-', '.'),
                         style: sans(11, color: muted),
                       ),
-                    const SizedBox(height: 6),
-                    Text(
-                      e.content,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: sans(13, height: 1.75),
+                    ),
+                    TextButton(
+                      key: ValueKey('read-impression-${e.id}'),
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (c) => SurfaceDialog(
+                          title: Text('${e.author}의 감상'),
+                          content: SizedBox(
+                            width: 520,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: MediaQuery.sizeOf(c).height * .55,
+                              ),
+                              child: SingleChildScrollView(
+                                child: Text(
+                                  e.content,
+                                  style: sans(14, height: 1.9),
+                                ),
+                              ),
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(c),
+                              child: const Text('닫기'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      child: const Text('감상 읽기'),
                     ),
                   ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 2, 14, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      e.date.replaceAll('-', '.'),
-                      style: sans(11, color: muted),
-                    ),
-                  ),
-                  TextButton(
-                    key: ValueKey('read-impression-${e.id}'),
-                    onPressed: () => showDialog<void>(
-                      context: context,
-                      builder: (c) => SurfaceDialog(
-                        title: Text('${e.author}의 감상'),
-                        content: SizedBox(
-                          width: 520,
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxHeight: MediaQuery.sizeOf(c).height * .55,
-                            ),
-                            child: SingleChildScrollView(
-                              child: Text(
-                                e.content,
-                                style: sans(14, height: 1.9),
-                              ),
-                            ),
-                          ),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(c),
-                            child: const Text('닫기'),
-                          ),
-                        ],
-                      ),
-                    ),
-                    child: const Text('감상 읽기'),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -181,12 +181,10 @@ class _CollectionPageState extends State<CollectionPage> {
           Container(
             key: const ValueKey('collection-exhibition-header'),
             padding: EdgeInsets.all(compact(context) ? 24 : 40),
-            color: museumBlack,
+            decoration: surfaceDecoration(),
             child: LayoutBuilder(
               builder: (context, bounds) {
-                final title = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                final title = StaggeredColumn(
                   children: [
                     const Eyebrow('A PERSONAL EXHIBITION', color: museumMuted),
                     const SizedBox(height: 18),
@@ -502,12 +500,10 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                     Container(
                       key: const ValueKey('auto-collection-header'),
                       padding: EdgeInsets.all(compact(context) ? 24 : 40),
-                      color: museumBlack,
+                      decoration: surfaceDecoration(),
                       child: LayoutBuilder(
                         builder: (context, bounds) {
-                          final title = Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
+                          final title = StaggeredColumn(
                             children: [
                               const Eyebrow(
                                 'FROM YOUR VIEWING',

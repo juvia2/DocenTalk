@@ -36,57 +36,59 @@ class ArtistGrid extends StatelessWidget {
                 width: width,
                 child: ScrollReveal(
                   order: index % cols,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      InkWell(
-                        onTap: () => context.go('/artist/${a.id}'),
-                        child: AspectRatio(
-                          aspectRatio: .9,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(4),
-                            child: ArtImage(
-                              s.representativeImage(a),
-                              label: '${a.name}의 작품 일부',
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: InkWell(
-                              onTap: () => context.go('/artist/${a.id}'),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    a.name,
-                                    style: sans(14, weight: FontWeight.w600),
-                                  ),
-                                  Text(
-                                    a.english,
-                                    style: english(17, color: muted),
-                                  ),
-                                ],
+                  child: HoverLift(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        InkWell(
+                          onTap: () => context.go('/artist/${a.id}'),
+                          child: AspectRatio(
+                            aspectRatio: .9,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: ArtImage(
+                                s.representativeImage(a),
+                                label: '${a.name}의 작품 일부',
                               ),
                             ),
                           ),
-                          HoverLikeButton(
-                            label: '작가 좋아요',
-                            liked: s.follows.contains(a.id),
-                            subject: a.name,
-                            onPressed: s.pendingFollows.contains(a.id)
-                                ? null
-                                : () => likeArtist(context, a),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(s.artistMovement(a), style: sans(11, color: muted)),
-                    ],
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () => context.go('/artist/${a.id}'),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(a.names.$1, style: english(17)),
+                                    Text(
+                                      a.names.$2,
+                                      style: sans(12, color: muted),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            HoverLikeButton(
+                              label: '작가 좋아요',
+                              liked: s.follows.contains(a.id),
+                              subject: a.name,
+                              onPressed: s.pendingFollows.contains(a.id)
+                                  ? null
+                                  : () => likeArtist(context, a),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          s.artistMovement(a),
+                          style: sans(11, color: muted),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -150,28 +152,29 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
         }
         final (artist, works) = snapshot.data!;
         final s = ArtlogScope.of(context);
-        final image = Padding(
-          padding: EdgeInsets.zero,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: ArtImage(
-              artist.portrait.isNotEmpty
-                  ? artist.portrait
-                  : works.firstOrNull?.image ?? '',
-              height: compact(context) ? 310 : 390,
-              label: '${artist.name}의 작품 일부',
+        final image = ScrollReveal(
+          child: ClipRect(
+            child: RevealSettle(
+              child: ArtImage(
+                artist.portrait.isNotEmpty
+                    ? artist.portrait
+                    : works.firstOrNull?.image ?? '',
+                height: compact(context) ? 310 : 390,
+                label: '${artist.name}의 작품 일부',
+              ),
             ),
           ),
         );
-        final copy = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        final copy = StaggeredColumn(
+          start: const Duration(milliseconds: 160),
           children: [
             Eyebrow('BEHIND THE CANVAS · ${s.artistMovement(artist)}'),
             const SizedBox(height: 18),
-            Text(artist.name, style: serif(35)),
+            Text(artist.names.$1, style: serif(35)),
+            const SizedBox(height: 6),
             Text(
-              '${artist.english}  ${artist.years}',
-              style: english(23, color: muted),
+              '${artist.names.$2}  ${artist.years}',
+              style: sans(15, color: muted),
             ),
             const SizedBox(height: 23),
             Text(artist.summary, style: sans(14, color: muted, height: 2)),

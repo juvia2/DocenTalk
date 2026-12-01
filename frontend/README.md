@@ -14,7 +14,7 @@ flutter pub get
 flutter run -d chrome
 ```
 
-기본 실행은 **미리보기 모드**입니다. `assets/catalog.json`의 작가 2명(클림트·실레)과 작품 2점을 쓰고, 좋아요·팔로우·열람 기록은 현재 브라우저에 저장합니다. 도슨트는 준비된 예시 안내를 제공합니다.
+기본 실행은 **미리보기 모드**입니다. `assets/catalog.json`(작가 10명·작품 275점, `backend/`에서 `uv run python -m scripts.build_demo_catalog`로 `data/processed`에서 다시 만든다)을 쓰고, 좋아요·팔로우·열람 기록은 현재 브라우저에 저장합니다. 도슨트는 준비된 예시 안내를 제공합니다.
 
 실제 API를 사용하려면:
 

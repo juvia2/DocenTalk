@@ -25,11 +25,10 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final state = ArtlogScope.of(context);
     final mobile = MediaQuery.sizeOf(context).width < 850;
-    final exhibition = widget.location == '/gallery';
     return PageMotionScope(
       controller: motion,
       child: Scaffold(
-        backgroundColor: exhibition ? museumBlack : paper,
+        backgroundColor: paper,
         endDrawer: const AccountDrawer(),
         body: SafeArea(
           bottom: false,
@@ -40,20 +39,11 @@ class _AppShellState extends State<AppShell> {
                   _Header(location: widget.location, motion: motion),
                   Expanded(
                     child: state.loading
-                        ? Center(
-                            child: CircularProgressIndicator(
-                              color: exhibition ? museumText : green,
-                            ),
-                          )
+                        ? const Center(child: CircularProgressIndicator())
                         : state.error != null
                         ? EmptyView(
                             state.error!,
-                            inverse: exhibition,
-                            action: ArtButton(
-                              '다시 불러오기',
-                              light: exhibition,
-                              onTap: state.load,
-                            ),
+                            action: ArtButton('다시 불러오기', onTap: state.load),
                           )
                         : Semantics(
                             container: true,
@@ -169,7 +159,7 @@ class _ReturnToTop extends StatelessWidget {
                 tooltip: '맨 위로',
                 style: IconButton.styleFrom(
                   backgroundColor: green,
-                  foregroundColor: Colors.white,
+                  foregroundColor: onInk,
                   fixedSize: const Size(48, 48),
                   shape: const CircleBorder(),
                   side: const BorderSide(color: Color(0x33ffffff)),
@@ -242,7 +232,10 @@ class _Header extends StatelessWidget {
         Container(
           key: const ValueKey('primary-header'),
           height: mobile ? 60 : 72,
-          color: museumBlack,
+          decoration: const BoxDecoration(
+            color: museumBlack,
+            border: Border(bottom: BorderSide(color: line)),
+          ),
           padding: EdgeInsets.symmetric(horizontal: mobile ? 12 : 40),
           child: Row(
             children: [
@@ -518,8 +511,8 @@ class _AccountDrawerState extends State<AccountDrawer> {
     final name = s.memberProfile?.nickname ?? '';
     return Drawer(
       key: const ValueKey('account-drawer'),
-      backgroundColor: paper,
-      shape: const RoundedRectangleBorder(),
+      backgroundColor: pearl,
+      shape: const Border(left: BorderSide(color: line)),
       child: SafeArea(
         child: Column(
           children: [
@@ -650,8 +643,10 @@ class _Footer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 64),
-    child: ColoredBox(
-      color: museumBlack,
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: line)),
+      ),
       child: PageWidth(
         vertical: 28,
         child: Wrap(

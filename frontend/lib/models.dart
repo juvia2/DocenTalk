@@ -19,6 +19,32 @@ class Movement {
       Movement(id: text(j['id']), name: text(j['name']));
 }
 
+// 영어 표기와 원어 표기가 다른 서양 작가만 적는다 (대부분은 같다).
+const _nativeNames = {'Rembrandt van Rijn': 'Rembrandt Harmenszoon van Rijn'};
+// 한국 작가는 한국어 이름이 원어다. 국적 값으로 가린다.
+const _koreanNationalities = {'조선', '고려', '한국', '대한민국'};
+bool isKoreanNationality(String nationality) =>
+    _koreanNationalities.contains(nationality);
+
+/// (원어 이름, 아래 줄) — 아래 줄은 "영어 · 한국어"에서 위와 겹치는 표기를 뺀다.
+(String, String) artistNames(
+  String english,
+  String korean, {
+  bool koreanFirst = false,
+}) {
+  if (english.isEmpty || koreanFirst) {
+    return (korean, english);
+  }
+  final native = _nativeNames[english] ?? english;
+  return (
+    native,
+    [
+      if (english != native) english,
+      korean,
+    ].where((e) => e.isNotEmpty).join(' · '),
+  );
+}
+
 class Artist {
   const Artist({
     required this.id,
@@ -31,7 +57,13 @@ class Artist {
     this.summary = '',
     this.portrait = '',
     this.reason = '',
+    this.nationality = '',
   });
+  (String, String) get names => artistNames(
+    english,
+    name,
+    koreanFirst: isKoreanNationality(nationality),
+  );
   final String id,
       slug,
       name,
@@ -41,12 +73,14 @@ class Artist {
       movement,
       summary,
       portrait,
-      reason;
+      reason,
+      nationality;
   factory Artist.fromJson(Json j) => Artist(
     id: text(j['id']),
     slug: text(j['slug']),
     name: text(j['name']),
     english: text(j['name_en']),
+    nationality: text(j['nationality']),
     years: text(
       j['years'],
       '${j['birth_year'] ?? '?'}–${j['death_year'] ?? '?'}',

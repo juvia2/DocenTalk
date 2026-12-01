@@ -4,8 +4,7 @@ import '../state.dart';
 import 'design.dart';
 
 class PersonalRecommendations extends StatefulWidget {
-  const PersonalRecommendations({super.key, this.inverse = false});
-  final bool inverse;
+  const PersonalRecommendations({super.key});
   @override
   State<PersonalRecommendations> createState() =>
       _PersonalRecommendationsState();
@@ -37,7 +36,6 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
     final s = ArtlogScope.of(context);
     // Signed-out visitors do not see this section at all.
     if (!s.authenticated) return const SizedBox.shrink();
-    final inverse = widget.inverse;
     return Padding(
       padding: const EdgeInsets.only(top: sectionGap),
       child: PageWidth(
@@ -45,7 +43,6 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitle(
-              inverse: inverse,
               eyebrow: 'CURATED FOR YOU',
               title: '취향이 이어지는 다음 그림',
               subtitle: '마음에 담은 작품과 감상 기록을 따라 골랐어요.',
@@ -70,13 +67,11 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
                   return EmptyView(
                     '마음에 드는 그림에 좋아요를 눌러 보세요.',
                     description: '좋아요와 감상 기록을 따라 다음 그림을 골라 드려요.',
-                    inverse: inverse,
                   );
                 }
                 return ArtworkGrid(
                   snapshot.data!.take(3).toList(),
                   maxColumns: 3,
-                  museum: inverse,
                 );
               },
             ),
@@ -88,21 +83,11 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
 
   Widget _loading() => Padding(
     padding: const EdgeInsets.all(24),
-    child: Center(
-      child: CircularProgressIndicator(
-        color: widget.inverse ? museumText : green,
-      ),
-    ),
+    child: Center(child: CircularProgressIndicator(color: ink)),
   );
   Widget _error(Object error, VoidCallback retry) => EmptyView(
     ArtlogState.message(error),
-    inverse: widget.inverse,
-    action: ArtButton(
-      '추천 다시 불러오기',
-      outline: !widget.inverse,
-      light: widget.inverse,
-      onTap: retry,
-    ),
+    action: ArtButton('추천 다시 불러오기', onTap: retry),
   );
 }
 
