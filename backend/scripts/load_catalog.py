@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import SessionLocal
 from app.models import Artist, ArtMovement, Artwork
+from scripts import preprocess
 from scripts.preprocess import load_processed
 
 MOVEMENT_FIELDS = ("name", "name_en", "description")
@@ -84,6 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="processed 사조·작가·작품 → TiDB")
     parser.add_argument("--dry-run", action="store_true", help="바뀔 내용만 세고 커밋하지 않음")
     args = parser.parse_args(argv)
+    preprocess.check_database()
 
     with SessionLocal() as session:
         result = load(session)

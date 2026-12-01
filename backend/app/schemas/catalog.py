@@ -25,10 +25,11 @@ class ArtistCard(BaseModel):
     death_year: int | None
     summary: str | None
     portrait_url: str | None
+    nationality: str | None = None
 
 
 class ArtistDetail(ArtistCard):
-    nationality: str | None
+    pass
 
 
 class ArtworkCard(BaseModel):
@@ -53,3 +54,10 @@ class ArtworkDetail(ArtworkCard):
     description: str | None
     image_source_url: str | None
     image_license: str | None
+
+
+class Museum(BaseModel):
+    """소장처 한 곳. 소장품 전체가 아니라 해설이 준비된 작품 수다."""
+
+    name: str
+    artwork_count: int

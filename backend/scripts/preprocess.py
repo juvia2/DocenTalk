@@ -34,18 +34,20 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw"
-OUT = ROOT / "data" / "processed"
+# 전시 단위 데이터 폴더(proposals/<전시>/data)를 본 데이터와 섞지 않고 따로 돌릴 때 바꾼다
+DATA = Path(os.environ.get("DOCENTALK_DATA_DIR") or ROOT / "data").resolve()
+RAW = DATA / "raw"
+OUT = DATA / "processed"
 STAGING = OUT / ".staging"
 SUCCESS = OUT / "_SUCCESS.json"
 FAILED = OUT / "_FAILED.json"
-MAPPING = ROOT / "data" / "mappings" / "catalog.json"
-REVIEWS = ROOT / "data" / "mappings" / "reviews.json"
-SUPPLEMENTS = ROOT / "data" / "mappings" / "document_supplements.json"
-CORRECTIONS = ROOT / "data" / "mappings" / "document_corrections.json"
-ALIASES = ROOT / "data" / "mappings" / "artist_aliases.json"
-THUMBNAILS = ROOT / "data" / "mappings" / "image_thumbnails.json"
-LOCAL_IMAGES = ROOT / "data" / "mappings" / "local_images.json"
+MAPPING = DATA / "mappings" / "catalog.json"
+REVIEWS = DATA / "mappings" / "reviews.json"
+SUPPLEMENTS = DATA / "mappings" / "document_supplements.json"
+CORRECTIONS = DATA / "mappings" / "document_corrections.json"
+ALIASES = DATA / "mappings" / "artist_aliases.json"
+THUMBNAILS = DATA / "mappings" / "image_thumbnails.json"
+LOCAL_IMAGES = DATA / "mappings" / "local_images.json"
 OUTPUT_FILES = ("movements.jsonl", "artists.jsonl", "artworks.jsonl", "documents.jsonl", "artist_aliases.jsonl")
 
 MIN_CONTENT = 200  # 이보다 짧은 문서는 경고
@@ -164,7 +166,9 @@ def card_text(text: str | None) -> str | None:
         return text
     text = FOOTNOTE.sub("", IPA.sub("", LANG_PAREN.sub("", text)))
     text = re.sub(r"다!(?=\s|$)", "다.", text)
-    return re.sub(r"\s{2,}", " ", text).strip()
+    # 빈 줄로 나뉜 문단은 살리고, 문단 안의 줄바꿈·연속 공백만 한 칸으로 줄인다.
+    paras = (re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text))
+    return "\n\n".join(p for p in paras if p)
 
 
 def first_sentences(text: str, n: int = 2) -> str | None:
@@ -485,6 +489,21 @@ def load_processed(name: str) -> list[dict]:
     if hashlib.sha256(data).hexdigest() != expected:
         raise RuntimeError(f"{name} 이 _SUCCESS.json 과 다릅니다. 전처리를 다시 실행하세요.")
     return [json.loads(line) for line in data.decode("utf-8").splitlines()]
+
+
+def check_database() -> None:
+    """전시 폴더 데이터가 본 DB 에 섞이지 않게 한다.
+
+    데이터 폴더에 DATABASE 파일이 있으면 거기 적힌 DB 에 붙어 있을 때만 적재 스크립트가 돈다.
+    """
+    marker = DATA / "DATABASE"
+    if not marker.exists():
+        return
+    from app.core.config import get_settings
+
+    expected, actual = marker.read_text(encoding="utf-8").strip(), get_settings().tidb_database
+    if actual != expected:
+        raise SystemExit(f"{DATA} 는 DB '{expected}' 전용입니다 (지금: '{actual}'). TIDB_DATABASE 를 맞추세요.")
 
 
 # ---------------------------------------------------------------- 실행

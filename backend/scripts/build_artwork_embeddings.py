@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 
 from app.clients import embedding_client
 from app.models import Artist, ArtMovement, Artwork, ArtworkEmbedding
+from scripts import preprocess
 
 ROWS_PER_INSERT = 100
 
@@ -99,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="임베딩할 글만 출력하고 API 호출·DB 쓰기를 하지 않음")
     parser.add_argument("--with-artist", action="store_true", help="작가 이름을 임베딩 글에 넣음")
     args = parser.parse_args(argv)
+    preprocess.check_database()
 
     # import 할 때 DB 엔진을 만들므로 테스트에서 피하려고 여기서 가져옴
     from app.db.session import SessionLocal

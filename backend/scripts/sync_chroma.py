@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session, undefer
 
 from app.clients import chroma_client
 from app.models import Artwork, ArtworkEmbedding, Document, DocumentChunk
+from scripts import preprocess
 
 # Chroma 한 번 호출에 넣는 건수. Chroma Cloud 는 요청당 300건 한도가 있어 그보다 작게 둔다
 # (서버의 get_max_batch_size() 는 1,000 을 알려 주지만 실제 쿼터는 300 이라 믿을 수 없음).
@@ -154,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="추가·삭제할 건수만 출력")
     parser.add_argument("--reset", action="store_true", help="두 컬렉션을 지우고 처음부터 다시 넣음")
     args = parser.parse_args(argv)
+    preprocess.check_database()
 
     # import 할 때 DB 엔진을 만들므로 테스트에서 피하려고 여기서 가져옴
     from app.core.config import get_settings

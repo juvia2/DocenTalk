@@ -13,6 +13,7 @@ from app.schemas.catalog import (
     ArtworkCard,
     ArtworkDetail,
     Movement,
+    Museum,
 )
 
 
@@ -42,12 +43,23 @@ def get_artist(db: Session, artist_id: int) -> ArtistDetail:
 
 
 def list_artworks(
-    db: Session, *, artist_id: int | None = None, movement_id: int | None = None
+    db: Session,
+    *,
+    artist_id: int | None = None,
+    movement_id: int | None = None,
+    collection: str | None = None,
 ) -> list[ArtworkCard]:
     rows = catalog_repository.list_artworks(
-        db, artist_id=artist_id, movement_id=movement_id
+        db, artist_id=artist_id, movement_id=movement_id, collection=collection
     )
     return [to_artwork_card(artwork, name) for artwork, name in rows]
+
+
+def list_museums(db: Session) -> list[Museum]:
+    return [
+        Museum(name=name, artwork_count=count)
+        for name, count in catalog_repository.list_museums(db)
+    ]
 
 
 def get_artwork(db: Session, artwork_id: int) -> ArtworkDetail:

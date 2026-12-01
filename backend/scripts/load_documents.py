@@ -28,6 +28,7 @@ from app.models import (
     DocumentBasis,
     DocumentChunk,
 )
+from scripts import preprocess
 from scripts.preprocess import load_processed
 
 FIELDS = ("doc_type", "title", "content", "source_url", "source_name", "license", "lang", "topic",
@@ -98,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="processed 문서 → TiDB")
     parser.add_argument("--dry-run", action="store_true", help="바뀔 내용만 세고 커밋하지 않음")
     args = parser.parse_args(argv)
+    preprocess.check_database()
 
     with SessionLocal() as session:
         stats, counts = load(session)

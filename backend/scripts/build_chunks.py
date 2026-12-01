@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 from app.clients import embedding_client
 from app.models import Document, DocumentChunk
 from app.rag.chunking import Chunk, chunk_document
+from scripts import preprocess
 
 DOCS_PER_EMBED_CALL = 20  # 이 문서 수만큼 청크를 모아 한 번에 임베딩하고 커밋한다
 
@@ -113,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="계획만 출력하고 API 호출·DB 쓰기를 하지 않음")
     parser.add_argument("--limit", type=int, help="처리할 문서 수 상한 (시험 실행용)")
     args = parser.parse_args(argv)
+    preprocess.check_database()
 
     # import 할 때 DB 엔진을 만들므로 테스트에서 피하려고 여기서 가져옴
     from app.db.session import SessionLocal

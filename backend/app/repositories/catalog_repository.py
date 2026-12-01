@@ -4,7 +4,7 @@ Artwork queries return ``(Artwork, artist_name)`` rows so cards can show the
 artist without a second request.
 """
 
-from sqlalchemy import Select, select
+from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
 from app.models import Artist, ArtMovement, Artwork
@@ -32,13 +32,31 @@ def _artworks() -> Select[ArtworkRow]:
 
 
 def list_artworks(
-    db: Session, *, artist_id: int | None = None, movement_id: int | None = None
+    db: Session,
+    *,
+    artist_id: int | None = None,
+    movement_id: int | None = None,
+    collection: str | None = None,
 ) -> list[ArtworkRow]:
     stmt = _artworks().order_by(Artwork.artist_id, Artwork.year_start, Artwork.id)
     if artist_id is not None:
         stmt = stmt.where(Artwork.artist_id == artist_id)
     if movement_id is not None:
         stmt = stmt.where(Artwork.movement_id == movement_id)
+    if collection is not None:
+        stmt = stmt.where(Artwork.collection == collection)
+    return [tuple(row) for row in db.execute(stmt)]
+
+
+def list_museums(db: Session) -> list[tuple[str, int]]:
+    """소장처 이름과 해설이 준비된 작품 수. 소장처가 비어 있는 작품은 뺀다."""
+    count = func.count(Artwork.id)
+    stmt = (
+        select(Artwork.collection, count)
+        .where(Artwork.collection.is_not(None), Artwork.collection != "")
+        .group_by(Artwork.collection)
+        .order_by(count.desc(), Artwork.collection)
+    )
     return [tuple(row) for row in db.execute(stmt)]
 
 
