@@ -2,18 +2,24 @@
 
 from contextlib import nullcontext
 from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.routes import exhibition_sites
+from app.core.auth import get_visitor
 from app.core.timeutil import local_date, utcnow
 from app.db.session import get_db
 from app.exhibitions import registry
 from app.exhibitions.registry import Site
 from app.main import app
 from app.schemas.exhibition import ExhibitionCard, SiteArtwork
-from app.services import exhibition_service
+from app.services import (
+    exhibition_record_service,
+    exhibition_review_service,
+    exhibition_service,
+)
 from app.services.exhibition_service import View, site_image_url, visible
 
 TODAY = local_date(utcnow())
@@ -64,9 +70,18 @@ def site_client(monkeypatch, tmp_path, poster):
     (files / "b.jpg").write_bytes(b"onsite")
     (files / "poster.jpg").write_bytes(b"poster")
     monkeypatch.setattr(exhibition_sites, "_secret", lambda: "secret")
+    writes = []  # 본 DB에 남기는 전시 기록·관람 기록
+    monkeypatch.setattr(exhibition_record_service, "ensure", lambda db, card: writes.append(("ensure", card.slug)))
+    monkeypatch.setattr(
+        exhibition_review_service, "record_visit", lambda db, *args: writes.append(("visit", *args))
+    )
     app.dependency_overrides[exhibition_sites.get_view] = lambda: view(tmp_path, poster=poster)
     app.dependency_overrides[exhibition_sites.site_db] = lambda: None
-    yield TestClient(app)
+    app.dependency_overrides[get_visitor] = lambda: SimpleNamespace(id=1, is_guest=False)
+    app.dependency_overrides[get_db] = lambda: None
+    client = TestClient(app)
+    client.writes = writes
+    yield client
     app.dependency_overrides.clear()
 
 
@@ -198,3 +213,19 @@ def test_list_open_fills_review_counts(monkeypatch, tmp_path):
     monkeypatch.setattr(exhibition_service, "review_counts", lambda db, slugs: {"s": 3})
     cards = exhibition_service.list_open(None)
     assert [(c.slug, c.review_count) for c in cards] == [("s", 3)]
+
+
+def test_enter_without_token_is_401(site_client):
+    del app.dependency_overrides[get_visitor]
+    r = site_client.post("/api/x/s/enter", json=INSIDE)
+    assert r.status_code == 401 and site_client.writes == []
+
+
+def test_enter_records_visit_without_coordinates(site_client):
+    assert site_client.post("/api/x/s/enter", json=INSIDE).status_code == 200
+    assert site_client.writes == [("ensure", "s"), ("visit", 1, "s", TODAY)]
+
+
+def test_enter_outside_records_nothing(site_client):
+    site_client.post("/api/x/s/enter", json={"lat": 37.5663, "lng": 126.9779, "accuracy": 20})
+    assert site_client.writes == []

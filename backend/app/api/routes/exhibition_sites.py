@@ -14,8 +14,11 @@ from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.api.routes.chat import _frame
+from app.core.auth import Visitor
 from app.core.config import get_settings
 from app.core.exceptions import NotFoundError
+from app.core.timeutil import local_date, utcnow
+from app.db.session import DbSession
 from app.docent import stream as docent_stream
 from app.exhibitions import gate, registry
 from app.exhibitions.registry import Site
@@ -27,7 +30,11 @@ from app.schemas.exhibition import (
     ExhibitionDetail,
     SiteArtwork,
 )
-from app.services import exhibition_service
+from app.services import (
+    exhibition_record_service,
+    exhibition_review_service,
+    exhibition_service,
+)
 from app.services.exhibition_service import View, site_image_url, to_card, visible
 
 router = APIRouter(prefix="/x/{slug}", tags=["exhibitions"])
@@ -89,8 +96,11 @@ def get_exhibition(view: SiteView, token: PassHeader = None) -> ExhibitionDetail
 
 
 @router.post("/enter", response_model=EnterResponse)
-def enter(body: EnterRequest, view: SiteView) -> EnterResponse:
-    """현재 위치가 전시장 반경 안이면 2시간짜리 통행증을 준다."""
+def enter(body: EnterRequest, view: SiteView, user: Visitor, main_db: DbSession) -> EnterResponse:
+    """현재 위치가 전시장 반경 안이면 2시간짜리 통행증을 준다.
+
+    로그인(손님 포함)이 필요하다. 통과하면 본 DB에 관람 기록(사용자·전시·날짜)만 남긴다. 좌표는 저장하지 않는다.
+    """
     secret = _secret()
     if not secret:
         raise HTTPException(503, "전시 가이드를 지금은 열 수 없어요. 잠시 후 다시 시도해 주세요.")
@@ -105,6 +115,8 @@ def enter(body: EnterRequest, view: SiteView) -> EnterResponse:
         accuracy=body.accuracy,
     ):
         raise HTTPException(403, ON_SITE_ONLY)
+    exhibition_record_service.ensure(main_db, view.card)  # 관람평이 이어질 전시 기록을 먼저 둔다
+    exhibition_review_service.record_visit(main_db, user.id, view.site.slug, local_date(utcnow()))
     token, expires_at = gate.issue(view.site.slug, secret, datetime.now(UTC))
     return EnterResponse(token=token, expires_at=expires_at)
 

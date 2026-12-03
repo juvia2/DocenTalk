@@ -285,11 +285,28 @@ CollectionChatRequest: `{message: string(1~500), collection_id: int?}`. 응답 `
 | --- | --- | --- |
 | GET | `/api/exhibitions` | 진행 중인 전시 카드. `promo_artworks`에 홍보용 작품이 들어 있다. |
 | GET | `/api/x/{slug}` | 전시 정보. `unlocked`가 false면 `artworks`는 홍보용만, true면 관람 순서의 전체 작품. |
-| POST | `/api/x/{slug}/enter` | 본문 `{lat, lng, accuracy}`. 전시장 반경 안이면 `{"pass", "expires_at"}`. 밖이거나 좌표 없는 전시는 403, 값이 이상하면 422, 서버에 `EXHIBITION_PASS_SECRET`이 없으면 503. |
+| POST | `/api/x/{slug}/enter` | 로그인 필요(손님 포함, 토큰 없으면 401). 본문 `{lat, lng, accuracy}`. 전시장 반경 안이면 `{"pass", "expires_at"}`이고 본 DB에 전시 기록과 관람 기록(사용자·전시·날짜, 같은 날은 한 번)을 남긴다. 좌표는 저장하지 않는다. 밖이거나 좌표 없는 전시는 403, 값이 이상하면 422, 서버에 `EXHIBITION_PASS_SECRET`이 없으면 503. |
 | GET | `/api/x/{slug}/artworks/{id}` | 작품 상세 + `is_promo`, `unlocked`. 잠김 + 홍보용이면 `description`이 짧은 소개(앞 두 문장)다. 잠김 + 홍보용 아님은 403, 전시 밖 작품은 404. |
 | GET | `/api/x/{slug}/images/{파일 이름}?pass=` | 작품 이미지. 홍보용이 아니면 통행증 필요(403). 전시 작품의 이미지 이름이 아니면 404. |
 | POST | `/api/x/{slug}/artworks/{id}/chat/stream` | 도슨트 SSE(프레임은 일반 채팅과 같음). 홍보용 작품도 통행증 필요. |
 
 - 위치 통과 조건: `전시장까지 거리 − accuracy ≤ 반경`(기본 300m). `accuracy`가 500m를 넘으면 거절한다.
 - 응답의 `image_url`은 모두 `/api/x/{slug}/images/...` 형태다(API 서버 기준 경로).
-- 삭제된 경로: `GET /api/exhibitions/{slug}`(본 DB 조회) → `GET /api/x/{slug}`.
+- `GET /api/exhibitions/{slug}`는 이제 본 DB의 전시 기록이다(아래). 전시 화면 정보는 `GET /api/x/{slug}`.
+
+### 관람평·관람 기록·손님 기록 옮기기
+
+본 DB에 있어 전시가 끝나 전시 DB가 지워져도(`/api/x/{slug}`가 404여도) 응답한다. 관람평은 전시당 한 사람 한 편, 1~1000자(앞뒤 공백 제거), 별점 없음, 항상 공개다. 회원이면서 그 전시 관람 기록이 있어야 쓰고, 가장 최근 관람일로부터 30일째까지(관람일 포함, 예: 12-04 관람 → 2027-01-03까지) 쓰고 고칠 수 있다.
+
+| 메서드 | 경로 | 설명 |
+| --- | --- | --- |
+| GET | `/api/exhibitions/{slug}` | 전시 기록 `{slug, title, organizer, venue_name, start_date, end_date, review_count}`. 한 번도 열린 적 없는 전시는 404. |
+| GET | `/api/exhibitions/{slug}/reviews?limit=12&before_id=` | 관람평 최신순 `{items, next_cursor}`. 항목은 `{id, author_nickname, author_public_id, content, created_at, edited}`. 커서는 `diary/feed`와 같다(`limit` 1~30). `Cache-Control: no-store`. |
+| GET | `/api/exhibitions/{slug}/reviews/me` | 로그인 필요(손님 포함). `{review, can_write, reason}`, 막힌 이유 `reason`은 `guest`·`not_visited`·`expired`. |
+| PUT | `/api/exhibitions/{slug}/reviews/me` | 회원만(손님 403). 본문 `{content}`. 없으면 만들고 있으면 고친다. 관람 기록 없음 403 "전시장에서 위치를 확인한 분만 남길 수 있어요", 기한 지남 403 "관람 후 30일이 지나 남길 수 없어요", 빈 값·1000자 초과 422. |
+| DELETE | `/api/exhibitions/{slug}/reviews/me` | 회원만. 기한과 상관없이 지운다. 없어도 204. |
+| GET | `/api/me/exhibition-visits` | 회원만. 다녀온 전시 `[{slug, title, venue_name, visited_on, has_review}]`, 전시별 한 줄(가장 최근 관람일), 최근 관람순. |
+| POST | `/api/me/guest-transfer` | 손님만(회원 400). 10분짜리 옮기기 코드 `{code}`. 서버에 `EXHIBITION_PASS_SECRET`이 없으면 503. |
+| POST | `/api/me/guest-transfer/claim` | 회원만. 본문 `{code}`. 손님의 관람 기록을 지금 계정에 옮기고(같은 날 중복 제외) 손님 사용자를 지운다(한 번에 커밋), 204. 잘못되거나 만료된 코드·자기 자신의 코드는 400, 이미 옮겼거나 계정을 연결한 손님은 410, 비밀값 없음 503. |
+
+- 손님 기록 옮기기는 이미 가입한 계정에 손님 계정을 연결할 수 없을 때 쓴다. 손님으로 코드를 받고 → 기존 계정으로 로그인한 뒤 → claim. 코드는 `{손님 id}.{만료 epoch}.{HMAC}`이고 `EXHIBITION_PASS_SECRET`에 목적 문자열 `guest-transfer:`를 붙인 키로 서명해 통행증과 섞이지 않는다. 손님이 지워지므로 같은 코드는 한 번만 쓰인다.
