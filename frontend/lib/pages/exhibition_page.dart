@@ -21,7 +21,7 @@ String exhibitionArtworkPath(String slug, String id) =>
 /// The whole guide opens once the server confirms the visitor's location;
 /// the QR code only brings people here and unlocks nothing by itself.
 /// Outside the exhibition period the API answers 404; if the main DB still
-/// keeps the exhibition, the page shows it as ended with its reviews.
+/// keeps an exhibition that has ended, the page shows it with its reviews.
 class ExhibitionPage extends StatefulWidget {
   const ExhibitionPage({super.key, required this.slug});
   final String slug;
@@ -50,7 +50,10 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
     } on ApiException catch (error) {
       if (error.status != 404) rethrow;
       // A 404 here too keeps the plain "not open" message.
-      return (null, await api.exhibitionRecord(widget.slug));
+      final record = await api.exhibitionRecord(widget.slug);
+      // Registered but not started (or not loaded yet) is not "ended".
+      if (record.endDate.compareTo(seoulDate()) >= 0) rethrow;
+      return (null, record);
     }
     // A stored pass the server no longer accepts (it lasts two hours).
     if (hadPass && !e.unlocked) {

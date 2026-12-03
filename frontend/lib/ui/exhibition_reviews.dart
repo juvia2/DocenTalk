@@ -7,7 +7,9 @@ import 'design.dart';
 const _connectPrompt = '관람평을 남기려면 계정을 연결해 주세요';
 
 String _reviewDate(String iso) {
-  final d = DateTime.tryParse(iso)?.toLocal();
+  // The server sends naive UTC; without a zone Dart would read it as local.
+  final zoned = RegExp(r'(Z|[+-]\d\d:?\d\d)$').hasMatch(iso);
+  final d = DateTime.tryParse(zoned ? iso : '${iso}Z')?.toLocal();
   if (d == null) return '';
   String two(int v) => v.toString().padLeft(2, '0');
   return '${d.year}.${two(d.month)}.${two(d.day)}';
