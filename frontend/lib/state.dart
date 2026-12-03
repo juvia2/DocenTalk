@@ -477,9 +477,17 @@ class ArtlogState extends ChangeNotifier {
     try {
       setSessionValue(_transferKey, await api.guestTransferCode());
     } catch (_) {
-      // Signing in matters more than a guest's visits; it must not be blocked.
+      // Signing in drops the guest for good, so stay a guest and let them retry.
+      throw const AuthFailure('관람 기록을 옮길 준비를 하지 못했어요. 다시 시도해 주세요.');
     }
-    await signIn();
+    try {
+      await signIn();
+    } catch (_) {
+      // A redirect never returns here; a throw means sign-in failed, so the
+      // code must not be claimed later by whoever signs in next.
+      setSessionValue(_transferKey, null);
+      rethrow;
+    }
     await _claimGuestTransfer();
   }
 
