@@ -6,8 +6,10 @@ import 'collection_workspace.dart' show CollectionCover, editCollection;
 import 'design.dart';
 
 class DocentChat extends StatefulWidget {
-  const DocentChat(this.art, {super.key});
+  const DocentChat(this.art, {super.key, this.exhibition});
   final Artwork art;
+  // Slug of a partner exhibition; see DocentConversation.exhibition.
+  final String? exhibition;
   @override
   State<DocentChat> createState() => _DocentChatState();
 }
@@ -25,8 +27,11 @@ class _DocentChatState extends State<DocentChat> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    conversation ??= DocentConversation(ArtlogScope.of(context), widget.art)
-      ..addListener(_changed);
+    conversation ??= DocentConversation(
+      ArtlogScope.of(context),
+      widget.art,
+      exhibition: widget.exhibition,
+    )..addListener(_changed);
     identity = conversation!.identity;
   }
 

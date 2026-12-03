@@ -5,12 +5,15 @@ import 'state.dart';
 
 /// One artwork conversation, scoped to the current authentication session.
 class DocentConversation extends ChangeNotifier {
-  DocentConversation(this.state, this.art) {
+  DocentConversation(this.state, this.art, {this.exhibition}) {
     state.addListener(_identityChanged);
     _identityChanged();
   }
   final ArtlogState state;
   final Artwork art;
+  // Slug of a partner exhibition. Its conversations are never stored, so
+  // there is no history to restore and nothing to reset on the server.
+  final String? exhibition;
   final List<ChatTurn> messages = [];
   // easy / standard / deep, chosen with the tabs above the chat.
   String style = 'standard';
@@ -43,7 +46,8 @@ class DocentConversation extends ChangeNotifier {
   }
 
   Future<void> restore() async {
-    if (state.config.demo ||
+    if (exhibition != null ||
+        state.config.demo ||
         !state.authenticated ||
         busy ||
         resetting ||
@@ -112,13 +116,14 @@ class DocentConversation extends ChangeNotifier {
     }
 
     try {
-      final reply = state.config.demo
+      final reply = state.config.demo && exhibition == null
           ? await state.ask(art, question, history, style: style)
           : await state.api.chatStream(
               art.id,
               question,
               history,
               style: style,
+              exhibition: exhibition,
               onToken: (token) => reveal(token),
               onReplace: (text) => reveal(text, replace: true),
             );
@@ -173,7 +178,7 @@ class DocentConversation extends ChangeNotifier {
     resetting = true;
     notifyListeners();
     try {
-      if (!state.config.demo && state.authenticated) {
+      if (exhibition == null && !state.config.demo && state.authenticated) {
         await state.api.resetChat(art.id);
       }
       if (!_current(revision)) return;

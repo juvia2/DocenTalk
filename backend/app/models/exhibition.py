@@ -9,6 +9,7 @@ from sqlalchemy import (
     Boolean,
     Date,
     DateTime,
+    Double,
     ForeignKey,
     Index,
     Integer,
@@ -40,6 +41,12 @@ class Exhibition(Base):
     is_sample: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("0")
     )
+    # 전시장 위치. 좌표가 없으면 위치 확인을 통과할 수 없어 홍보용 작품만 보인다.
+    venue_lat: Mapped[float | None] = mapped_column(Double)
+    venue_lng: Mapped[float | None] = mapped_column(Double)
+    venue_radius_m: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=300, server_default=text("300")
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, server_default=text("CURRENT_TIMESTAMP")
     )
@@ -64,3 +71,7 @@ class ExhibitionArtwork(Base):
     # 교체 전시: 비어 있으면 전시 기간 내내 걸려 있다.
     show_from: Mapped[date | None] = mapped_column(Date)
     show_until: Mapped[date | None] = mapped_column(Date)
+    # 전시장 밖에서도 보이는 홍보용 작품
+    is_promo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )

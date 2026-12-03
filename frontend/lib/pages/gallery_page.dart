@@ -45,7 +45,7 @@ class _GalleryPageState extends State<GalleryPage> {
           ),
           const PersonalRecommendations(),
           const _ArtistStories(),
-          const MuseumsAndExhibitions(),
+          const CurrentExhibitions(),
           const SizedBox(height: sectionGap),
           PageWidth(
             child: Column(

@@ -69,6 +69,11 @@ class Settings(BaseSettings):
     google_application_credentials: str | None = None
     app_timezone: str = "Asia/Seoul"
 
+    # 협업 전시 폴더(쉼표 구분, 상대 경로는 저장소 루트 기준). 비어 있으면 전시 기능이 꺼진다.
+    exhibition_dirs: str = Field(default="", validation_alias="EXHIBITION_DIRS")
+    # 전시장 위치 확인을 통과한 사람에게 주는 통행증의 서명 키. 없으면 통행증을 발급하지 않는다.
+    exhibition_pass_secret: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_PASS_SECRET")
+
     # 임베딩: 차원 수는 DB 컬럼(app.models.base.EMBEDDING_DIMENSION)이 기준이다.
     # 모델을 바꾸면 차원도 맞춰 Alembic 으로 컬럼을 바꾸고 청크·Chroma 를 전부 다시 만들어야 한다.
     # 임베딩은 Voyage AI(VOYAGE_API_KEY), 답변 생성은 Claude(ANTHROPIC_API_KEY)를 쓴다.

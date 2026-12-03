@@ -275,3 +275,21 @@ CollectionChatRequest: `{message: string(1~500), collection_id: int?}`. 응답 `
 `MemberProfile`: `id, nickname, intro, follower_count, following_count, follow_list_public, is_following, is_me`. `intro`는 `/api/me/taste`로 만든 AI 한 줄 소개입니다. 한 줄 소개는 좋아요·컬렉션 작품과 **공개 감상평 본문**(최근 20편, 각 300자)만 근거로 쓰며 비공개 감상은 모델에 보내지 않습니다. `TasteOut.impression_count`는 읽은 공개 감상 수입니다.
 
 새 환경은 `alembic upgrade head`로 `20261014_0011`까지 적용합니다. `0009`에는 기존 사용자 `public_id` 백필이 포함됩니다. 실제 운영 적용 상태는 `alembic current`로 확인합니다.
+
+## 협업 전시 API (20261203_0014)
+
+전시는 전시마다 전용 DB에 있고, 서버 설정 `EXHIBITION_DIRS`에 등록한 전시만 응답한다. 등록된 전시가 없으면 목록은 `[]`이고 `/api/x/...`는 모두 404다. 전시 기간 밖도 404다.
+전시장 밖에서는 홍보용 작품(`is_promo`)의 기본 정보만 나간다. 전체 작품·해설 전문·도슨트 대화는 전시장 위치 확인을 통과해 받은 통행증이 있어야 열린다. 통행증은 2시간 동안 유효하고 헤더 `X-Exhibition-Pass`로 보낸다(이미지만 쿼리 `pass`). 전시 작품의 대화·좋아요·감상평은 저장하지 않는다.
+
+| 메서드 | 경로 | 설명 |
+| --- | --- | --- |
+| GET | `/api/exhibitions` | 진행 중인 전시 카드. `promo_artworks`에 홍보용 작품이 들어 있다. |
+| GET | `/api/x/{slug}` | 전시 정보. `unlocked`가 false면 `artworks`는 홍보용만, true면 관람 순서의 전체 작품. |
+| POST | `/api/x/{slug}/enter` | 본문 `{lat, lng, accuracy}`. 전시장 반경 안이면 `{"pass", "expires_at"}`. 밖이거나 좌표 없는 전시는 403, 값이 이상하면 422, 서버에 `EXHIBITION_PASS_SECRET`이 없으면 503. |
+| GET | `/api/x/{slug}/artworks/{id}` | 작품 상세 + `is_promo`, `unlocked`. 잠김 + 홍보용이면 `description`이 짧은 소개(앞 두 문장)다. 잠김 + 홍보용 아님은 403, 전시 밖 작품은 404. |
+| GET | `/api/x/{slug}/images/{파일 이름}?pass=` | 작품 이미지. 홍보용이 아니면 통행증 필요(403). 전시 작품의 이미지 이름이 아니면 404. |
+| POST | `/api/x/{slug}/artworks/{id}/chat/stream` | 도슨트 SSE(프레임은 일반 채팅과 같음). 홍보용 작품도 통행증 필요. |
+
+- 위치 통과 조건: `전시장까지 거리 − accuracy ≤ 반경`(기본 300m). `accuracy`가 500m를 넘으면 거절한다.
+- 응답의 `image_url`은 모두 `/api/x/{slug}/images/...` 형태다(API 서버 기준 경로).
+- 삭제된 경로: `GET /api/exhibitions/{slug}`(본 DB 조회) → `GET /api/x/{slug}`.

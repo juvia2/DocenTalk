@@ -39,6 +39,7 @@ app.add_middleware(
         "Content-Type",
         "MCP-Protocol-Version",
         "Mcp-Session-Id",
+        "X-Exhibition-Pass",
     ],
     expose_headers=["Mcp-Session-Id"],
 )

@@ -25,7 +25,10 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
+
+from app.exhibitions import registry
 
 Kind = Literal["rag", "other_artist", "refuse", "recommend_similar", "recommend_personal"]
 
@@ -276,8 +279,26 @@ def _mentions(text: str, name: str) -> bool:
     return False
 
 
-@lru_cache
+def _data_dir() -> Path | None:
+    """전시 요청 안에서는 그 전시 폴더의 데이터, 밖에서는 None(본 데이터)."""
+    site = registry.current.get()
+    return site.data_dir if site else None
+
+
 def _artists() -> dict[str, _Artist]:
+    return _artists_in(_data_dir())
+
+
+def _alias_index() -> tuple[tuple[str, _Artist], ...]:
+    return _alias_index_in(_data_dir())
+
+
+def _confusable_phrases() -> tuple[str, ...]:
+    return _confusable_phrases_in(_data_dir())
+
+
+@lru_cache
+def _artists_in(data: Path | None) -> dict[str, _Artist]:
     # 전처리 결과(data/processed)를 검증하며 읽는다
     from scripts.preprocess import load_processed
 
@@ -285,24 +306,24 @@ def _artists() -> dict[str, _Artist]:
         a["slug"]: _Artist(
             a["slug"], a["name"], a["status"] == "collected", tuple(a["aliases"]), tuple(a.get("confusable") or ()), a["status"] == "pending_review"
         )
-        for a in load_processed("artist_aliases.jsonl")
+        for a in load_processed("artist_aliases.jsonl", data)
     }
 
 
 @lru_cache
-def _alias_index() -> tuple[tuple[str, _Artist], ...]:
-    pairs = [(alias, a) for a in _artists().values() for alias in a.aliases]
+def _alias_index_in(data: Path | None) -> tuple[tuple[str, _Artist], ...]:
+    pairs = [(alias, a) for a in _artists_in(data).values() for alias in a.aliases]
     return tuple(sorted(pairs, key=lambda p: -len(p[0])))
 
 
 @lru_cache
-def _confusable_phrases() -> tuple[str, ...]:
+def _confusable_phrases_in(data: Path | None) -> tuple[str, ...]:
     """작가 이름과 겹치는 지명·동명이인. 지우고 나서 작가 이름을 찾는다.
 
     별칭 파일의 confusable 중 지명·가족은 지운다. '마네'(다른 화가)는 지우지 않아 범위 밖 작가로 잡힌다.
     """
     phrases = {"강원도 정선", "정선군", "정선 아리랑", "단원고", "단원구", "테오 반 고흐"}
-    for a in _artists().values():
+    for a in _artists_in(data).values():
         for c in a.confusable:
             head, _, note = c.partition(" (")
             if "지명" in note or "동생" in note:

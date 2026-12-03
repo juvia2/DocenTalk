@@ -62,3 +62,22 @@ def test_parse_exhibition_keeps_route_order_and_rotation_dates():
 def test_parse_exhibition_rejects_bad_entries(broken):
     with pytest.raises(ValueError):
         parse_exhibition(broken)
+
+
+def test_parse_exhibition_reads_venue_and_promo():
+    values, items = parse_exhibition({**ENTRY, "venue_lat": 37.5239, "venue_lng": 126.9803,
+                                      "artworks": [{"slug": "a", "promo": True}, "b"]})
+    assert (values["venue_lat"], values["venue_lng"], values["venue_radius_m"]) == (37.5239, 126.9803, 300)
+    assert [i["is_promo"] for i in items] == [True, False]
+
+
+def test_parse_exhibition_without_venue_stays_locked():
+    values, _ = parse_exhibition(ENTRY)
+    assert values["venue_lat"] is None and values["venue_lng"] is None
+
+
+@pytest.mark.parametrize("bad", [{"venue_lat": 91, "venue_lng": 0}, {"venue_lat": 0, "venue_lng": 181},
+                                 {"venue_lat": 37.5}, {"venue_lat": 37.5, "venue_lng": 127, "venue_radius_m": 0}])
+def test_parse_exhibition_rejects_bad_venue(bad):
+    with pytest.raises(ValueError):
+        parse_exhibition({**ENTRY, **bad})

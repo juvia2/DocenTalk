@@ -33,6 +33,8 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from app.services.museum_names import museum_of
+
 ROOT = Path(__file__).resolve().parents[2]
 # 전시 단위 데이터 폴더(proposals/<전시>/data)를 본 데이터와 섞지 않고 따로 돌릴 때 바꾼다
 DATA = Path(os.environ.get("DOCENTALK_DATA_DIR") or ROOT / "data").resolve()
@@ -169,6 +171,30 @@ def card_text(text: str | None) -> str | None:
     # 빈 줄로 나뉜 문단은 살리고, 문단 안의 줄바꿈·연속 공백만 한 칸으로 줄인다.
     paras = (re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text))
     return "\n\n".join(p for p in paras if p)
+
+
+def _josa(name: str, batchim: str, no_batchim: str) -> str:
+    return batchim if (ord(name[-1]) - 0xAC00) % 28 else no_batchim
+
+
+def name_source(text: str | None, collection: str | None) -> str | None:
+    """"미술관은", "소장처 해설은"처럼 누구의 해석인지 안 보이는 말을 소장처 이름으로 바꾼다.
+
+    카드 글만 읽어도 어느 기관이 한 말인지 알 수 있어야 한다. 이미 이름이 앞에 붙은 표현은 두고,
+    개인·대여 표기가 섞여 이름을 하나로 못 정하는 소장처는 건드리지 않는다.
+    """
+    if not text or not collection or re.search("소장|대여", collection):
+        return text
+    name = re.sub(r"\s*\(.*\)$", "", museum_of(collection)[0])
+    # "이 소장처 해설", "소장품 해설", "이 해설" → "<이름>의 해설". "보르게세 미술관의 작품 해설"처럼 이름이 앞에 있으면 그대로 둔다.
+    text = re.sub(r"(?:이 )?(?:소장처|소장품) 해설|(?<![가-힣] )(?<![가-힣])이 해설", f"{name}의 해설", text)
+    kind = "재단" if name.endswith("재단") else "미술관"
+    return re.sub(
+        rf"(?<![가-힣A-Za-z] )(?<![가-힣A-Za-z]){kind}(은|이|의|도|을)(?![가-힣])",
+        lambda m: name + {"은": _josa(name, "은", "는"), "이": _josa(name, "이", "가"),
+                          "을": _josa(name, "을", "를")}.get(m[1], m[1]),
+        text,
+    )
 
 
 def first_sentences(text: str, n: int = 2) -> str | None:
@@ -476,19 +502,22 @@ def mark_failed(errors: list[str]) -> None:
     write_atomic(FAILED, (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
-def load_processed(name: str) -> list[dict]:
+def load_processed(name: str, data: Path | None = None) -> list[dict]:
     """적재 스크립트용. 마지막으로 성공한 결과만 돌려준다.
 
     _SUCCESS.json 이 없거나 파일 해시가 다르면(교체 도중 중단 등) 예외를 낸다.
+    data 를 주면 그 데이터 폴더(전시 폴더의 data/)의 processed/ 를 읽는다.
     """
-    if not SUCCESS.exists():
-        raise RuntimeError("data/processed/_SUCCESS.json 이 없습니다. 전처리를 다시 실행하세요.")
-    expected = json.loads(SUCCESS.read_text(encoding="utf-8"))["files"][name]["sha256"]
+    out = data / "processed" if data else OUT
+    success = out / "_SUCCESS.json"
+    if not success.exists():
+        raise RuntimeError(f"{success} 이 없습니다. 전처리를 다시 실행하세요.")
+    expected = json.loads(success.read_text(encoding="utf-8"))["files"][name]["sha256"]
     # git 이 줄바꿈을 CRLF 로 바꿔 받아도 같은 내용으로 본다 (전처리는 항상 LF 로 쓴다)
-    data = (OUT / name).read_bytes().replace(b"\r\n", b"\n")
-    if hashlib.sha256(data).hexdigest() != expected:
+    raw = (out / name).read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest() != expected:
         raise RuntimeError(f"{name} 이 _SUCCESS.json 과 다릅니다. 전처리를 다시 실행하세요.")
-    return [json.loads(line) for line in data.decode("utf-8").splitlines()]
+    return [json.loads(line) for line in raw.decode("utf-8").splitlines()]
 
 
 def check_database() -> None:
@@ -598,7 +627,7 @@ def apply_overrides(cat: dict, mapping: dict) -> None:
     for a in cat["artists"].values():
         a["summary"] = card_text(a.get("summary"))
     for w in cat["artworks"].values():
-        w["description"] = card_text(w.get("description"))
+        w["description"] = name_source(card_text(w.get("description")), w.get("collection"))
     for slug, values in mapping["artists"].items():
         if slug in cat["artists"]:
             cat["artists"][slug].update({k: v for k, v in values.items() if k in ARTIST_FIELDS})

@@ -14,6 +14,7 @@ from chromadb.api.models.Collection import Collection
 
 from app.clients.embedding_client import model_name
 from app.core.config import PROJECT_ROOT, get_settings
+from app.exhibitions import registry
 
 DISTANCE = "cosine"  # Chroma 기본값은 l2. 이미 만든 컬렉션의 거리 함수는 바꿀 수 없다
 
@@ -50,12 +51,23 @@ def describe() -> str:
     return f"Chroma {s.chroma_host}:{s.chroma_port}" if s.chroma_host else f"Chroma 로컬 {s.chroma_path}"
 
 
+@lru_cache
+def _site_client(path: Path) -> ClientAPI:
+    return chromadb.PersistentClient(path=str(path))
+
+
+def _default_client() -> ClientAPI:
+    """전시 요청 안에서는 그 전시 폴더의 Chroma, 밖에서는 본 서비스 Chroma."""
+    site = registry.current.get()
+    return _site_client(site.chroma_path) if site else client()
+
+
 def chunks_collection(chroma: ClientAPI | None = None) -> Collection:
-    return _collection(chroma or client(), get_settings().chroma_chunks_collection)
+    return _collection(chroma or _default_client(), get_settings().chroma_chunks_collection)
 
 
 def artworks_collection(chroma: ClientAPI | None = None) -> Collection:
-    return _collection(chroma or client(), get_settings().chroma_artworks_collection)
+    return _collection(chroma or _default_client(), get_settings().chroma_artworks_collection)
 
 
 def _collection(chroma: ClientAPI, name: str) -> Collection:

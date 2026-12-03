@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../models.dart';
 import '../diary.dart';
 import '../exhibition.dart';
+import '../exhibition_access.dart';
 import '../mypage.dart';
 import '../member_profile.dart';
 import '../social.dart';
@@ -47,6 +48,7 @@ class ArtlogApi {
     String path, {
     Json? body,
     Map<String, String>? query,
+    Map<String, String>? headers,
     bool authenticated = false,
     bool retryAuthentication = true,
     bool sessionBound = false,
@@ -69,6 +71,7 @@ class ArtlogApi {
     }
     final request = http.Request(method, uri(path, query));
     request.headers['Accept'] = 'application/json';
+    if (headers != null) request.headers.addAll(headers);
     if (accessToken != null) {
       request.headers['Authorization'] = 'Bearer $accessToken';
     }
@@ -94,6 +97,7 @@ class ArtlogApi {
               path,
               body: body,
               query: query,
+              headers: headers,
               authenticated: authenticated,
               retryAuthentication: false,
               sessionBound: sessionBound,
@@ -171,12 +175,99 @@ class ArtlogApi {
   Future<List<Museum>> museums() async => items(
     await _request('GET', 'museums'),
   ).map((j) => Museum.fromJson(object(j))).toList();
-  Future<List<Exhibition>> exhibitions() async => items(
-    await _request('GET', 'exhibitions'),
-  ).map((j) => Exhibition.fromJson(object(j))).toList();
+  // Partner exhibitions live under x/<slug>. The server shows promo works to
+  // everyone and the rest only with the on-site pass kept by ExhibitionAccess.
+  Map<String, String>? _passHeader(String slug) {
+    final pass = ExhibitionAccess.passFor(slug);
+    return pass == null ? null : {'X-Exhibition-Pass': pass};
+  }
+
+  Future<dynamic> _exhibitionRequest(
+    String method,
+    String slug,
+    String path, {
+    Json? body,
+  }) async {
+    try {
+      return await _request(
+        method,
+        'x/${Uri.encodeComponent(slug)}$path',
+        body: body,
+        headers: _passHeader(slug),
+      );
+    } on ApiException catch (e) {
+      // An expired or rejected pass is useless; drop it so the page locks.
+      if (e.status == 403) ExhibitionAccess.clear(slug);
+      rethrow;
+    }
+  }
+
+  // Exhibition images come from the API server and are checked there, so an
+  // <img> needs an absolute address and carries the pass in the query.
+  Json _exhibitionImages(String slug, Json j) {
+    final pass = ExhibitionAccess.passFor(slug);
+    Json fix(Json a) {
+      final raw = a['image_url'];
+      if (raw is! String || !raw.startsWith('/api/')) return a;
+      return {
+        ...a,
+        'image_url': uri(
+          raw.substring(5),
+          pass == null ? null : {'pass': pass},
+        ).toString(),
+      };
+    }
+
+    List<dynamic> list(dynamic v) =>
+        items(v ?? const []).map((a) => fix(object(a))).toList();
+    return {
+      ...fix(j),
+      if (j['artworks'] != null) 'artworks': list(j['artworks']),
+      if (j['promo_artworks'] != null)
+        'promo_artworks': list(j['promo_artworks']),
+    };
+  }
+
+  Future<List<Exhibition>> exhibitions() async =>
+      items(await _request('GET', 'exhibitions')).map((j) {
+        final card = object(j);
+        return Exhibition.fromJson(_exhibitionImages(text(card['slug']), card));
+      }).toList();
   Future<Exhibition> exhibition(String slug) async => Exhibition.fromJson(
-    object(await _request('GET', 'exhibitions/${Uri.encodeComponent(slug)}')),
+    _exhibitionImages(slug, object(await _exhibitionRequest('GET', slug, ''))),
   );
+
+  /// Sends the visitor's position; inside the venue the server answers with a
+  /// pass. Outside it answers 403.
+  Future<String> enterExhibition(
+    String slug, {
+    required double lat,
+    required double lng,
+    required double accuracy,
+  }) async => text(
+    object(
+      await _exhibitionRequest(
+        'POST',
+        slug,
+        '/enter',
+        body: {'lat': lat, 'lng': lng, 'accuracy': accuracy},
+      ),
+    )['pass'],
+  );
+
+  Future<ExhibitionArtwork> exhibitionArtwork(String slug, String id) async =>
+      ExhibitionArtwork.fromJson(
+        _exhibitionImages(
+          slug,
+          object(
+            await _exhibitionRequest(
+              'GET',
+              slug,
+              '/artworks/${Uri.encodeComponent(id)}',
+            ),
+          ),
+        ),
+      );
   Future<Artwork> artwork(String id) async => Artwork.fromJson(
     object(await _request('GET', 'artworks/${Uri.encodeComponent(id)}')),
   );
@@ -218,6 +309,9 @@ class ArtlogApi {
     required Future<void> Function(String) onToken,
     required Future<void> Function(String) onReplace,
     String style = 'standard',
+    // Slug of a partner exhibition: the question goes to that exhibition's
+    // docent with the on-site pass, and nothing is saved.
+    String? exhibition,
   }) => _chatStream(
     id,
     question,
@@ -225,6 +319,7 @@ class ArtlogApi {
     onToken: onToken,
     onReplace: onReplace,
     style: style,
+    exhibition: exhibition,
     revision: _sessionRevision,
   );
 
@@ -236,6 +331,7 @@ class ArtlogApi {
     required Future<void> Function(String) onReplace,
     required int revision,
     String style = 'standard',
+    String? exhibition,
     bool retryAuthentication = true,
   }) async {
     if (question.trim().isEmpty || question.runes.length > 500) {
@@ -257,10 +353,16 @@ class ArtlogApi {
         : history;
     final request = http.Request(
       'POST',
-      uri('artworks/${Uri.encodeComponent(id)}/chat/stream'),
+      uri(
+        '${exhibition == null ? '' : 'x/${Uri.encodeComponent(exhibition)}/'}'
+        'artworks/${Uri.encodeComponent(id)}/chat/stream',
+      ),
     );
     request.headers['Accept'] = 'text/event-stream';
     request.headers['Content-Type'] = 'application/json';
+    if (exhibition != null) {
+      request.headers.addAll(_passHeader(exhibition) ?? const {});
+    }
     if (accessToken != null) {
       request.headers['Authorization'] = 'Bearer $accessToken';
     }
@@ -291,6 +393,7 @@ class ArtlogApi {
           onToken: onToken,
           onReplace: onReplace,
           style: style,
+          exhibition: exhibition,
           revision: revision,
           retryAuthentication: false,
         );
@@ -302,7 +405,14 @@ class ArtlogApi {
         checkSession();
         // Only an unsupported endpoint can safely fall back. Never replay a
         // generation that has started or failed midway: it may already be saved.
-        if ({404, 405, 501}.contains(response.statusCode)) {
+        if (exhibition != null && response.statusCode == 403) {
+          // The pass expired (or was never valid): lock the guide again.
+          ExhibitionAccess.clear(exhibition);
+          throw const ApiException('전시장 위치를 다시 확인해 주세요.', status: 403);
+        }
+        // Exhibitions have no non-streaming endpoint to fall back to.
+        if (exhibition == null &&
+            {404, 405, 501}.contains(response.statusCode)) {
           return ChatReply.fromJson(
             object(
               await _request(

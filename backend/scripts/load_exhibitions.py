@@ -21,11 +21,26 @@ from scripts import preprocess
 from scripts.preprocess import DATA, SLUG
 
 EXHIBITIONS = DATA / "mappings" / "exhibitions.json"
-FIELDS = ("title", "venue_name", "start_date", "end_date", "summary", "official_url", "is_sample")
+FIELDS = (
+    "title", "venue_name", "start_date", "end_date", "summary", "official_url", "is_sample",
+    "venue_lat", "venue_lng", "venue_radius_m",
+)
 
 
 def _date(value: str | None) -> date | None:
     return date.fromisoformat(value) if value else None
+
+
+def _venue(slug: str, entry: dict) -> dict:
+    """전시장 좌표와 반경(m). 좌표는 둘 다 있거나 둘 다 없어야 한다."""
+    lat, lng, radius = entry.get("venue_lat"), entry.get("venue_lng"), entry.get("venue_radius_m", 300)
+    if (lat is None) != (lng is None):
+        raise ValueError(f"{slug}: venue_lat 과 venue_lng 은 함께 적어야 합니다")
+    if lat is not None and not (-90 <= lat <= 90 and -180 <= lng <= 180):
+        raise ValueError(f"{slug}: 전시장 좌표가 범위를 벗어났습니다")
+    if not isinstance(radius, int) or radius <= 0:
+        raise ValueError(f"{slug}: venue_radius_m 은 0보다 큰 정수여야 합니다")
+    return {"venue_lat": lat, "venue_lng": lng, "venue_radius_m": radius}
 
 
 def parse_exhibition(entry: dict) -> tuple[dict, list[dict]]:
@@ -41,6 +56,7 @@ def parse_exhibition(entry: dict) -> tuple[dict, list[dict]]:
         "summary": entry.get("summary"),
         "official_url": entry.get("official_url"),
         "is_sample": bool(entry.get("is_sample", False)),
+        **_venue(slug, entry),
     }
     if values["start_date"] > values["end_date"]:
         raise ValueError(f"{slug}: 시작일이 종료일보다 늦습니다")
@@ -52,6 +68,7 @@ def parse_exhibition(entry: dict) -> tuple[dict, list[dict]]:
             "sort_order": order,
             "show_from": _date(item.get("show_from")),
             "show_until": _date(item.get("show_until")),
+            "is_promo": bool(item.get("promo", False)),
         })
     if not items:
         raise ValueError(f"{slug}: 작품이 없습니다")
@@ -88,6 +105,7 @@ def load(session, entries: list[dict]) -> int:
                 sort_order=i["sort_order"],
                 show_from=i["show_from"],
                 show_until=i["show_until"],
+                is_promo=i["is_promo"],
             )
             for i in items
         )
