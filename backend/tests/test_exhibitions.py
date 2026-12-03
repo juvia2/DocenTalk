@@ -81,3 +81,14 @@ def test_parse_exhibition_without_venue_stays_locked():
 def test_parse_exhibition_rejects_bad_venue(bad):
     with pytest.raises(ValueError):
         parse_exhibition({**ENTRY, **bad})
+
+
+def test_parse_exhibition_reads_organizer_and_poster():
+    values, _ = parse_exhibition({**ENTRY, "organizer": "국립중앙박물관", "poster": "poster.jpg", "poster_credit": "ⓒ 국립중앙박물관"})
+    assert (values["organizer"], values["poster"], values["poster_credit"]) == ("국립중앙박물관", "poster.jpg", "ⓒ 국립중앙박물관")
+
+
+@pytest.mark.parametrize("bad", ["../x.jpg", "a/b.jpg", "a\\b.jpg"])
+def test_parse_exhibition_rejects_poster_path(bad):
+    with pytest.raises(ValueError):
+        parse_exhibition({**ENTRY, "poster": bad})

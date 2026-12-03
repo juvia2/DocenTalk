@@ -29,7 +29,11 @@ class User(Base):
     # Firebase Auth user id. The server takes it only from a verified ID token,
     # never from a client-supplied field.
     firebase_uid: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
-    email: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
+    # 손님(익명) 계정은 이메일이 없다. UNIQUE는 NULL을 여러 개 허용한다.
+    email: Mapped[str | None] = mapped_column(String(255), nullable=True, unique=True)
+    is_guest: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
     nickname: Mapped[str] = mapped_column(String(50), nullable=False)
     # Opaque id for public profile URLs and feed authors. Internal ids, email and
     # Firebase uid are never exposed to other users.
