@@ -42,12 +42,20 @@ class Exhibition {
     required this.summary,
     required this.officialUrl,
     required this.isSample,
+    this.organizer = '',
+    this.posterUrl = '',
+    this.posterCredit = '',
+    this.reviewCount = 0,
     this.artworks = const [],
     this.promoArtworks = const [],
     this.unlocked = false,
   });
   final String slug, title, venue, startDate, endDate, summary, officialUrl;
   final bool isSample;
+  // Poster fields are empty until the organizer allows one; the banner then
+  // shows the first promo work instead.
+  final String organizer, posterUrl, posterCredit;
+  final int reviewCount;
   final List<ExhibitionArtwork> artworks, promoArtworks;
   final bool unlocked;
   factory Exhibition.fromJson(Json j) => Exhibition(
@@ -59,6 +67,10 @@ class Exhibition {
     summary: text(j['summary']),
     officialUrl: text(j['official_url']),
     isSample: j['is_sample'] == true,
+    organizer: text(j['organizer']),
+    posterUrl: text(j['poster_url']),
+    posterCredit: text(j['poster_credit']),
+    reviewCount: (j['review_count'] as num?)?.toInt() ?? 0,
     // List cards carry no artworks; only the detail response does.
     artworks: items(
       j['artworks'] ?? const [],

@@ -206,12 +206,12 @@ class ArtlogApi {
   // <img> needs an absolute address and carries the pass in the query.
   Json _exhibitionImages(String slug, Json j) {
     final pass = ExhibitionAccess.passFor(slug);
-    Json fix(Json a) {
-      final raw = a['image_url'];
+    Json fix(Json a, [String key = 'image_url']) {
+      final raw = a[key];
       if (raw is! String || !raw.startsWith('/api/')) return a;
       return {
         ...a,
-        'image_url': uri(
+        key: uri(
           raw.substring(5),
           pass == null ? null : {'pass': pass},
         ).toString(),
@@ -221,7 +221,8 @@ class ArtlogApi {
     List<dynamic> list(dynamic v) =>
         items(v ?? const []).map((a) => fix(object(a))).toList();
     return {
-      ...fix(j),
+      // The poster is public; the pass in its query is simply ignored.
+      ...fix(fix(j), 'poster_url'),
       if (j['artworks'] != null) 'artworks': list(j['artworks']),
       if (j['promo_artworks'] != null)
         'promo_artworks': list(j['promo_artworks']),

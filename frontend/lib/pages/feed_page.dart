@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../diary.dart';
+import '../exhibition.dart';
 import '../mypage.dart';
 import '../social.dart';
 import '../state.dart';
@@ -8,12 +9,14 @@ import '../ui/collection_workspace.dart';
 import '../ui/design.dart';
 import '../ui/feed_calendar.dart';
 import '../ui/diary_feed.dart';
+import 'exhibition_page.dart';
 
 const feedTabs = [
   ('posts', '공개 감상'),
   ('collections', '아카이브 폴더'),
   ('artists', '관심 작가'),
   ('calendar', '감상 캘린더'),
+  ('exhibitions', '다녀온 전시'),
 ];
 
 /// 내 피드: profile header, my impressions, collections, liked artists and calendar.
@@ -67,6 +70,7 @@ class _MyFeedPageState extends State<MyFeedPage> {
               'collections' => const CollectionWorkspace(),
               'artists' => const _LikedArtists(),
               'calendar' => FeedCalendar(initialDate: widget.initialDate),
+              'exhibitions' => const _VisitedExhibitions(),
               _ => const _ImpressionList(),
             },
           ),
@@ -593,6 +597,70 @@ class _LikedArtists extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Exhibitions where I confirmed my location, latest visit first.
+class _VisitedExhibitions extends StatefulWidget {
+  const _VisitedExhibitions();
+  @override
+  State<_VisitedExhibitions> createState() => _VisitedExhibitionsState();
+}
+
+class _VisitedExhibitionsState extends State<_VisitedExhibitions> {
+  Future<List<ExhibitionVisit>>? request;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    request ??= ArtlogScope.of(context).api.exhibitionVisits();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<ExhibitionVisit>>(
+    future: request,
+    builder: (context, snap) {
+      if (snap.hasError) {
+        return EmptyView(
+          '다녀온 전시를 불러오지 못했어요.',
+          description: ArtlogState.message(snap.error!),
+        );
+      }
+      final visits = snap.data;
+      if (visits == null) {
+        return const Padding(
+          padding: EdgeInsets.symmetric(vertical: 60),
+          child: Center(child: CircularProgressIndicator()),
+        );
+      }
+      if (visits.isEmpty) {
+        return const EmptyView(
+          '아직 다녀온 전시가 없어요.',
+          description: '전시장에서 위치를 확인하면 이곳에 관람 기록이 남아요.',
+        );
+      }
+      return Column(
+        children: [
+          for (final v in visits)
+            ListTile(
+              key: ValueKey('visited-${v.slug}'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(v.title, style: serif(17, height: 1.4)),
+              subtitle: Text(
+                [
+                  if (v.venueName.isNotEmpty) v.venueName,
+                  '${v.visitedOn.replaceAll('-', '.')} 관람',
+                ].join(' · '),
+                style: sans(12, color: muted),
+              ),
+              trailing: Text(
+                v.hasReview ? '관람평 남김' : '관람평 없음',
+                style: sans(12, color: v.hasReview ? ink : muted),
+              ),
+              onTap: () => context.go(exhibitionPath(v.slug)),
+            ),
+        ],
+      );
+    },
+  );
 }
 
 /// Liked artworks shown as the default collection.
