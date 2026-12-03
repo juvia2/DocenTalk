@@ -60,4 +60,5 @@ class Museum(BaseModel):
     """소장처 한 곳. 소장품 전체가 아니라 해설이 준비된 작품 수다."""
 
     name: str
+    name_original: str | None = None
     artwork_count: int

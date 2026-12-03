@@ -15,6 +15,7 @@ from app.schemas.catalog import (
     Movement,
     Museum,
 )
+from app.services.museum_names import collections_of, museum_of
 
 
 def to_artwork_card[CardT: ArtworkCard](
@@ -50,16 +51,24 @@ def list_artworks(
     collection: str | None = None,
 ) -> list[ArtworkCard]:
     rows = catalog_repository.list_artworks(
-        db, artist_id=artist_id, movement_id=movement_id, collection=collection
+        db,
+        artist_id=artist_id,
+        movement_id=movement_id,
+        collections=None if collection is None else collections_of(collection),
     )
     return [to_artwork_card(artwork, name) for artwork, name in rows]
 
 
 def list_museums(db: Session) -> list[Museum]:
-    return [
-        Museum(name=name, artwork_count=count)
-        for name, count in catalog_repository.list_museums(db)
-    ]
+    """같은 기관의 다른 표기를 한 이름으로 합친다. 작품 수가 많은 순."""
+    museums: dict[str, Museum] = {}
+    for raw, count in catalog_repository.list_museums(db):
+        name, original = museum_of(raw)
+        if name in museums:
+            museums[name].artwork_count += count
+        else:
+            museums[name] = Museum(name=name, name_original=original, artwork_count=count)
+    return sorted(museums.values(), key=lambda m: (-m.artwork_count, m.name))
 
 
 def get_artwork(db: Session, artwork_id: int) -> ArtworkDetail:

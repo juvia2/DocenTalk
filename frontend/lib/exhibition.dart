@@ -50,9 +50,14 @@ class Exhibition {
 
 /// A holding museum and how many of its works have commentary here.
 class Museum {
-  const Museum(this.name, this.artworkCount);
+  const Museum(this.name, this.nameOriginal, this.artworkCount);
   final String name;
+  // English or native name; empty when the Korean name is the original.
+  final String nameOriginal;
   final int artworkCount;
-  factory Museum.fromJson(Json j) =>
-      Museum(text(j['name']), (j['artwork_count'] as num?)?.toInt() ?? 0);
+  factory Museum.fromJson(Json j) => Museum(
+    text(j['name']),
+    text(j['name_original']),
+    (j['artwork_count'] as num?)?.toInt() ?? 0,
+  );
 }

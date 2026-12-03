@@ -36,15 +36,15 @@ def list_artworks(
     *,
     artist_id: int | None = None,
     movement_id: int | None = None,
-    collection: str | None = None,
+    collections: tuple[str, ...] | None = None,
 ) -> list[ArtworkRow]:
     stmt = _artworks().order_by(Artwork.artist_id, Artwork.year_start, Artwork.id)
     if artist_id is not None:
         stmt = stmt.where(Artwork.artist_id == artist_id)
     if movement_id is not None:
         stmt = stmt.where(Artwork.movement_id == movement_id)
-    if collection is not None:
-        stmt = stmt.where(Artwork.collection == collection)
+    if collections is not None:
+        stmt = stmt.where(Artwork.collection.in_(collections))
     return [tuple(row) for row in db.execute(stmt)]
 
 

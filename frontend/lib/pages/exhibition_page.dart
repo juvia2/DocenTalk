@@ -165,7 +165,9 @@ class MuseumsAndExhibitions extends StatefulWidget {
 }
 
 class _MuseumsAndExhibitionsState extends State<MuseumsAndExhibitions> {
+  static const _shownMuseums = 12;
   Future<(List<Exhibition>, List<Museum>)>? request;
+  bool allMuseums = false;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -203,16 +205,48 @@ class _MuseumsAndExhibitionsState extends State<MuseumsAndExhibitions> {
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        for (final m in museums)
+                        for (final m in allMuseums
+                            ? museums
+                            : museums.take(_shownMuseums))
                           OutlinedButton(
                             key: ValueKey('museum-${m.name}'),
                             onPressed: () => context.go(
                               '/museum/${Uri.encodeComponent(m.name)}',
                             ),
-                            child: Text('${m.name} ${m.artworkCount}'),
+                            child: Text.rich(
+                              TextSpan(
+                                text: m.name,
+                                children: [
+                                  if (m.nameOriginal.isNotEmpty)
+                                    TextSpan(
+                                      text: '  ${m.nameOriginal}',
+                                      style: sans(11, color: muted),
+                                    ),
+                                  TextSpan(
+                                    text: '  ${m.artworkCount}',
+                                    style: sans(11, color: muted),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                       ],
                     ),
+                    if (museums.length > _shownMuseums) ...[
+                      const SizedBox(height: 12),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () =>
+                              setState(() => allMuseums = !allMuseums),
+                          child: Text(
+                            allMuseums
+                                ? '접기'
+                                : '소장처 모두 보기 (${museums.length}곳)',
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ],
               ),
@@ -276,10 +310,19 @@ class MuseumPage extends StatefulWidget {
 
 class _MuseumPageState extends State<MuseumPage> {
   Future<List<Artwork>>? request;
+  String nameOriginal = '';
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    request ??= ArtlogScope.of(context).api.artworks(collection: widget.name);
+    if (request != null) return;
+    final api = ArtlogScope.of(context).api;
+    request = api.artworks(collection: widget.name);
+    api.museums().then((all) {
+      final match = all.where((m) => m.name == widget.name).firstOrNull;
+      if (mounted && match != null) {
+        setState(() => nameOriginal = match.nameOriginal);
+      }
+    }, onError: (_) {});
   }
 
   @override
@@ -294,7 +337,7 @@ class _MuseumPageState extends State<MuseumPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PageHeader(
-              eyebrow: 'MUSEUM',
+              eyebrow: nameOriginal.isEmpty ? 'MUSEUM' : nameOriginal,
               title: widget.name,
               subtitle: works == null
                   ? null
