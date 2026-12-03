@@ -7,10 +7,6 @@ String get _agent => web.window.navigator.userAgent;
 bool get isInAppBrowser =>
     RegExp(r'KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line/').hasMatch(_agent);
 
-/// Phones and tablets block or lose the Google popup, so they leave the page.
-bool get prefersRedirect =>
-    RegExp(r'Android|iPhone|iPad|iPod').hasMatch(_agent);
-
 // Storage can throw in private windows; then the value is simply missing.
 String? sessionValue(String key) {
   try {

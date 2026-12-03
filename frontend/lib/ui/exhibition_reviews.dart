@@ -38,7 +38,8 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final s = ArtlogScope.of(context);
-    final account = '${s.userKey}/${s.authenticated}';
+    // visitRevision: a guest's visits just moved here, so writing may open.
+    final account = '${s.userKey}/${s.authenticated}/${s.visitRevision}';
     if (loadedFor == null) _loadList();
     if (loadedFor != account) {
       loadedFor = account;

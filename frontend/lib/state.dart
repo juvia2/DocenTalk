@@ -56,6 +56,8 @@ class ArtlogState extends ChangeNotifier {
   bool _disposed = false;
   bool authUiOpen = false;
   int diaryRevision = 0, socialRevision = 0;
+  // Bumped when a guest's visits move to this account.
+  int visitRevision = 0;
   // My public id and the members I follow, for follow buttons in the feed.
   String? myPublicId;
   Set<String> followingMembers = {};
@@ -244,6 +246,7 @@ class ArtlogState extends ChangeNotifier {
     } else if (user != null && !guest) {
       unawaited(reloadLibrary());
       unawaited(loadProfile());
+      unawaited(_claimGuestTransfer());
     }
     notifyListeners();
   }
@@ -445,15 +448,14 @@ class ArtlogState extends ChangeNotifier {
     if (auth == null || !config.firebaseAuth) {
       throw const AuthFailure('Google 로그인을 준비하고 있어요.');
     }
-    final redirect = prefersRedirect;
     if (isGuest) {
       try {
-        await auth.linkGoogle(redirect: redirect);
+        await auth.linkGoogle();
       } on AccountExists catch (e) {
-        await _moveGuest(() => auth.signInExisting(e, redirect: redirect));
+        await _moveGuest(() => auth.signInExisting(e));
       }
     } else {
-      await auth.signInWithGoogle(redirect: redirect);
+      await auth.signInWithGoogle();
     }
     _authChanged(auth.user);
   }
@@ -488,21 +490,36 @@ class ArtlogState extends ChangeNotifier {
       setSessionValue(_transferKey, null);
       rethrow;
     }
+    // Switch identity first: the token event arriving mid-claim would
+    // otherwise invalidate the session and fail the claim on the client.
+    // The switch to a member already starts the claim; this joins it.
+    _authChanged(session!.user);
     await _claimGuestTransfer();
   }
 
-  Future<void> _claimGuestTransfer() async {
+  Future<void>? _claim;
+  // One attempt at a time; a kept code is tried again on the next sign-in
+  // or app start, never in a loop.
+  Future<void> _claimGuestTransfer() =>
+      _claim ??= _tryClaim().whenComplete(() => _claim = null);
+
+  Future<void> _tryClaim() async {
     final code = sessionValue(_transferKey);
     if (code == null || !authenticated) return;
     try {
       await api.claimGuestTransfer(code);
       setSessionValue(_transferKey, null);
-    } on ApiException catch (e) {
-      final status = e.status;
-      if (status != null && status >= 400 && status < 500) {
+      if (_disposed) return;
+      // The visits now belong to this account, so reviews may be writable.
+      ++visitRevision;
+      notifyListeners();
+    } catch (e) {
+      final status = e is ApiException ? e.status : null;
+      if (status == 400 || status == 410) {
         // Expired, already used or not for this account: never valid again.
         setSessionValue(_transferKey, null);
-      } else {
+      } else if (!_disposed) {
+        // 401/403, a session switch or the network: keep the code for a retry.
         libraryError = '관람 기록을 옮기지 못했어요. 새로고침하면 다시 시도해요.';
         notifyListeners();
       }
@@ -515,9 +532,7 @@ class ArtlogState extends ChangeNotifier {
     final failure = auth.takeRedirectFailure();
     try {
       if (failure is AccountExists && isGuest) {
-        await _moveGuest(
-          () => auth.signInExisting(failure, redirect: prefersRedirect),
-        );
+        await _moveGuest(() => auth.signInExisting(failure));
         _authChanged(auth.user);
       } else if (failure != null) {
         redirectError = failure.message;

@@ -17,11 +17,11 @@ abstract class AuthSession {
   Future<void> signIn(String email, String password);
   Future<void> register(String email, String password);
   Future<void> signInAsGuest();
-  Future<void> signInWithGoogle({required bool redirect});
-  Future<void> linkGoogle({required bool redirect});
+  Future<void> signInWithGoogle();
+  Future<void> linkGoogle();
   Future<void> linkEmail(String email, String password);
   // Signs in to the Google account a link collided with, replacing the guest.
-  Future<void> signInExisting(AccountExists conflict, {required bool redirect});
+  Future<void> signInExisting(AccountExists conflict);
   Future<void> resetPassword(String email);
   Future<void> signOut();
   Future<String?> idToken({bool forceRefresh = false});

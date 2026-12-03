@@ -71,23 +71,39 @@ class FirebaseSession implements AuthSession {
   });
   static GoogleAuthProvider get _google =>
       GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'});
-  @override
-  Future<void> signInWithGoogle({required bool redirect}) => _guard(() async {
-    if (redirect) {
-      await _auth.signInWithRedirect(_google);
-    } else {
-      await _auth.signInWithPopup(_google);
+  // Popup everywhere: redirect sign-in loses the result on browsers that
+  // block third-party storage (Safari, every iOS browser) while authDomain is
+  // firebaseapp.com. Redirect only when the browser refuses the popup.
+  static Future<void> _popupOr(
+    Future<void> Function() popup,
+    Future<void> Function() redirect,
+  ) async {
+    try {
+      await popup();
+    } on FirebaseAuthException catch (e) {
+      if (e.code != 'popup-blocked' &&
+          e.code != 'operation-not-supported-in-this-environment') {
+        rethrow;
+      }
+      await redirect();
     }
-  });
+  }
+
   @override
-  Future<void> linkGoogle({required bool redirect}) => _guard(() async {
+  Future<void> signInWithGoogle() => _guard(
+    () => _popupOr(
+      () => _auth.signInWithPopup(_google),
+      () => _auth.signInWithRedirect(_google),
+    ),
+  );
+  @override
+  Future<void> linkGoogle() => _guard(() async {
     final user = _auth.currentUser;
-    if (user == null) return signInWithGoogle(redirect: redirect);
-    if (redirect) {
-      await user.linkWithRedirect(_google);
-    } else {
-      await user.linkWithPopup(_google);
-    }
+    if (user == null) return signInWithGoogle();
+    await _popupOr(
+      () => user.linkWithPopup(_google),
+      () => user.linkWithRedirect(_google),
+    );
   }, linking: true);
   @override
   Future<void> linkEmail(String email, String password) => _guard(() async {
@@ -98,14 +114,9 @@ class FirebaseSession implements AuthSession {
     );
   }, linking: true);
   @override
-  Future<void> signInExisting(
-    AccountExists conflict, {
-    required bool redirect,
-  }) async {
+  Future<void> signInExisting(AccountExists conflict) async {
     final credential = conflict.credential;
-    if (credential is! AuthCredential) {
-      return signInWithGoogle(redirect: redirect);
-    }
+    if (credential is! AuthCredential) return signInWithGoogle();
     // Replaces the anonymous current user; the guest is never used again.
     await _guard(() => _auth.signInWithCredential(credential));
   }
