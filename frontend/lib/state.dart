@@ -566,7 +566,7 @@ class ArtlogState extends ChangeNotifier {
       );
     }
     final answer = RegExp(r'언제|연도|몇 년').hasMatch(question)
-        ? '목록에 기록된 제작 시기는 ${art.year}입니다. 아래 출처에서 작품 정보를 직접 살펴보세요.'
+        ? '이 작품의 제작 시기는 ${art.year}${RegExp(r'\d$').hasMatch(art.year) ? '년' : ''}입니다.'
         : switch (style) {
             'easy' =>
               '${art.description.split('.').first}.\n\n쉽게 말하면, 먼저 그림 전체의 분위기를 느껴 보세요. 지금 답변은 미리보기용 쉬운 설명이에요.',
