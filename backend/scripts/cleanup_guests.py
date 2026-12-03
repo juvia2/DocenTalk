@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from datetime import UTC, date, datetime, timedelta
 
-from sqlalchemy import delete, exists, select
+from sqlalchemy import delete, exists, func, select
 
 
 def guest_cutoff(today: date, days: int = 90) -> date:
@@ -25,6 +25,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--days", type=int, default=90)
     parser.add_argument("--dry-run", action="store_true", help="지우지 않고 수만 출력")
     args = parser.parse_args(argv)
+    if args.days < 1:
+        parser.error("--days 는 1 이상이어야 합니다")
 
     from app.core.timeutil import local_date, utcnow
     from app.db.session import SessionLocal
@@ -38,11 +40,13 @@ def main(argv: list[str] | None = None) -> int:
     stale = (User.is_guest.is_(True), User.created_at < cutoff_at, ~recent_visit)
 
     with SessionLocal() as session:
-        ids = list(session.scalars(select(User.id).where(*stale)))
-        print(f"기준일 {cutoff} 이전 손님 {len(ids)}명을 지웁니다." + (" [dry-run]" if args.dry_run else ""))
-        if ids and not args.dry_run:
-            session.execute(delete(User).where(User.id.in_(ids)))
+        count = session.scalar(select(func.count()).select_from(User).where(*stale))
+        print(f"기준일 {cutoff} 이전 손님 {count}명을 지웁니다." + (" [dry-run]" if args.dry_run else ""))
+        if count and not args.dry_run:
+            # 조건을 DELETE 에 다시 걸어, 그 사이 가입하거나 관람한 사용자는 지우지 않는다.
+            result = session.execute(delete(User).where(*stale))
             session.commit()
+            print(f"실제로 지운 수: {result.rowcount}명")
     return 0
 
 
