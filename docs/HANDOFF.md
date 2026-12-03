@@ -131,12 +131,18 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - pytest 156 통과 · 9 실패(이전부터 실패하던 `test_classifier`만), ruff 통과.
 - 로컬 TiDB `docentalk`: 마이그레이션 적용 전 두 벡터 테이블 행 0건 확인 → `alembic upgrade head` 성공, 두 열 모두 `vector(1024)`, head `20261116_0012`.
 - `load_catalog`(사조 6·작가 10·작품 278), `load_documents`(문서 349, 검토 필요 126) 적재 완료.
-- 미실행: 실제 Voyage 호출(키 없음), `build_chunks`·`build_artwork_embeddings`·`sync_chroma --reset`.
+- 2026-12-04 키 입력 후 적재 완료: 청크 550개(승인 문서 223건, 모두 `voyage-4`), 작품 벡터 278행, `sync_chroma --reset` 후 Chroma 청크 550 = TiDB 550, 작품 278 = TiDB 278.
+- 검색 확인: "렘브란트의 빛 표현" 질문이 Chroma에서 결과를 돌려준다. 다만 렘브란트 문서는 아직 검토 대기라 색인에 없어 반 고흐의 렘브란트 모작 문서가 나온다.
+- 검토 대기 126건(렘브란트·카라바조·모네·세잔 121, 김홍도·정선 5)은 `build_chunks`가 건너뛴다. 승인 후 `build_chunks` → `sync_chroma`(--reset 불필요)를 다시 돌린다.
 
 ### 다음 작업
-1. 사용자: https://dashboard.voyageai.com/ 에서 API 키 발급 → `.env`의 `VOYAGE_API_KEY=`에 입력. 결제수단을 등록하지 않으면 분당 요청 수가 매우 적어 적재가 느리다(무료 토큰 한도는 결제수단 등록 후에도 유지).
-2. `cd backend && export SSL_CERT_FILE=$(uv run python -m certifi)` 후 `uv run python -m scripts.build_chunks` → `uv run python -m scripts.build_artwork_embeddings` → `uv run python -m scripts.sync_chroma --reset`.
-3. `ANTHROPIC_API_KEY` 입력 후 도슨트 답변 확인.
+1. ✅ 사용자: https://dashboard.voyageai.com/ 에서 API 키 발급 → `.env`의 `VOYAGE_API_KEY=`에 입력. 결제수단을 등록하지 않으면 분당 요청 수가 매우 적어 적재가 느리다(무료 토큰 한도는 결제수단 등록 후에도 유지).
+2. ✅ `cd backend && export SSL_CERT_FILE=$(uv run python -m certifi)` 후 `uv run python -m scripts.build_chunks` → `uv run python -m scripts.build_artwork_embeddings` → `uv run python -m scripts.sync_chroma --reset`.
+3. ✅ `ANTHROPIC_API_KEY` 입력 후 도슨트 답변 확인(2026-12-04, `POST /api/artworks/{id}/chat`을 TestClient로, 익명 사용자):
+   - 반 고흐 《꽃 피는 아몬드나무》 "언제, 어디서?" → 200, "1890년 2월, 생레미 요양원", 근거 1건.
+   - 클림트 《연못가의 아침》 "눈여겨볼 점?" → 200, 근거 문서 3건을 바탕으로 한 감상 설명. 서비스 해석은 해석이라고 밝힘.
+   - 같은 작품에 "서울 날씨?" → `refused: true`, 범위 밖 안내.
+   - 미확인: 스트리밍 경로(`/chat/stream`), 검토 대기 작가(렘브란트 등) 작품의 답변 품질, `eval_docent` 전체 평가.
 
 ### 2026-11-29 벡터 적재 완료
 - 버그 수정 `20261116_0012`: TiDB는 `ADD COLUMN ... VECTOR NOT NULL`로 추가한 열을 읽지 못한다(행이 있어도 `vector has 0 dimensions`). 임시 테이블로 재현·비교 후, NULL 허용으로 추가 → `alter_column(nullable=False)`로 변경. 로컬 DB는 `downgrade 20261014_0011` → `upgrade head`로 재적용(두 테이블 0건 상태).
@@ -414,7 +420,79 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 검증: 테스트 172 통과·8 실패(기존 classifier), ruff·flutter analyze 통과. 본 DB로 임시 API를 띄워 소장처가 50곳에서 45곳(합계 277점)으로 줄고, 반 고흐 미술관 32점(원문 "반 고흐 미술관" 30 + "Van Gogh Museum, Amsterdam" 2), 런던 내셔널 갤러리 19점이 나오는 것을 확인했다. 메인 버튼과 반 고흐 미술관 페이지는 캡처로 확인했다.
 - 남은 일: 소장처가 비어 있는 1점은 버튼 목록에 나오지 않는다(합계 277). 이 1점과 "Private collection"으로만 적힌 1점의 소장처는 원 출처에서 확인해 채워야 한다(`data/` 변경이라 승인 필요). 새 소장처가 데이터에 들어오면 대응표에도 넣어야 원어가 붙는다.
 
+## 2026-12-03 소장처가 비어 있던 2점 채움 (Claude Code, 미커밋)
+- 「육상묘도」(정선, 보물 제873호): "개인 소장 (대전광역시 서구)". 근거는 국가유산청 기록(ccbaCpno 1121108730000; 소유자·관리자 이름이 가려진 개인, 소재지 대전광역시 서구)과 한국민족문화대백과사전 E0050405("개인소장"). 둘 다 미술관 이름은 없다. 위키백과의 소유자 이름은 두 가지로 엇갈리고 공식 기록이 가리고 있어 쓰지 않았다.
+- 「언제 결혼하니?」(고갱, W 454): 처음에 위키데이터·위키백과·위키미디어 공용을 근거로 소장 이력을 채웠다가 되돌렸다(위키 출처 금지 결정 위반). 바젤 미술관·바이엘러 재단 사이트에는 기록이 없었고 Wildenstein Plattner Institute는 인증서 오류로 열리지 않았다. 원래 데이터의 "Private collection"(화면에는 "개인 소장 Private collection")을 유지한다.
+- 방법: 수집 원본(`data/raw`)은 그대로 두고 `data/mappings/catalog.json`의 작품 덮어쓰기에 `collection`을 넣었다. 본 DB 반영 상태는 아래 "주의"를 본다.
+- 주의: 되돌리기 전 재실행한 preprocess에 다른 세션의 미커밋 `name_source`(작품 설명의 "미술관은"을 소장처 이름으로 바꿈)가 섞여, 작품 설명 114건이 바뀐 채 본 DB와 `frontend/assets/catalog.json`에 들어갔다. 고갱 작품 소장처도 아직 위키 근거 문구가 DB에 남아 있다. 사용자 결정 대기.
+- 검증: 본 DB 소장처 빈 값 0건, 미술관 목록 46곳·합계 278점. 테스트 172 통과·8 실패(기존 classifier), ruff 통과.
+
+## 2026-12-03 상용화·전시용 LLM 전환 검토 (Claude 채팅 세션, 코드 미수정)
+### 결론
+- 지금은 Claude API(Max 플랜 월 API 크레딧)를 그대로 쓴다. 상용화하거나 박물관 전시 현장에 납품하면 바꿀 수 있고, 대부분은 과금·설정 변경만으로 된다. 어느 경우든 전환 후 아래 "전환 시 필수 테스트"를 다시 돌린다.
+- Claude Code·claude.ai 채팅 사용 한도는 앱과 무관하다. 앱은 Max 플랜에 포함된 API 크레딧(Max 5x 월 $100)만 쓰고, 채팅 한도를 끌어다 쓸 수도 없다(구독 로그인 토큰을 서버에 쓰는 것은 약관 위반).
+
+### 현재 코드 기준 사실
+- 생성 모델은 `ChatAnthropic`을 네 곳에서 각각 직접 만든다: `docent/service.py`, `docent/stream.py`, `docent/scope.py`, `services/collection_assistant.py`(평가 스크립트 `eval_docent.py`·`eval_round3.py` 별도). 공통 설정은 `ANTHROPIC_API_KEY`, `ASSISTANT_MODEL`뿐이다. 그래서 제공처를 바꾸면 네 곳을 모두 고쳐야 한다.
+- 임베딩은 Voyage(2026-11-16 전환)라 생성 모델 전환과 별개다. 상용화 시 Voyage 과금·한도도 따로 확인한다.
+
+### 선택지 (규모 순)
+1. **같은 Claude API, 과금만 바꿈 (코드 변경 없음).** 같은 Console 조직에서 크레딧을 사거나 자동 충전을 켠다. Max 포함 크레딧이 먼저 쓰이고 그다음 구매 크레딧이 쓰인다. 사용 등급(요청 한도)은 Max 연결로 최소 Start이고, 그 위는 사용 이력에 따라 자동으로 오른다. 더 높은 한도나 확정 용량이 필요하면 Anthropic 영업팀에 문의한다. 개인 운영·소규모 상용화의 첫 단계로 적합하다.
+   - 주의: Max 크레딧이 연결된 Console 조직은 개인 플랜에 묶여 있고 연결을 직접 바꿀 수 없다. 사업자나 법인으로 운영하게 되면 사업자 명의 Console 조직을 새로 만들어 키를 교체하는 편이 정산이 깔끔하다(코드 변경 없음, `ANTHROPIC_API_KEY`만 교체).
+2. **AWS Bedrock 서울 리전 (클라우드 제공처).** 서울 리전 in-region 추론을 쓰면 요청과 응답이 국내 리전 안에서 처리된다. 국립 박물관 등 공공기관 납품에서 데이터 국내 처리 요건이 나오면 이 경로가 맞다. 2026-12 확인 기준 서울 in-region은 Claude Opus 5·Sonnet 5이므로, 전환 시점에 쓰려는 모델(Haiku 등)이 서울 in-region에 있는지 다시 확인한다. Max 크레딧은 클라우드 제공처에 적용되지 않고 AWS 계정으로 과금된다. Google Vertex AI·Microsoft Foundry도 같은 방식으로 가능하다.
+   - 코드: 모델 생성부를 Bedrock용 클라이언트(`langchain-aws`의 Converse 또는 Anthropic SDK의 Bedrock 클라이언트)로 바꾸고 모델 ID를 Bedrock 형식으로 바꾼다. 구조화 출력(`json_schema`)과 SSE 스트리밍 동작을 다시 확인해야 한다.
+3. **다른 회사 모델로 교체 (예: OpenAI로 복귀).** 원래 `ChatOpenAI` 구조였으므로 가능하다. 다만 `temperature`·구조화 출력 방식·프롬프트 반응이 달라 평가를 처음부터 다시 비교해야 한다.
+
+### 전시 현장(뮤지엄) 운영 시 추가로 챙길 것
+- 비용은 관람객 수 × 질문 수에 비례한다. 전시 작품별로 자주 묻는 질문의 답을 미리 만들어 두면(Batch API는 정가의 절반) 실시간 호출이 줄고, 크레딧 소진·네트워크 장애 때 대체 답변으로도 쓸 수 있다.
+- 시스템 프롬프트와 작품 문맥처럼 매번 같은 부분은 프롬프트 캐싱으로 비용과 지연을 줄인다.
+- 기기·IP별 호출 횟수 제한, 크레딧 소진(잔액 부족 오류)이나 429 때 보여 줄 안내 문구와 대체 답변 경로를 둔다.
+- 관람객 질문 로그의 보관 기간과 고지(개인정보보호법), 기관이 요구하는 데이터 처리 위치를 계약 전에 확인한다.
+- 비용 주체: 기관이 자기 Console 키나 AWS 계정을 넣는 방식으로 납품하면 내 크레딧과 무관해진다. 그래서 제공처·키·모델은 환경변수로만 바꿀 수 있게 두는 것이 좋다.
+
+### 전환 시 필수 테스트
+- `ruff`, `pytest`(현재 기존 classifier 실패 8개 제외 통과 기준).
+- 구조화 출력(도슨트 JSON, 범위 판단, 컬렉션 도우미)과 SSE 스트리밍 실호출.
+- 평가셋(`backend/tests/questions`, `rag-eval.json`) 재실행 후 `docs/eval/*.json`과 출처 표기·거절 규칙 비교.
+- 응답 지연 P95와 타임아웃 25초 유지 여부.
+
+### 다음 작업 (사용자 승인 후, Claude Code)
+- [선택, 지금 해 두면 전환이 설정 변경으로 끝남] `backend/app/clients/llm.py`에 `get_chat_model()` 하나를 만들고 위 네 곳이 이것만 부르게 바꾼다. `LLM_PROVIDER`(기본 `anthropic`) 환경변수를 두고, 지금은 `anthropic`만 구현한다. 동작은 바뀌지 않아야 하며 `pytest`로 확인한다. 커밋: `refactor: centralize chat model creation`.
+
 ## 2026-12-03 로고 홈 링크
 - 변경: `frontend/lib/ui/shell.dart`에 `_HomeLink` 추가. 헤더 로고와 푸터 로고가 같이 쓴다. 다른 페이지에서는 `/gallery`로 이동하고, 이미 `/gallery`면 맨 위로 스크롤한다(전에는 메인에서 눌러도 아무 변화가 없었고, 푸터 로고는 링크가 아니었다).
 - 검증: `frontend/.vercel/cache/flutter/bin/flutter analyze lib/ui/shell.dart` 통과. 브라우저 확인은 미실행.
 - 다음 작업: 배포 뒤 헤더·푸터 로고를 메인/다른 페이지에서 각각 눌러 확인.
+- 커밋 `28d533b`, `origin/main` 푸시 완료(2026-12-03). Vercel 자동 배포 여부와 운영 화면 반영은 미확인(이 컴퓨터에 vercel CLI·gh 로그인 없음).
+
+## 2026-12-03 전시 코너 · 전시장 위치 잠금 · 전시별 DB 구현 (Claude Code, 브랜치 `feat/exhibition-corner`, 미커밋)
+계획 `docs/superpowers/plans/2026-12-03-exhibition-corner-location-gate.md`의 Task 1~8을 구현했다.
+- 변경(백엔드): `app/exhibitions/registry.py`(전시 폴더 등록·요청별 전환), `app/exhibitions/gate.py`(거리 판정·2시간 통행증), `app/api/routes/exhibition_sites.py`(`/api/x/<slug>/...`), `exhibitions.py`·`exhibition_service.py`(목록을 등록된 전시 DB에서 읽음, `/api/exhibitions/{slug}` 삭제), 모델·스키마·`load_exhibitions`(좌표·반경·홍보용), 마이그레이션 `20261203_0014`, 설정 `EXHIBITION_DIRS`·`EXHIBITION_PASS_SECRET`, Chroma·분류기·`load_processed`의 전시 전환.
+- 변경(프론트): `exhibition_access.dart`(통행증 보관·위치), `artlog_api.dart`(전시 경로·통행증 헤더·이미지 주소), `exhibition_page.dart`(잠금·열림, 메인 코너의 홍보용 작품), 새 `exhibition_artwork_page.dart`, `DocentChat`의 전시 모드, `pubspec.yaml`에 `web`.
+- 검증: pytest 214 통과·8 실패(기존 classifier), ruff·flutter analyze 통과. 로컬에서 본 DB + 이인상 전시를 한 서버(포트 8011)로 띄워 확인했다: 작가 10명·작품 278점(이인상 0건)과 전시 코너(홍보용 3점)가 함께 나오고, 통행증 없이 홍보용 아닌 작품·이미지·대화는 403, 전시장 밖 좌표는 403, 박물관 좌표로는 12점 전체가 열린다. 화면(`http://127.0.0.1:5183`)에서도 권한 거부·반경 밖·통과 세 경우와 전시 작품 화면을 확인했다(위치는 브라우저 스크립트로 흉내 냈다).
+- DB: 전시 전용 DB `docentalk_x_yi_in_sang_2026`에만 `0014`를 적용하고 `load_exhibitions`를 다시 돌렸다(홍보용 3점, 좌표 37.5239·126.9803, 반경 300m). **본 DB는 아직 `0013`이다.**
+- 미완료:
+  - 본 DB에 `alembic upgrade head`(0014) 적용은 사용자 확인 대기. 지금 코드는 본 DB의 전시 테이블을 읽지 않아 적용 전에도 동작하지만, 스키마를 맞추려면 운영 배포 전에 적용한다.
+  - 커밋·푸시·운영 배포 안 함. `main`에는 다른 세션의 미커밋 변경(`preprocess.py`의 `name_source`, `data/`, `frontend/assets/catalog.json`)이 같이 떠 있어 커밋할 때 파일을 골라야 한다. `preprocess.py`에는 두 작업이 섞여 있다(`load_processed`의 `data` 인자가 이번 작업).
+  - 전시 DB의 해설 문서가 검수 대기라 청크가 없다. 열린 상태에서도 도슨트는 "자료로 확인이 어렵다"고 답한다. 검수 승인 뒤 전시 DB에 `build_chunks` → `build_artwork_embeddings` → `sync_chroma --reset`을 돌린다.
+  - 전시를 끈 상태(`EXHIBITION_DIRS` 비움)는 테스트로만 확인했고 서버를 따로 띄워 보지는 않았다.
+  - 대화 중 통행증이 만료되면 대화창에 "전시장 위치를 다시 확인해 주세요."만 뜨고 잠금 화면으로 자동 이동하지는 않는다.
+  - `enter`에 호출 횟수 제한이 없다. 독립 리뷰(Codex·별도 리뷰어)는 받지 않았다.
+  - 옛 전시 전용 API(포트 8010)가 아직 떠 있다. 쓰는 곳이 없으니 꺼도 된다.
+- 다음 작업: 사용자가 화면을 확인 → 커밋 범위 결정 → 본 DB 0014 적용 여부 결정. 실제 전시별 세부(좌표·반경·홍보용 작품 선정·QR 인쇄물)는 협업 확정 후.
+
+## 2026-12-04 메인 소장처 버튼 제거 · 액자 포함 이미지 조사 (Claude Code, 미커밋)
+- 변경: 메인의 소장처 버튼 목록을 뺐다. `MuseumsAndExhibitions` → `CurrentExhibitions`(`pages/exhibition_page.dart`), 진행 중인 전시 코너만 남는다. `/museum/:name` 화면과 API는 그대로지만 메인에서 들어가는 길은 없어졌다.
+- 검증: `flutter analyze lib/pages` 통과. 브라우저 확인은 미실행.
+- 조사(액자 포함 공개 이미지, 278점 기준):
+  - 클리블랜드 미술관 공개 API의 `alternate_images`에 액자 정면 사진이 있다(CC0). 《생트빅투아르 산》 1958.21에서 눈으로 확인. 같은 목록에 뒷면 사진도 섞여 있어 작품마다 골라야 한다. 해당 작품 3점.
+  - 반 고흐 미술관 30점: 작품 페이지에 그림만 있는 이미지 하나뿐이다(1점 확인).
+  - 시카고 미술관 13점: 공개 API가 사람 확인 페이지를 띄워 확인하지 못했다(우회 안 함).
+  - 위키미디어 공용: 「Framed paintings by …」 분류가 반 고흐 92·렘브란트 75·세잔 149·고갱 77건 있지만 관람객 촬영 사진이고, 파일 이름으로 맞춰 본 결과 우리 작품과 겹치는 것은 5점 안팎이다. 클림트·실레·모네·카라바조는 분류가 없다.
+  - 김홍도·정선 60점은 화첩·족자라 액자가 없다.
+  - 미확인: 암스테르담 국립미술관, 게티, 슈테델, 런던 내셔널 갤러리 등 나머지 소장처.
+- **보류(사용자 결정, 2026-12-04)**: 액자 포함 이미지는 구현하지 않는다. 나중에 진행할 수 있어 검토 내용을 남긴다.
+  - 사용자 의도: 이 작가들의 작품은 액자가 고정돼 있고, 액자에 작가 이름이 있거나 액자가 작품 의도의 일부이거나 그림을 돋보이게 한다. 그래서 메인에서는 액자째 보여 주고, 작품 상세는 첫 화면을 지금처럼 그림만 두되 옆으로 넘기면 액자 포함 사진이 나오게 한다.
+  - 검토한 방식(미승인 제안): 작품에 "액자 포함 이미지" 칸을 하나 더하고 공식 사진이 확인된 작품만 채운다. 메인은 액자 사진이 있으면 액자째, 없으면 그림만. 상세는 액자 사진이 있을 때만 두 번째 슬라이드가 생긴다. 화면에서 그려 넣는 가짜 액자는 취지와 어긋나 제외했다.
+  - 막힌 점: 지금 확실히 쓸 수 있는 액자 사진이 한 자릿수라 메인 전체를 액자째 띄울 수 없다. 다시 시작하려면 나머지 소장처 조사(위 "미확인")와 작품별 사진 선별·라이선스 확인이 먼저다.
+  - 정하지 않은 것: 메인을 액자 있는 작품과 없는 작품을 섞어 보여 줄지, 사진이 충분히 모일 때까지 메인은 두고 상세 슬라이드만 먼저 넣을지.
