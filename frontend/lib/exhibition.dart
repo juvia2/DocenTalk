@@ -83,3 +83,98 @@ class Museum {
     (j['artwork_count'] as num?)?.toInt() ?? 0,
   );
 }
+
+/// What the main DB keeps of an exhibition, so it answers after it closed.
+class ExhibitionRecord {
+  const ExhibitionRecord({
+    required this.slug,
+    required this.title,
+    required this.organizer,
+    required this.venueName,
+    required this.startDate,
+    required this.endDate,
+    required this.reviewCount,
+  });
+  final String slug, title, organizer, venueName, startDate, endDate;
+  final int reviewCount;
+  factory ExhibitionRecord.fromJson(Json j) => ExhibitionRecord(
+    slug: text(j['slug']),
+    title: text(j['title']),
+    organizer: text(j['organizer']),
+    venueName: text(j['venue_name']),
+    startDate: text(j['start_date']),
+    endDate: text(j['end_date']),
+    reviewCount: (j['review_count'] as num?)?.toInt() ?? 0,
+  );
+}
+
+class ExhibitionReview {
+  const ExhibitionReview({
+    required this.id,
+    required this.authorNickname,
+    required this.authorPublicId,
+    required this.content,
+    required this.createdAt,
+    required this.edited,
+  });
+  final int id;
+  final String authorNickname, authorPublicId, content, createdAt;
+  final bool edited;
+  factory ExhibitionReview.fromJson(Json j) => ExhibitionReview(
+    id: (j['id'] as num?)?.toInt() ?? 0,
+    authorNickname: text(j['author_nickname']),
+    authorPublicId: text(j['author_public_id']),
+    content: text(j['content']),
+    createdAt: text(j['created_at']),
+    edited: j['edited'] == true,
+  );
+}
+
+/// Newest first; pass [nextCursor] as `beforeId` for the next page.
+class ExhibitionReviewPage {
+  const ExhibitionReviewPage(this.items, this.nextCursor);
+  final List<ExhibitionReview> items;
+  final int? nextCursor;
+  factory ExhibitionReviewPage.fromJson(Json j) => ExhibitionReviewPage(
+    // The field shadows the items() helper here.
+    [
+      for (final v in j['items'] as List? ?? const [])
+        ExhibitionReview.fromJson(object(v)),
+    ],
+    int.tryParse(text(j['next_cursor'])),
+  );
+}
+
+/// My review and whether I may write one. [reason] is `guest`, `not_visited`
+/// or `expired` while [canWrite] is false.
+class MyExhibitionReview {
+  const MyExhibitionReview(this.review, this.canWrite, this.reason);
+  final ExhibitionReview? review;
+  final bool canWrite;
+  final String? reason;
+  factory MyExhibitionReview.fromJson(Json j) => MyExhibitionReview(
+    j['review'] == null ? null : ExhibitionReview.fromJson(object(j['review'])),
+    j['can_write'] == true,
+    j['reason']?.toString(),
+  );
+}
+
+/// One exhibition I visited, on its latest visit day.
+class ExhibitionVisit {
+  const ExhibitionVisit({
+    required this.slug,
+    required this.title,
+    required this.venueName,
+    required this.visitedOn,
+    required this.hasReview,
+  });
+  final String slug, title, venueName, visitedOn;
+  final bool hasReview;
+  factory ExhibitionVisit.fromJson(Json j) => ExhibitionVisit(
+    slug: text(j['slug']),
+    title: text(j['title']),
+    venueName: text(j['venue_name']),
+    visitedOn: text(j['visited_on']),
+    hasReview: j['has_review'] == true,
+  );
+}

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../state.dart';
+import '../auth/browser_env.dart';
 import '../models.dart';
 
 import 'surfaces.dart';
@@ -751,9 +753,17 @@ class LoginDialog extends StatefulWidget {
 class _LoginDialogState extends State<LoginDialog> {
   final email = TextEditingController(), password = TextEditingController();
   final form = GlobalKey<FormState>();
-  bool busy = false, signup = false, obscure = true;
+  bool busy = false, signup = false, obscure = true, inAppBlocked = false;
   String? error, notice;
   bool get firebase => widget.state.config.firebaseAuth;
+
+  @override
+  void initState() {
+    super.initState();
+    error = widget.state.redirectError;
+    widget.state.redirectError = null;
+  }
+
   Future<void> submit() async {
     if (busy || !form.currentState!.validate()) return;
     setState(() {
@@ -790,6 +800,13 @@ class _LoginDialogState extends State<LoginDialog> {
 
   Future<void> google() async {
     if (busy) return;
+    if (isInAppBrowser) {
+      setState(() {
+        inAppBlocked = true;
+        error = notice = null;
+      });
+      return;
+    }
     setState(() {
       busy = true;
       error = notice = null;
@@ -803,6 +820,19 @@ class _LoginDialogState extends State<LoginDialog> {
           error = ArtlogState.message(e);
           busy = false;
         });
+      }
+    }
+  }
+
+  Future<void> copyAddress() async {
+    try {
+      await Clipboard.setData(ClipboardData(text: Uri.base.toString()));
+      if (mounted) {
+        setState(() => notice = '주소를 복사했어요. 기본 브라우저에 붙여 넣어 주세요.');
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => error = '주소를 복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.');
       }
     }
   }
@@ -852,6 +882,13 @@ class _LoginDialogState extends State<LoginDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (firebase && widget.state.isGuest) ...[
+                  Text(
+                    '관람 기록을 이어서 저장하려면 계정을 연결해 주세요.',
+                    style: sans(13, color: muted),
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 if (firebase) ...[
                   SegmentedButton<bool>(
                     segments: const [
@@ -864,12 +901,28 @@ class _LoginDialogState extends State<LoginDialog> {
                         : (value) => changeMode(value.single),
                   ),
                   const SizedBox(height: 18),
-                  OutlinedButton(
-                    onPressed: busy || !widget.state.canAuthenticate
+                  ArtButton(
+                    'Google로 계속하기',
+                    icon: Icons.login,
+                    onTap: busy || !widget.state.canAuthenticate
                         ? null
                         : google,
-                    child: const Text('Google로 계속하기'),
                   ),
+                  if (inAppBlocked) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      '이 화면에서는 Google 로그인이 막혀 있어요. 기본 브라우저로 열어 주세요.',
+                      style: sans(12, color: warn),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: copyAddress,
+                        icon: const Icon(Icons.content_copy, size: 16),
+                        label: const Text('주소 복사'),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 7),
                   Text(
                     'Google로 처음 이용하면 새 계정이 만들어져요.',

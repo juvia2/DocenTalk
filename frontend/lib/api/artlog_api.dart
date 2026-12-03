@@ -238,7 +238,8 @@ class ArtlogApi {
   );
 
   /// Sends the visitor's position; inside the venue the server answers with a
-  /// pass. Outside it answers 403.
+  /// pass. Outside it answers 403. Needs a guest or member token (401
+  /// without), which the caller makes sure of with ensureVisitor().
   Future<String> enterExhibition(
     String slug, {
     required double lat,
@@ -271,6 +272,74 @@ class ArtlogApi {
   Future<Artwork> artwork(String id) async => Artwork.fromJson(
     object(await _request('GET', 'artworks/${Uri.encodeComponent(id)}')),
   );
+
+  // Exhibition records and reviews live in the main DB, so they answer after
+  // the exhibition closed. Guests pass the token but are not members.
+  String _record(String slug) => 'exhibitions/${Uri.encodeComponent(slug)}';
+  Future<ExhibitionRecord> exhibitionRecord(String slug) async =>
+      ExhibitionRecord.fromJson(object(await _request('GET', _record(slug))));
+  Future<ExhibitionReviewPage> exhibitionReviews(
+    String slug, {
+    int? beforeId,
+  }) async => ExhibitionReviewPage.fromJson(
+    object(
+      await _request(
+        'GET',
+        '${_record(slug)}/reviews',
+        query: {'limit': '12', 'before_id': ?beforeId?.toString()},
+      ),
+    ),
+  );
+  Future<MyExhibitionReview> myExhibitionReview(String slug) async =>
+      MyExhibitionReview.fromJson(
+        object(
+          await _request(
+            'GET',
+            '${_record(slug)}/reviews/me',
+            authenticated: true,
+          ),
+        ),
+      );
+  Future<ExhibitionReview> saveExhibitionReview(
+    String slug,
+    String content,
+  ) async => ExhibitionReview.fromJson(
+    object(
+      await _request(
+        'PUT',
+        '${_record(slug)}/reviews/me',
+        authenticated: true,
+        body: {'content': content},
+      ),
+    ),
+  );
+  Future<void> deleteExhibitionReview(String slug) async {
+    await _request(
+      'DELETE',
+      '${_record(slug)}/reviews/me',
+      authenticated: true,
+    );
+  }
+
+  Future<List<ExhibitionVisit>> exhibitionVisits() async => items(
+    await _request('GET', 'me/exhibition-visits', authenticated: true),
+  ).map((v) => ExhibitionVisit.fromJson(object(v))).toList();
+
+  /// Asked with the guest's token before signing in to an existing account.
+  Future<String> guestTransferCode() async => text(
+    object(
+      await _request('POST', 'me/guest-transfer', authenticated: true),
+    )['code'],
+  );
+  Future<void> claimGuestTransfer(String code) async {
+    await _request(
+      'POST',
+      'me/guest-transfer/claim',
+      authenticated: true,
+      body: {'code': code},
+    );
+  }
+
   Future<ChatReply> chat(
     String id,
     String question,

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:async';
 import 'dart:math';
 import 'auth/auth_session.dart';
+import 'auth/browser_env.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,12 +42,16 @@ class ArtlogState extends ChangeNotifier {
         },
       );
       _authChanged(session!.user);
+      unawaited(_finishRedirect());
     }
   }
   final AuthSession? session;
-  String? authError, libraryError;
+  // redirectError: why the Google redirect we came back from failed; the
+  // login dialog shows it once.
+  String? authError, libraryError, redirectError;
   StreamSubscription<AuthUser?>? _authSubscription;
   String _uid = '';
+  bool _guest = false;
   int _identityRevision = 0;
   bool _disposed = false;
   bool authUiOpen = false;
@@ -228,13 +233,15 @@ class ArtlogState extends ChangeNotifier {
 
   void _authChanged(AuthUser? user) {
     final uid = user?.uid ?? '';
-    if (_uid == uid && email == (user?.email ?? '')) return;
+    final guest = user?.isGuest ?? false;
+    if (_uid == uid && _guest == guest && email == (user?.email ?? '')) return;
     _clearPrivateState();
     _uid = uid;
+    _guest = guest;
     email = user?.email ?? '';
     if (config.demo) {
       _loadLocalActivity();
-    } else if (user != null) {
+    } else if (user != null && !guest) {
       unawaited(reloadLibrary());
       unawaited(loadProfile());
     }
@@ -291,9 +298,14 @@ class ArtlogState extends ChangeNotifier {
       likes.map(workFor).whereType<Artwork>().toList();
   List<Artist> get followedArtists =>
       follows.map(artistFor).whereType<Artist>().toList();
+  // A guest made at an exhibition venue counts as signed out everywhere.
   bool get authenticated => config.firebaseAuth
-      ? session?.user != null
+      ? session?.user != null && !session!.user!.isGuest
       : config.demo || api.token != null;
+  // Signed in at all, guest included: enough for exhibition visits.
+  bool get hasVisitor =>
+      config.firebaseAuth ? session?.user != null : authenticated;
+  bool get isGuest => hasVisitor && !authenticated;
   String artistMovement(Artist a) => a.movement.isNotEmpty
       ? a.movement
       : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? '미분류';
@@ -388,7 +400,13 @@ class ArtlogState extends ChangeNotifier {
     if (config.firebaseAuth) {
       final auth = session;
       if (auth == null) throw AuthFailure(authError ?? '로그인 서비스가 준비되지 않았어요.');
-      await auth.signIn(email, password);
+      // Logging in means an existing account, so a guest's visits move to it
+      // instead of linking (a mistyped email would create a new account).
+      if (isGuest) {
+        await _moveGuest(() => auth.signIn(email, password));
+      } else {
+        await auth.signIn(email, password);
+      }
       _authChanged(auth.user);
       return;
     }
@@ -404,7 +422,15 @@ class ArtlogState extends ChangeNotifier {
   Future<void> register(String email, String password) async {
     final auth = session;
     if (auth == null) throw const AuthFailure('회원가입 서비스가 준비되지 않았어요.');
-    await auth.register(email, password);
+    if (isGuest) {
+      try {
+        await auth.linkEmail(email, password);
+      } on AccountExists {
+        await _moveGuest(() => auth.signIn(email, password));
+      }
+    } else {
+      await auth.register(email, password);
+    }
     _authChanged(auth.user);
   }
 
@@ -419,14 +445,87 @@ class ArtlogState extends ChangeNotifier {
     if (auth == null || !config.firebaseAuth) {
       throw const AuthFailure('Google 로그인을 준비하고 있어요.');
     }
-    await auth.signInWithGoogle();
+    final redirect = prefersRedirect;
+    if (isGuest) {
+      try {
+        await auth.linkGoogle(redirect: redirect);
+      } on AccountExists catch (e) {
+        await _moveGuest(() => auth.signInExisting(e, redirect: redirect));
+      }
+    } else {
+      await auth.signInWithGoogle(redirect: redirect);
+    }
     _authChanged(auth.user);
+  }
+
+  /// Makes an anonymous guest for an exhibition visit, only when nobody at
+  /// all is signed in; a guest or member keeps their session.
+  Future<void> ensureVisitor() async {
+    final auth = session;
+    if (!config.firebaseAuth || auth == null || auth.user != null) return;
+    await auth.signInAsGuest();
+    _authChanged(auth.user);
+  }
+
+  static const _transferKey = 'guest-transfer';
+
+  // The account already exists, so the guest's visits move to it: a code
+  // asked with the guest token, then sign-in (which drops the guest for
+  // good), then the claim. The code waits in sessionStorage in case
+  // sign-in leaves the page.
+  Future<void> _moveGuest(Future<void> Function() signIn) async {
+    try {
+      setSessionValue(_transferKey, await api.guestTransferCode());
+    } catch (_) {
+      // Signing in matters more than a guest's visits; it must not be blocked.
+    }
+    await signIn();
+    await _claimGuestTransfer();
+  }
+
+  Future<void> _claimGuestTransfer() async {
+    final code = sessionValue(_transferKey);
+    if (code == null || !authenticated) return;
+    try {
+      await api.claimGuestTransfer(code);
+      setSessionValue(_transferKey, null);
+    } on ApiException catch (e) {
+      final status = e.status;
+      if (status != null && status >= 400 && status < 500) {
+        // Expired, already used or not for this account: never valid again.
+        setSessionValue(_transferKey, null);
+      } else {
+        libraryError = '관람 기록을 옮기지 못했어요. 새로고침하면 다시 시도해요.';
+        notifyListeners();
+      }
+    }
+  }
+
+  // Finishes a Google sign-in or link that left the page.
+  Future<void> _finishRedirect() async {
+    final auth = session!;
+    final failure = auth.takeRedirectFailure();
+    try {
+      if (failure is AccountExists && isGuest) {
+        await _moveGuest(
+          () => auth.signInExisting(failure, redirect: prefersRedirect),
+        );
+        _authChanged(auth.user);
+      } else if (failure != null) {
+        redirectError = failure.message;
+      }
+      await _claimGuestTransfer();
+    } catch (e) {
+      redirectError = message(e);
+    }
+    if (!_disposed) notifyListeners();
   }
 
   Future<void> logout() async {
     if (session != null) await session!.signOut();
     api.token = null;
     _uid = '';
+    _guest = false;
     email = '';
     _clearPrivateState();
     notifyListeners();
