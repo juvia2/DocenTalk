@@ -115,9 +115,15 @@ def identity_from_claims(claims: dict) -> tuple[bool, str | None, str]:
     if not isinstance(uid, str) or not uid.strip() or len(uid) > 128:
         raise ValueError("invalid uid")
     firebase = claims.get("firebase")
-    if isinstance(firebase, dict) and firebase.get("sign_in_provider") == "anonymous":
-        return True, None, ""
     email = claims.get("email")
+    # 계정을 연결한 직후 토큰은 provider가 anonymous로 남은 채 이메일이 생길 수 있다.
+    has_email = isinstance(email, str) and bool(email.strip())
+    if (
+        isinstance(firebase, dict)
+        and firebase.get("sign_in_provider") == "anonymous"
+        and not has_email
+    ):
+        return True, None, ""
     if not isinstance(email, str) or not email.strip() or len(email) > 255:
         raise ValueError("invalid email")
     name = claims.get("name")

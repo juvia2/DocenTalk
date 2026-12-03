@@ -159,3 +159,33 @@ def test_resolve_user_rejects_bad_member_claims(monkeypatch):
     with pytest.raises(HTTPException) as e:
         auth._resolve_user(None, TOKEN)
     assert e.value.status_code == 401
+
+
+def test_linked_token_with_anonymous_provider_and_email_is_member():
+    claims = {"uid": "u", "email": "g@example.com", "firebase": {"sign_in_provider": "anonymous"}}
+    assert identity_from_claims(claims) == (False, "g@example.com", "g")
+
+
+def test_anonymous_provider_with_blank_email_is_guest():
+    claims = {"uid": "u", "email": " ", "firebase": {"sign_in_provider": "anonymous"}}
+    assert identity_from_claims(claims) == (True, None, "")
+
+
+def _mcp_request():
+    from starlette.requests import Request
+
+    return Request({"type": "http", "headers": [(b"authorization", b"Bearer x")]})
+
+
+def test_mcp_rejects_guest(monkeypatch):
+    from contextlib import nullcontext
+
+    from app.mcp import collection_server
+
+    monkeypatch.setattr(collection_server, "SessionLocal", lambda: nullcontext(None))
+    monkeypatch.setattr(collection_server, "_resolve_user", lambda db, token: GUEST)
+    with pytest.raises(HTTPException) as e:
+        collection_server.authenticate(_mcp_request())
+    assert e.value.status_code == 403
+    monkeypatch.setattr(collection_server, "_resolve_user", lambda db, token: MEMBER)
+    assert collection_server.authenticate(_mcp_request()) == MEMBER.id
