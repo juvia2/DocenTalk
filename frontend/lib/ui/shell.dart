@@ -198,6 +198,31 @@ class Brand extends StatelessWidget {
   );
 }
 
+/// The logo, as a link home. Already home, it scrolls back to the top instead,
+/// because navigating to the current page would do nothing visible.
+class _HomeLink extends StatelessWidget {
+  const _HomeLink({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Docentalk 홈',
+    button: true,
+    child: InkWell(
+      onTap: () {
+        final router = GoRouter.of(context);
+        if (router.routerDelegate.currentConfiguration.uri.path == '/gallery') {
+          PageMotionScope.maybeOf(
+            context,
+          )?.returnToTop(immediately: reduceMotion(context));
+        } else {
+          router.go('/gallery');
+        }
+      },
+      child: child,
+    ),
+  );
+}
+
 String _activeRoute(String location) => location.startsWith('/collection/')
     ? '/library'
     : location.startsWith('/artworks') ||
@@ -243,15 +268,10 @@ class _Header extends StatelessWidget {
               Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Semantics(
-                    label: 'Docentalk 홈',
-                    button: true,
-                    child: InkWell(
-                      onTap: () => context.go('/gallery'),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 6),
-                        child: Brand(small: true, color: Colors.white),
-                      ),
+                  child: const _HomeLink(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 6),
+                      child: Brand(small: true, color: Colors.white),
                     ),
                   ),
                 ),
@@ -655,7 +675,7 @@ class _Footer extends StatelessWidget {
           spacing: 24,
           runSpacing: 12,
           children: [
-            const Brand(small: true, color: Colors.white),
+            const _HomeLink(child: Brand(small: true, color: Colors.white)),
             Text(
               '© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.',
               style: sans(11, color: const Color(0xffb3b8ae)),
