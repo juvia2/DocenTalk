@@ -205,3 +205,10 @@ def test_record_404_and_reviews_feed_without_exhibition_db(as_user, monkeypatch)
     assert r.json()["items"][0]["content"] == "좋았어요"
     assert seen == {"slug": "gone", "limit": 5, "before_id": 9}
     assert c.get("/api/exhibitions/gone/reviews?limit=31").status_code == 422
+
+
+def test_guest_cutoff_is_90_days_back():
+    from scripts.cleanup_guests import guest_cutoff
+
+    assert guest_cutoff(date(2026, 12, 4)) == date(2026, 9, 5)
+    assert guest_cutoff(date(2026, 12, 4), days=30) == date(2026, 11, 4)
