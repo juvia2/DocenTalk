@@ -388,14 +388,14 @@ class _DocentChatState extends State<DocentChat> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 9),
-                  Text(
-                    s.config.demo
-                        ? '미리보기 답변입니다. 실제 AI 답변과 구분해 주세요.'
-                        : '도슨트의 해설은 출처 자료와 함께 살펴보세요.',
-                    style: sans(9, color: muted),
-                    textAlign: TextAlign.center,
-                  ),
+                  if (s.config.demo) ...[
+                    const SizedBox(height: 9),
+                    Text(
+                      '미리보기 답변입니다. 실제 AI 답변과 구분해 주세요.',
+                      style: sans(9, color: muted),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ],
               ),
             ),

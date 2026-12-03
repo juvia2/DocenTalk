@@ -566,7 +566,7 @@ class ArtlogState extends ChangeNotifier {
       );
     }
     final answer = RegExp(r'언제|연도|몇 년').hasMatch(question)
-        ? '이 작품의 제작 시기는 ${art.year}${RegExp(r'\d$').hasMatch(art.year) ? '년' : ''}입니다.'
+        ? whenPaintedAnswer(art)
         : switch (style) {
             'easy' =>
               '${art.description.split('.').first}.\n\n쉽게 말하면, 먼저 그림 전체의 분위기를 느껴 보세요. 지금 답변은 미리보기용 쉬운 설명이에요.',
@@ -743,4 +743,32 @@ class ArtlogState extends ChangeNotifier {
     api.close();
     super.dispose();
   }
+}
+
+/// 한국어 조사(은/는, 이/가)를 앞말 끝 글자의 받침으로 고른다. 숫자는 읽는 소리 기준, 그 밖의 글자는 받침 없음으로 본다.
+String josa(String word, String withFinal, String withoutFinal) {
+  final s = word.replaceAll(RegExp(r'[\s)\]’」〉]+$'), '');
+  if (s.isEmpty) return withoutFinal;
+  final c = s.codeUnitAt(s.length - 1);
+  final hasFinal = c >= 0xAC00 && c <= 0xD7A3
+      ? (c - 0xAC00) % 28 != 0
+      : '013678'.contains(s[s.length - 1]);
+  return hasFinal ? withFinal : withoutFinal;
+}
+
+/// 미리보기의 '언제 그렸나' 답: 도슨트처럼 "‘작품’은 작가가 언제 그린 작품입니다."
+String whenPaintedAnswer(Artwork art) {
+  final title = '‘${art.title}’';
+  final artist = art.artistName.trim();
+  final known = artist.isNotEmpty && !artist.contains('미상');
+  // "1745년 무렵 (화풍 추정)" 같은 괄호 단서는 문장 끝으로 뺀다.
+  final note = RegExp(r'\s*\(([^)]*)\)').firstMatch(art.year);
+  var year = art.year.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
+  if (RegExp(r'\d$').hasMatch(year)) year = '$year년';
+  final tail = note == null ? '.' : '(${note.group(1)}).';
+  final head = '$title${josa(title, '은', '는')}';
+  if (year.isEmpty) return known ? '$head $artist의 작품입니다.' : '$head 작가 미상의 작품입니다.';
+  return known
+      ? '$head $artist${josa(artist, '이', '가')} $year에 그린 작품입니다$tail'
+      : '$head $year에 그려진 작가 미상의 작품입니다$tail';
 }
