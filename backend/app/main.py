@@ -8,18 +8,21 @@ Run from ``backend/``::
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.mcp import collection_server
+from app.services import exhibition_record_service
 
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(app):
+    await run_in_threadpool(exhibition_record_service.sync_all)
     server = collection_server.new_transport()
     async with server.session_manager.run():
         yield

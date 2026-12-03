@@ -134,10 +134,11 @@ def get_image(
     artwork = next(
         (a for a in view.artworks if a.image_url and a.image_url.rsplit("/", 1)[-1] == filename), None
     )
+    is_poster = view.poster is not None and view.poster == filename  # 포스터는 배너에 쓰므로 공개
     path = view.site.images_dir / filename
-    if artwork is None or not path.is_file():
+    if (artwork is None and not is_poster) or not path.is_file():
         raise NotFoundError("이미지를 찾을 수 없습니다.")
-    if not artwork.is_promo and not _unlocked(view, token):
+    if artwork is not None and not artwork.is_promo and not is_poster and not _unlocked(view, token):
         raise HTTPException(403, ON_SITE_ONLY)
     # 통행증이 주소에 들어가므로 공유 캐시에 남기지 않는다.
     return FileResponse(path, headers={"Cache-Control": "private, max-age=3600"})

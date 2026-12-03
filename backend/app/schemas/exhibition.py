@@ -28,6 +28,11 @@ class ExhibitionCard(BaseModel):
     summary: str | None
     official_url: str | None
     is_sample: bool
+    organizer: str | None = None
+    poster_url: str | None = None
+    poster_credit: str | None = None
+    # 본 DB의 관람평 개수 (목록에서만 채운다)
+    review_count: int = 0
     # 메인의 전시 코너에 보이는 홍보용 작품
     promo_artworks: list[ExhibitionArtworkCard] = []
 
