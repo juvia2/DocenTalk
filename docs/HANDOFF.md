@@ -549,6 +549,6 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 ## 2026-12-04 관람평 브랜치 main 병합, 본 DB 0015 적용 (Claude Code)
 - `feat/exhibition-reviews`를 `main`에 병합했다(`c5d346b`, 사용자 승인). HANDOFF·DECISIONS 충돌은 양쪽 절을 모두 남겼다. 작업 폴더 `Docentalk-reviews`와 브랜치는 지웠다. **푸시는 안 했다.** 푸시하면 Railway·Vercel이 자동 배포할 수 있으니, 푸시가 곧 배포 승인이다.
 - 본 DB `docentalk`에 `alembic upgrade head` 적용(사용자 승인): `20261203_0014` → `20261204_0015`. `alembic check` 차이 없음.
-- 검증(병합 결과): pytest 261 통과·8 실패(기존 `test_classifier`), ruff 통과. 이 셸에서는 `flutter`가 PATH에 없어 병합 뒤 `flutter analyze`는 못 돌렸다. 프론트 충돌은 없었다.
+- 검증(병합 결과): pytest 261 통과·8 실패(기존 `test_classifier`), ruff 통과. `frontend/.vercel/cache/flutter/bin/flutter analyze` 문제 없음.
 - 미완료: Firebase 익명 로그인 사용 설정(사용자). 운영 API에 전시 폴더를 등록한다면 그 전시 DB도 `0015`가 필요하다(시연 DB는 이미 `0015`). `/codex:adversarial-review` 동의 대기. 푸시(=배포) 승인 대기. 배포 뒤 실제 iPhone 확인.
 - 다음 작업: Firebase 익명 켜기 → (선택) Codex 점검 → 푸시 승인 → 배포 확인 → iPhone 확인.
