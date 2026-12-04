@@ -1,6 +1,186 @@
 {
   "_comment": "검수를 마친 문서. 본문 해시가 달라지면 다시 검토 필요로 돌아간다. uv run python -m scripts.preprocess review --approve ... 로 기록한다.",
   "reviews": {
+    "_comparisons/comparison-van-gogh-and-gauguin-arles": {
+      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
+      "reviewed_on": "2026-10-11",
+      "content_sha256": "15e65bc6d3fe6f9aeee7d7df113a1f7be6fc7abc2b369335cb34ef8997612991"
+    },
+    "caravaggio/amor-vincit-omnia": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "f60391dfb1e3dd6afba7dd2d0a78f2736a2c3b3071b52ad376a01e754289ba5f"
+    },
+    "caravaggio/bacchus": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "ffa74dbf97c3ba14302b043976eb82be1d30aca8f0668fba46d787a87f856e0f"
+    },
+    "caravaggio/basket-of-fruit": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c864ac2cc5deade44b836e999a39afb20b2da92548599afac5f4adc8371fd7c0"
+    },
+    "caravaggio/bio": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "9c1e1f77578491e2b1f9a7c4a3ac440f5c368523f0c544ed733d1e3e66a7399f"
+    },
+    "caravaggio/boy-bitten-by-a-lizard": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "21b8eaca7abc980ff9beaeeff1885d3fd4d5735233b29110362992e2985be062"
+    },
+    "caravaggio/boy-with-a-basket-of-fruit": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "7f750165fe246a54091b6b547caf8125c1f488905754449d0c50baceae6ed17a"
+    },
+    "caravaggio/david-with-the-head-of-goliath": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "4bc2d97eccbcdc388fe8b6d8be15b9fe74af0b5b7973d9190cfe6c37cf7345ff"
+    },
+    "caravaggio/death-of-the-virgin": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "352d4c041e197d0bda8099b5a9d09a160e9697d8aefe69243fb3d94e7c027318"
+    },
+    "caravaggio/madonna-dei-palafrenieri": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c94bcb21f8459bade0c19b0adb9482862983b48824239f166327e90986355ea0"
+    },
+    "caravaggio/medusa": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "304fffd8cbafabe228051a01c6b26efa9e548b5f48893b00ba31f2bfb1b9bb00"
+    },
+    "caravaggio/saint-catherine-of-alexandria": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "6382ea5a0bf467a14343162e381a1ae7922f6093496fc07bf7cdf44edb78e709"
+    },
+    "caravaggio/saint-jerome-writing": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "5eb4fde6cad801692c7f283a4256181c53ecc40abaf6005fab0524d30deb55a2"
+    },
+    "caravaggio/salome-receives-the-head-of-saint-john-the-baptist": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "1ff85576a207a745ddd1c74512150c135df5259e59e29c229f0b0d154726553f"
+    },
+    "caravaggio/supper-at-emmaus": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "52bea6f0a0cfa7bf2b81a8603366906700cc073d104c19e3f9bdf929d28b3219"
+    },
+    "caravaggio/supper-at-emmaus-brera": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "91cdf82e88929c53f24e12af4bc06e48c25c54cf33b68e414ebfb503ab668b22"
+    },
+    "caravaggio/technique": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "04a5752fa17d3aee8d8b22c96bf7d2a317e01a4afab2b047abff608bd4137ed8"
+    },
+    "caravaggio/the-calling-of-saint-matthew": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "ec7b906530b275bc5d3c13914fa1bdcebbabe6fbdc8dbd57f0d0f0a5a2bed055"
+    },
+    "caravaggio/the-conversion-of-saint-paul": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "d9fb9bab472fa3286d9491774aac665851e756f7160102703613ae69f775d37b"
+    },
+    "caravaggio/the-crucifixion-of-saint-andrew": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "997116fab77a772661144916b458571fd0fa2089e36710050f7eabeb1d443f0a"
+    },
+    "caravaggio/the-entombment-of-christ": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "79c02af722df2ed22375bfcac4b55a0c46ad043da213d976e157db6878d9ddeb"
+    },
+    "caravaggio/the-fortune-teller": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "b8e3e12827a6e000efa69f1fb8ccc6f5b8c353b24e7670d2b5f5dcfbf9ea6c0b"
+    },
+    "caravaggio/the-martyrdom-of-saint-ursula": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c1f5e3e381ee2c5078ea83307e70e1cfaa79f728845a9aa1c6ea15421cd8c9d8"
+    },
+    "caravaggio/the-sacrifice-of-isaac": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "5bb8a68df3334202015582194aa93d7dc35bdff363fc6049f950ef101da4d072"
+    },
+    "caravaggio/the-taking-of-christ": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "214b6d2caf06eebe6f59a21f436be481daae5e020acaa6ffdc161361237edc2e"
+    },
+    "caravaggio/young-sick-bacchus": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "98c6b6f4097aff90b970d5fe697a018d211b1156b8a6758805e0b595d83d10bf"
+    },
+    "claude-monet/bathers-at-la-grenouillere": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e97268b6420f9d897f9444fb0439e2718ae5e59ec30f090ccea246b0e36b142d"
+    },
+    "claude-monet/impression-sunrise": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "af98392af7366583fab1a3e2729b44375420b8eef6b9796c6115e5182c27abaf"
+    },
+    "claude-monet/london-parliament-reflections-on-the-thames": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "eef6ea0dcef27b5b3231b26cf4a215010fef122464eb8f6e846fd8e351298981"
+    },
+    "claude-monet/rouen-cathedral-sunlight-effect-end-of-day": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "10d92d554067b017f8c9c3497a5532c091a4c662140b87e3d175a7e383c8a03c"
+    },
+    "claude-monet/snow-at-argenteuil": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "091274537f1aed06d8e05b997744d8186289105c0c0831d17ff5d041a48c80f3"
+    },
+    "claude-monet/taking-a-walk-near-argenteuil": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "7efa3af9e35b162cf7a4948545b752805754b23ce65f38f492d91bb116dc38c3"
+    },
+    "claude-monet/the-pont-de-l-europe-gare-saint-lazare": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "28faa3cd2e686cd3f122ebc799ed3493d5db2be5f0a19948dad2751394699cbc"
+    },
+    "claude-monet/the-thames-below-westminster": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "8aeddf9e6a6bfac1f7700b08e86d1cd4eed30584f83cbc4316950e2fb59be576"
+    },
+    "claude-monet/the-train-in-the-snow": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "520c496fb8451fe06ba7c942120c1606e4f46b3b24457d9b2ccbcdead09a0534"
+    },
+    "claude-monet/the-tuileries": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "f931d256f2630868d642edeb242be3053ca4181da3fc05ea906f36b94b66235a"
+    },
     "egon-schiele/autumn-tree-in-stirred-air": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
       "reviewed_on": "2026-10-13",
@@ -341,181 +521,6 @@
       "reviewed_on": "2026-10-13",
       "content_sha256": "953df64614aabcfe0bfcedb047cfd1feea02fc153d3cd770868a0d2a9df4bc10"
     },
-    "vincent-van-gogh/almond-blossom": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "1a0e81ac042f8d6e99c27e85cfe88f42a369b895efd93587553441f767f327a3"
-    },
-    "vincent-van-gogh/bio": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "86ee22292a4a23de96db631a6ecfa27381de3b5248da70663fcad8e022c1b268"
-    },
-    "vincent-van-gogh/bridge-in-the-rain-after-hiroshige": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "33ddc670fb903f2a860386432e5a7ec455570b2f15dfda87c483d32823e6aedc"
-    },
-    "vincent-van-gogh/context": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "88318d4cf46ef4acab059f84aaf1b729eb8009e10e020fb378f55c2c6ae3537f"
-    },
-    "vincent-van-gogh/daubignys-garden": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "894befac86a408e53c860487f44860832d4f728c8596d67e72895bdd5bc5f5c5"
-    },
-    "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "11294059420373501ee457027bc5dc93ae482b1775ce97132d92d0a08fc001d5"
-    },
-    "vincent-van-gogh/garden-of-the-asylum": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "d6fb2c9962543767f488b3c85f6131f34e8af000d2b7fa5332b8fb0d9fab0afc"
-    },
-    "vincent-van-gogh/gauguins-chair": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "82ac308ba73fc22a448cbef4edc5396a9439b25cf57c1ce00cbb0f3d0d2df2bd"
-    },
-    "vincent-van-gogh/in-the-cafe-agostina-segatori": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "859504a17e3acf451d83c98f2bc02b9a4618aadfe7e4ed14330b6e76d200c072"
-    },
-    "vincent-van-gogh/irises-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "fab72cf26ee1ad198302909a5537c5cab759bb5f8c19760977eea2ce4c6287e2"
-    },
-    "vincent-van-gogh/landscape": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "35aef68b09fbac479039ab6a1632aff023f2cc356c190e9d6a8b67d657aabe5e"
-    },
-    "vincent-van-gogh/peach-tree-in-blossom": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a08c56fa558fb918371caff1bee4da00d486c48bf56d0f7bca277cdf14213329"
-    },
-    "vincent-van-gogh/pieta-after-delacroix": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "08959016d14b342339e5d990e4e839d177d495482440f387cefb9268908d50fc"
-    },
-    "vincent-van-gogh/piles-of-french-novels": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "490687b95e18013bd05bc008df7c88a8a969e84e8526aa84275fc227de415f02"
-    },
-    "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "6629daad54dde064000fee120947b67d86dbc5e30d415223893105096092883e"
-    },
-    "vincent-van-gogh/self-portrait-as-a-painter": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a2b7f3c1ee2d0908b29e143d6604f4b2c3f54fe6405940aef694dd264cabbb68"
-    },
-    "vincent-van-gogh/self-portrait-with-grey-felt-hat": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "42105c099cfb9fde6263ec41cf1082605a0081b164187fa75212092bc7b2e95d"
-    },
-    "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "92eecea34b83161905bc0733cfa457f80c0aaaeb6c83630d1181efdb1476dc70"
-    },
-    "vincent-van-gogh/shoes-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a759c7c847e63a8ba9594cc727ff6ec31bc27fed7bf81ecc323df4a33cd8ac63"
-    },
-    "vincent-van-gogh/still-life-with-bible": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "637438f12904eb040a6fcf999b2984d10d3a78525956f14c0812600c5dd07df0"
-    },
-    "vincent-van-gogh/sunflowers-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "e3f39a61a8232a654558496e8abe40e20605d7d8b04462ed261300a49689f871"
-    },
-    "vincent-van-gogh/technique": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "1ea977ba0677e51ae92fed2e851394393784ba2d22aa4b2916fbd0ecec61b73f"
-    },
-    "vincent-van-gogh/the-bedroom": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "aff91b2094e9944acfed50f987f578e16ab9ec5f4f996036b8d7d6c7613c8d2f"
-    },
-    "vincent-van-gogh/the-harvest-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "137b5d8ec9d0bd937bce8a83f30ef6045367f8f0080e6b540b0fd8ff211627a4"
-    },
-    "vincent-van-gogh/the-langlois-bridge": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "b24c8af44da0f93aba74d76891abf4e929988e6b29d08c8959a40e99fa2c94ef"
-    },
-    "vincent-van-gogh/the-old-church-tower-at-nuenen": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a0215427b5639c9269d182be21ea4bae8c9747a404c6d96448aa212512469af5"
-    },
-    "vincent-van-gogh/the-potato-eaters": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "ecaa933ddbc290165ac7e5f0ea4667ca9ca37c8e3ef8784a7bef8d7900e53e9a"
-    },
-    "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "e51325a21ec42a36a45445e0230d83656249ed068ecbe9c78cafc567212a1f79"
-    },
-    "vincent-van-gogh/the-sower-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "10e11d52d501bd8fca5cc427d033856c06494f4e89db5cc57defe5ea374e453b"
-    },
-    "vincent-van-gogh/the-yellow-house": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "ff36ada6711f7a7124c3a6ad169a75da9a95750f79f3113490e82beb71df5198"
-    },
-    "vincent-van-gogh/the-zouave": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "b3dcd67ebb673966f4da68b0e46de916e7b6594f2ad96136f397588a6a3a4a9d"
-    },
-    "vincent-van-gogh/tree-roots": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "c85bf4edb5bca7c8662bc1e8581d06dbf9f19d47284cc945eb9b330fa1747595"
-    },
-    "vincent-van-gogh/wheatfield-under-thunderclouds": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "1182d44e70fa328f8ff1ce8a6956ff7ba660f8e13e40aecef6d641ae99e160d7"
-    },
-    "vincent-van-gogh/wheatfield-with-a-reaper": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "c4cb92a5c9271ccd16b0f32d97b41e5712140a7f42cf0d997d55ad4e9e155686"
-    },
-    "_comparisons/comparison-van-gogh-and-gauguin-arles": {
-      "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
-      "reviewed_on": "2026-10-11",
-      "content_sha256": "15e65bc6d3fe6f9aeee7d7df113a1f7be6fc7abc2b369335cb34ef8997612991"
-    },
     "jeong-seon/artwork-world": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
       "reviewed_on": "2026-10-12",
@@ -532,9 +537,9 @@
       "content_sha256": "e190524c86589b5ca1fa74787276f8c601324a70226fc97b2b6c6351faa2470a"
     },
     "jeong-seon/bio": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "fdb9f73b5b5afb3489a35963052734718ad89affbfdd2fc6849e61868d61f4e4"
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e94e7ddbbd2032a8998a7172bf550f2c054e2f3eec3aea3f8b44884f7e2a0da0"
     },
     "jeong-seon/bodeokgul": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -602,9 +607,9 @@
       "content_sha256": "4231254a0c731aec7a3d9b1c18371929d2afb56cd201b391c703e85ca6c08ac6"
     },
     "jeong-seon/inwangjesaekdo": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "e9206cb0548083d4d1537b875dae44e81f57329afdce3f3834359bb556e3959d"
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "3290e963b15ccedcc82796e67b9ac3ae248c01554117aa7cc075d61db1e8f2fc"
     },
     "jeong-seon/inwangjesaekdo-aks": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -722,9 +727,9 @@
       "content_sha256": "f4e66db88bda551a768378ca3756f2e28d671f8521f195fb104ea0695890f248"
     },
     "jeong-seon/yuksangmyodo": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "202babc8e86e4a66bc53d970a44b9b6ea74b4bdba7ab93d8444eb22afd169ffc"
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "d0ac51d40fc8da4ce16f0dbf298e91ca088aa423809b7c69b20b6d4e7c87fc10"
     },
     "kim-hong-do/artwork-world": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -732,9 +737,9 @@
       "content_sha256": "aa8e48ddbd7f87f9b66e85568921e8e9216240792fcf973b0e69b414190e0419"
     },
     "kim-hong-do/artwork-world-aks": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "9c31e5b47951a4483ecd20f17bd4af2ec7e8225109cfef273d5338149717c09a"
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "a787755ea3f345134e1caf7c758ac307303b543b0081bba9e648cca162fdf6c1"
     },
     "kim-hong-do/artwork-world-curator": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -762,9 +767,9 @@
       "content_sha256": "34858a557da30d4f796e1a508ff81753996c6ec75b9f366ea983055261752c36"
     },
     "kim-hong-do/chuseongbudo-inscription": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 보정 레이어 적용·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "a6903df16118330969b3f14884bbcef6a89fa76e0ecc0c2bacd94e5c4135bce5"
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "da2deccd37b714c9d98209f21e9515fc90424f2527ccda01939db0731ce4235f"
     },
     "kim-hong-do/daejanggan": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -940,6 +945,106 @@
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
       "reviewed_on": "2026-10-12",
       "content_sha256": "e616a4033d0735255fd95260522ed69bf90289e9fab9fff4941b62eec6fbbc3b"
+    },
+    "paul-cezanne/an-old-woman-with-a-rosary": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c269baea4344f11a48354fc5a2430797942ff045ac8d824b3315eb1dc5c660ba"
+    },
+    "paul-cezanne/bathers-les-grandes-baigneuses": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "cbb9d71aee6106fbad3532a7d6b9393577154f1ce8fe905ecbba8ab5feb254b0"
+    },
+    "paul-cezanne/bio": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "12c68d4a51e705858bc55009ecebfd11b9ea905d7174ef801ce52895c6cee389"
+    },
+    "paul-cezanne/in-the-bibemus-quarry": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "38a80e255fbb5f2a36893c7799240b513eb6cdca28d01a0cfb72846e09002760"
+    },
+    "paul-cezanne/influence": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "9476ed537b97792f8a91415f5e99bc7a767bb782ffac1162c36034eaaec36ee1"
+    },
+    "paul-cezanne/man-with-a-pipe": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "4e54fbed7fcbe44864cfa6c84f968ef7a37309d44d1c47a33e5ac8ead5e5de07"
+    },
+    "paul-cezanne/mont-sainte-victoire-with-large-pine": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "207795987190998c02438eecc3f4ac093fcb8da1eea0c058a0013e6b6dadf39a"
+    },
+    "paul-cezanne/mount-sainte-victoire-cleveland": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "3a0b463aba3df56fcced20100e5ece43db314e427b71cbd6c73b1044133def20"
+    },
+    "paul-cezanne/places": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "2a398c071521e39b0d0565f3a75714f90c92de9b7ed3491bd4e23382d6a1fa94"
+    },
+    "paul-cezanne/rideau-cruchon-et-compotier": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "473d1d11b77d35a3a9f8e12a5b0c75ba5bc07c469d95d9fa6d59094a20521912"
+    },
+    "paul-cezanne/self-portrait-cezanne": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "f118c3ae0953ff67e3f66b70bc9007b9066dfb0b99a1995ad97af7eb4fe2cd8f"
+    },
+    "paul-cezanne/still-life-with-water-jug": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "85e37b2fd1d1b96f2c77682ec0dccec3a7830d4549649b73635cfc29c63bc96c"
+    },
+    "paul-cezanne/technique": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "290fe15653387eaa10ff503f5b4759768f387b4248eb9242ad4b94ae9fa87b88"
+    },
+    "paul-cezanne/the-avenue-at-the-jas-de-bouffan": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "a9a2ab5ff6683555c2e43f08284ad92636ac859a444d5ac57be4ecb0dc3f8f42"
+    },
+    "paul-cezanne/the-card-players": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "acc5eb4fc7a81070731ca258aa434f965b5ee0dbcf97d7e504361b8be4a8cc7e"
+    },
+    "paul-cezanne/the-grounds-of-the-chateau-noir": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "76c0d8f71301256a4e8fb20aadf8111a90bebb0839a9bfc31a4f55320fa31b0d"
+    },
+    "paul-cezanne/the-painters-father": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "741f20e00881796c02522f34fe2e313ac83cafd0ac91b97b2b41946341d8d196"
+    },
+    "paul-cezanne/the-pigeon-tower-at-bellevue": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e526f347c7093bebad050e5216f2c90cc7af3ae3cad76a3f8fef4b62ddd5fdd3"
+    },
+    "paul-cezanne/the-sea-at-l-estaque": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "228bbd998c8116b1a42508cde70d91b1b6f6cd63001ceccef3ab8d97cadbfa7f"
+    },
+    "paul-cezanne/the-stove-in-the-studio": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "0beb467e16120318f938651969ff797c46b13a6360f029f058b1d417785c6d6a"
     },
     "paul-gauguin/bio-paul-gauguin": {
       "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
@@ -1155,6 +1260,331 @@
       "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
       "reviewed_on": "2026-10-11",
       "content_sha256": "0a7e89586e2001338e0ec3566aaed075c78160adf9856985afef90173163b187"
+    },
+    "rembrandt/a-woman-bathing-in-a-stream": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "9a80660d957a8be9782f45b5da3c142babaa383616ff71134a7b73c033de62fb"
+    },
+    "rembrandt/belshazzars-feast": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "5b91547c557bab46cd73dcd555125559274c41b04d4392b788888f0e5f4e12c3"
+    },
+    "rembrandt/bio": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "40d74667beca0b177aee3cb9bdf796852592fa4092d453e087f4fd9537c0714e"
+    },
+    "rembrandt/context": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "5fdf5ba465ddc6a114499d1041b612bd430fc84b129728bdeb83134075166641"
+    },
+    "rembrandt/jeremiah-lamenting-the-destruction-of-jerusalem": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c16de759a23c4b9b47d8702b60b222e208d6bd9cf5a8f35e17ff1a15fa9f3b02"
+    },
+    "rembrandt/joseph-telling-his-dreams": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "8e08c35f933b492b3f1f15352dcfa2d421fdcbf07438471151e4f64c03e6198e"
+    },
+    "rembrandt/landscape-with-a-stone-bridge": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "3c21980587fb00a1d07c4efb38f394aa4a7ba99eb84ec7e3885ce9baa6fc9606"
+    },
+    "rembrandt/old-woman-reading": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "3a0103233cbf5932f247e132f097c6cbbd03727f94ef40e8c4b560402b2f4c7e"
+    },
+    "rembrandt/people": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "315b2309e251d83951b8f30165861e8251a69bbdb77448cd2804c6917ead714c"
+    },
+    "rembrandt/portrait-of-johannes-wtenbogaert": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "a06742057fee7d5ec48efe757fd8566c448a54752aa1591321de0f8539e8e90b"
+    },
+    "rembrandt/portrait-of-maria-trip": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "fc214928581d84ad90acd57f5f031ad0aa63998ebbeddb280e3d74a13f178c01"
+    },
+    "rembrandt/portrait-of-marten-soolmans": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "69cd58540799437c4cd05414dd17b96ef59285949629a95071509f601b90e985"
+    },
+    "rembrandt/portrait-of-oopjen-coppit": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c8e52fc591da31d95d9803e7bc0845c67395627196684a7c6ff7229d57da02d1"
+    },
+    "rembrandt/saskia-as-flora": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "0076856797c7462b2a73d6fd3d9c045dcf07833ea2887e8f539618cb58bd55be"
+    },
+    "rembrandt/self-portrait-1628": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "565f1a368bdfc63d4326c49ed010547110c65663853f4a420e1dd75c64c28c32"
+    },
+    "rembrandt/self-portrait-as-the-apostle-paul": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e03a06a1a2256b8b779c35514755f13786ede08f020b31cf3e35a2d73f1932fc"
+    },
+    "rembrandt/self-portrait-at-the-age-of-34": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e65d29faf3dba6053d7802927c82f008dc38eb9456e9357a75838d10ff7fe017"
+    },
+    "rembrandt/self-portrait-at-the-age-of-63": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "f786f4515516548908c6a0f4ab18d057a9e90de2fc4ce647a18eb5df1bbcf3ea"
+    },
+    "rembrandt/still-life-with-peacocks": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "b1d22a5a96b6ef2602de5bc79769881eeb330b6efcd5e16a48f3ff030fc9f43e"
+    },
+    "rembrandt/syndics-of-the-drapers-guild": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "16ee2946ecfc755cd068aff81a3122ae8fedcdbb24fd81783d885a3908f1c445"
+    },
+    "rembrandt/technique": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "931b2c575ea71f7243f753dd8d24d85f3ad24ae3b3b8165a7303305362263b85"
+    },
+    "rembrandt/the-abduction-of-europa": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "86ef88d589f5413bdef8c84ab387879cf31e6fa3fc36c724ad7a2440b1401ea3"
+    },
+    "rembrandt/the-blinding-of-samson": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "43137a5b4f59480eb5f908c8718202fbb222ecddb6e267cab10cabddc7792576"
+    },
+    "rembrandt/the-denial-of-st-peter": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c94de0897d7d6a110e4c1fe408c1884607eb5485dd8b72dd2288a844e7428e2c"
+    },
+    "rembrandt/the-jewish-bride": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "317f1242d278dc8e642e3b3e837d55632c5c10d0ca018eff73abe83dcb4d2e11"
+    },
+    "rembrandt/the-night-watch": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "f98684d5d2d2de46acd159e84216152def74e8216cbe4c2d1655dfd4b63e0730"
+    },
+    "rembrandt/the-raising-of-lazarus": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "3a8664d9e0592777d4c3935b58b4d612bea9acf916a8edd02d888bdea61162b0"
+    },
+    "rembrandt/the-standard-bearer": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "13ed65484da9921da4f5abd89d12979832125e30610c5d00719c1398bafaeeee"
+    },
+    "rembrandt/the-woman-taken-in-adultery": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "d2df47378bf7c5403a41ca3521b6455bbbabfd6f7f419760904ebb5304b6810a"
+    },
+    "rembrandt/titus-in-a-monks-habit": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "22be902b6ddc7bda69d230f8efabbde33a4293985fc733480f1816c7ba0d12ef"
+    },
+    "rembrandt/tobit-and-anna-with-the-kid": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "4fe43563c4f42bc6196cbad1939f82f3a78b295d74d93e93dbafa5674f17920c"
+    },
+    "vincent-van-gogh/almond-blossom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1a0e81ac042f8d6e99c27e85cfe88f42a369b895efd93587553441f767f327a3"
+    },
+    "vincent-van-gogh/bio": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "86ee22292a4a23de96db631a6ecfa27381de3b5248da70663fcad8e022c1b268"
+    },
+    "vincent-van-gogh/bridge-in-the-rain-after-hiroshige": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "33ddc670fb903f2a860386432e5a7ec455570b2f15dfda87c483d32823e6aedc"
+    },
+    "vincent-van-gogh/context": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "88318d4cf46ef4acab059f84aaf1b729eb8009e10e020fb378f55c2c6ae3537f"
+    },
+    "vincent-van-gogh/daubignys-garden": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "894befac86a408e53c860487f44860832d4f728c8596d67e72895bdd5bc5f5c5"
+    },
+    "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "11294059420373501ee457027bc5dc93ae482b1775ce97132d92d0a08fc001d5"
+    },
+    "vincent-van-gogh/garden-of-the-asylum": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "d6fb2c9962543767f488b3c85f6131f34e8af000d2b7fa5332b8fb0d9fab0afc"
+    },
+    "vincent-van-gogh/gauguins-chair": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "82ac308ba73fc22a448cbef4edc5396a9439b25cf57c1ce00cbb0f3d0d2df2bd"
+    },
+    "vincent-van-gogh/in-the-cafe-agostina-segatori": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "859504a17e3acf451d83c98f2bc02b9a4618aadfe7e4ed14330b6e76d200c072"
+    },
+    "vincent-van-gogh/irises-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "fab72cf26ee1ad198302909a5537c5cab759bb5f8c19760977eea2ce4c6287e2"
+    },
+    "vincent-van-gogh/landscape": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "35aef68b09fbac479039ab6a1632aff023f2cc356c190e9d6a8b67d657aabe5e"
+    },
+    "vincent-van-gogh/peach-tree-in-blossom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a08c56fa558fb918371caff1bee4da00d486c48bf56d0f7bca277cdf14213329"
+    },
+    "vincent-van-gogh/pieta-after-delacroix": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "08959016d14b342339e5d990e4e839d177d495482440f387cefb9268908d50fc"
+    },
+    "vincent-van-gogh/piles-of-french-novels": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "490687b95e18013bd05bc008df7c88a8a969e84e8526aa84275fc227de415f02"
+    },
+    "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "6629daad54dde064000fee120947b67d86dbc5e30d415223893105096092883e"
+    },
+    "vincent-van-gogh/self-portrait-as-a-painter": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a2b7f3c1ee2d0908b29e143d6604f4b2c3f54fe6405940aef694dd264cabbb68"
+    },
+    "vincent-van-gogh/self-portrait-with-grey-felt-hat": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "42105c099cfb9fde6263ec41cf1082605a0081b164187fa75212092bc7b2e95d"
+    },
+    "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "92eecea34b83161905bc0733cfa457f80c0aaaeb6c83630d1181efdb1476dc70"
+    },
+    "vincent-van-gogh/shoes-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a759c7c847e63a8ba9594cc727ff6ec31bc27fed7bf81ecc323df4a33cd8ac63"
+    },
+    "vincent-van-gogh/still-life-with-bible": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "637438f12904eb040a6fcf999b2984d10d3a78525956f14c0812600c5dd07df0"
+    },
+    "vincent-van-gogh/sunflowers-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "e3f39a61a8232a654558496e8abe40e20605d7d8b04462ed261300a49689f871"
+    },
+    "vincent-van-gogh/technique": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1ea977ba0677e51ae92fed2e851394393784ba2d22aa4b2916fbd0ecec61b73f"
+    },
+    "vincent-van-gogh/the-bedroom": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "aff91b2094e9944acfed50f987f578e16ab9ec5f4f996036b8d7d6c7613c8d2f"
+    },
+    "vincent-van-gogh/the-harvest-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "137b5d8ec9d0bd937bce8a83f30ef6045367f8f0080e6b540b0fd8ff211627a4"
+    },
+    "vincent-van-gogh/the-langlois-bridge": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "b24c8af44da0f93aba74d76891abf4e929988e6b29d08c8959a40e99fa2c94ef"
+    },
+    "vincent-van-gogh/the-old-church-tower-at-nuenen": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "a0215427b5639c9269d182be21ea4bae8c9747a404c6d96448aa212512469af5"
+    },
+    "vincent-van-gogh/the-potato-eaters": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "ecaa933ddbc290165ac7e5f0ea4667ca9ca37c8e3ef8784a7bef8d7900e53e9a"
+    },
+    "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "e51325a21ec42a36a45445e0230d83656249ed068ecbe9c78cafc567212a1f79"
+    },
+    "vincent-van-gogh/the-sower-van-gogh": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "10e11d52d501bd8fca5cc427d033856c06494f4e89db5cc57defe5ea374e453b"
+    },
+    "vincent-van-gogh/the-yellow-house": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "ff36ada6711f7a7124c3a6ad169a75da9a95750f79f3113490e82beb71df5198"
+    },
+    "vincent-van-gogh/the-zouave": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "b3dcd67ebb673966f4da68b0e46de916e7b6594f2ad96136f397588a6a3a4a9d"
+    },
+    "vincent-van-gogh/tree-roots": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "c85bf4edb5bca7c8662bc1e8581d06dbf9f19d47284cc945eb9b330fa1747595"
+    },
+    "vincent-van-gogh/wheatfield-under-thunderclouds": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "1182d44e70fa328f8ff1ce8a6956ff7ba660f8e13e40aecef6d641ae99e160d7"
+    },
+    "vincent-van-gogh/wheatfield-with-a-reaper": {
+      "reviewer": "ju",
+      "reviewed_on": "2026-11-12",
+      "content_sha256": "c4cb92a5c9271ccd16b0f32d97b41e5712140a7f42cf0d997d55ad4e9e155686"
     }
   }
 }

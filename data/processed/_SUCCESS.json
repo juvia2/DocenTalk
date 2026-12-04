@@ -9,17 +9,17 @@
       "rows": 10
     },
     "artworks.jsonl": {
-      "sha256": "fac405dd6440d00c94d04ba57ee06ebf26cbf6393b7f932b2ed16fadc6e3727e",
+      "sha256": "846d02f7b812b6cff715d281c52a33e9ba471a059faef420be630f5c0569d879",
       "rows": 278
     },
     "documents.jsonl": {
-      "sha256": "589e571e4174bef071d55856b7eed98292cdc665147ca34f9d3808abb8d5cdef",
+      "sha256": "829dab7ed9894baed4264c8e7be6cece2cd0d2c4e295c8c9573323996a2507b0",
       "rows": 349
     },
     "artist_aliases.jsonl": {
-      "sha256": "d65aa16b2e7002c4602a0b984121c7e2eeb882cab8a380b303a37761a2128f7c",
+      "sha256": "e092bfee01bbfcd7e410e2fcaae5e2f4c93d01ce8a070b6838f26f1f7ab5aa37",
       "rows": 10
     }
   },
-  "needs_review_documents": 126
+  "needs_review_documents": 35
 }

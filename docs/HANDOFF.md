@@ -614,3 +614,17 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 한계: 숫자만 대조했다. 해석·인명·문장 단위 사실과 원문 복제 여부는 읽어서 확인하지 않았다. 숫자가 페이지 어딘가에 있다는 것과 그 문장이 맞다는 것은 다르다.
 - 배경 문서(bio·context 등)는 본문에서 여러 기관을 인용하지만 `source_url`은 하나뿐이고 `basis_external_sources`가 비어 있다.
 - 다음 작업: 사용자가 승인 범위를 정한다 → `cd backend && uv run python -m scripts.preprocess review --approve "<키 또는 패턴>" --reviewer ju` → `preprocess` → 적재·임베딩(`load_catalog`·`load_documents`·`build_chunks`·`build_artwork_embeddings`·`sync_chroma --reset`). 네 작가가 승인되면 `test_classifier` 8건 실패도 풀릴 것으로 본다(11-22 조사).
+
+## 2026-12-04 검수 91건 승인 · 성 마태오의 소명 출처 수정 · 보류 35건 재분류 (Claude Code)
+- 사용자 지시로 91건 승인: `review --approve <91개 키> --reviewer "ju (승인; Claude 숫자 대조 사전 검수)"` → `preprocess` → `build_demo_catalog`. 문서 349건 중 검토 필요 126 → 35. 작가 10명 모두 `collected`.
+- 검증: `pytest -q` 269 통과 · 실패 0(11-22부터 남아 있던 `test_classifier` 8건 해소), ruff 통과.
+- 「성 마태오의 소명」(카라바조): 성당이 페이지를 옮겨 출처 주소가 404였다.
+  - 새 주소 `https://saintlouis-rome.net/visiter/la-chapelle-contarelli/`로 바꿨다(`sources.json` 3곳). 옛 페이지 보관본(web.archive.org 2026-11-09)은 그 문서의 `related_source_urls`에 남겼다. 본문의 세관·맨발 해석은 옛 페이지에만 있다.
+  - 새 페이지는 "1599년 주문, 1600년 완성, 1602년 《성 마태오와 천사》"로 적는다. 옛 페이지의 "1600년 주문"에 맞춰 쓴 본문 두 문장과 `bio.md` 한 문장, 작품 연도(`1600년 주문` → `1599–1600`, year_start 1599)를 고쳤다. 어느 출처에도 없던 "연작은 카발리에르 다르피노가 시작" 문장은 뺐다.
+- 전처리 부수 변화: 고갱 「언제 결혼하니?」 소장처가 `Private collection`으로 돌아갔다. 12-03 HANDOFF가 정한 값이고, 커밋돼 있던 processed가 되돌리기 전 값(위키 근거)이었다.
+- 보류 35건 재분류(추가로 읽은 출처: 반스 재단 공개 데이터 주소 `/api/objects/<id>`, 바르베리니·상수시 PDF):
+  - 새로 전부 일치 9건(미승인): `caravaggio/followers`, `paul-cezanne/`의 `apples-and-cloth`(대조할 숫자 없음)·`bathers-at-rest`·`mont-sainte-victoire-barnes`·`peasant-standing-with-arms-crossed`·`still-life-with-skull`·`the-card-players-barnes`·`the-gardener`·`the-large-bathers-barnes`.
+  - 일부 미확인 8건: `caravaggio/judith-beheading-holofernes`(2019년 자료의 1950), `caravaggio/the-incredulity-of-saint-thomas`(1601 무렵, 우피치 모사본 1666), `paul-cezanne/madame-cezanne-with-green-hat`(다른 초상 1888~1890), 모네 5건(`context`·`on-the-beach-at-trouville`·`the-boat`·`the-japanese-bridge`·`water-lilies-setting-sun`, 시카고 미술관 작품 연도).
+  - 출처를 못 읽은 18건: 시카고 미술관 14(모네, 페이지·API 모두 403), 오랑주리 2(`claude-monet/bio`·`giverny`), 발레타 성 요한 대성당 1, 피오 몬테 1. 보관본으로 읽으려던 시도는 권한 검사에서 막혀 하지 않았다.
+- 미완료: 승인한 91건은 아직 DB·임베딩에 없다. `load_catalog` → `load_documents` → `build_chunks` → `build_artwork_embeddings` → `sync_chroma --reset`이 필요하다(DB 쓰기라 사용자 확인 후).
+- 주의: `docs/DECISIONS.md`에 다른 세션의 미커밋 변경(미술사 노트)이 있어 이 커밋에 넣지 않았다.
