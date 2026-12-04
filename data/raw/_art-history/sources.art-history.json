@@ -1,0 +1,56 @@
+{
+  "impressionism.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "인상주의",
+    "artist_slugs": ["claude-monet", "paul-cezanne", "paul-gauguin"],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021503",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-04",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {"source_name": "게티 미술·건축 용어집 (AAT): Impressionist", "source_url": "http://vocab.getty.edu/aat/300021503"},
+      {"source_name": "게티 미술·건축 용어집 (AAT): Post-Impressionist", "source_url": "http://vocab.getty.edu/aat/300021508"}
+    ],
+    "basis_doc_keys": [
+      "claude-monet/context",
+      "claude-monet/technique",
+      "paul-cezanne/bio",
+      "paul-gauguin/gauguin-bio-stockbroker-artist"
+    ]
+  },
+  "chiaroscuro-tenebrism.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "키아로스쿠로와 테네브리즘",
+    "artist_slugs": ["caravaggio", "rembrandt"],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300053414",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-04",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {"source_name": "게티 미술·건축 용어집 (AAT): chiaroscuro", "source_url": "http://vocab.getty.edu/aat/300053414"},
+      {"source_name": "게티 미술·건축 용어집 (AAT): tenebrism", "source_url": "http://vocab.getty.edu/aat/300343524"},
+      {"source_name": "게티 미술·건축 용어집 (AAT): Baroque", "source_url": "http://vocab.getty.edu/aat/300021147"}
+    ],
+    "basis_doc_keys": ["caravaggio/technique", "rembrandt/technique"]
+  },
+  "true-view-landscape.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "진경산수화",
+    "artist_slugs": ["jeong-seon", "kim-hong-do"],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0054575",
+    "license": "직접 작성한 한국어 글. 근거: [진경산수화], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-04",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [],
+    "basis_doc_keys": ["jeong-seon/technique"]
+  }
+}

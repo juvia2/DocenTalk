@@ -628,3 +628,11 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 출처를 못 읽은 18건: 시카고 미술관 14(모네, 페이지·API 모두 403), 오랑주리 2(`claude-monet/bio`·`giverny`), 발레타 성 요한 대성당 1, 피오 몬테 1. 보관본으로 읽으려던 시도는 권한 검사에서 막혀 하지 않았다.
 - 미완료: 승인한 91건은 아직 DB·임베딩에 없다. `load_catalog` → `load_documents` → `build_chunks` → `build_artwork_embeddings` → `sync_chroma --reset`이 필요하다(DB 쓰기라 사용자 확인 후).
 - 주의: `docs/DECISIONS.md`에 다른 세션의 미커밋 변경(미술사 노트)이 있어 이 커밋에 넣지 않았다.
+
+## 2026-12-04 미술사 노트 시범 3건 작성 (Claude Code, 검수 대기 · 미적재)
+- 사용자 결정: 설계 승인, 해외 소장처 근거 글 230건 유지, 학술 자료·논문 참고 허용(`docs/DECISIONS.md`).
+- 추가: `data/raw/_art-history/`에 노트 3건(`impressionism.md`, `chiaroscuro-tenebrism.md`, `true-view-landscape.md`)과 출처 목록 `sources.art-history.json`. 전처리는 밑줄로 시작하는 폴더를 건너뛰므로 적재 결과·DB는 그대로다(전처리는 다시 돌리지 않았다).
+- 근거: 게티 AAT 정의문 5건(인상주의, 후기 인상주의, 키아로스쿠로, 테네브리즘, 바로크 — 2026-12-04 조회), 한국민족문화대백과 「진경산수화」(`jeong-seon/technique`에 담긴 원고), 기존 문서 7건. 원문을 옮기지 않고 직접 썼다.
+- 주의: 인상주의 노트의 근거인 `claude-monet/context`·`claude-monet/technique`는 아직 검수 대기다. 승인 전에는 답변 출처에 원근거로 표시되지 않는다.
+- 조사: 상업 이용이 허용된(CC BY) 미술사 논문은 세 번의 검색으로 찾지 못했다. 국립중앙박물관 영문 학술지(JKAA)의 진경산수 논문은 CC BY-NC-ND라 기준에 맞지 않는다. 공개 교재 『Introduction to Art』는 CC BY-SA 4.0 표시와 온라인 본문 위치(alg.manifoldapp.org)를 확인했지만 본문은 아직 읽지 않았다.
+- 다음 작업: 사용자가 노트 3건의 분량·품질 확인 → 논문 범위 결정(아래) → 구현 계획(문서 종류 `art_history`, 전처리 읽기·경고, 평가 문항) → 나머지 노트.
