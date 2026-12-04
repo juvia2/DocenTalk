@@ -8,12 +8,14 @@ import logging
 from dataclasses import dataclass
 from datetime import date
 
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import NotFoundError
 from app.core.timeutil import local_date, utcnow
 from app.exhibitions import registry
 from app.exhibitions.registry import Site
+from app.models.exhibition_community import ExhibitionReview
 from app.repositories import exhibition_repository
 from app.schemas.exhibition import ExhibitionArtworkCard, ExhibitionCard, SiteArtwork
 from app.services.catalog_service import to_artwork_card
@@ -47,6 +49,7 @@ class View:
     venue_lng: float | None
     venue_radius_m: int
     artworks: list[SiteArtwork]
+    poster: str | None = None
 
 
 def visible[A: ExhibitionArtworkCard | SiteArtwork](artworks: list[A], unlocked: bool) -> list[A]:
@@ -84,15 +87,27 @@ def load_view(db: Session, site: Site) -> View:
     ]
     return View(
         site=site,
-        card=ExhibitionCard.model_validate(exhibition),
+        card=ExhibitionCard.model_validate(exhibition).model_copy(
+            update={"poster_url": site_image_url(site.slug, exhibition.poster)}
+        ),
         venue_lat=exhibition.venue_lat,
         venue_lng=exhibition.venue_lng,
         venue_radius_m=exhibition.venue_radius_m,
         artworks=artworks,
+        poster=exhibition.poster,
     )
 
 
-def list_open() -> list[ExhibitionCard]:
+def review_counts(db: Session, slugs: list[str]) -> dict[str, int]:
+    rows = db.execute(
+        select(ExhibitionReview.exhibition_slug, func.count())
+        .where(ExhibitionReview.exhibition_slug.in_(slugs))
+        .group_by(ExhibitionReview.exhibition_slug)
+    )
+    return {slug: n for slug, n in rows}
+
+
+def list_open(db: Session) -> list[ExhibitionCard]:
     """등록된 전시 가운데 오늘 진행 중인 것. 홍보용 작품만 담는다.
 
     전시 하나가 실패해도(폴더·DB 문제) 본 서비스와 다른 전시는 그대로 응답한다.
@@ -100,8 +115,8 @@ def list_open() -> list[ExhibitionCard]:
     cards = []
     for site in registry.sites().values():
         try:
-            with registry.session_factory(site)() as db:
-                view = load_view(db, site)
+            with registry.session_factory(site)() as site_db:
+                view = load_view(site_db, site)
         except NotFoundError:
             continue
         except Exception as exc:  # noqa: BLE001 -- 전시 하나의 장애가 메인 화면을 막지 않게 한다.
@@ -109,4 +124,6 @@ def list_open() -> list[ExhibitionCard]:
             continue
         promo = [to_card(site.slug, a) for a in visible(view.artworks, unlocked=False)]
         cards.append(view.card.model_copy(update={"promo_artworks": promo}))
+    counts = review_counts(db, [c.slug for c in cards]) if cards else {}
+    cards = [c.model_copy(update={"review_count": counts.get(c.slug, 0)}) for c in cards]
     return sorted(cards, key=lambda c: c.end_date)

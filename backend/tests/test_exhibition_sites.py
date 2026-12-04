@@ -1,16 +1,25 @@
 """전시 API의 잠금: 통행증 없이는 홍보용 작품의 기본 정보만 나간다 (DB 없이)."""
 
+from contextlib import nullcontext
 from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api.routes import exhibition_sites
+from app.core.auth import get_visitor
 from app.core.timeutil import local_date, utcnow
+from app.db.session import get_db
 from app.exhibitions import registry
 from app.exhibitions.registry import Site
 from app.main import app
 from app.schemas.exhibition import ExhibitionCard, SiteArtwork
+from app.services import (
+    exhibition_record_service,
+    exhibition_review_service,
+    exhibition_service,
+)
 from app.services.exhibition_service import View, site_image_url, visible
 
 TODAY = local_date(utcnow())
@@ -26,34 +35,53 @@ def artwork(id_: int, name: str, *, is_promo: bool) -> SiteArtwork:
     )
 
 
-def view(tmp_path, *, lat=37.5239, lng=126.9803) -> View:
+def view(tmp_path, *, lat=37.5239, lng=126.9803, poster=None) -> View:
     return View(
         site=Site("s", tmp_path, "db"),
         card=ExhibitionCard(
             slug="s", title="예시", venue_name=None, start_date=TODAY - timedelta(days=1),
             end_date=TODAY + timedelta(days=1), summary=None, official_url=None, is_sample=True,
+            poster_url=site_image_url("s", poster),
         ),
         venue_lat=lat, venue_lng=lng, venue_radius_m=300,
         artworks=[artwork(1, "a", is_promo=True), artwork(2, "b", is_promo=False)],
+        poster=poster,
     )
 
 
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(registry, "sites", dict)  # EXHIBITION_DIRS 없음
-    return TestClient(app)
+    app.dependency_overrides[get_db] = lambda: None  # 본 DB 없이
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture(params=[None])
+def poster(request):
+    return request.param
 
 
 @pytest.fixture
-def site_client(monkeypatch, tmp_path):
+def site_client(monkeypatch, tmp_path, poster):
     files = tmp_path / "images" / "files"
     files.mkdir(parents=True)
     (files / "a.jpg").write_bytes(b"promo")
     (files / "b.jpg").write_bytes(b"onsite")
+    (files / "poster.jpg").write_bytes(b"poster")
     monkeypatch.setattr(exhibition_sites, "_secret", lambda: "secret")
-    app.dependency_overrides[exhibition_sites.get_view] = lambda: view(tmp_path)
+    writes = []  # 본 DB에 남기는 전시 기록·관람 기록
+    monkeypatch.setattr(exhibition_record_service, "ensure", lambda db, card: writes.append(("ensure", card.slug)))
+    monkeypatch.setattr(
+        exhibition_review_service, "record_visit", lambda db, *args: writes.append(("visit", *args))
+    )
+    app.dependency_overrides[exhibition_sites.get_view] = lambda: view(tmp_path, poster=poster)
     app.dependency_overrides[exhibition_sites.site_db] = lambda: None
-    yield TestClient(app)
+    app.dependency_overrides[get_visitor] = lambda: SimpleNamespace(id=1, is_guest=False)
+    app.dependency_overrides[get_db] = lambda: None
+    client = TestClient(app)
+    client.writes = writes
+    yield client
     app.dependency_overrides.clear()
 
 
@@ -165,3 +193,39 @@ def test_ended_exhibition_is_not_found_whatever_the_pass():
     require_open(TODAY, TODAY, TODAY)
     with pytest.raises(NotFoundError):
         require_open(TODAY - timedelta(days=10), TODAY - timedelta(days=1), TODAY)
+
+
+@pytest.mark.parametrize("poster", ["poster.jpg"])
+def test_poster_is_public_and_listed(site_client):
+    assert site_client.get("/api/x/s/images/poster.jpg").status_code == 200
+    assert site_client.get("/api/x/s").json()["poster_url"] == "/api/x/s/images/poster.jpg"
+
+
+def test_card_without_poster_has_no_poster_url(site_client):
+    assert site_client.get("/api/x/s").json()["poster_url"] is None
+
+
+def test_list_open_fills_review_counts(monkeypatch, tmp_path):
+    site = Site("s", tmp_path, "db")
+    monkeypatch.setattr(registry, "sites", lambda: {"s": site})
+    monkeypatch.setattr(exhibition_service, "load_view", lambda db, s: view(tmp_path))
+    monkeypatch.setattr(registry, "session_factory", lambda s: lambda: nullcontext())
+    monkeypatch.setattr(exhibition_service, "review_counts", lambda db, slugs: {"s": 3})
+    cards = exhibition_service.list_open(None)
+    assert [(c.slug, c.review_count) for c in cards] == [("s", 3)]
+
+
+def test_enter_without_token_is_401(site_client):
+    del app.dependency_overrides[get_visitor]
+    r = site_client.post("/api/x/s/enter", json=INSIDE)
+    assert r.status_code == 401 and site_client.writes == []
+
+
+def test_enter_records_visit_without_coordinates(site_client):
+    assert site_client.post("/api/x/s/enter", json=INSIDE).status_code == 200
+    assert site_client.writes == [("ensure", "s"), ("visit", 1, "s", TODAY)]
+
+
+def test_enter_outside_records_nothing(site_client):
+    site_client.post("/api/x/s/enter", json={"lat": 37.5663, "lng": 126.9779, "accuracy": 20})
+    assert site_client.writes == []

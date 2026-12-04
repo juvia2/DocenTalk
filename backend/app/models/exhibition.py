@@ -35,8 +35,12 @@ class Exhibition(Base):
     venue_name: Mapped[str | None] = mapped_column(String(255))
     start_date: Mapped[date] = mapped_column(Date, nullable=False)
     end_date: Mapped[date] = mapped_column(Date, nullable=False)
+    organizer: Mapped[str | None] = mapped_column(String(255))
     summary: Mapped[str | None] = mapped_column(Text)
     official_url: Mapped[str | None] = mapped_column(String(1024))
+    # 포스터 이미지 파일 이름(전시 이미지 폴더 안)과 출처 표기
+    poster: Mapped[str | None] = mapped_column(String(255))
+    poster_credit: Mapped[str | None] = mapped_column(String(255))
     # 주최 측과 협의하지 않은 시연용 전시. 화면에 "예시"로 표시한다.
     is_sample: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("0")

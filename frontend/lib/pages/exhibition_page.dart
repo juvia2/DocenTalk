@@ -5,8 +5,11 @@ import '../exhibition.dart';
 import '../exhibition_access.dart';
 import '../models.dart';
 import '../ui/design.dart';
+import '../ui/exhibition_reviews.dart';
 
 String _dots(String isoDate) => isoDate.replaceAll('-', '.');
+String exhibitionPeriod(String start, String end) =>
+    '${_dots(start)} ~ ${_dots(end)}';
 
 String exhibitionPath(String slug) =>
     '/exhibition/${Uri.encodeComponent(slug)}';
@@ -17,7 +20,8 @@ String exhibitionArtworkPath(String slug, String id) =>
 /// Away from the venue it introduces the exhibition with a few promo works.
 /// The whole guide opens once the server confirms the visitor's location;
 /// the QR code only brings people here and unlocks nothing by itself.
-/// Outside the exhibition period the API answers 404 and the page says so.
+/// Outside the exhibition period the API answers 404; if the main DB still
+/// keeps an exhibition that has ended, the page shows it with its reviews.
 class ExhibitionPage extends StatefulWidget {
   const ExhibitionPage({super.key, required this.slug});
   final String slug;
@@ -26,7 +30,8 @@ class ExhibitionPage extends StatefulWidget {
 }
 
 class _ExhibitionPageState extends State<ExhibitionPage> {
-  Future<Exhibition>? request;
+  // Exactly one is set: the open exhibition, or the record of an ended one.
+  Future<(Exhibition?, ExhibitionRecord?)>? request;
   bool checking = false;
   String? notice;
 
@@ -36,15 +41,26 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
     request ??= _load();
   }
 
-  Future<Exhibition> _load() async {
+  Future<(Exhibition?, ExhibitionRecord?)> _load() async {
     final hadPass = ExhibitionAccess.passFor(widget.slug) != null;
-    final e = await ArtlogScope.of(context).api.exhibition(widget.slug);
+    final api = ArtlogScope.of(context).api;
+    final Exhibition e;
+    try {
+      e = await api.exhibition(widget.slug);
+    } on ApiException catch (error) {
+      if (error.status != 404) rethrow;
+      // A 404 here too keeps the plain "not open" message.
+      final record = await api.exhibitionRecord(widget.slug);
+      // Registered but not started (or not loaded yet) is not "ended".
+      if (record.endDate.compareTo(seoulDate()) >= 0) rethrow;
+      return (null, record);
+    }
     // A stored pass the server no longer accepts (it lasts two hours).
     if (hadPass && !e.unlocked) {
       ExhibitionAccess.clear(widget.slug);
       if (mounted) setState(() => notice = '전시장 위치를 다시 확인해 주세요.');
     }
-    return e;
+    return (e, null);
   }
 
   // The browser asks for the location permission only when this runs, so it
@@ -55,10 +71,26 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
       checking = true;
       notice = null;
     });
-    final api = ArtlogScope.of(context).api;
+    final state = ArtlogScope.of(context);
+    final api = state.api;
     String? failed;
     try {
       final at = await currentPosition();
+      try {
+        // Entering records the visit, so it needs at least a guest account.
+        await state.ensureVisitor();
+      } catch (_) {
+        failed = '지금은 위치 확인을 할 수 없어요. 잠시 후 다시 시도해 주세요.';
+      }
+      if (failed != null) {
+        if (mounted) {
+          setState(() {
+            checking = false;
+            notice = failed;
+          });
+        }
+        return;
+      }
       final pass = await api.enterExhibition(
         widget.slug,
         lat: at.lat,
@@ -87,7 +119,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
   @override
   Widget build(BuildContext context) => PageWidth(
     vertical: 40,
-    child: FutureBuilder<Exhibition>(
+    child: FutureBuilder<(Exhibition?, ExhibitionRecord?)>(
       future: request,
       builder: (context, snap) {
         if (snap.hasError) {
@@ -103,13 +135,16 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
             ),
           );
         }
-        final e = snap.data;
-        if (e == null || snap.connectionState != ConnectionState.done) {
+        final data = snap.data;
+        if (data == null || snap.connectionState != ConnectionState.done) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 80),
             child: Center(child: CircularProgressIndicator()),
           );
         }
+        final (open, ended) = data;
+        if (open == null) return _EndedExhibition(ended!);
+        final e = open;
         return Column(
           key: const ValueKey('exhibition-content'),
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,7 +156,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
               title: e.title,
               subtitle: [
                 if (e.venue.isNotEmpty) e.venue,
-                '${_dots(e.startDate)} ~ ${_dots(e.endDate)}',
+                exhibitionPeriod(e.startDate, e.endDate),
               ].join(' · '),
             ),
             const SizedBox(height: 24),
@@ -152,6 +187,9 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
               for (final (i, item) in e.artworks.indexed)
                 _GuideRow(slug: e.slug, index: i + 1, item: item),
             ],
+            const SizedBox(height: 56),
+            // Re-created on unlock: the visit just recorded may allow writing.
+            ExhibitionReviews(e.slug, key: ValueKey('reviews-${e.unlocked}')),
             const SizedBox(height: 28),
             Align(
               alignment: Alignment.centerLeft,
@@ -165,6 +203,43 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
         );
       },
     ),
+  );
+}
+
+/// What stays after the exhibition DB is gone: the basic record and reviews.
+class _EndedExhibition extends StatelessWidget {
+  const _EndedExhibition(this.record);
+  final ExhibitionRecord record;
+  @override
+  Widget build(BuildContext context) => Column(
+    key: const ValueKey('exhibition-ended'),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      PageHeader(
+        eyebrow: '종료된 전시',
+        title: record.title,
+        subtitle: [
+          if (record.organizer.isNotEmpty) record.organizer,
+          if (record.venueName.isNotEmpty) record.venueName,
+          exhibitionPeriod(record.startDate, record.endDate),
+        ].join(' · '),
+      ),
+      const SizedBox(height: 24),
+      Text(
+        '전시가 끝나 작품과 해설은 볼 수 없어요.',
+        style: sans(14, color: muted, height: 1.8),
+      ),
+      const SizedBox(height: 56),
+      ExhibitionReviews(record.slug, ended: true),
+      const SizedBox(height: 28),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          onPressed: () => context.go('/gallery'),
+          child: Text('도슨톡 둘러보기', style: sans(13)),
+        ),
+      ),
+    ],
   );
 }
 
@@ -287,116 +362,6 @@ class _GuideRow extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Main-page entry: open exhibitions, then museums. Each part hides itself
-/// when empty or failing, so a server without exhibitions shows nothing new.
-class CurrentExhibitions extends StatefulWidget {
-  const CurrentExhibitions({super.key});
-  @override
-  State<CurrentExhibitions> createState() => _CurrentExhibitionsState();
-}
-
-class _CurrentExhibitionsState extends State<CurrentExhibitions> {
-  Future<List<Exhibition>>? request;
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    request ??= ArtlogScope.of(
-      context,
-    ).api.exhibitions().catchError((_) => <Exhibition>[]);
-  }
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder<List<Exhibition>>(
-    future: request,
-    builder: (context, snap) {
-      final exhibitions = snap.data ?? const <Exhibition>[];
-      if (exhibitions.isEmpty) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(top: sectionGap),
-        child: PageWidth(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SectionTitle(eyebrow: 'EXHIBITIONS', title: '진행 중인 전시'),
-              const SizedBox(height: 20),
-              for (final e in exhibitions) _ExhibitionEntry(e),
-            ],
-          ),
-        ),
-      );
-    },
-  );
-}
-
-class _ExhibitionEntry extends StatelessWidget {
-  const _ExhibitionEntry(this.e);
-  final Exhibition e;
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: InkWell(
-      key: ValueKey('exhibition-entry-${e.slug}'),
-      onTap: () => context.go(exhibitionPath(e.slug)),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(border: Border.all(color: museumLine)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Eyebrow(
-              e.isSample ? 'NOW ON VIEW · 예시' : 'NOW ON VIEW',
-              color: museumMuted,
-            ),
-            const SizedBox(height: 8),
-            Text(e.title, style: serif(22, color: museumText)),
-            const SizedBox(height: 6),
-            Text(
-              [
-                if (e.venue.isNotEmpty) e.venue,
-                '${_dots(e.startDate)} ~ ${_dots(e.endDate)}',
-              ].join(' · '),
-              style: sans(13, color: museumMuted),
-            ),
-            // A few promo works; the rest opens at the venue.
-            if (e.promoArtworks.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final item in e.promoArtworks.take(4))
-                    Semantics(
-                      button: true,
-                      label: item.art.title,
-                      child: InkWell(
-                        key: ValueKey('exhibition-promo-${item.art.slug}'),
-                        onTap: () => context.go(
-                          exhibitionArtworkPath(e.slug, item.art.id),
-                        ),
-                        child: ArtImage(
-                          item.art.image,
-                          width: 96,
-                          height: 96,
-                          label: item.art.title,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 16),
-            ArtButton(
-              '전시 보기',
-              outline: true,
-              onTap: () => context.go(exhibitionPath(e.slug)),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }
 
 /// Artworks held by one museum. Only works with commentary here are listed,

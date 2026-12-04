@@ -23,7 +23,7 @@ from scripts.preprocess import DATA, SLUG
 EXHIBITIONS = DATA / "mappings" / "exhibitions.json"
 FIELDS = (
     "title", "venue_name", "start_date", "end_date", "summary", "official_url", "is_sample",
-    "venue_lat", "venue_lng", "venue_radius_m",
+    "venue_lat", "venue_lng", "venue_radius_m", "organizer", "poster", "poster_credit",
 )
 
 
@@ -43,6 +43,14 @@ def _venue(slug: str, entry: dict) -> dict:
     return {"venue_lat": lat, "venue_lng": lng, "venue_radius_m": radius}
 
 
+def _poster(slug: str, entry: dict) -> str | None:
+    """포스터는 이미지 폴더 안의 파일 이름만 받는다(경로 이탈 방지)."""
+    poster = entry.get("poster")
+    if poster is not None and (not poster or "/" in poster or "\\" in poster or ".." in poster):
+        raise ValueError(f"{slug}: poster 는 경로 없는 파일 이름이어야 합니다")
+    return poster
+
+
 def parse_exhibition(entry: dict) -> tuple[dict, list[dict]]:
     """파일의 전시 한 건을 (전시 값, 동선 순서의 작품 목록)으로 바꾼다. 잘못된 값은 ValueError."""
     slug = entry["slug"]
@@ -57,6 +65,9 @@ def parse_exhibition(entry: dict) -> tuple[dict, list[dict]]:
         "official_url": entry.get("official_url"),
         "is_sample": bool(entry.get("is_sample", False)),
         **_venue(slug, entry),
+        "organizer": entry.get("organizer"),
+        "poster": _poster(slug, entry),
+        "poster_credit": entry.get("poster_credit"),
     }
     if values["start_date"] > values["end_date"]:
         raise ValueError(f"{slug}: 시작일이 종료일보다 늦습니다")

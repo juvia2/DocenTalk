@@ -27,6 +27,7 @@ uv run alembic check          # 연결한 DB와 모델 차이 확인
 | `20261116_0012` | 임베딩을 Voyage AI로 교체, VECTOR(1536)→VECTOR(1024) (기존 벡터 삭제) |
 | `20261201_0013` | 전시(`exhibitions`)와 전시 작품(`exhibition_artworks`) |
 | `20261203_0014` | 전시장 좌표·반경, 홍보용 작품 표시(`is_promo`) |
+| `20261204_0015` | 손님 계정(`users.email` NULL 허용, `is_guest`), 전시 주최·포스터 열, 전시 기록·관람·관람평 |
 
 `env.py`는 `app.models`의 metadata와 `core/config.py`의 DB 설정을 사용합니다. 새 변경은 `uv run alembic revision --autogenerate -m "describe change"`로 초안을 만들고 검토합니다. 특히 DROP·제약 변경·데이터 백필은 직접 확인합니다.
 

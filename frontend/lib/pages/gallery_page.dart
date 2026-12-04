@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../ui/design.dart';
 import '../ui/personal_recommendations.dart';
 import '../ui/daily_artwork_hero.dart';
-import 'exhibition_page.dart';
+import '../ui/exhibition_banner.dart';
 
 class GalleryPage extends StatefulWidget {
   const GalleryPage({super.key});
@@ -43,9 +43,9 @@ class _GalleryPageState extends State<GalleryPage> {
                   : const Duration(milliseconds: 350),
             ),
           ),
+          const ExhibitionBanner(),
           const PersonalRecommendations(),
           const _ArtistStories(),
-          const CurrentExhibitions(),
           const SizedBox(height: sectionGap),
           PageWidth(
             child: Column(

@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from app.core.auth import _resolve_user
+from app.core.auth import _resolve_user, require_member
 from app.core.config import get_settings
 from app.db.session import SessionLocal
 from app.schemas.mypage import CollectionCreate, CollectionWrite
@@ -42,9 +42,11 @@ def authenticate(request: Request) -> int:
     if scheme.lower() != "bearer" or not token.strip():
         raise HTTPException(401, "로그인이 필요합니다.")
     with SessionLocal() as db:
-        return _resolve_user(
+        user = _resolve_user(
             db, HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
-        ).id
+        )
+        # 손님은 컬렉션을 만들 수 없다: REST의 CurrentUser와 같은 403.
+        return require_member(user).id
 
 
 class AuthenticatedMCP:

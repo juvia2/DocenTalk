@@ -16,6 +16,11 @@ from app.models.document import (
 )
 from app.models.embedding import ArtworkEmbedding
 from app.models.exhibition import Exhibition, ExhibitionArtwork
+from app.models.exhibition_community import (
+    ExhibitionRecord,
+    ExhibitionReview,
+    ExhibitionVisit,
+)
 from app.models.theme_collection import ThemeCollectionCache
 from app.models.user import User
 from app.models.user_profile import SocialAccount, UserPreference
@@ -44,6 +49,9 @@ __all__ = [
     "DocumentType",
     "Exhibition",
     "ExhibitionArtwork",
+    "ExhibitionRecord",
+    "ExhibitionReview",
+    "ExhibitionVisit",
     "SocialAccount",
     "ThemeCollectionCache",
     "User",
