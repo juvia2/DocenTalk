@@ -603,3 +603,14 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 1. 사용자: 설계 문서 승인. 해외 소장처 근거 글 230건을 어떻게 볼지 결정.
 2. 승인되면 구현 계획 → 노트 3건 시범 작성 → 사용자 확인 → 나머지.
 3. 상업화 전: 위 "교체 필요" 2종 처리, "조건 확인" 항목 정리.
+
+## 2026-12-04 검수 대기 126건 사전 대조 (Claude Code, 데이터 미수정, 승인 대기)
+- 한 일: 문서마다 출처 페이지를 내려받아, 본문의 세 자리 이상 숫자(연도·치수·금액·목록 번호)가 출처에 있는지 스크립트로 대조했다. 봇 차단은 우회하지 않았다. 승인 기록(`reviews.json`)은 남기지 않았다(승인은 사용자, DECISIONS 2026-11-12).
+- 결과:
+  - 91건 일치: 69건은 자기 출처 페이지에서, 22건은 같은 작가의 다른 출처 페이지까지 합쳐서 모든 숫자가 확인됐다. 렘브란트 31 · 카라바조 25 · 세잔 20 · 모네 10 · 정선 3 · 김홍도 2.
+  - 5건 일부 미확인(모네): 시카고 미술관 작품을 언급한 연도만 확인하지 못했다. `context`, `on-the-beach-at-trouville`, `the-boat`, `the-japanese-bridge`, `water-lilies-setting-sun`.
+  - 30건 대조 못 함: 시카고 미술관 14(403 차단), 반스 재단 9(본문이 스크립트로 그려져 내려받은 페이지에 없음), 바르베리니 2(PDF), 오랑주리 2·발레타 성 요한 대성당 1(403)·상수시 1·피오 몬테 1(접속 실패).
+- 출처 주소 문제: `caravaggio/the-calling-of-saint-matthew`의 출처 주소가 404다. 본문의 "1600년 주문"도 확인하지 못했다.
+- 한계: 숫자만 대조했다. 해석·인명·문장 단위 사실과 원문 복제 여부는 읽어서 확인하지 않았다. 숫자가 페이지 어딘가에 있다는 것과 그 문장이 맞다는 것은 다르다.
+- 배경 문서(bio·context 등)는 본문에서 여러 기관을 인용하지만 `source_url`은 하나뿐이고 `basis_external_sources`가 비어 있다.
+- 다음 작업: 사용자가 승인 범위를 정한다 → `cd backend && uv run python -m scripts.preprocess review --approve "<키 또는 패턴>" --reviewer ju` → `preprocess` → 적재·임베딩(`load_catalog`·`load_documents`·`build_chunks`·`build_artwork_embeddings`·`sync_chroma --reset`). 네 작가가 승인되면 `test_classifier` 8건 실패도 풀릴 것으로 본다(11-22 조사).
