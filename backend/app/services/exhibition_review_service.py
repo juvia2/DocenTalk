@@ -66,7 +66,8 @@ def issue_transfer_code(guest_user_id: int, secret: str, now: datetime) -> str:
 def verify_transfer_code(code: str, secret: str, now: datetime) -> int | None:
     """서명과 만료가 맞으면 손님 사용자 id, 아니면 None."""
     parts = code.split(".")
-    if len(parts) != 3 or not all(p.isascii() and p.isdigit() for p in parts[:2]):
+    # 길이 제한: 아주 긴 숫자는 int() 가 ValueError 를 내 500 이 된다.
+    if len(parts) != 3 or not all(len(p) <= 20 and p.isascii() and p.isdigit() for p in parts[:2]):
         return None
     guest_user_id, expires = int(parts[0]), int(parts[1])
     if not hmac.compare_digest(parts[2].encode(), _transfer_sign(guest_user_id, expires, secret).encode()):

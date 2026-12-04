@@ -42,6 +42,7 @@ def test_transfer_code_rejects_expired_forged_and_reused():
     assert verify_transfer_code(code, "secret", NOW + timedelta(minutes=9)) == 7
     assert verify_transfer_code(code, "secret", NOW + timedelta(minutes=10)) is None  # 만료
     assert verify_transfer_code(code, "other", NOW) is None  # 다른 키
+    assert verify_transfer_code("9" * 5000 + ".1.x", "secret", NOW) is None  # 긴 숫자도 500 없이 거절
     guest_id, expires, sig = code.split(".")
     assert verify_transfer_code(f"8.{expires}.{sig}", "secret", NOW) is None  # 대상 바꿔치기
     assert verify_transfer_code(f"{guest_id}.{int(expires) + 600}.{sig}", "secret", NOW) is None  # 만료 늘리기

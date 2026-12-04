@@ -45,7 +45,14 @@ def issue(slug: str, secret: str, now: datetime) -> tuple[str, datetime]:
 def is_valid(token: str | None, slug: str, secret: str, now: datetime) -> bool:
     # slug 에는 점이 없다(SLUG 형식). 뒤에서부터 나눠 형식이 다르면 거절한다.
     parts = (token or "").rsplit(".", 2)
-    if len(parts) != 3 or parts[0] != slug or not parts[1].isascii() or not parts[1].isdigit():
+    # 길이 제한: 아주 긴 숫자는 int() 가 ValueError 를 내 500 이 된다.
+    if (
+        len(parts) != 3
+        or parts[0] != slug
+        or len(parts[1]) > 12
+        or not parts[1].isascii()
+        or not parts[1].isdigit()
+    ):
         return False
     expires = int(parts[1])
     if not hmac.compare_digest(parts[2].encode(), _sign(slug, expires, secret).encode()):

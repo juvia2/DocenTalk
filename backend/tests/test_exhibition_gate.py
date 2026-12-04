@@ -48,5 +48,5 @@ def test_pass_rejects_other_exhibition_tampering_and_garbage():
     assert not is_valid(token, "a", "other-secret", NOW)
     slug, exp, sig = token.split(".")
     assert not is_valid(f"{slug}.{int(exp) + 9999}.{sig}", "a", "secret", NOW)
-    for junk in (None, "", "a.b", "a.x.y", "a.1.2.3", "a.1.한글"):
+    for junk in (None, "", "a.b", "a.x.y", "a.1.2.3", "a.1.한글", "a." + "9" * 5000 + ".x"):
         assert not is_valid(junk, "a", "secret", NOW)
