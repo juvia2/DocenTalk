@@ -547,7 +547,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 다음 작업: 사용자가 위 배포 순서 1·2를 승인·실행 → 실제 iPhone 확인 → 브랜치 병합 여부 결정.
 
 ## 2026-12-04 관람평 브랜치 main 병합, 본 DB 0015 적용 (Claude Code)
-- `feat/exhibition-reviews`를 `main`에 병합했다(`c5d346b`, 사용자 승인). HANDOFF·DECISIONS 충돌은 양쪽 절을 모두 남겼다. 작업 폴더 `Docentalk-reviews`와 브랜치는 지웠다. **푸시는 안 했다.** 푸시하면 Railway·Vercel이 자동 배포할 수 있으니, 푸시가 곧 배포 승인이다.
+- `feat/exhibition-reviews`를 `main`에 병합했다(`c5d346b`, 사용자 승인). HANDOFF·DECISIONS 충돌은 양쪽 절을 모두 남겼다. 작업 폴더 `Docentalk-reviews`와 브랜치는 지웠다. **푸시는 안 했다.** 확인 결과 운영 환경은 아직 없다: Firebase 프로젝트 없음(`.env`의 `FIREBASE_PROJECT_ID` 비어 있음, 로컬은 `AUTH_MODE=dev`), Vercel은 사용자가 2026-12-04에 막 가입(프로젝트 없음), Railway 서비스 생성 기록 없음. 그래서 지금 푸시는 배포로 이어지지 않는다. 운영 환경을 만드는 순서는 위 C절과 `infra/README.md`.
 - 본 DB `docentalk`에 `alembic upgrade head` 적용(사용자 승인): `20261203_0014` → `20261204_0015`. `alembic check` 차이 없음.
 - 검증(병합 결과): pytest 261 통과·8 실패(기존 `test_classifier`), ruff 통과. `frontend/.vercel/cache/flutter/bin/flutter analyze` 문제 없음.
 - 미완료: Firebase 익명 로그인 사용 설정(사용자). 운영 API에 전시 폴더를 등록한다면 그 전시 DB도 `0015`가 필요하다(시연 DB는 이미 `0015`). `/codex:adversarial-review` 동의 대기. 푸시(=배포) 승인 대기. 배포 뒤 실제 iPhone 확인.
