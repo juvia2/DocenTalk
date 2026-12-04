@@ -66,6 +66,8 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
           ('재료', art.medium),
           ('크기', art.dimensions),
           ('소장처', art.collection),
+          ('이미지 출처', art.imageSource),
+          ('이미지 이용', art.imageLicense),
         ].where((f) => f.$2.isNotEmpty);
         final left = Column(
           crossAxisAlignment: CrossAxisAlignment.start,

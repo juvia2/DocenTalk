@@ -93,6 +93,18 @@ class Artist {
   );
 }
 
+const _imageSources = {
+  'wikimedia.org': '위키미디어 공용',
+  'museum.go.kr': '국립중앙박물관',
+  'vangoghmuseum.nl': '반 고흐 미술관',
+  'rijksmuseum.nl': '암스테르담 국립미술관',
+  'artic.edu': '시카고 미술관',
+  'metmuseum.org': '메트로폴리탄 미술관',
+  'clevelandart.org': '클리블랜드 미술관',
+  'getty.edu': '게티 미술관',
+  'staedelmuseum.de': '슈테델 미술관',
+};
+
 class Artwork {
   const Artwork({
     required this.id,
@@ -139,6 +151,16 @@ class Artwork {
   final bool asset, isFeatured;
   final int viewCount;
   final double? imageAspectRatio;
+
+  /// 이미지를 가져온 곳의 이름. 촬영자·크레디트는 [imageLicense]에 함께 적혀 있다.
+  String get imageSource {
+    final host = Uri.tryParse(sourceUrl)?.host ?? '';
+    for (final e in _imageSources.entries) {
+      if (host.endsWith(e.key)) return e.value;
+    }
+    return host;
+  }
+
   factory Artwork.fromJson(Json j) {
     final artist = object(j['artist']);
     return Artwork(

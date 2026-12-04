@@ -96,7 +96,7 @@
     "cheongpunggye-jigak": {
       "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/정선_필_청풍계지각.jpg",
       "image_source_url": "https://commons.wikimedia.org/wiki/File:정선_필_청풍계지각.jpg",
-      "image_license": "CC BY-SA 4.0",
+      "image_license": "CC BY-SA 4.0 · 제공: 문화재청(현 국가유산청), 공공누리 제1유형",
       "year_label": "18세기",
       "title_en": "Cheongpung Jigak Pavilion in Cheongpunggye Valley"
     },
@@ -129,7 +129,7 @@
       "dimensions": "71.5 × 37.4 cm",
       "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/김홍도_필_매해파행도.jpg",
       "image_source_url": "https://commons.wikimedia.org/wiki/File:김홍도_필_매해파행도.jpg",
-      "image_license": "CC BY-SA 4.0",
+      "image_license": "CC BY-SA 4.0 · 출처: 서울특별시 고시 제2017-451호",
       "title_en": "Women Peddlers of Salted Seafood",
       "description": "김홍도가 바닷가 여인들의 생활을 그린 풍속화로, 붉은 해가 떠오르는 바다를 배경으로 젓갈 항아리와 광주리를 머리에 인 여인들을 그렸다. 매해파행은 젓갈 파는 할미라는 뜻이다."
     },
@@ -440,6 +440,9 @@
       "image_source_url": "https://commons.wikimedia.org/wiki/File:김홍도_필_삼공불환도.jpg",
       "image_license": "공공누리 제1유형 (출처표시)",
       "description": "김홍도가 1801년 순조의 병환이 나은 것을 기념해 그린 고사인물화로, 삼정승 벼슬과도 바꾸지 않을 전원생활을 노래한 후한 중장통의 「낙지론」을 그림으로 옮겼다."
+    },
+    "the-seed-of-the-areoi": {
+      "image_license": "CC BY 2.0 · Photo: Wikipedia Loves Art participant \"Opal_Art_Seekers_4\""
     }
   }
 }

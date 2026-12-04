@@ -290,6 +290,8 @@ class _DetailPageState extends State<DetailPage> {
                           ('재료', art.medium),
                           ('크기', art.dimensions),
                           ('소장처', art.collection),
+                          if (art.imageSource.isNotEmpty)
+                            ('이미지 출처', art.imageSource),
                           ('이미지 이용', art.imageLicense),
                         ])
                           Padding(
