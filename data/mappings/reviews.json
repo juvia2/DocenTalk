@@ -46,6 +46,11 @@
       "reviewed_on": "2026-12-04",
       "content_sha256": "352d4c041e197d0bda8099b5a9d09a160e9697d8aefe69243fb3d94e7c027318"
     },
+    "caravaggio/followers": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "c324d4209a9730670b3d7526a5a8194e6b32e809760ff3742e17e5e44b8e92ed"
+    },
     "caravaggio/madonna-dei-palafrenieri": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
@@ -951,6 +956,16 @@
       "reviewed_on": "2026-12-04",
       "content_sha256": "c269baea4344f11a48354fc5a2430797942ff045ac8d824b3315eb1dc5c660ba"
     },
+    "paul-cezanne/apples-and-cloth": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "153bd9dbe9c787ade087c9af538a7a94f8f423a2abaca556e5e51baafd3b4b7e"
+    },
+    "paul-cezanne/bathers-at-rest": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "8010d22555e7299cf7762fa598913b89ca9618e7e7482706cf2eadaed7acfeb3"
+    },
     "paul-cezanne/bathers-les-grandes-baigneuses": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
@@ -976,6 +991,11 @@
       "reviewed_on": "2026-12-04",
       "content_sha256": "4e54fbed7fcbe44864cfa6c84f968ef7a37309d44d1c47a33e5ac8ead5e5de07"
     },
+    "paul-cezanne/mont-sainte-victoire-barnes": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "fdb7553c84f36ecd3b29bf2c39ffe588f46951c1ee514c05ec4941daeed15b35"
+    },
     "paul-cezanne/mont-sainte-victoire-with-large-pine": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
@@ -985,6 +1005,11 @@
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
       "content_sha256": "3a0b463aba3df56fcced20100e5ece43db314e427b71cbd6c73b1044133def20"
+    },
+    "paul-cezanne/peasant-standing-with-arms-crossed": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "893c844a1e0dc2db345ce471c369d61e217ef3752a1c6b09f0939406b1c1419d"
     },
     "paul-cezanne/places": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
@@ -1000,6 +1025,11 @@
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
       "content_sha256": "f118c3ae0953ff67e3f66b70bc9007b9066dfb0b99a1995ad97af7eb4fe2cd8f"
+    },
+    "paul-cezanne/still-life-with-skull": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "e152051e7b695e832c4c041c8a40fb06ec0dda2d5b879e7da5906a0a3e993b31"
     },
     "paul-cezanne/still-life-with-water-jug": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
@@ -1021,10 +1051,25 @@
       "reviewed_on": "2026-12-04",
       "content_sha256": "acc5eb4fc7a81070731ca258aa434f965b5ee0dbcf97d7e504361b8be4a8cc7e"
     },
+    "paul-cezanne/the-card-players-barnes": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "57c1fa3b3f1cfd6cb9ca8bba16ffb8880a51085239715755cdd633f5f2e7e7ed"
+    },
+    "paul-cezanne/the-gardener": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "29b63f44f924e41ce5036c378814419174a2ef293b1fb8ab898541af8310f774"
+    },
     "paul-cezanne/the-grounds-of-the-chateau-noir": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",
       "content_sha256": "76c0d8f71301256a4e8fb20aadf8111a90bebb0839a9bfc31a4f55320fa31b0d"
+    },
+    "paul-cezanne/the-large-bathers-barnes": {
+      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
+      "reviewed_on": "2026-12-04",
+      "content_sha256": "4887a39ab7bfe2ba7411bd4b323551d325389c9a4d8a06b0c9171ffa1812fdd4"
     },
     "paul-cezanne/the-painters-father": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",

@@ -636,3 +636,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 주의: 인상주의 노트의 근거인 `claude-monet/context`·`claude-monet/technique`는 아직 검수 대기다. 승인 전에는 답변 출처에 원근거로 표시되지 않는다.
 - 조사: 상업 이용이 허용된(CC BY) 미술사 논문은 세 번의 검색으로 찾지 못했다. 국립중앙박물관 영문 학술지(JKAA)의 진경산수 논문은 CC BY-NC-ND라 기준에 맞지 않는다. 공개 교재 『Introduction to Art』는 CC BY-SA 4.0 표시와 온라인 본문 위치(alg.manifoldapp.org)를 확인했지만 본문은 아직 읽지 않았다.
 - 다음 작업: 사용자가 노트 3건의 분량·품질 확인 → 논문 범위 결정(아래) → 구현 계획(문서 종류 `art_history`, 전처리 읽기·경고, 평가 문항) → 나머지 노트.
+
+## 2026-12-04 추가 9건 승인 · 본 DB 적재 · 임베딩 (Claude Code, 사용자 지시)
+- 9건 승인(위 항목의 "새로 전부 일치") → `preprocess` → `build_demo_catalog`(변화 없음). 검토 필요 35 → 26.
+- 본 DB 적재: `load_catalog`(작품 갱신 2) → `load_documents`(문서 갱신 100) → `build_chunks`(100문서, 청크 241개) → `build_artwork_embeddings`(278행) → `sync_chroma --reset`. 결과는 청크 791(TiDB·Chroma 일치), 작품 벡터 278(일치). DB 명령 앞에 `export SSL_CERT_FILE=$(uv run python -m certifi)`가 필요했다.
+- 확인: 「야경」과 「성 마태오의 소명」 질문이 rag로 분류되고 새 해설 청크가 검색된다(검색까지만, 답변 생성은 안 돌림).
+- 미완료: 검토 필요 26건(일부 미확인 8 + 출처 못 읽음 18, 위 항목). 실행 중인 서버는 Chroma를 다시 읽어야 하므로 재시작이 필요할 수 있다(미확인). `eval_docent` 재평가는 아직 안 했다.
