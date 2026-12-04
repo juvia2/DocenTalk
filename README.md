@@ -20,6 +20,7 @@
 ## 현재 상태
 
 - 데이터: 출처가 분명한 자료로 다시 구축하는 중입니다. 현재 `data/raw/`에는 구스타프 클림트·에곤 실레(작품 57점, 문서 65건, 레오폴트·벨베데레 미술관 근거)만 있습니다. 수집 형식은 [`docs/collection-guide.md`](docs/collection-guide.md)를 따릅니다.
+- 출발점: SK네트웍스 Family AI 캠프 35기의 팀 프로젝트(3차 1팀)에서 시작했습니다. 이후 개인 프로젝트로 분리해 데이터·구현·배포를 다시 만들고 있습니다.
 - 인프라: TiDB·Chroma·Firebase·Railway·Vercel은 본인 계정으로 새로 만들어 연결합니다. 필요한 값은 [`.env.example`](.env.example)과 [`infra/README.md`](infra/README.md)에 있습니다.
 
 ## 주요 기능
