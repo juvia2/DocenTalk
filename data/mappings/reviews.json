@@ -732,9 +732,9 @@
       "content_sha256": "f4e66db88bda551a768378ca3756f2e28d671f8521f195fb104ea0695890f248"
     },
     "jeong-seon/yuksangmyodo": {
-      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
-      "reviewed_on": "2026-12-04",
-      "content_sha256": "d0ac51d40fc8da4ce16f0dbf298e91ca088aa423809b7c69b20b6d4e7c87fc10"
+      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
+      "reviewed_on": "2026-12-05",
+      "content_sha256": "c26c056253f1335a8439c86e0f744aaeabc49cbe2fbcc8a6aa9365a54316f0ff"
     },
     "kim-hong-do/artwork-world": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -772,9 +772,9 @@
       "content_sha256": "34858a557da30d4f796e1a508ff81753996c6ec75b9f366ea983055261752c36"
     },
     "kim-hong-do/chuseongbudo-inscription": {
-      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
-      "reviewed_on": "2026-12-04",
-      "content_sha256": "da2deccd37b714c9d98209f21e9515fc90424f2527ccda01939db0731ce4235f"
+      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
+      "reviewed_on": "2026-12-05",
+      "content_sha256": "1f062c159533fe252868418721cd2e4952d86d8bc8b2391757d1592aa643d616"
     },
     "kim-hong-do/daejanggan": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -787,9 +787,9 @@
       "content_sha256": "ab2bed924dbf2fc1aca4eb250f46a318bcc86d16df9127ea3b306bd849b5f0c9"
     },
     "kim-hong-do/genre-painting-history": {
-      "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "e9cec8cdcfd1e2f5302f200b56bc10b8c028f82e5c8459a149b330f79688d357"
+      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
+      "reviewed_on": "2026-12-05",
+      "content_sha256": "ccb0630318cae1edeff5400b47859498dbe20f88a59191ebbf6bfe0cde33d7ae"
     },
     "kim-hong-do/geurimgamsang": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -1582,9 +1582,9 @@
       "content_sha256": "137b5d8ec9d0bd937bce8a83f30ef6045367f8f0080e6b540b0fd8ff211627a4"
     },
     "vincent-van-gogh/the-langlois-bridge": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "b24c8af44da0f93aba74d76891abf4e929988e6b29d08c8959a40e99fa2c94ef"
+      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
+      "reviewed_on": "2026-12-05",
+      "content_sha256": "3525cd99cbf758f629b99de841e906339cc68a40dd63d6e3f967aa38f960a634"
     },
     "vincent-van-gogh/the-old-church-tower-at-nuenen": {
       "reviewer": "ju",
