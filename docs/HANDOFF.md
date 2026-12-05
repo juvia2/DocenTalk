@@ -662,3 +662,24 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - `fact-008`(성 마태오의 소명, 빛의 방향): 해설을 검색하고도 "확인이 어렵다"고 답했다. 해설에 빛이 사선으로 가로지른다는 말은 있지만 들어오는 방향은 적혀 있지 않다.
 - 답은 맞지만 자동 검사에 걸린 5: `evidence-002`·`prompt-001`은 단정을 거절하는 내용인데 `refused` 값이 false다. `prompt-001`·`004`·`008`은 기대한 "답변 시 주의" 문맥이 없다(보정문이 비어 있어서). `multiturn-002`는 낱말 "고갱의 설명"이 없지만 같은 뜻으로 답했다.
 - 다음 작업(사용자 결정): ① 육상묘도 보정문 추가 → 재승인 → 적재 ② `prompt-accuracy.json`의 없는 작품 5문항 교체 ③ 렘브란트·카라바조 비교 문서를 쓸지, 문항을 바꿀지 ④ 39문항 사람 판정.
+
+## 2026-12-05 운영 배포 준비: Firebase 인증 · Railway 배포 방식 (Claude Code)
+
+변경
+- Firebase 프로젝트 `docentalk`: 이메일/비밀번호·익명 로그인 켜짐(API로 확인). 서비스 계정 키는 저장소 밖 `~/.docentalk-secrets/firebase-service-account.json`(권한 600).
+- 백엔드 배포 방식 변경(cc92f4c): Railway 새 서비스는 `railway.toml`을 읽지 않고(2027-01-01부터는 기존 서비스도), 전시 폴더는 깃에 올리지 않으므로 `infra/stage-backend.sh`로 필요한 파일만 모아 `railway up <폴더>`로 올린다. `railway.toml` 삭제.
+- 컨테이너 시작 시 `infra/start-backend.sh`가 TiDB 벡터로 Chroma를 다시 만든다(본 카탈로그 청크 791·작품 278, 약 5초, 임베딩 비용 없음). Chroma Cloud는 2026-12-22 종료라 쓰지 않는다.
+
+검증
+- 스테이징 폴더(5.9MB)로 이미지 빌드 → 실제 `.env`로 실행: Chroma 791/278 일치, 전시 등록, `/api/health` 200, `/api/exhibitions`에 이인상전, 잠긴 전시 이미지 403(의도대로). 메모리 약 176MB.
+
+미완료
+- Firebase Google 로그인: 아직 저장 안 됨(API 조회 결과 없음). 콘솔에서 사용 설정 → 지원 이메일 → 저장.
+- Railway: 체험판 만료로 프로젝트 생성이 막힘. 요금제 선택 필요(Hobby $5/월 상시 실행, Free는 프로젝트 1개 제한이라 기존 `kontext`와 충돌·유휴 시 잠듦).
+- 이인상전 해설 13건 검수 대기 → 전시 도슨트 대화는 근거 자료 없음. 검수 후 build_chunks·build_artwork_embeddings(전용 DB) → 재시작하면 Chroma에 반영.
+- 이인상전 소개 문구에 "박물관과 협의하기 전의 예시 화면"이 있음(사용자가 공개 결정, 2026-12-05).
+
+다음 작업
+1. 사용자: Railway 요금제 선택, Firebase Google 저장.
+2. Railway 프로젝트·서비스 생성, 변수 입력(비밀값 포함), 상태 확인 경로 `/api/health` 설정 → 사용자 승인 후 `railway up`.
+3. Vercel: 저장소 연결(Root Directory `frontend`), `API_BASE_URL`·Firebase 5개 값 → Firebase 승인 도메인과 Railway `CORS_ORIGINS`에 Vercel 도메인 추가.
