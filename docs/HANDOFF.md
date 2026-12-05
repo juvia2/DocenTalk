@@ -683,3 +683,13 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 1. 사용자: Railway 요금제 선택, Firebase Google 저장.
 2. Railway 프로젝트·서비스 생성, 변수 입력(비밀값 포함), 상태 확인 경로 `/api/health` 설정 → 사용자 승인 후 `railway up`.
 3. Vercel: 저장소 연결(Root Directory `frontend`), `API_BASE_URL`·Firebase 5개 값 → Firebase 승인 도메인과 Railway `CORS_ORIGINS`에 Vercel 도메인 추가.
+
+## 2026-12-05 영어 지원 설계 (Claude Code, 코드·데이터 미수정, 승인 대기)
+- 사용자 요청: 한국어·영어 두 언어로 서비스를 시작하기 위한 영어 번역 설계. 설계 문서 `docs/superpowers/specs/2026-12-05-english-localization-design.md`를 썼다. 결정은 `docs/DECISIONS.md` 2026-12-05 참고.
+- 코드에서 확인한 사실:
+  - 한글 문구가 `frontend/lib` 30개 파일 589줄에 직접 들어 있고, `main.dart:256`이 `Locale('ko')`로 고정돼 있다. `flutter_localizations`는 있고 `intl`·ARB는 없다.
+  - 작가·작품·사조의 영어 이름·제목(`name_en`·`title_en`)은 전부 채워져 있다(작품 278/278). 작품 설명(278건, 171,131자)·작가 요약(10건)은 한국어뿐이다.
+  - 작품 설명은 문서 본문에서 만들어진다(`preprocess.py:319`). 문서가 바뀌면 번역이 낡으므로 한국어 해시로 막는다.
+  - 도슨트 프롬프트는 "한국어 존댓말"로 고정이고, 질문 분류기(`rag/classifier.py`)는 **한국어 정규식 규칙**이라 영어 질문은 규칙을 거의 타지 않는다(영어 패턴 추가 필요).
+- 미확인: 영어 질문의 한국어 청크 검색 적중률(`voyage-4`), 영어 이름으로 작가를 알아보는지(`artist_aliases.jsonl`), 서버가 DB에 저장하는 한국어 문구의 영어 화면 표시, 검수 대기 문서 26건에서 만든 설명이 있는지.
+- 다음 작업: 사용자가 설계 문서를 검토·승인 → 0단계(영어 검색 시험) → 백엔드(마이그레이션 `20261205_0016`, 번역 파이프라인, `catalog_i18n`, 분류기 영어 패턴) → 프론트 기반(`gen-l10n`, 전환 UI) → 번역 초안·사용자 검수 → 화면 이관 → 영어 평가. 본 DB 마이그레이션·적재는 사용자 승인 뒤에 한다.
