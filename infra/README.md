@@ -12,10 +12,17 @@
 
 | 대상 | 위치 | 설정 |
 | --- | --- | --- |
-| 백엔드 API | Railway | 루트 `railway.toml` → `infra/backend.Dockerfile`. 빌드 컨텍스트는 저장소 루트 |
+| 백엔드 API | Railway | `infra/stage-backend.sh`로 모은 폴더를 `railway up`으로 올림 (아래) |
 | 프론트엔드 | Vercel | `frontend/vercel.json` (Root Directory `frontend`) |
 
-Railway 서비스의 Root Directory는 비워 둡니다(저장소 루트). `pyproject.toml`과 `uv.lock`이 루트에 있기 때문입니다. `backend/`·의존성 파일이 바뀐 push만 다시 배포합니다.
+Railway는 새 서비스에서 `railway.toml`(Config as Code)을 읽지 않고, 기존 서비스도 2027-01-01부터 읽지 않습니다(Railway 문서, 2026-12 확인). 전시 폴더(`proposals/`)는 깃에 올리지 않으므로(DECISIONS) GitHub 빌드로는 넣을 수 없습니다. 그래서 필요한 파일만 새 폴더에 모아 올립니다. 비밀값(`.env`)은 들어가지 않습니다.
+
+```bash
+EXHIBITION_DIRS=proposals/yi-in-sang-2026 infra/stage-backend.sh /tmp/docentalk-api   # 저장소 밖 새 폴더
+railway up /tmp/docentalk-api --service <서비스>
+```
+
+컨테이너가 시작할 때 `infra/start-backend.sh`가 TiDB에 저장된 벡터로 Chroma를 다시 만들고(임베딩 비용 없음, 본 카탈로그 약 5초) 등록된 전시마다 전용 DB로 같은 일을 한 뒤 서버를 띄웁니다. 그래서 Chroma 볼륨이나 Chroma Cloud가 필요 없습니다(Chroma Cloud는 2026-12-22 서비스 종료). 상태 확인 경로 `/api/health`는 서비스 설정에 넣습니다.
 
 Railway 환경변수:
 
@@ -29,7 +36,8 @@ Railway 환경변수:
 | `ANTHROPIC_API_KEY` | Claude API 키 (도슨트 답변·범위 판단·컬렉션 도우미). 없으면 생성 요청은 503 안내 |
 | `ASSISTANT_MODEL` | `claude-haiku-5-5`(기본) 또는 `claude-sonnet-5-5` |
 | `VOYAGE_API_KEY` | 임베딩 전용 (Voyage AI `voyage-4`, 1024차원, 질문 임베딩·청크 적재) |
-| `CHROMA_API_KEY`, `CHROMA_TENANT`, `CHROMA_DATABASE` | Chroma Cloud 접속 정보 (또는 `CHROMA_HOST`/`CHROMA_PORT`/`CHROMA_SSL`) |
+| `EXHIBITION_DIRS` | 공개할 전시 폴더 (예: `proposals/yi-in-sang-2026`). 스테이징 때 쓴 값과 같아야 함. 이때 TiDB는 `TIDB_DATABASE_URL`이 아닌 위 5개 값으로 넣는다 |
+| `EXHIBITION_PASS_SECRET` | 전시장 통행증 서명 키 (`openssl rand -hex 32`) |
 | `MCP_ALLOWED_HOSTS` | 백엔드 호스트 이름 (스킴·경로 없이) |
 
 Firebase 모드에서는 Admin SDK가 서명·만료·프로젝트를 검증한 ID 토큰의 UID만 TiDB 사용자로 매핑합니다. 검증 실패는 401이며 개발 사용자로 대체하지 않습니다. 관리자 JSON은 서버에서만 사용하고 Vercel 또는 Git에 넣지 않습니다. `AUTH_MODE` 전환은 이 코드가 dev에 병합되어 Railway에 배포된 뒤 진행합니다.
@@ -39,8 +47,8 @@ Firebase 모드에서는 Admin SDK가 서명·만료·프로젝트를 검증한 
 로컬 빌드 확인:
 
 ```bash
-docker build -f infra/backend.Dockerfile -t docentalk-api .
-docker run --rm -p 8000:8000 --env-file .env docentalk-api
+infra/stage-backend.sh /tmp/docentalk-api && docker build -t docentalk-api /tmp/docentalk-api
+docker run --rm -p 8000:8000 --env-file <(grep -v '^CHROMA_PATH=' .env) docentalk-api   # 로컬 CHROMA_PATH는 빼야 컨테이너 경로를 씀
 ```
 
 ## TiDB 는 어디서 실행하는가

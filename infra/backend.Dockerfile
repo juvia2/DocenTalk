@@ -21,8 +21,14 @@ COPY backend ./backend
 # The classifier reads the verified alias registry at runtime.
 COPY data/processed ./data/processed
 
+# Exhibition folders are gitignored; infra/stage-backend.sh copies the
+# registered ones in (always creating proposals/, even when empty).
+COPY proposals ./proposals
+COPY infra/start-backend.sh ./infra/start-backend.sh
+
 # Imports resolve from backend/ (app, scripts), same as local `uv run`.
 WORKDIR /app/backend
+ENV CHROMA_PATH=/app/data/chroma
 
 # Railway injects PORT. Migrations are not run here; apply them by hand.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+CMD ["sh", "/app/infra/start-backend.sh"]
