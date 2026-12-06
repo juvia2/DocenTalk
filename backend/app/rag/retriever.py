@@ -8,6 +8,10 @@
      Chroma Cloud 는 필터를 건 근사 검색에서 후보에 못 든 청크를 빼 버린다 (평가 3회차: 『사과와 오렌지』 1개 중 0개,
      『야경』 15개 중 10개만 돌아옴). 작품 하나의 해설 청크는 많지 않아 전부 가져와도 된다.
    - 비교를 묻는 질문이면 범위 안 비교 문서에서 COMPARISON_K 개 (예: 명암 기법 문서가 17위·55위). 같은 이유로 get().
+   - 미술사 노트(`art_history`)는 일반 순위에서 빼고 따로 NOTE_K 개까지 붙인다. 노트는 작가 여럿에 연결돼
+     일반 자리에 두면 작가 기법·비교 문서를 밀어낸다 (평가 2026-12-06: 『야경』 질문에서 렘브란트 기법 문서가 빠짐).
+     질문과 먼 노트(거리 NOTE_MAX_DISTANCE 초과)는 넣지 않는다. 같은 평가에서 맥락 질문의 노트는 0.33~0.51,
+     관련 없는 질문의 노트는 0.81 이상이었다.
    두 자리는 문서마다 하나씩 돌아가며 채운다. 한국어 원문과 영문 번역본이 함께 있는 작품(야경)이나
    비교 문서가 여러 건인 작가(테네브리즘·키아로스쿠로)에서 한 문서가 자리를 다 가져가지 않게 하기 위해서다.
 3. 거리와 상관없이 항상 넣을 청크를 붙인다: 그 작품을 언급한 연표 사건, 범위 안의 `답변 시 주의` 보정문.
@@ -41,6 +45,9 @@ from app.repositories import document_repository as repo
 TOP_K = 5
 OWN_K = 3  # 고른 작품 자신의 해설에 보장하는 자리
 COMPARISON_K = 2  # 비교 질문일 때 비교 문서에 보장하는 자리
+NOTE_K = 2  # 미술사 노트에 따로 주는 자리 (일반 순위와 별도)
+NOTE_MAX_DISTANCE = 0.6  # 이보다 먼 노트는 질문과 관련이 없다고 보고 넣지 않는다
+NOTE_TYPE = "art_history"
 MAX_PER_DOC = 2  # 일반 순위에서 한 문서가 받을 수 있는 최대 청크 수
 SEAT_POOL = 20  # 문서별 상한을 적용할 일반 순위 후보 수 (k 보다 넉넉해야 함)
 COMPARISON_HINTS = ("비교", "차이", "달라", "다른 점", "다르게", "공통", "관계")
@@ -68,7 +75,10 @@ def retrieve(
     in_scope = {"document_id": {"$in": scope}}
     own_scope = {"$and": [in_scope, {"artwork_id": artwork_id}]}
     own = _fetch_with_distance(collection, vector, where=own_scope)
-    found = _cap_per_document(search(in_scope, SEAT_POOL), k) + _one_per_document(own, OWN_K)
+    general = {"$and": [in_scope, {"doc_type": {"$ne": NOTE_TYPE}}]}
+    found = _cap_per_document(search(general, SEAT_POOL), k) + _one_per_document(own, OWN_K)
+    notes = _fetch_with_distance(collection, vector, where={"$and": [in_scope, {"doc_type": NOTE_TYPE}]})
+    found += _one_per_document([h for h in notes if h["distance"] <= NOTE_MAX_DISTANCE], NOTE_K)
     if is_comparison(question):
         comparisons = _fetch_with_distance(collection, vector, where={"$and": [in_scope, {"doc_type": "artist_comparison"}]})
         found += _one_per_document(comparisons, COMPARISON_K)
