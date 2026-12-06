@@ -87,7 +87,40 @@ EN_MESSAGES: dict[str, str] = {
 }
 
 # 오류가 아닌 안내 문구. 키마다 {"ko": ..., "en": ...}. 영어가 없으면 한국어로 대체한다.
-MESSAGES: dict[str, dict[Lang, str]] = {}
+MESSAGES: dict[str, dict[Lang, str]] = {
+    # 질문 분류기의 거절 안내 (app/rag/classifier.py). 한국어 문구는 사용자가 확정한 값이라 바꾸지 않는다.
+    "refuse_unreviewed_artist": {
+        "ko": "현재 {name} 작가의 자료는 검토 중에 있어요.",
+        "en": "Materials for the artist {name} are currently under review.",
+    },
+    "refuse_uncollected_artist": {
+        "ko": "{names}에 관한 자료는 준비 중 입니다.",
+        "en": "Materials about {names} are still being prepared.",
+    },
+    "refuse_unknown_artist": {
+        "ko": "현재 {name}의 자료는 검토 중에 있어요.",
+        "en": "Materials for {name} are currently under review.",
+    },
+    "refuse_no_comparison": {
+        "ko": "검수된 자료로는 {names} 작가와의 비교를 확인하기 어려워요. 지금 작품과 작가에 대해 물어봐 주세요.",
+        "en": (
+            "With the reviewed materials, we can't confirm a comparison with {names}. "
+            "Please ask about this artwork and its artist."
+        ),
+    },
+    "refuse_off_topic": {
+        "ko": "해당 작품과 작가에 대해서만 대화 할 수 있어요.",
+        "en": "I can only talk about this artwork and its artist.",
+    },
+    "refuse_generic": {
+        "ko": "이 도슨트는 작품과 작가에 관한 자료로만 답할 수 있어요. 작품에 대해 궁금한 점을 물어봐 주세요.",
+        "en": "This docent can only answer from materials about artworks and artists. Please ask about the artwork.",
+    },
+    "other_artist": {
+        "ko": "{name}의 작품을 선택하면 해당 작가에 관해 대화할 수 있어요.",
+        "en": "Select a work by {name} to talk about that artist.",
+    },
+}
 
 
 def translate(text: str, lang: Lang) -> str:

@@ -50,7 +50,8 @@ NOTE_MAX_DISTANCE = 0.6  # 이보다 먼 노트는 질문과 관련이 없다고
 NOTE_TYPE = "art_history"
 MAX_PER_DOC = 2  # 일반 순위에서 한 문서가 받을 수 있는 최대 청크 수
 SEAT_POOL = 20  # 문서별 상한을 적용할 일반 순위 후보 수 (k 보다 넉넉해야 함)
-COMPARISON_HINTS = ("비교", "차이", "달라", "다른 점", "다르게", "공통", "관계")
+COMPARISON_HINTS = ("비교", "차이", "달라", "다른 점", "다르게", "공통", "관계",
+                    "compare", "comparison", "difference", "differ", "versus", "relationship", "in common", "similarit")
 INCLUDE = ["documents", "metadatas", "distances"]
 
 
@@ -98,7 +99,8 @@ def retrieve(
 
 def is_comparison(question: str) -> bool:
     """비교 문서 자리를 줄지 정하는 단순 규칙. 놓쳐도 일반 순위로는 검색되므로 넓게 잡지 않는다."""
-    return any(hint in question for hint in COMPARISON_HINTS)
+    lowered = question.lower()  # 영어 힌트는 소문자로 비교한다 (한국어는 영향 없음)
+    return any(hint in lowered for hint in COMPARISON_HINTS)
 
 
 def _cap_per_document(hits: list[dict], k: int, cap: int = MAX_PER_DOC) -> list[dict]:

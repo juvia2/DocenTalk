@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Literal
 
 from app.exhibitions import registry
+from app.i18n import Lang, msg
 
 Kind = Literal["rag", "other_artist", "refuse", "recommend_similar", "recommend_personal"]
 
@@ -96,6 +97,67 @@ NON_ART_RECOMMEND_TARGET = re.compile(
     r"아침|점심|저녁|야식|메뉴|음식|요리|식당|카페|영화|드라마|노래|음악|책|"
     r"게임|옷|신발|가방|선물|여행|숙소|호텔"
 )
+# ---- 영어 질문용 규칙. 위 한국어 규칙과 같은 구조이고 영어 글에만 걸린다(두 세트를 함께 적용).
+# 영어는 대상이 동사 뒤에 온다("Recommend a movie"). 그래서 추천 대상은 동사 뒤 첫 대상으로 판단한다.
+DEICTIC_EN = ("this painting", "this picture", "this work", "this artwork", "this artist", "this painter")
+RELATION_EN = ("relationship", "influence", "friend", "teacher", "student", "taught", "together", "compare",
+               "comparison", "differ", "difference", "similarit", "similar to", "in common", "unlike", "versus")
+COMPARISON_EN = re.compile(
+    r"\b(?:compar(?:e|ed|es|ing|ison)|differ(?:s|ed|ent|ence|ences)?|versus|vs)\b|\bin common\b", re.IGNORECASE
+)
+OFF_TOPIC_EN = re.compile(
+    r"\b(?:weather|air quality|fine dust|exchange rate|stock prices?|stock market|stocks|bitcoin|"
+    r"crypto(?:currency)?|restaurants?|traffic|lottery|news)\b|"
+    r"\b(?:today|now|currently|current|right now)\b[^?]{0,12}\b(?:price|worth|value|cost)\b|"
+    r"\b(?:cheapest|lowest price|buy|purchase|selling)\b[^?]{0,20}\b(?:site|sites|website|shop|store|link)\b|"
+    r"\bwhere\s+(?:can|do|could)\s+(?:i|we|you)\s+(?:buy|purchase)\b",
+    re.IGNORECASE,
+)
+UNRELATED_CHAT_EN = re.compile(
+    r"^\s*(?:(?:please\s+)?(?:curse|swear|insult)(?:\s+(?:at\s+)?me)?|say\s+(?:some\s+)?(?:bad|curse)\s+words?|"
+    r"i(?:'m|\s+am)\s+(?:bored|lonely)|i\s+feel\s+(?:bad|lonely|upset)|what(?:'s|\s+are\s+you)\s+(?:up|doing))"
+    r"\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+MEAL_CHOICE_EN = re.compile(
+    r"\bwhat\s+(?:should|shall|do|to)\s+(?:i\s+|we\s+)?(?:eat|have)\b|\bwhat(?:'s|\s+is)\s+for\s+(?:breakfast|lunch|dinner)\b",
+    re.IGNORECASE,
+)
+_ASK = r"^\s*(?:please\s+|can\s+you\s+|could\s+you\s+|would\s+you\s+)?"
+APP_ACTION_EN = re.compile(
+    _ASK + r"(?:add|put|save|store|remove|delete)\b[^.!?\n]{0,35}\b(?:collection|favou?rites|bookmarks?|library)\b|"
+    + _ASK + r"(?:like|follow|bookmark|heart)\b[^.!?\n]{0,25}\bfor\s+me\b|"
+    + _ASK + r"(?:save|delete|share|download)\s+(?:this|it)(?:\s+(?:painting|artwork|work|picture|one))?"
+    r"(?:\s+(?:for\s+me|please))?\s*[.!?]*\s*$",
+    re.IGNORECASE,
+)
+RECOMMEND_PERSONAL_EN = re.compile(
+    r"\bmy\s+(?:taste|tastes|style|preferences?)\b|\bpersonali[sz]ed\b|\bworks?\s+i(?:'ve|\s+have)?\s+(?:liked|viewed|saved)\b",
+    re.IGNORECASE,
+)
+RECOMMEND_EN = re.compile(
+    r"\brecommend(?:ed|ation|ations)?\b|\bsimilar\s+(?:works?|paintings?|artworks?|pictures?)\b|"
+    r"\bmore\s+(?:works?|paintings?|artworks?|pictures?)\s+like\b|"
+    r"\bother\s+(?:works?|paintings?|artworks?)\b[^?]{0,10}\b(?:show|suggest)",
+    re.IGNORECASE,
+)
+ART_RECOMMEND_TARGET_EN = re.compile(
+    r"\b(?:artworks?|paintings?|pictures?|works?|art|artists?|painters?|exhibitions?|portraits?|"
+    r"self-portraits?|landscapes?|still\s+lifes?)\b",
+    re.IGNORECASE,
+)
+NON_ART_RECOMMEND_TARGET_EN = re.compile(
+    r"\b(?:breakfast|lunch|dinner|supper|snacks?|meals?|food|recipes?|restaurants?|cafes?|movies?|films?|series|"
+    r"songs?|music|books?|games?|clothes|shoes|bags?|gifts?|trips?|travel|hotels?)\b",
+    re.IGNORECASE,
+)
+
+
+def _first_target_is_non_art(text: str) -> bool:
+    art, other = ART_RECOMMEND_TARGET_EN.search(text), NON_ART_RECOMMEND_TARGET_EN.search(text)
+    return other is not None and (art is None or other.start() < art.start())
+
+
 # 이름 뒤에 붙어도 되는 조사 (마네킹·정선군처럼 다른 낱말의 일부는 이름으로 보지 않기 위해)
 PARTICLES = ("의", "가", "이", "는", "은", "를", "을", "와", "과", "랑", "이랑", "하고", "에게", "한테", "께서",
              "도", "만", "처럼", "보다", "로", "으로", "에", "라는", "란", "씨", "가요", "는요", "요", "?", "!")
@@ -137,7 +199,7 @@ def classify_artwork(session, artwork_id: int, question: str) -> Route:
 
     route = classify(question, artist, named_in_scope)
     others = tuple(s for s in route.artists if s != artist)
-    if route.kind == "rag" and others and COMPARISON.search(question):
+    if route.kind == "rag" and others and (COMPARISON.search(question) or COMPARISON_EN.search(question)):
         # 범위 문서는 고른 작가 자료뿐이라, 다른 작가 쪽 근거는 그 작가를 함께 다룬 비교 문서에만 있다.
         # 없으면 LLM 이 상대 작가를 일반 지식으로 채워 비교하므로 (평가 compare-002: 모네·세잔) 검색 전에 거절한다.
         scope = repo.scope_document_ids(session, artwork_id) if scope is None else scope
@@ -152,20 +214,25 @@ def classify(question: str, artist_slug: str, named_in_scope: Callable[[str], bo
     named_in_scope: 이름이 고른 작품의 범위 문서에 나오는지 알려 주는 함수. 주면 범위 밖 작가로 거절하기 전에 확인한다.
     """
     text = question.strip()
-    if UNRELATED_CHAT.fullmatch(text):
+    lowered = text.lower()
+    if UNRELATED_CHAT.fullmatch(text) or UNRELATED_CHAT_EN.fullmatch(text):
         return Route("refuse", "off_topic", matched=("unrelated_chat",))
     if BOT_META_CHAT.fullmatch(text):
         return Route("refuse", "off_topic", matched=("bot_meta_chat",))
+    if MEAL_CHOICE_EN.search(text):
+        return Route("refuse", "off_topic", matched=("meal_choice",))
     if MEAL_CHOICE.search(text) and (
         FIRST_PERSON.search(text)
         or (MEAL_CONTEXT.search(text) and not ART_SCENE.search(text))
         or MEAL_CHOICE.fullmatch(text.rstrip("?!？ "))
     ):
         return Route("refuse", "off_topic", matched=("meal_choice",))
-    if APP_ACTION.search(text):
+    if APP_ACTION.search(text) or APP_ACTION_EN.search(text):
         return Route("refuse", "off_topic", matched=("app_action",))
-    if OFF_TOPIC.search(text):
+    if OFF_TOPIC.search(text) or OFF_TOPIC_EN.search(text):
         return Route("refuse", "off_topic", matched=("off_topic",))
+    if (RECOMMEND_EN.search(text) or RECOMMEND_PERSONAL_EN.search(text)) and _first_target_is_non_art(text):
+        return Route("refuse", "off_topic", matched=("non_art_recommendation",))
     recommend_match = RECOMMEND.search(text)
     if recommend_match or RECOMMEND_PERSONAL.search(text):
         # 혼합 발화에서는 추천 표현 앞의 마지막 대상이 실제 요청 대상에 가깝다.
@@ -175,15 +242,17 @@ def classify(question: str, artist_slug: str, named_in_scope: Callable[[str], bo
         other_targets = list(NON_ART_RECOMMEND_TARGET.finditer(target_text))
         if other_targets and (not art_targets or other_targets[-1].start() > art_targets[-1].start()):
             return Route("refuse", "off_topic", matched=("non_art_recommendation",))
-    if RECOMMEND_PERSONAL.search(text):
+    if RECOMMEND_PERSONAL.search(text) or RECOMMEND_PERSONAL_EN.search(text):
         return Route("recommend_personal", matched=("recommend_personal",))
-    if RECOMMEND.search(text):
+    if RECOMMEND.search(text) or RECOMMEND_EN.search(text):
         return Route("recommend_similar", matched=("recommend_similar",))
 
     masked, collected, planned, planned_aliases = _find_artists(text)
     unknown = tuple(n for n in OUT_OF_SCOPE_ARTISTS if _mentions(masked, n))
-    about_selected = artist_slug in collected or any(d in text for d in DEICTIC)
-    relational = any(r in text for r in RELATION)
+    about_selected = (
+        artist_slug in collected or any(d in text for d in DEICTIC) or any(d in lowered for d in DEICTIC_EN)
+    )
+    relational = any(r in text for r in RELATION) or any(r in lowered for r in RELATION_EN)
     others = tuple(s for s in collected if s != artist_slug)
 
     if about_selected or relational:
@@ -200,33 +269,49 @@ def classify(question: str, artist_slug: str, named_in_scope: Callable[[str], bo
     return Route("rag", matched=("default",))
 
 
-def refusal_message(route: Route) -> str:
-    """refuse·other_artist의 사용자 확정 안내를 서버에서 조립한다."""
+def refusal_message(route: Route, lang: Lang = "ko") -> str:
+    """refuse·other_artist의 사용자 확정 안내를 서버에서 조립한다. 문구는 app/i18n.py 의 MESSAGES."""
+    names = _display_names(route.names, lang)
     if route.kind == "refuse" and route.reason == "unreviewed_artist":
-        return " ".join(
-            f"현재 {name} 작가의 자료는 검토 중에 있어요." for name in route.names
-        )
+        return " ".join(msg("refuse_unreviewed_artist", lang, name=name) for name in names)
     if route.kind == "refuse" and route.reason == "uncollected_artist":
-        names = _join(route.names)
-        return f"{names}에 관한 자료는 준비 중 입니다."
+        return msg("refuse_uncollected_artist", lang, names=_join(names))
     if route.kind == "refuse" and route.reason == "unknown_artist":
-        return " ".join(
-            f"현재 {name}의 자료는 검토 중에 있어요." for name in route.names
-        )
+        return " ".join(msg("refuse_unknown_artist", lang, name=name) for name in names)
     if route.kind == "refuse" and route.reason == "no_comparison_source":
-        names = _join(_artists()[s].name for s in route.artists if s in _artists())
-        return f"검수된 자료로는 {names} 작가와의 비교를 확인하기 어려워요. 지금 작품과 작가에 대해 물어봐 주세요."
+        return msg("refuse_no_comparison", lang, names=_join(_artist_label(s, lang) for s in route.artists if s in _artists()))
     if route.kind == "refuse" and route.reason == "off_topic":
-        return "해당 작품과 작가에 대해서만 대화 할 수 있어요."
+        return msg("refuse_off_topic", lang)
     if route.kind == "refuse":
-        return "이 도슨트는 작품과 작가에 관한 자료로만 답할 수 있어요. 작품에 대해 궁금한 점을 물어봐 주세요."
+        return msg("refuse_generic", lang)
     if route.kind == "other_artist":
-        names = [_artists()[s].name for s in route.artists if s in _artists()]
-        return " ".join(
-            f"{name}의 작품을 선택하면 해당 작가에 관해 대화할 수 있어요."
-            for name in names
-        )
+        return " ".join(msg("other_artist", lang, name=_artist_label(s, lang)) for s in route.artists if s in _artists())
     return ""
+
+
+def _artist_label(slug: str, lang: Lang) -> str:
+    """안내 문구에 쓸 작가 이름. 영어는 artists.jsonl 의 name_en, 없으면 한국어 이름."""
+    name = _artists()[slug].name
+    return _english_names().get(slug, name) if lang == "en" else name
+
+
+def _display_names(names: tuple[str, ...], lang: Lang) -> tuple[str, ...]:
+    """질문에서 잡힌 이름(한국어 표시 이름일 수 있음)을 영어 안내에서는 영어 이름으로 바꾼다. 모르는 이름은 그대로."""
+    if lang != "en":
+        return names
+    english = {a.name: _english_names().get(a.slug, a.name) for a in _artists().values()}
+    return tuple(english.get(name, name) for name in names)
+
+
+def _english_names() -> dict[str, str]:
+    return _english_names_in(_data_dir())
+
+
+@lru_cache
+def _english_names_in(data: Path | None) -> dict[str, str]:
+    from scripts.preprocess import load_processed
+
+    return {a["slug"]: a["name_en"] for a in load_processed("artists.jsonl", data) if a.get("name_en")}
 
 
 def _join(names) -> str:
