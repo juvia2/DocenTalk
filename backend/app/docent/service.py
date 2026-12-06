@@ -1,6 +1,7 @@
 """Grounded artwork answers with explicit style preferences and verified citations."""
 
 import json
+import logging
 
 from anthropic import APIError as GenerationAPIError
 from chromadb.errors import ChromaError
@@ -31,6 +32,8 @@ from app.services import (
     recommendation_service,
 )
 
+logger = logging.getLogger(__name__)
+
 
 def instructions(db, user_id, explanation_style=None):
     preference = mypage_service.preference(db, user_id) if user_id else None
@@ -52,7 +55,8 @@ def generate(schema, instruction, data):
         return llm.with_structured_output(schema, method="json_schema").invoke(
             [("system", instruction), ("human", json.dumps(data, ensure_ascii=False))]
         )
-    except (GenerationAPIError, OutputParserException, ValidationError, TimeoutError):
+    except (GenerationAPIError, OutputParserException, ValidationError, TimeoutError) as exc:
+        logger.warning("generation failed: %s: %s", type(exc).__name__, str(exc)[:200])
         raise HTTPException(503, "AI 응답을 완료하지 못했어요. 다시 시도해 주세요.") from None
 
 
@@ -130,11 +134,13 @@ def answer(db: Session, artwork_id, body, user_id=None):
         TimeoutError,
         ValueError,
         RuntimeError,
-    ):
+    ) as exc:
+        logger.warning("retrieval failed: %s: %s", type(exc).__name__, str(exc)[:200])
         raise HTTPException(
             503, "작품 자료를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
         ) from None
     if not docs:
+        logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
         return ChatResponse(
             answer=NO_EVIDENCE_MESSAGE,
             refused=True,
@@ -146,10 +152,20 @@ def answer(db: Session, artwork_id, body, user_id=None):
         context(art, body, docs),
     )
     try:
-        return validate_response(draft.model_dump(), docs)
-    except (ValueError, AttributeError):
+        response = validate_response(draft.model_dump(), docs)
+    except (ValueError, AttributeError) as exc:
+        logger.warning(
+            "answer validation failed: %s: %s | docs=%d draft.refused=%s used_ids=%s",
+            type(exc).__name__, str(exc)[:200], len(docs), draft.refused, draft.used_document_ids,
+        )
         return ChatResponse(
             answer=NO_EVIDENCE_MESSAGE,
             refused=True,
             sources=[],
         )
+    if response.refused:
+        logger.warning(
+            "model refused: docs=%d draft.refused=%s used_ids=%s answer=%r",
+            len(docs), draft.refused, draft.used_document_ids, draft.answer[:80],
+        )
+    return response

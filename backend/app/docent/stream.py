@@ -1,6 +1,7 @@
 """SSE delivery of the same grounded docent answer contract as the JSON route."""
 
 import json
+import logging
 from collections.abc import AsyncIterator
 from typing import Literal
 
@@ -26,6 +27,8 @@ from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.services import catalog_service, chat_service
+
+logger = logging.getLogger(__name__)
 
 EventName = Literal["token", "replace", "done"]
 ChatEvent = tuple[EventName, str | ChatResponse]
@@ -96,11 +99,13 @@ async def answer_events(
             TimeoutError,
             ValueError,
             RuntimeError,
-        ):
+        ) as exc:
+            logger.warning("retrieval failed: %s: %s", type(exc).__name__, str(exc)[:200])
             raise HTTPException(
                 503, "작품 자료를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
             ) from None
         if not docs:
+            logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
             response = ChatResponse(
                 answer=NO_EVIDENCE_MESSAGE,
                 refused=True,
@@ -146,12 +151,22 @@ async def answer_events(
 
             try:
                 response = validate_response(latest, docs)
-            except (ValueError, AttributeError, TypeError):
+            except (ValueError, AttributeError, TypeError) as exc:
+                logger.warning(
+                    "answer validation failed: %s: %s | docs=%d latest=%r",
+                    type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
+                )
                 response = ChatResponse(
                     answer=NO_EVIDENCE_MESSAGE,
                     refused=True,
                     sources=[],
                 )
+            else:
+                if response.refused:
+                    logger.warning(
+                        "model refused: docs=%d answer=%r",
+                        len(docs), str((latest or {}).get("answer"))[:80],
+                    )
             if response.answer != shown:
                 yield "replace", response.answer
 
