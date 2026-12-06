@@ -1,6 +1,21 @@
 {
   "_comment": "검수를 마친 문서. 본문 해시가 달라지면 다시 검토 필요로 돌아간다. uv run python -m scripts.preprocess review --approve ... 로 기록한다.",
   "reviews": {
+    "_art-history/chiaroscuro-tenebrism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "988059d79ec23134a13ce3048689c01e074f98a2c1c103e345bb1f6f352371a0"
+    },
+    "_art-history/impressionism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "5fc5f6ff944389ed25ae466fd632ba144fffd2804ea5933df4ab024a7b012da5"
+    },
+    "_art-history/true-view-landscape": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "f7c2a60d3609235b6bb62289c5b3ee1a19e21958d8d4786e953bad3bdea19d9f"
+    },
     "_comparisons/comparison-van-gogh-and-gauguin-arles": {
       "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
       "reviewed_on": "2026-10-11",
