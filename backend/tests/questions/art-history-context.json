@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "description": "미술사 맥락 문항. 작품 화면에서 사조·개념을 물었을 때 미술사 노트(_art-history)가 검색되는지 본다. 노트를 승인·적재한 뒤 `uv run python -m scripts.eval_retrieval --questions tests/questions/art-history-context.json`으로 돌린다. 노트를 더할 때마다 문항도 더한다(사조마다 1문항 이상).",
+  "cases": [
+    {
+      "id": "context-001",
+      "category": "art_history_context",
+      "artwork_slug": "impression-sunrise",
+      "question": "인상주의라는 이름은 어디서 나왔고, 이 그림은 그 안에서 어떤 자리야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": ["1874", "르루아"],
+        "target_doc_keys": ["_art-history/impressionism"],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-002",
+      "category": "art_history_context",
+      "artwork_slug": "the-calling-of-saint-matthew",
+      "question": "키아로스쿠로랑 테네브리즘은 뭐가 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": ["키아로스쿠로", "테네브리즘"],
+        "target_doc_keys": ["_art-history/chiaroscuro-tenebrism"],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-003",
+      "category": "art_history_context",
+      "artwork_slug": "geumgang-jeondo",
+      "question": "진경산수화가 뭐야? 그 전의 산수화랑 뭐가 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": ["진경"],
+        "target_doc_keys": ["_art-history/true-view-landscape"],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    }
+  ]
+}

@@ -731,3 +731,19 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 남은 3건: `prompt-008`(추성부도 번역 시작 부분 청크가 검색되지 않음), `evidence-002`(내용은 맞고 `refused` 표시만 다름), `compare-001`(아래).
 - 미해결 신뢰성 문제(이번 변경과 무관): 같은 질문이 실행마다 결과가 다르다. `compare-001`(고흐·고갱 비교, 비교 문서는 그대로)을 같은 파이프라인에 4번 보냈더니 정상 답변 2 · 일반 거절 1("현재 검수된 자료로는 정확한 확인이 어려워요", 출처 없음) · 503 1. 평가 중에는 Voyage 서버가 응답 없이 연결을 끊는 오류도 한 번 있었다. 일반 거절이 범위 확인(`scope.py`)에서 나오는지 답변 검증에서 나오는지는 확인하지 못했다. 앞서 적은 대로 `scope.py`가 실제 오류를 로그 없이 삼키므로 로그를 넣어야 원인을 알 수 있다.
 - 다음 작업: ① `scope.py`·`stream.py`의 실패 원인 로깅 후 같은 질문 반복 실행 ② 경직도 연도 확인 ③ 검토 필요 26건(출처를 못 읽은 18건 포함) ④ 39문항 사람 판정.
+
+## 2026-12-06 미술사 노트: 본 DB 크레디트 반영 · 논문 기준 · 전처리 구현 (Claude Code)
+- 사용자 승인으로 `load_catalog`를 본 DB에 실행했다: 작품 갱신 3(이미지 크레디트 3건), 나머지 유지.
+- 논문 기준은 2안으로 정했다(`docs/DECISIONS.md` 2026-12-06): 이용 조건과 관계없이 사실·학설의 근거로 참고하고, 직접 쓴 글로 서술하며 출처를 적는다.
+- 구현(계획 `docs/superpowers/plans/2026-12-06-art-history-notes.md`):
+  - 전처리가 `data/raw/_art-history/`를 읽는다. 문서 키 `_art-history/<파일 이름>`, 문서 종류 `art_history`. 작가 0명이거나 `topic`이 `사조`·`시대·지역`·`개념·기법`이 아니면 오류다.
+  - 전처리 경고 3종: 노트가 연결되지 않은 작가, 노트가 없는 사조(`_art-history/<사조 slug>.md` 기준), 어느 노트의 근거에도 없는 작가. 지금 12건이 나온다(노트가 3건뿐이라 정상).
+  - `_comparisons`와 `_art-history`의 md 문서가 `sources.*.json`의 `basis_doc_keys`·`basis_external_sources`를 이제 전달한다. 그 결과 승인된 비교 문서 `_comparisons/rembrandt-and-caravaggio-light`의 근거 2건이 `documents.jsonl`에 들어갔다(본문·검수 해시는 그대로, DB에는 아직 반영 안 됨).
+  - 응답 스키마 `DocType`, 모델 `DocumentType.ART_HISTORY`, 화면 출처 줄의 이름("미술사")을 더했다. 검색 코드는 바꾸지 않았다.
+  - `docs/collection-guide.md` 8절 "미술사 노트 보강", 맥락 문항 `backend/tests/questions/art-history-context.json`(3문항, 정규 평가와 분리).
+- 검증: `pytest -q` 273 통과, ruff 통과, `flutter analyze` 문제 없음, 전처리 결과 문서 353건 · 검토 필요 29건(노트 3건 포함).
+- 하지 않은 것: 노트 3건은 승인하지 않았고 DB·임베딩에 넣지 않았다. 검색 평가도 노트가 적재돼야 돌릴 수 있어 돌리지 않았다. `backend/app/docent/scope.py`·`service.py`·`stream.py`의 미커밋 변경은 다른 작업의 것이라 손대지 않았다.
+- 다음 작업:
+  1. 사용자: 노트 3건(`data/raw/_art-history/*.md`) 품질 확인. 괜찮으면 승인 `uv run python -m scripts.preprocess review --approve "_art-history/*" --reviewer ju`.
+  2. 승인 후(본 DB, 사용자 승인 필요): `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `eval_retrieval --questions tests/questions/art-history-context.json`과 기존 문항 비교.
+  3. 나머지 1단계 노트(사조 5건 + 개념 약 13건)와 사조 소개문 채우기. 공개 교재 『Introduction to Art』 본문과 논문을 읽어 근거로 쓴다.
