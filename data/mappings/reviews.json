@@ -6,6 +6,11 @@
       "reviewed_on": "2026-10-11",
       "content_sha256": "15e65bc6d3fe6f9aeee7d7df113a1f7be6fc7abc2b369335cb34ef8997612991"
     },
+    "_comparisons/rembrandt-and-caravaggio-light": {
+      "reviewer": "ju (승인; Claude 출처 대조 사전 검수)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "662a7f899b6509fe8b2fde50cd142d23fd7aa0a020260548d1a788635296797c"
+    },
     "caravaggio/amor-vincit-omnia": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
       "reviewed_on": "2026-12-04",

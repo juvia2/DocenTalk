@@ -723,3 +723,11 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 이번에 다시 확인하지 않은 주장(승인된 기술 문서의 내용): 《성 마태오의 소명》 빛줄기, 클리블랜드의 《성 안드레아의 십자가형》 해석, 《야경》·《책 읽는 노파》의 빛, 카라바조의 준비 소묘 없음·확정 소묘 없음, 렘브란트의 에칭 300점 이상과 유화 스케치, 젖은 물감 긁기, 카라바조 나폴리 시기의 바탕칠 활용. 암스테르담 국립미술관 이야기 페이지는 자바스크립트 화면이라 본문을 읽지 못했다.
 - 같은 폴더 개념의 `data/raw/_art-history/chiaroscuro-tenebrism.md`(다른 세션, 검수 대기)와는 겹치지 않는다(개념 설명 대 두 작가 비교).
 - 다음 작업(사용자 승인 후): `review --approve _comparisons/rembrandt-and-caravaggio-light --reviewer ju` → `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `eval_docent`로 `compare-003` 확인.
+
+## 2026-12-06 비교 문서 승인 · 적재 · 재평가 (Claude Code, 사용자 지시)
+- 승인: `review --approve _comparisons/rembrandt-and-caravaggio-light --reviewer "ju (승인; Claude 출처 대조 사전 검수)"` → `preprocess`(검토 필요 27 → 26) → `build_demo_catalog` → `load_documents`(추가 1) → `build_chunks`(청크 4) → `sync_chroma --reset`(청크 799, TiDB 일치). DB 명령 앞에 `export SSL_CERT_FILE=$(uv run python -m certifi)`가 필요하다.
+- 확인: `compare-003`(렘브란트와 카라바조의 명암 비교)이 거절 대신 새 비교 문서와 「렘브란트의 빛과 물감」을 출처로 답변한다. 답변은 자료에 없는 직접 영향·모방을 단정하지 않고 "두 화가의 관계는 공통된 영향 속에서 비교하는 것이 적절하다"고 맺는다.
+- 재평가(`docs/eval-runs/2026-12-06`, 깃 밖): 39문항, 실행 오류 0, 자동 검사 통과 36 · 확인 필요 3(직전 33 · 6). `pytest -q` 269 통과.
+- 남은 3건: `prompt-008`(추성부도 번역 시작 부분 청크가 검색되지 않음), `evidence-002`(내용은 맞고 `refused` 표시만 다름), `compare-001`(아래).
+- 미해결 신뢰성 문제(이번 변경과 무관): 같은 질문이 실행마다 결과가 다르다. `compare-001`(고흐·고갱 비교, 비교 문서는 그대로)을 같은 파이프라인에 4번 보냈더니 정상 답변 2 · 일반 거절 1("현재 검수된 자료로는 정확한 확인이 어려워요", 출처 없음) · 503 1. 평가 중에는 Voyage 서버가 응답 없이 연결을 끊는 오류도 한 번 있었다. 일반 거절이 범위 확인(`scope.py`)에서 나오는지 답변 검증에서 나오는지는 확인하지 못했다. 앞서 적은 대로 `scope.py`가 실제 오류를 로그 없이 삼키므로 로그를 넣어야 원인을 알 수 있다.
+- 다음 작업: ① `scope.py`·`stream.py`의 실패 원인 로깅 후 같은 질문 반복 실행 ② 경직도 연도 확인 ③ 검토 필요 26건(출처를 못 읽은 18건 포함) ④ 39문항 사람 판정.
