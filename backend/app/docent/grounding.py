@@ -166,7 +166,6 @@ def context(artwork: object, body: ChatRequest, docs: Sequence[Document]) -> dic
         "sources": [
             {
                 "document_id": doc.metadata["document_id"],
-                "chunk_id": doc.metadata["chunk_id"],
                 "title": doc.metadata.get("title"),
                 "doc_type": doc.metadata.get("doc_type"),
                 "source_name": doc.metadata.get("source_name"),

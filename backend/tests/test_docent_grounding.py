@@ -70,6 +70,17 @@ def test_context_keeps_identity_and_editorial_metadata_without_profile():
     assert "source_url" not in data["sources"][0]
 
 
+def test_context_shows_the_model_only_document_ids_to_cite():
+    # chunk_id 를 같이 보여 주면 모델이 used_document_ids 에 청크 id 를 적어 검증에서 답이 버려진다 (평가 compare-001).
+    data = context(
+        SimpleNamespace(id=3, title="작품", artist_name="작가", year_label="1889", collection="미술관"),
+        ChatRequest(question="어느 판본인가요?"),
+        [_doc(document_id=4)],
+    )
+    assert all("chunk_id" not in source for source in data["sources"])
+    assert data["sources"][0]["document_id"] == 4
+
+
 def test_context_keeps_recent_turns_without_full_repeated_essays():
     history = [
         ChatTurn(role="user", content=f"질문 {i}")
