@@ -1,6 +1,6 @@
 # 영어 지원(한국어·영어 2개 언어) 설계
 
-날짜: 2026-12-05 · 상태: 사용자 승인(2026-12-06), 0단계 완료 · 규모: 프로젝트(여러 단계)
+날짜: 2026-12-05 · 상태: 사용자 승인(2026-12-06), 0단계·1단계(백엔드) 구현 완료(브랜치 `feat/english-backend`, 미병합) · 규모: 프로젝트(여러 단계) · 1단계 계획: `docs/superpowers/plans/2026-12-06-english-localization-backend.md`
 
 ## 의도와 이유
 
@@ -102,7 +102,7 @@
 - 채팅 엔드포인트(일반·스트림)가 `lang`을 받아 아래 모두에 전달한다.
 - **프롬프트**(`backend/app/rag/prompts.py`): 규칙 본문은 지금 한국어 그대로 두고(평가를 거친 규칙), "한국어 존댓말"(18행)과 출력 `answer(한국어 문자열)`(59행)을 언어 지시로 바꾼다. 영어일 때 "영어로 답하고 작품명·작가명은 `title_en`·`name_en`을 쓴다"를 덧붙인다. 프롬프트 버전을 올린다(현재 `docent-grounded-1.6.1`).
 - **고정 문구**: `refusal_message()`(`backend/app/rag/classifier.py:203`), 근거 부족 안내(`backend/app/docent/grounding.py:14~15`), 범위 판단·생성 실패 503 메시지(`docent/scope.py`, `service.py`, `stream.py`)를 언어별 문구 표(새 `backend/app/i18n.py`, `ko`·`en` 두 사전)에서 고른다.
-- **분류기**(`classifier.py`)는 LLM을 부르지 않는 **한국어 규칙**이다(`OFF_TOPIC`, `COMPARISON`, `RELATION`, `DEICTIC`, `APP_ACTION`, `RECOMMEND*`, `UNRELATED_CHAT` 등). 영어 질문은 이 규칙에 걸리지 않아 대부분 `rag`로 간다. 뒤의 범위 판단 LLM(`scope.py`)과 프롬프트의 "근거 없으면 거절"이 걸러 주지만, 평가에서 드러났던 "두 작가 비교에서 상대를 일반 지식으로 채우는" 문제(`compare-002`)는 `COMPARISON` 규칙이 막고 있어 영어에서는 뚫린다. 그래서 **영어 패턴을 같은 규칙 구조에 병렬로 추가**한다. 외국 작가 이름은 `OUT_OF_SCOPE_ARTISTS`에 라틴 표기가 이미 있다. 영어 이름으로 우리 작가를 알아보는지(`artist_aliases.jsonl`)는 확인하지 못했다. 같은 파일의 `HANGUL`(102행) 용도도 읽지 않았다.
+- **분류기**(`classifier.py`)는 LLM을 부르지 않는 **한국어 규칙**이다(`OFF_TOPIC`, `COMPARISON`, `RELATION`, `DEICTIC`, `APP_ACTION`, `RECOMMEND*`, `UNRELATED_CHAT` 등). 영어 질문은 이 규칙에 걸리지 않아 대부분 `rag`로 간다. 뒤의 범위 판단 LLM(`scope.py`)과 프롬프트의 "근거 없으면 거절"이 걸러 주지만, 평가에서 드러났던 "두 작가 비교에서 상대를 일반 지식으로 채우는" 문제(`compare-002`)는 `COMPARISON` 규칙이 막고 있어 영어에서는 뚫린다. 그래서 **영어 패턴을 같은 규칙 구조에 병렬로 추가**한다. 외국 작가 이름은 `OUT_OF_SCOPE_ARTISTS`에 라틴 표기가 이미 있다. 영어 이름으로 우리 작가를 알아보는지는 구현 중 확인했다: `artist_aliases.jsonl`에 10명 모두 라틴 표기 별칭이 이미 있어 데이터 변경이 필요 없다. 거절 문구의 작가 이름은 `artists.jsonl`의 `name_en`을 쓴다.
 - **검색**: 영어 질문으로 한국어 청크를 찾아야 한다(임베딩 `voyage-4`). **0단계 시험 결과(2026-12-06): 영어 질문을 한국어로 옮기는 단계는 넣지 않는다.** 23문항을 같은 범위의 청크 전체에서 순위 매긴 결과 한국어·영어가 같았다(1위 적중 0.87, 5위 안 0.96, 순위 역수 평균 0.92). 영어는 거리가 평균 0.039 더 멀지만(0.527 대 0.488) 도슨트 경로에는 거리 기준값이 없어 거절에 영향이 없다. 한계: 영어 질문은 내가 번역했고(사용자 검수 전), 범위가 고른 작품의 청크 6~25개로 좁아 쉬운 시험이다. 영어 비교 질문은 `is_comparison()`의 한국어 단서(`COMPARISON_HINTS`)에 걸리지 않아 비교 문서 자리를 못 받는다(시험에서는 일반 순위로 들어왔다).
 - 출처 목록의 문서 제목은 한국어 그대로 둔다. 저장된 과거 대화는 생성 당시 언어 그대로다.
 - **평가**: 영어 질문 세트를 `backend/tests/questions/`에 새로 만들고(문항은 사용자가 검수), `scripts/eval_docent.py`에 언어 인자를 더해 한국어 결과와 비교한다.
@@ -119,7 +119,7 @@
 
 ### 6. 서버가 내려 주는 안내·오류 문구
 
-- `NotFoundError(detail)`, `HTTPException` 메시지, 전시 입장·관람평·컬렉션·자동 폴더 문구 등 서버가 한국어로 만든 사용자 노출 문구를 `lang`에 따라 `app/i18n.py`에서 고른다. 실제 노출되는 문구 목록은 구현 때 코드에서 뽑는다(한글 줄이 많은 파일: `exhibition_sites.py` 21, `exhibition_review_service.py` 17, `theme_collections.py` 36, `auto_collections.py` 16, `collection_assistant.py` 30).
+- **구현 방식(1단계에서 확정)**: `NotFoundError(detail)`·`HTTPException`의 한국어 문구는 호출 지점을 고치지 않고, `?lang=en`일 때 예외 핸들러가 `app/i18n.py`의 표(`EN_MESSAGES`)로 바꾼다. 표에 없는 문구(f-string 등)는 한국어로 남는다. 처음 설계 문장은 다음과 같았다: `NotFoundError(detail)`, `HTTPException` 메시지, 전시 입장·관람평·컬렉션·자동 폴더 문구 등 서버가 한국어로 만든 사용자 노출 문구를 `lang`에 따라 `app/i18n.py`에서 고른다. 실제 노출되는 문구 목록은 구현 때 코드에서 뽑는다(한글 줄이 많은 파일: `exhibition_sites.py` 21, `exhibition_review_service.py` 17, `theme_collections.py` 36, `auto_collections.py` 16, `collection_assistant.py` 30).
 - **깨지는 지점**: `frontend/lib/api/artlog_api.dart:110`이 서버 문구가 "컬렉션은 "으로 시작하는지 비교한다(HANDOFF 2026-11-27). 영어 문구에서는 비교가 맞지 않으므로 이 비교를 오류 코드 기반으로 바꾸거나 영어 문구에 맞게 고친다.
 - 서버가 만들어 **DB에 저장하는** 한국어 문구(자동 폴더 이름 등)는 저장 시점 언어로 굳는다. 영어 화면에서 어떻게 보일지 구현 때 확인해야 한다(미확인).
 
