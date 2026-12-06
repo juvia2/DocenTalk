@@ -1,0 +1,25 @@
+{
+  "rembrandt-and-caravaggio-light.md": {
+    "doc_type": "artist_comparison",
+    "title": "렘브란트와 카라바조: 빛과 어둠을 다루는 방식의 차이",
+    "artist_slugs": ["rembrandt", "caravaggio"],
+    "artwork_slug": null,
+    "source_url": "https://www.nationalgallery.org.uk/artists/rembrandt",
+    "source_name": "런던 내셔널 갤러리",
+    "license": "직접 작성한 한국어 비교 해설. 박물관 원문·이미지 복제 및 재배포 권한을 뜻하지 않음; 앱 게시 전 사실·권리 검수 필요.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "image_url": null,
+    "image_license": null,
+    "needs_review": true,
+    "topic": "비교",
+    "usage_terms_url": "https://www.nationalgallery.org.uk/terms-of-use",
+    "basis_doc_keys": ["rembrandt/technique", "caravaggio/technique"],
+    "related_source_urls": [
+      "https://www.nationalgallery.org.uk/artists/michelangelo-merisi-da-caravaggio",
+      "https://www.rijksmuseum.nl/en/story/rembrandt-rijn-10",
+      "https://www.rembrandthuis.nl/en/find-out-more/meet-rembrandt/",
+      "https://www.clevelandart.org/art/1976.2"
+    ]
+  }
+}

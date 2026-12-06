@@ -714,3 +714,12 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 같은 질문이라도 실행마다 `refused` 표시가 달라진다(evidence-001·prompt-001은 첫 실행에서 일반 거절, 두 번째에서 내용 답변). 이 자동 검사는 이 유형에서 신뢰하기 어렵다.
 - 검증: `pytest -q` 269 통과, ruff 통과.
 - 미완료·다음 작업: ① 경직도 연도 확인(성종실록 20년 또는 학술 논문) ② 렘브란트·카라바조 비교(`compare-003`): 비교 문서를 쓸지 문항을 바꿀지 사용자 결정 ③ 검토 필요 26건(출처를 못 읽은 18건 포함) ④ 39문항 사람 판정.
+
+## 2026-12-06 렘브란트·카라바조 비교 문서 작성 (Claude Code, 승인 대기)
+- 사용자 선택: `compare-003`(렘브란트·카라바조 명암 비교)이 거절되던 것을 비교 문서를 새로 써서 해결한다(A안).
+- 추가: `data/raw/_comparisons/rembrandt-and-caravaggio-light.md`(본문 약 1,660자)와 `sources.rembrandt-and-caravaggio.json`. 문서 키 `_comparisons/rembrandt-and-caravaggio-light`, 유형 `artist_comparison`, 작가 `rembrandt`·`caravaggio`, `needs_review: true`. 전처리 결과 문서 350건, 검토 필요 27건. 승인하지 않았고 DB·임베딩에도 넣지 않았다.
+- 본문은 런던 내셔널 갤러리 두 작가 페이지와 이미 승인된 `rembrandt/technique`·`caravaggio/technique`의 내용만 써서 새로 썼다. 원문 복제 없음, 모델의 일반 지식 없음.
+- 2026-12-06 내셔널 갤러리 페이지에서 직접 확인한 주장: 이탈리아 미술이 판화와 이탈리아를 다녀온 동료 화가를 거쳐 네덜란드에 전해짐 · 동시대 화가들이 카라바조의 극적 조명을 실험함 · 영향이 1630년대 렘브란트에서 분명함 · 렘브란트가 빛과 그림자의 패턴으로 얼굴을 묘사하고 눈 주위 그림자가 표정을 흐림 · 렘브란트가 이탈리아 유학을 따르지 않음 · 카라바조의 극적·연극적 조명과 후대에 준 큰 영향 · 평범한 노동자를 성인 모델로 쓰고 당대 공간에 둠 · 관람자가 장면에 참여하는 듯한 공간감 · 렘브란트 후기의 넓은 붓질과 팔레트 나이프.
+- 이번에 다시 확인하지 않은 주장(승인된 기술 문서의 내용): 《성 마태오의 소명》 빛줄기, 클리블랜드의 《성 안드레아의 십자가형》 해석, 《야경》·《책 읽는 노파》의 빛, 카라바조의 준비 소묘 없음·확정 소묘 없음, 렘브란트의 에칭 300점 이상과 유화 스케치, 젖은 물감 긁기, 카라바조 나폴리 시기의 바탕칠 활용. 암스테르담 국립미술관 이야기 페이지는 자바스크립트 화면이라 본문을 읽지 못했다.
+- 같은 폴더 개념의 `data/raw/_art-history/chiaroscuro-tenebrism.md`(다른 세션, 검수 대기)와는 겹치지 않는다(개념 설명 대 두 작가 비교).
+- 다음 작업(사용자 승인 후): `review --approve _comparisons/rembrandt-and-caravaggio-light --reviewer ju` → `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `eval_docent`로 `compare-003` 확인.
