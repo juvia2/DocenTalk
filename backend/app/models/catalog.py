@@ -36,6 +36,7 @@ class ArtMovement(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     name_en: Mapped[str | None] = mapped_column(String(100))
     description: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)  # 승인된 영어 번역만 (전처리가 채움)
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
         nullable=False,
@@ -76,6 +77,7 @@ class Artist(Base):
     death_year: Mapped[int | None] = mapped_column(SmallInteger)
     nationality: Mapped[str | None] = mapped_column(String(100))
     summary: Mapped[str | None] = mapped_column(Text)
+    summary_en: Mapped[str | None] = mapped_column(Text)
     portrait_url: Mapped[str | None] = mapped_column(String(1024))
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
@@ -134,6 +136,7 @@ class Artwork(Base):
     dimensions: Mapped[str | None] = mapped_column(String(100))
     collection: Mapped[str | None] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)
     image_url: Mapped[str | None] = mapped_column(String(1024))
     image_source_url: Mapped[str | None] = mapped_column(String(1024))
     image_license: Mapped[str | None] = mapped_column(String(100))
