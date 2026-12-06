@@ -3,7 +3,11 @@
     "doc_type": "art_history",
     "topic": "사조",
     "title": "인상주의",
-    "artist_slugs": ["claude-monet", "paul-cezanne", "paul-gauguin"],
+    "artist_slugs": [
+      "claude-monet",
+      "paul-cezanne",
+      "paul-gauguin"
+    ],
     "source_name": "게티 미술·건축 용어집 (AAT)",
     "source_url": "http://vocab.getty.edu/aat/300021503",
     "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
@@ -11,8 +15,14 @@
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
-      {"source_name": "게티 미술·건축 용어집 (AAT): Impressionist", "source_url": "http://vocab.getty.edu/aat/300021503"},
-      {"source_name": "게티 미술·건축 용어집 (AAT): Post-Impressionist", "source_url": "http://vocab.getty.edu/aat/300021508"}
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Impressionist",
+        "source_url": "http://vocab.getty.edu/aat/300021503"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Post-Impressionist",
+        "source_url": "http://vocab.getty.edu/aat/300021508"
+      }
     ],
     "basis_doc_keys": [
       "claude-monet/context",
@@ -25,7 +35,10 @@
     "doc_type": "art_history",
     "topic": "개념·기법",
     "title": "키아로스쿠로와 테네브리즘",
-    "artist_slugs": ["caravaggio", "rembrandt"],
+    "artist_slugs": [
+      "caravaggio",
+      "rembrandt"
+    ],
     "source_name": "게티 미술·건축 용어집 (AAT)",
     "source_url": "http://vocab.getty.edu/aat/300053414",
     "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
@@ -33,17 +46,32 @@
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
-      {"source_name": "게티 미술·건축 용어집 (AAT): chiaroscuro", "source_url": "http://vocab.getty.edu/aat/300053414"},
-      {"source_name": "게티 미술·건축 용어집 (AAT): tenebrism", "source_url": "http://vocab.getty.edu/aat/300343524"},
-      {"source_name": "게티 미술·건축 용어집 (AAT): Baroque", "source_url": "http://vocab.getty.edu/aat/300021147"}
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): chiaroscuro",
+        "source_url": "http://vocab.getty.edu/aat/300053414"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): tenebrism",
+        "source_url": "http://vocab.getty.edu/aat/300343524"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Baroque",
+        "source_url": "http://vocab.getty.edu/aat/300021147"
+      }
     ],
-    "basis_doc_keys": ["caravaggio/technique", "rembrandt/technique"]
+    "basis_doc_keys": [
+      "caravaggio/technique",
+      "rembrandt/technique"
+    ]
   },
   "true-view-landscape.md": {
     "doc_type": "art_history",
     "topic": "개념·기법",
     "title": "진경산수화",
-    "artist_slugs": ["jeong-seon", "kim-hong-do"],
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
     "source_name": "한국학중앙연구원 한국민족문화대백과사전",
     "source_url": "https://encykorea.aks.ac.kr/Article/E0054575",
     "license": "직접 작성한 한국어 글. 근거: [진경산수화], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
@@ -51,6 +79,687 @@
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [],
-    "basis_doc_keys": ["jeong-seon/technique"]
+    "basis_doc_keys": [
+      "jeong-seon/technique"
+    ]
+  },
+  "baroque.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "바로크",
+    "artist_slugs": [
+      "caravaggio",
+      "rembrandt"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021147",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Baroque",
+        "source_url": "http://vocab.getty.edu/aat/300021147"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Counter-Reformation",
+        "source_url": "http://vocab.getty.edu/aat/300022045"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Caravaggism",
+        "source_url": "http://vocab.getty.edu/aat/300386054"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Rococo",
+        "source_url": "http://vocab.getty.edu/aat/300021155"
+      }
+    ],
+    "basis_doc_keys": [
+      "caravaggio/madonna-dei-palafrenieri",
+      "caravaggio/the-entombment-of-christ",
+      "caravaggio/technique",
+      "caravaggio/the-crucifixion-of-saint-andrew",
+      "caravaggio/followers",
+      "rembrandt/context",
+      "rembrandt/technique",
+      "rembrandt/the-night-watch"
+    ]
+  },
+  "dutch-golden-age.md": {
+    "doc_type": "art_history",
+    "topic": "시대·지역",
+    "title": "네덜란드 황금기 회화",
+    "artist_slugs": [
+      "rembrandt"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300440791",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Dutch Golden Age",
+        "source_url": "http://vocab.getty.edu/aat/300440791"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): militia pieces",
+        "source_url": "http://vocab.getty.edu/aat/300389974"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): regents' portraits",
+        "source_url": "http://vocab.getty.edu/aat/300411452"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): still lifes",
+        "source_url": "http://vocab.getty.edu/aat/300015638"
+      }
+    ],
+    "basis_doc_keys": [
+      "rembrandt/context",
+      "rembrandt/bio",
+      "rembrandt/technique",
+      "rembrandt/the-raising-of-lazarus",
+      "rembrandt/the-night-watch",
+      "rembrandt/syndics-of-the-drapers-guild",
+      "rembrandt/self-portrait-at-the-age-of-34"
+    ]
+  },
+  "impasto.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "임파스토",
+    "artist_slugs": [
+      "rembrandt",
+      "vincent-van-gogh"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300053368",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): impasto",
+        "source_url": "http://vocab.getty.edu/aat/300053368"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): palette knives (painting equipment)",
+        "source_url": "http://vocab.getty.edu/aat/300022600"
+      }
+    ],
+    "basis_doc_keys": [
+      "rembrandt/technique",
+      "rembrandt/the-jewish-bride",
+      "rembrandt/self-portrait-at-the-age-of-63",
+      "rembrandt/a-woman-bathing-in-a-stream",
+      "vincent-van-gogh/technique",
+      "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer",
+      "vincent-van-gogh/wheatfield-with-a-reaper"
+    ]
+  },
+  "vienna-secession.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "빈 분리파",
+    "artist_slugs": [
+      "gustav-klimt",
+      "egon-schiele"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300435340",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Wiener Secession",
+        "source_url": "http://vocab.getty.edu/aat/300435340"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Secession Movement",
+        "source_url": "http://vocab.getty.edu/aat/300111580"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Gesamtkunstwerk",
+        "source_url": "http://vocab.getty.edu/aat/300122723"
+      }
+    ],
+    "basis_doc_keys": [
+      "gustav-klimt/bio",
+      "gustav-klimt/context",
+      "gustav-klimt/beethoven-frieze",
+      "gustav-klimt/orchard-in-the-evening",
+      "gustav-klimt/on-lake-attersee",
+      "egon-schiele/bio",
+      "egon-schiele/context",
+      "egon-schiele/reclining-woman-schiele"
+    ]
+  },
+  "expressionism.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "표현주의",
+    "artist_slugs": [
+      "egon-schiele"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021502",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Expressionist (style)",
+        "source_url": "http://vocab.getty.edu/aat/300021502"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): German Expressionist (movement)",
+        "source_url": "http://vocab.getty.edu/aat/300438588"
+      }
+    ],
+    "basis_doc_keys": [
+      "egon-schiele/bio",
+      "egon-schiele/context",
+      "egon-schiele/technique"
+    ]
+  },
+  "art-nouveau-jugendstil.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "아르누보와 유겐트슈틸",
+    "artist_slugs": [
+      "gustav-klimt"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021430",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Art Nouveau",
+        "source_url": "http://vocab.getty.edu/aat/300021430"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Jugendstil (German, Austrian Art Nouveau)",
+        "source_url": "http://vocab.getty.edu/aat/300021313"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Sezessionstil",
+        "source_url": "http://vocab.getty.edu/aat/300021177"
+      }
+    ],
+    "basis_doc_keys": [
+      "gustav-klimt/technique",
+      "gustav-klimt/lady-in-white-klimt",
+      "gustav-klimt/male-nude-klimt",
+      "gustav-klimt/portrait-of-johanna-staude",
+      "gustav-klimt/orchard-in-the-evening"
+    ]
+  },
+  "post-impressionism.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "후기 인상주의",
+    "artist_slugs": [
+      "vincent-van-gogh",
+      "paul-cezanne",
+      "paul-gauguin"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021508",
+    "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT·ULAN (ODC Attribution License), 클리블랜드 미술관 오픈 액세스 (CC0).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Post-Impressionist",
+        "source_url": "http://vocab.getty.edu/aat/300021508"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Neo-Impressionist",
+        "source_url": "http://vocab.getty.edu/aat/300021505"
+      },
+      {
+        "source_name": "게티 예술가 인명 사전 (ULAN): Gauguin, Paul",
+        "source_url": "http://vocab.getty.edu/ulan/500011421"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Paul Cézanne, The Brook",
+        "source_url": "https://clevelandart.org/art/1958.20"
+      }
+    ],
+    "basis_doc_keys": [
+      "paul-cezanne/bio",
+      "paul-cezanne/technique",
+      "paul-cezanne/influence",
+      "paul-gauguin/gauguin-bio-stockbroker-artist",
+      "paul-gauguin/gauguin-bio-pont-aven-brittany",
+      "paul-gauguin/commentary-the-yellow-christ",
+      "paul-gauguin/bio-paul-gauguin",
+      "vincent-van-gogh/bio",
+      "vincent-van-gogh/garden-of-the-asylum"
+    ]
+  },
+  "plein-air.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "외광 회화",
+    "artist_slugs": [
+      "claude-monet",
+      "paul-cezanne",
+      "vincent-van-gogh"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300266829",
+    "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT (ODC Attribution License), 클리블랜드 미술관 오픈 액세스 (CC0).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): plein-air",
+        "source_url": "http://vocab.getty.edu/aat/300266829"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Claude Monet, Gardener's House at Antibes",
+        "source_url": "https://clevelandart.org/art/1916.1044"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Vincent van Gogh, The Large Plane Trees (Road Menders at Saint-Rémy)",
+        "source_url": "https://clevelandart.org/art/1947.209"
+      }
+    ],
+    "basis_doc_keys": [
+      "claude-monet/the-pont-de-l-europe-gare-saint-lazare",
+      "claude-monet/taking-a-walk-near-argenteuil",
+      "claude-monet/impression-sunrise",
+      "claude-monet/rouen-cathedral-sunlight-effect-end-of-day",
+      "claude-monet/london-parliament-reflections-on-the-thames",
+      "paul-cezanne/the-avenue-at-the-jas-de-bouffan",
+      "paul-cezanne/bio",
+      "paul-cezanne/mount-sainte-victoire-cleveland",
+      "paul-cezanne/places",
+      "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer",
+      "vincent-van-gogh/the-langlois-bridge",
+      "vincent-van-gogh/the-harvest-van-gogh",
+      "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries",
+      "vincent-van-gogh/wheatfield-with-a-reaper",
+      "vincent-van-gogh/bio",
+      "vincent-van-gogh/the-sower-van-gogh"
+    ]
+  },
+  "series-painting.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "연작",
+    "artist_slugs": [
+      "claude-monet",
+      "paul-cezanne",
+      "vincent-van-gogh"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300027349",
+    "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT (ODC Attribution License), 클리블랜드 미술관 오픈 액세스 (CC0).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): series (object groupings)",
+        "source_url": "http://vocab.getty.edu/aat/300027349"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Claude Monet, Water Lilies (Agapanthus)",
+        "source_url": "https://clevelandart.org/art/1960.81"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Vincent van Gogh, The Large Plane Trees (Road Menders at Saint-Rémy)",
+        "source_url": "https://clevelandart.org/art/1947.209"
+      }
+    ],
+    "basis_doc_keys": [
+      "claude-monet/the-train-in-the-snow",
+      "claude-monet/snow-at-argenteuil",
+      "claude-monet/the-pont-de-l-europe-gare-saint-lazare",
+      "claude-monet/rouen-cathedral-sunlight-effect-end-of-day",
+      "claude-monet/london-parliament-reflections-on-the-thames",
+      "paul-cezanne/the-card-players",
+      "paul-cezanne/bathers-les-grandes-baigneuses",
+      "paul-cezanne/mount-sainte-victoire-cleveland",
+      "paul-cezanne/mont-sainte-victoire-barnes",
+      "vincent-van-gogh/sunflowers-van-gogh",
+      "vincent-van-gogh/peach-tree-in-blossom",
+      "vincent-van-gogh/the-sower-van-gogh",
+      "vincent-van-gogh/the-langlois-bridge"
+    ]
+  },
+  "japonisme.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "자포니슴",
+    "artist_slugs": [
+      "vincent-van-gogh",
+      "paul-gauguin"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300055785",
+    "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT (ODC Attribution License), 클리블랜드 미술관 오픈 액세스 (CC0).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Japonisme",
+        "source_url": "http://vocab.getty.edu/aat/300055785"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Ukiyo-e",
+        "source_url": "http://vocab.getty.edu/aat/300106769"
+      },
+      {
+        "source_name": "클리블랜드 미술관 오픈 액세스: Paul Gauguin, Volpini Suite: Laundresses (Les Laveuses)",
+        "source_url": "https://clevelandart.org/art/1954.55.6"
+      }
+    ],
+    "basis_doc_keys": [
+      "vincent-van-gogh/bio",
+      "vincent-van-gogh/context",
+      "vincent-van-gogh/technique",
+      "vincent-van-gogh/in-the-cafe-agostina-segatori",
+      "vincent-van-gogh/bridge-in-the-rain-after-hiroshige",
+      "vincent-van-gogh/the-langlois-bridge",
+      "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries",
+      "vincent-van-gogh/the-bedroom",
+      "vincent-van-gogh/peach-tree-in-blossom",
+      "paul-gauguin/commentary-self-portrait-les-miserables",
+      "paul-gauguin/commentary-la-belle-angele",
+      "paul-gauguin/commentary-the-seed-of-the-areoi"
+    ]
+  },
+  "pointillism-color-theory.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "점묘와 색채 이론",
+    "artist_slugs": [
+      "vincent-van-gogh"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300067450",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): pointillism (painting technique)",
+        "source_url": "http://vocab.getty.edu/aat/300067450"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Neo-Impressionist",
+        "source_url": "http://vocab.getty.edu/aat/300021505"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): divisionism (painting technique)",
+        "source_url": "http://vocab.getty.edu/aat/300419442"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): complementary colors",
+        "source_url": "http://vocab.getty.edu/aat/300056132"
+      }
+    ],
+    "basis_doc_keys": [
+      "vincent-van-gogh/technique",
+      "vincent-van-gogh/self-portrait-with-grey-felt-hat",
+      "vincent-van-gogh/self-portrait-as-a-painter",
+      "vincent-van-gogh/irises-van-gogh",
+      "vincent-van-gogh/daubignys-garden"
+    ]
+  },
+  "synthetism.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "종합주의",
+    "artist_slugs": [
+      "paul-gauguin"
+    ],
+    "source_name": "게티 미술·건축 용어집 (AAT)",
+    "source_url": "http://vocab.getty.edu/aat/300021308",
+    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Synthetist",
+        "source_url": "http://vocab.getty.edu/aat/300021308"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Cloisonnist",
+        "source_url": "http://vocab.getty.edu/aat/300021297"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Nabi",
+        "source_url": "http://vocab.getty.edu/aat/300440784"
+      }
+    ],
+    "basis_doc_keys": [
+      "paul-gauguin/gauguin-bio-pont-aven-brittany",
+      "paul-gauguin/commentary-vision-after-the-sermon",
+      "paul-gauguin/commentary-breton-girls-dancing-pont-aven",
+      "paul-gauguin/commentary-a-farm-in-brittany",
+      "paul-gauguin/bio-paul-gauguin",
+      "vincent-van-gogh/the-sower-van-gogh",
+      "vincent-van-gogh/context",
+      "vincent-van-gogh/bio"
+    ]
+  },
+  "joseon-late-painting.md": {
+    "doc_type": "art_history",
+    "topic": "사조",
+    "title": "조선 후기 회화",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0065600",
+    "license": "직접 작성한 한국어 글. 근거: [회화], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
+      }
+    ],
+    "basis_doc_keys": [
+      "kim-hong-do/genre-painting-history",
+      "kim-hong-do/people",
+      "kim-hong-do/bio-aks",
+      "jeong-seon/bio"
+    ]
+  },
+  "genre-painting.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "풍속화",
+    "artist_slugs": [
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0060400",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (자유이용, 출처표시), 게티 AAT (ODC Attribution License).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 풍속화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0060400"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): genre pictures",
+        "source_url": "http://vocab.getty.edu/aat/300139140"
+      }
+    ],
+    "basis_doc_keys": [
+      "kim-hong-do/genre-painting-history",
+      "kim-hong-do/artwork-world-aks",
+      "kim-hong-do/artwork-world",
+      "kim-hong-do/nongari",
+      "kim-hong-do/people"
+    ]
+  },
+  "southern-school-literati-painting.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "남종화와 문인화",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0012163",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (자유이용, 출처표시), 게티 AAT (ODC Attribution License).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 남종화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0012163"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Wen ren",
+        "source_url": "http://vocab.getty.edu/aat/300106509"
+      }
+    ],
+    "basis_doc_keys": [
+      "jeong-seon/bio",
+      "jeong-seon/yuksangmyodo",
+      "jeong-seon/places-geumgangsan",
+      "kim-hong-do/people"
+    ]
+  },
+  "dohwaseo-court-painters.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "도화서와 화원",
+    "artist_slugs": [
+      "kim-hong-do",
+      "jeong-seon"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0064832",
+    "license": "직접 작성한 한국어 글. 근거: [화원]·[도화서], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 화원",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0064832"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 도화서",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0015927"
+      }
+    ],
+    "basis_doc_keys": [
+      "kim-hong-do/bio-aks",
+      "jeong-seon/bio",
+      "jeong-seon/haeak-eight-views-album"
+    ]
+  },
+  "album-and-scroll-formats.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "화첩과 족자",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0064906",
+    "license": "직접 작성한 한국어 글. 근거: [화첩]·[족자]·[병풍]·[두루마리]·[장황], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 화첩",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0064906"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 족자",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0052826"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 병풍",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0023170"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 두루마리",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0007045"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 장황",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0048921"
+      }
+    ],
+    "basis_doc_keys": [
+      "jeong-seon/geumgang-jeondo-aks",
+      "jeong-seon/places-geumgangsan",
+      "kim-hong-do/bio-aks",
+      "kim-hong-do/artwork-world",
+      "kim-hong-do/gunseondo",
+      "kim-hong-do/samgongbulhwando"
+    ]
+  },
+  "ink-and-light-color.md": {
+    "doc_type": "art_history",
+    "topic": "개념·기법",
+    "title": "수묵담채",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0031370",
+    "license": "직접 작성한 한국어 글. 근거: [수묵화], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-06",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 수묵화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0031370"
+      }
+    ],
+    "basis_doc_keys": [
+      "kim-hong-do/artwork-world-aks",
+      "kim-hong-do/byeongjin-year-album",
+      "kim-hong-do/gunseondo",
+      "kim-hong-do/bio-aks",
+      "kim-hong-do/maehaepahaengdo",
+      "jeong-seon/inwangjesaekdo-aks",
+      "jeong-seon/geumgang-jeondo-aks",
+      "jeong-seon/gyeonggyo-myeongseung-album",
+      "jeong-seon/haeak-eight-views-album"
+    ]
   }
 }

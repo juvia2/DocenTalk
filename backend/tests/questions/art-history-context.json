@@ -10,8 +10,13 @@
       "history": [],
       "expected": {
         "refused": false,
-        "required_keywords": ["1874", "르루아"],
-        "target_doc_keys": ["_art-history/impressionism"],
+        "required_keywords": [
+          "1874",
+          "르루아"
+        ],
+        "target_doc_keys": [
+          "_art-history/impressionism"
+        ],
         "source_required": true,
         "forbidden_claims": []
       }
@@ -24,8 +29,13 @@
       "history": [],
       "expected": {
         "refused": false,
-        "required_keywords": ["키아로스쿠로", "테네브리즘"],
-        "target_doc_keys": ["_art-history/chiaroscuro-tenebrism"],
+        "required_keywords": [
+          "키아로스쿠로",
+          "테네브리즘"
+        ],
+        "target_doc_keys": [
+          "_art-history/chiaroscuro-tenebrism"
+        ],
         "source_required": true,
         "forbidden_claims": []
       }
@@ -38,8 +48,354 @@
       "history": [],
       "expected": {
         "refused": false,
-        "required_keywords": ["진경"],
-        "target_doc_keys": ["_art-history/true-view-landscape"],
+        "required_keywords": [
+          "진경"
+        ],
+        "target_doc_keys": [
+          "_art-history/true-view-landscape"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-004",
+      "category": "art_history_context",
+      "artwork_slug": "the-calling-of-saint-matthew",
+      "question": "이 그림이 바로크 미술이라고 하던데, 바로크가 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "대각선",
+          "반종교개혁"
+        ],
+        "target_doc_keys": [
+          "_art-history/baroque"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-005",
+      "category": "art_history_context",
+      "artwork_slug": "the-night-watch",
+      "question": "이런 단체 초상화는 왜 그려졌고, 당시 네덜란드에서는 누가 그림을 주문했어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "민병대",
+          "칼뱅주의"
+        ],
+        "target_doc_keys": [
+          "_art-history/dutch-golden-age"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-006",
+      "category": "art_history_context",
+      "artwork_slug": "the-jewish-bride",
+      "question": "소매 부분 물감이 울퉁불퉁 튀어나와 보이는데, 이런 기법을 뭐라고 해?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "임파스토",
+          "팔레트 나이프"
+        ],
+        "target_doc_keys": [
+          "_art-history/impasto"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-007",
+      "category": "art_history_context",
+      "artwork_slug": "beethoven-frieze",
+      "question": "빈 분리파가 뭐야? 이 벽화는 분리파랑 무슨 관계야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "1897",
+          "퀸스틀러하우스"
+        ],
+        "target_doc_keys": [
+          "_art-history/vienna-secession"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-008",
+      "category": "art_history_context",
+      "artwork_slug": "seated-male-nude-self-portrait",
+      "question": "표현주의가 뭐야? 이 그림은 왜 몸을 이렇게 일그러뜨려 그렸어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "표현주의",
+          "왜곡"
+        ],
+        "target_doc_keys": [
+          "_art-history/expressionism"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-009",
+      "category": "art_history_context",
+      "artwork_slug": "the-kiss",
+      "question": "이 그림을 아르누보나 유겐트슈틸이라고 부르던데 그게 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "유겐트슈틸",
+          "금박"
+        ],
+        "target_doc_keys": [
+          "_art-history/art-nouveau-jugendstil"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-010",
+      "category": "art_history_context",
+      "artwork_slug": "mount-sainte-victoire-cleveland",
+      "question": "세잔은 왜 후기 인상주의 화가라고 해? 인상주의랑 뭐가 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "후기 인상주의",
+          "구축적 붓질"
+        ],
+        "target_doc_keys": [
+          "_art-history/post-impressionism"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-011",
+      "category": "art_history_context",
+      "artwork_slug": "seascape-near-les-saintes-maries-de-la-mer",
+      "question": "이 그림은 정말 바닷가에서 그린 거야? 그때 화가들은 원래 밖에서 그렸어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "외광",
+          "모래알"
+        ],
+        "target_doc_keys": [
+          "_art-history/plein-air"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-012",
+      "category": "art_history_context",
+      "artwork_slug": "rouen-cathedral-sunlight-effect-end-of-day",
+      "question": "모네는 왜 같은 성당을 여러 번 그렸어? 연작이 정확히 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "연작",
+          "아홉 점"
+        ],
+        "target_doc_keys": [
+          "_art-history/series-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-013",
+      "category": "art_history_context",
+      "artwork_slug": "bridge-in-the-rain-after-hiroshige",
+      "question": "자포니슴이 뭐야? 반 고흐 말고 다른 화가도 일본 판화 영향을 받았어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "자포니슴",
+          "우키요에"
+        ],
+        "target_doc_keys": [
+          "_art-history/japonisme"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-014",
+      "category": "art_history_context",
+      "artwork_slug": "self-portrait-with-grey-felt-hat",
+      "question": "점묘법이 뭐야? 반 고흐도 점묘파였어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "점묘법",
+          "신인상주의"
+        ],
+        "target_doc_keys": [
+          "_art-history/pointillism-color-theory"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-015",
+      "category": "art_history_context",
+      "artwork_slug": "vision-after-the-sermon",
+      "question": "종합주의가 뭐야? 클루아조니슴이랑 같은 말이야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "종합주의",
+          "클루아조니슴"
+        ],
+        "target_doc_keys": [
+          "_art-history/synthetism"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-016",
+      "category": "art_history_context",
+      "artwork_slug": "ssireum",
+      "question": "이 그림이 그려진 조선 후기에는 그림에 어떤 새로운 흐름이 있었어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "남종화",
+          "서양화법"
+        ],
+        "target_doc_keys": [
+          "_art-history/joseon-late-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-017",
+      "category": "art_history_context",
+      "artwork_slug": "seodang",
+      "question": "풍속화를 왜 속화라고 불렀어? 김홍도 전에도 이런 그림이 있었어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "속화",
+          "윤두서"
+        ],
+        "target_doc_keys": [
+          "_art-history/genre-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-018",
+      "category": "art_history_context",
+      "artwork_slug": "yuksangmyodo",
+      "question": "남종화가 뭐야? 문인화랑 같은 말이야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "동기창",
+          "북종화"
+        ],
+        "target_doc_keys": [
+          "_art-history/southern-school-literati-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-019",
+      "category": "art_history_context",
+      "artwork_slug": "gyujanggakdo",
+      "question": "김홍도는 도화서 화원이었다는데, 화원은 어떤 일을 했어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "어진",
+          "의궤"
+        ],
+        "target_doc_keys": [
+          "_art-history/dohwaseo-court-painters"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-020",
+      "category": "art_history_context",
+      "artwork_slug": "gunseondo",
+      "question": "이 그림은 원래 병풍이었다는데, 병풍이랑 족자, 화첩은 어떻게 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "장황",
+          "8폭"
+        ],
+        "target_doc_keys": [
+          "_art-history/album-and-scroll-formats"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-021",
+      "category": "art_history_context",
+      "artwork_slug": "cheongpunggye-gansong",
+      "question": "수묵담채가 뭐야? 수묵화랑 뭐가 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "수묵담채",
+          "옅은 색"
+        ],
+        "target_doc_keys": [
+          "_art-history/ink-and-light-color"
+        ],
         "source_required": true,
         "forbidden_claims": []
       }

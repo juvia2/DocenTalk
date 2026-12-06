@@ -435,6 +435,8 @@ def validate(cat: dict) -> list[str]:
             errors.append(f"문서 {k}: source_url 없음")
         if len(d["title"]) > 255:
             errors.append(f"문서 {k}: 제목이 255자 초과")
+        if len(d.get("license") or "") > 100:  # documents.license 열 길이. 넘으면 적재가 실패한다
+            errors.append(f"문서 {k}: license 가 100자 초과 ({len(d['license'])}자)")
         if d["doc_type"] == "artwork_commentary" and d["artwork_slug"] not in artworks:
             errors.append(f"문서 {k}: 작품 '{d['artwork_slug']}' 없음")
         if d["doc_type"] == "artist_bio" and len(d["artist_slugs"]) != 1:

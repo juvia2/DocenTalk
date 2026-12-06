@@ -66,3 +66,8 @@ def test_warnings_name_what_the_notes_do_not_cover_yet():
 def test_answer_sources_accept_art_history_documents():
     s = Source(document_id=1, title="인상주의", doc_type="art_history", source_name=None, source_url=None, license=None)
     assert s.doc_type == "art_history"
+
+
+def test_license_longer_than_the_database_column_is_an_error():
+    errors = validate(_cat(_note(license="가" * 101)))
+    assert any("license" in e and "100자" in e for e in errors)

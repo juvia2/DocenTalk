@@ -1,20 +1,110 @@
 {
   "_comment": "검수를 마친 문서. 본문 해시가 달라지면 다시 검토 필요로 돌아간다. uv run python -m scripts.preprocess review --approve ... 로 기록한다.",
   "reviews": {
+    "_art-history/album-and-scroll-formats": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "9ded4aaccf4c1d16acdc850cf9263e0ae1b131d893d8f0bd0531c5c018d3930c"
+    },
+    "_art-history/art-nouveau-jugendstil": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "1af346327f17bea132ddbd76785bb05757da46e183688685555ecf609654c1e7"
+    },
+    "_art-history/baroque": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "c874a7ecf6fbd3ba6e1c34b70a197e434eddfac047569e76888bb38f9a330337"
+    },
     "_art-history/chiaroscuro-tenebrism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "988059d79ec23134a13ce3048689c01e074f98a2c1c103e345bb1f6f352371a0"
+    },
+    "_art-history/dohwaseo-court-painters": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "6eaab0eef3af5492ffa3995199bbb84a794fb5c2ce81adcf0d6e326922290e13"
+    },
+    "_art-history/dutch-golden-age": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "ba7b43c8737f386070ab0c0c6bc265d56f7ee784b6425e92d395cd41e89c28da"
+    },
+    "_art-history/expressionism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "987f63bb56fe8327962af18bdf99f374481a3194fd2f31ebb2c673683df5ab8e"
+    },
+    "_art-history/genre-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "4d23d70879b74da56f8ccdb7b9fca5bc05ded082cb9966d0d1e498c6bb624e5f"
+    },
+    "_art-history/impasto": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "0a642e69b9cdba8d405d079f0d947393945bed2d3ad4823e4e3cfa1aec9b2597"
     },
     "_art-history/impressionism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "5fc5f6ff944389ed25ae466fd632ba144fffd2804ea5933df4ab024a7b012da5"
     },
+    "_art-history/ink-and-light-color": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "1a19337c9c8c850e9733ad1ab6e5357c0a1a17ede0d0db84b0a78baaeb851924"
+    },
+    "_art-history/japonisme": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "bf6e1a8fd13c91649493925a64da97a36d242bd89a7832fb7e8d356c13f213b1"
+    },
+    "_art-history/joseon-late-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "fe314bfde9b55e1d0bc8b264425f5040423cda38a268af2f9bd6e285ae3532f4"
+    },
+    "_art-history/plein-air": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "3544e26cf3a6dc61ca9d37d7978d1dd30f2d5b0bd9463bd2d6f01b94c6d3181f"
+    },
+    "_art-history/pointillism-color-theory": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "27609b4eae8aa971f73ca2868d6b31aba03c130cde47cdc30ba7a54b31373780"
+    },
+    "_art-history/post-impressionism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "76ba728f737193073167238c6f4ee0872a832b2e665f0cf391d885e1263db610"
+    },
+    "_art-history/series-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "e997b2db8e8a988479c542619dde97cc13c07a95039125a09bf83ac87da14400"
+    },
+    "_art-history/southern-school-literati-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "0f0d4ce37976068ac4cbd5d781a1318da35036024a3d8c8665c6581a3919ba0d"
+    },
+    "_art-history/synthetism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "f5076872c0e855b70ea19d5f1027ce7b247fd961e4f8b08f0dcb4608e450875b"
+    },
     "_art-history/true-view-landscape": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "f7c2a60d3609235b6bb62289c5b3ee1a19e21958d8d4786e953bad3bdea19d9f"
+    },
+    "_art-history/vienna-secession": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-06",
+      "content_sha256": "1c66ff1a4b4548f00501ee79b07ba047ddbaec206981ce926117905efb828de5"
     },
     "_comparisons/comparison-van-gogh-and-gauguin-arles": {
       "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
