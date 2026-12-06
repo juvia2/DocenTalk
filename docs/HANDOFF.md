@@ -747,3 +747,21 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   1. 사용자: 노트 3건(`data/raw/_art-history/*.md`) 품질 확인. 괜찮으면 승인 `uv run python -m scripts.preprocess review --approve "_art-history/*" --reviewer ju`.
   2. 승인 후(본 DB, 사용자 승인 필요): `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `eval_retrieval --questions tests/questions/art-history-context.json`과 기존 문항 비교.
   3. 나머지 1단계 노트(사조 5건 + 개념 약 13건)와 사조 소개문 채우기. 공개 교재 『Introduction to Art』 본문과 논문을 읽어 근거로 쓴다.
+
+## 2026-12-06 간헐적 일반 거절 원인 규명과 수정 (Claude Code)
+- 증상: 같은 질문이 실행마다 정상 답변·일반 거절("현재 검수된 자료로는 정확한 확인이 어려워요", 출처 없음)·503으로 갈렸다. 평가 `compare-001`(고흐·고갱 비교)이 대표 사례다.
+- 로깅(`c98b51d`): `scope.py`·`service.py`·`stream.py`의 범위 확인·검색·생성·검증 실패 분기마다 예외 종류와 내용, 검색 문서 수, 모델 거절 문구 앞부분을 `logger.warning`으로 남긴다. 응답과 제어 흐름은 그대로다. 키는 기록하지 않고, 질문은 검색 결과가 없을 때만 60자까지 남긴다.
+- 원인: 모델 입력의 출처 항목에 `document_id`와 `chunk_id`가 함께 있었고(`grounding.context`), 모델이 가끔 `used_document_ids`에 청크 id를 적었다(예: 문서 69의 청크 491). `validate_response`가 검색 결과에 없는 id라며 답변 전체를 버리고 일반 거절 문구로 바꿨다(분기 B).
+- 반복 실행 증거(`the-bedroom`, 질문 "아를에서 함께 지낼 때 고흐와 고갱의 색채와 작업 방식은 어떻게 달랐어?", 파이프라인은 `service.answer` 직접 호출):
+  - 수정 전 20회: 정상 9 · 검증 실패 11. 두 번째 20회: 정상 11 · 검증 실패 9. 합쳐 40회 중 20회(50%).
+  - 검증 실패 9회는 모두 틀린 id가 `[491]` 하나였고 전부 청크 id와 일치했다. 중복 id는 없었다. 검색 결과는 3회 연속 같아서 검색 흔들림이 아니라 모델 출력의 흔들림이다.
+  - 범위 확인 실패·검색 실패·검색 결과 없음·모델 자체 거절은 한 번도 나오지 않았다.
+  - 통제 질문(회색 펠트 모자 자화상, 언제 그렸나) 8회는 모두 정상.
+- 수정(`bb50a69`): 모델 입력에서 `chunk_id`를 뺐다(`grounding.py`). 서버 검증은 `document_id`만 쓰고 `chunk_id`를 모델 입력에서 읽는 곳이 없다. 회귀 테스트 `test_context_shows_the_model_only_document_ids_to_cite` 추가(수정 전 실패 확인 후 통과).
+- 수정 후 검증: 같은 질문 20회 모두 정상(검증 실패 0). `pytest -q` 274 통과, ruff 통과. 수정 전 50% 실패가 우연히 20회 연속 정상일 확률은 약 100만 분의 1이다.
+- 확인하지 못한 것:
+  - 다른 질문·작품에서도 같은 효과인지(이 질문 하나와 통제 질문 하나만 반복했다).
+  - 스트리밍 경로(`stream.py`)에서의 반복 실행. 같은 `context()`를 쓰므로 함께 고쳐졌다고 보지만 직접 돌리지는 않았다.
+  - 앞서 한 번씩 본 503 오류와 Voyage 서버의 연결 끊김("Server disconnected without sending a response")의 원인. 이번 반복에서는 재현되지 않았다. 로깅이 들어갔으므로 다시 나오면 로그에 남는다.
+  - 실행 중인 서버가 있다면 코드 반영에 재시작이 필요하다.
+- 다음 작업: ① 전체 평가셋 `eval_docent` 재실행으로 `evidence-001·002`, `prompt-001` 등 `refused` 표시가 흔들리던 문항이 안정되는지 확인 ② 서버 재시작 후 스트리밍 경로 반복 확인.
