@@ -120,6 +120,35 @@ MESSAGES: dict[str, dict[Lang, str]] = {
         "ko": "{name}의 작품을 선택하면 해당 작가에 관해 대화할 수 있어요.",
         "en": "Select a work by {name} to talk about that artist.",
     },
+    # 도슨트 답변의 고정 문구 (app/docent/). 한국어는 지금 문구 그대로다.
+    "no_evidence": {
+        "ko": "현재 검수된 자료로는 정확한 확인이 어려워요. 다른 궁금하신 내용이 있으신가요?",
+        "en": "We can't confirm that with the materials reviewed so far. Is there anything else you'd like to know?",
+    },
+    "similar_none": {
+        "ko": "현재 이 작품과 유사한 작품 정보가 아직 준비되지 않았어요.",
+        "en": "Information about similar works isn't ready yet.",
+    },
+    "similar_more": {
+        "ko": "이 작품과 비슷한 결을 가진 작품을 더 둘러보세요.",
+        "en": "Take a look at more works with a similar feel.",
+    },
+    "personal_none": {
+        "ko": "아직 충분한 취향 데이터가 쌓이지 않았어요.",
+        "en": "There isn't enough taste data yet.",
+    },
+    "personal_lead": {
+        "ko": "이런 작품은 어떠신가요?",
+        "en": "How about these works?",
+    },
+    "login_hint": {
+        "ko": "로그인 후 감상 기록이 쌓이면 더 정교한 추천을 받아볼 수 있어요.",
+        "en": "Once you sign in and build up a viewing history, you'll get more tailored recommendations.",
+    },
+    "login_similar_lead": {
+        "ko": "현재 작품과 비슷한 작품을 먼저 만나보세요.",
+        "en": "For now, start with works similar to this one.",
+    },
 }
 
 

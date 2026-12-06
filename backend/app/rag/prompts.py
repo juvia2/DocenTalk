@@ -8,6 +8,8 @@ import json
 from dataclasses import dataclass
 from typing import Final, Literal
 
+from app.i18n import Lang
+
 ExplanationStyle = Literal["easy", "standard", "deep"]
 
 PROMPT_VERSION: Final = "docent-grounded-1.6.1"
@@ -83,6 +85,13 @@ STYLE_RULES: Final[dict[ExplanationStyle, str]] = {
 }
 
 
+ENGLISH_ANSWER_RULES: Final = """응답 언어 규칙(영어):
+- 이 대화의 모든 answer는 영어로 씁니다. 위의 근거·거절·출처·분량 규칙은 그대로 적용합니다.
+- 작품 제목은 입력 artwork의 title_en, 작가 이름은 artist_name_en을 그대로 씁니다. title_en이 없을 때만 title을 씁니다.
+- 한국어 출처 문서의 내용은 영어로 풀어 설명하되 문장 구조를 따라 옮기지 않고, 근거에 없는 내용을 보태지 않습니다.
+- 지시 대상을 되묻는 짧은 확인 질문(refused=true)도 영어 한 문장(120자 이내)으로 씁니다."""
+
+
 def resolve_explanation_style(value: str | None) -> ExplanationStyle:
     """화면에서 정의한 세 값만 허용하고 누락·미확정 값은 기본 스타일로 둔다."""
     if value in STYLE_RULES:
@@ -90,7 +99,7 @@ def resolve_explanation_style(value: str | None) -> ExplanationStyle:
     return DEFAULT_EXPLANATION_STYLE
 
 
-def build_system_prompt(explanation_style: str | None = None) -> str:
+def build_system_prompt(explanation_style: str | None = None, lang: Lang = "ko") -> str:
     """선택한 설명 스타일로 도슨트 시스템 프롬프트를 만든다.
 
     ``explanation_style``은 검증된 easy/standard/deep 값이다. 현재 회원 설정의
@@ -98,7 +107,7 @@ def build_system_prompt(explanation_style: str | None = None) -> str:
     질문과 관련된 근거를 더 폭넓고 깊게 연결한다.
     """
     style = resolve_explanation_style(explanation_style)
-    return "\n\n".join((
+    prompt = "\n\n".join((
         BASE_DOCENT_PROMPT,
         EVIDENCE_AND_REFUSAL_RULES,
         ACCURACY_RULES,
@@ -106,6 +115,15 @@ def build_system_prompt(explanation_style: str | None = None) -> str:
         OUTPUT_RULES,
         STYLE_RULES[style],
     ))
+    if lang == "en":
+        # 평가를 거친 한국어 규칙 본문은 그대로 두고 답변 언어만 바꾼다. 교체할 문구가 사라지면
+        # tests/test_docent_english.py 가 실패해 프롬프트를 고칠 때 영어 쪽을 함께 보게 한다.
+        prompt = (
+            prompt.replace("한국어 존댓말로", "영어로 정중하고")
+            .replace("answer(한국어 문자열)", "answer(영어 문자열)")
+        )
+        return prompt + "\n\n" + ENGLISH_ANSWER_RULES
+    return prompt
 
 
 @dataclass(frozen=True)

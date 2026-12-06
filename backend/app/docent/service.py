@@ -15,16 +15,18 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent.grounding import (
-    NO_EVIDENCE_MESSAGE,
     GroundedAnswer,
     context,
     direct_chat_response,
+    no_evidence,
     retrieval_question,
     validate_response,
 )
 from app.docent.grounding import instructions as grounding_instructions
+from app.i18n import Lang, msg
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
+from app.repositories import catalog_repository
 from app.schemas.chat import ChatResponse
 from app.services import (
     catalog_service,
@@ -35,9 +37,17 @@ from app.services import (
 logger = logging.getLogger(__name__)
 
 
-def instructions(db, user_id, explanation_style=None):
+def instructions(db, user_id, explanation_style=None, lang: Lang = "ko"):
     preference = mypage_service.preference(db, user_id) if user_id else None
-    return grounding_instructions(preference, explanation_style)
+    return grounding_instructions(preference, explanation_style, lang)
+
+
+def artist_name_en(db, art, lang: Lang) -> str | None:
+    """영어 답변이 쓸 작가 영어 이름. 한국어 답변은 조회하지 않는다."""
+    if lang != "en":
+        return None
+    artist = catalog_repository.get_artists(db, [art.artist_id]).get(art.artist_id)
+    return artist.name_en if artist else None
 
 
 def generate(schema, instruction, data):
@@ -60,31 +70,38 @@ def generate(schema, instruction, data):
         raise HTTPException(503, "AI 응답을 완료하지 못했어요. 다시 시도해 주세요.") from None
 
 
-def _similar_answer(works) -> str:
+def _similar_answer(works, lang: Lang = "ko") -> str:
     if not works:
-        return "현재 이 작품과 유사한 작품 정보가 아직 준비되지 않았어요."
-    return "이 작품과 비슷한 결을 가진 작품을 더 둘러보세요. " + _titles(works)
+        return msg("similar_none", lang)
+    return f"{msg('similar_more', lang)} {_titles(works, lang)}"
 
 
-def _titles(works) -> str:
-    return " · ".join(f"『{work.title}』" for work in works[:3])
+def _title(work, lang: Lang) -> str:
+    """한국어는 『제목』, 영어는 영어 제목(없으면 한국어 제목)을 “ ”로 감싼다."""
+    if lang == "en":
+        return f"“{getattr(work, 'title_en', None) or work.title}”"
+    return f"『{work.title}』"
 
 
-def _personal_answer(works) -> str:
+def _titles(works, lang: Lang = "ko") -> str:
+    return " · ".join(_title(work, lang) for work in works[:3])
+
+
+def _personal_answer(works, lang: Lang = "ko") -> str:
     if not works:
-        return "아직 충분한 취향 데이터가 쌓이지 않았어요."
+        return msg("personal_none", lang)
     items = [
-        f"『{work.title}』 — {work.reason}" if work.reason else f"『{work.title}』"
+        f"{_title(work, lang)} — {work.reason}" if work.reason else _title(work, lang)
         for work in works[:3]
     ]
-    return "이런 작품은 어떠신가요? " + " · ".join(items)
+    return f"{msg('personal_lead', lang)} " + " · ".join(items)
 
 
-def answer(db: Session, artwork_id, body, user_id=None):
-    art = catalog_service.get_artwork(db, artwork_id)
+def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
+    art = catalog_service.get_artwork(db, artwork_id, lang)
     route = classify_artwork(db, artwork_id, body.question)
     if route.kind in ("refuse", "other_artist"):
-        return ChatResponse(answer=refusal_message(route), refused=True, sources=[])
+        return ChatResponse(answer=refusal_message(route, lang), refused=True, sources=[])
     if (
         route.kind == "rag"
         and len(getattr(route, "artists", ())) <= 1
@@ -94,19 +111,19 @@ def answer(db: Session, artwork_id, body, user_id=None):
         return direct
     if not docent_scope.is_artwork_request(art, body):
         return ChatResponse(
-            answer=refusal_message(Route("refuse", "off_topic")),
+            answer=refusal_message(Route("refuse", "off_topic"), lang),
             refused=True,
             sources=[],
         )
     if route.kind in ("recommend_similar", "recommend_personal"):
         if route.kind == "recommend_personal" and user_id is None:
             works = recommendation_service.similar(db, artwork_id=artwork_id)
-            login_hint = "로그인 후 감상 기록이 쌓이면 더 정교한 추천을 받아볼 수 있어요."
+            login_hint = msg("login_hint", lang)
             return ChatResponse(
                 answer=(
-                    f"{login_hint} 현재 작품과 비슷한 작품을 먼저 만나보세요. {_titles(works)}"
+                    f"{login_hint} {msg('login_similar_lead', lang)} {_titles(works, lang)}"
                     if works
-                    else f"{login_hint} {_similar_answer(works)}"
+                    else f"{login_hint} {_similar_answer(works, lang)}"
                 ),
                 refused=False,
                 sources=[],
@@ -118,9 +135,9 @@ def answer(db: Session, artwork_id, body, user_id=None):
         )
         return ChatResponse(
             answer=(
-                _personal_answer(works)
+                _personal_answer(works, lang)
                 if route.kind == "recommend_personal"
-                else _similar_answer(works)
+                else _similar_answer(works, lang)
             ),
             refused=False,
             sources=[],
@@ -142,24 +159,24 @@ def answer(db: Session, artwork_id, body, user_id=None):
     if not docs:
         logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
         return ChatResponse(
-            answer=NO_EVIDENCE_MESSAGE,
+            answer=no_evidence(lang),
             refused=True,
             sources=[],
         )
     draft = generate(
         GroundedAnswer,
-        instructions(db, user_id, body.explanation_style),
-        context(art, body, docs),
+        instructions(db, user_id, body.explanation_style, lang),
+        context(art, body, docs, lang, artist_name_en(db, art, lang)),
     )
     try:
-        response = validate_response(draft.model_dump(), docs)
+        response = validate_response(draft.model_dump(), docs, lang)
     except (ValueError, AttributeError) as exc:
         logger.warning(
             "answer validation failed: %s: %s | docs=%d draft.refused=%s used_ids=%s",
             type(exc).__name__, str(exc)[:200], len(docs), draft.refused, draft.used_document_ids,
         )
         return ChatResponse(
-            answer=NO_EVIDENCE_MESSAGE,
+            answer=no_evidence(lang),
             refused=True,
             sources=[],
         )
