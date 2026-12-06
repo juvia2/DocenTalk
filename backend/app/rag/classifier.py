@@ -107,9 +107,10 @@ COMPARISON_EN = re.compile(
 )
 OFF_TOPIC_EN = re.compile(
     r"\b(?:weather|air quality|fine dust|exchange rate|stock prices?|stock market|stocks|bitcoin|"
-    r"crypto(?:currency)?|restaurants?|traffic|lottery|news)\b|"
+    r"crypto(?:currency)?|traffic|lottery|news)\b|"
     r"\b(?:today|now|currently|current|right now)\b[^?]{0,12}\b(?:price|worth|value|cost)\b|"
-    r"\b(?:cheapest|lowest price|buy|purchase|selling)\b[^?]{0,20}\b(?:site|sites|website|shop|store|link)\b|"
+    # 구매처를 묻는 말만 거절한다. '물감을 어느 가게에서 샀나' 같은 미술사 질문(shop·store)은 거절하지 않는다.
+    r"\b(?:cheapest|lowest price|buy|purchase)\b[^?]{0,20}\b(?:sites?|websites?|links?|online)\b|"
     r"\bwhere\s+(?:can|do|could)\s+(?:i|we|you)\s+(?:buy|purchase)\b",
     re.IGNORECASE,
 )

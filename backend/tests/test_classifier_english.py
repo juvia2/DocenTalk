@@ -32,6 +32,10 @@ HANGUL = re.compile("[가-힣]")
         ("claude-monet", "When did he paint the water lilies?", "rag", None),
         ("rembrandt", "Why did Rembrandt save this letter?", "rag", None),  # 질문이지 앱 기능 요청이 아니다
         ("claude-monet", "Which painting shows dinner on a table?", "rag", None),  # 음식이 그림 속 소재일 뿐
+        # 잘못 거절하는 것이 더 나쁘다: 미술 질문에 나온 일반 낱말(식당·가게)로 거절하지 않는다
+        ("claude-monet", "Is there a restaurant in this painting?", "rag", None),
+        ("vincent-van-gogh", "Where did Van Gogh buy his paints, at a shop?", "rag", None),
+        ("claude-monet", "Did he buy his canvas at a local store?", "rag", None),
     ],
 )
 def test_english_routes(artist, question, kind, reason):
