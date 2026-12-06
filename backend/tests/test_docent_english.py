@@ -98,6 +98,64 @@ def test_recommendation_answers_follow_lang():
     assert "Title" in service._similar_answer(works, "en")
 
 
+def test_personal_recommendation_omits_korean_reasons_in_english():
+    works = [SimpleNamespace(title="제목", title_en="Title", reason="『다른 작품』을 좋아해서")]
+    english = service._personal_answer(works, "en")
+    assert "Title" in english and not HANGUL.search(english)
+    assert service._personal_answer(works, "ko") == "이런 작품은 어떠신가요? 『제목』 — 『다른 작품』을 좋아해서"
+
+
+def test_direct_replies_follow_lang():
+    name_question = ChatRequest(question="작가 이름이 뭐야?")
+    assert grounding.direct_chat_response(ART, name_question).answer == "이 작품의 작가는 렘브란트입니다."
+    english = grounding.direct_chat_response(ART, name_question, "en", lambda: "Rembrandt van Rijn")
+    assert english.answer == "The artist of this work is Rembrandt van Rijn."
+    looked_up = []
+    assert grounding.direct_chat_response(
+        ART, ChatRequest(question="언제 그렸어?"), "en", lambda: looked_up.append(1) or "x"
+    ) is None
+    assert looked_up == []  # 직접 답변이 만들어지지 않으면 작가 이름을 조회하지 않는다
+    # 영어 이름을 못 얻으면 한국어 이름이라도 쓴다 (이름을 숨기지 않는다)
+    assert "렘브란트" in grounding.direct_chat_response(ART, name_question, "en").answer
+
+    omit = grounding.direct_chat_response(ART, ChatRequest(question="작가 이름 넣지마"), "en")
+    assert omit.answer and not HANGUL.search(omit.answer)
+    assert grounding.direct_chat_response(ART, ChatRequest(question="작가 이름 넣지마")).answer.startswith("알겠습니다.")
+
+    repair_body = ChatRequest(
+        question="아까 작가 이름 왜 말 안 했어?", history=[ChatTurn(role="user", content="이 작가는 누구야?")]
+    )
+    repair = grounding.direct_chat_response(ART, repair_body, "en", lambda: "Rembrandt van Rijn")
+    assert "Rembrandt van Rijn" in repair.answer and not HANGUL.search(repair.answer)
+
+
+def test_answer_gives_the_direct_reply_in_english(monkeypatch):
+    _answer_patches(monkeypatch, Route("rag"))
+    monkeypatch.setattr(service, "artist_name_en", lambda db, art, lang: "Rembrandt van Rijn")
+    monkeypatch.setattr(service, "retrieve", lambda *a: pytest.fail("직접 답변에 자료 검색"))
+    response = service.answer(None, 1, ChatRequest(question="작가 이름이 뭐야?"), lang="en")
+    assert response.answer == "The artist of this work is Rembrandt van Rijn."
+    korean = service.answer(None, 1, ChatRequest(question="작가 이름이 뭐야?"))
+    assert korean.answer == "이 작품의 작가는 렘브란트입니다."
+
+
+def test_stream_gives_the_direct_reply_in_english(monkeypatch):
+    monkeypatch.setattr(stream.catalog_service, "get_artwork", lambda *a: ART)
+    monkeypatch.setattr(stream, "classify_artwork", lambda *a: Route("rag"))
+    monkeypatch.setattr(stream.docent_service, "artist_name_en", lambda db, art, lang: "Rembrandt van Rijn")
+    monkeypatch.setattr(stream, "retrieve", lambda *a: pytest.fail("직접 답변에 자료 검색"))
+
+    async def collect(lang):
+        body = ChatRequest(question="작가 이름이 뭐야?")
+        return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None, lang=lang)]
+
+    english = asyncio.run(collect("en"))
+    assert english[0] == ("token", "The artist of this work is Rembrandt van Rijn.")
+    assert english[-1][0] == "done"
+    korean = asyncio.run(collect("ko"))
+    assert korean[0] == ("token", "이 작품의 작가는 렘브란트입니다.")
+
+
 def _answer_patches(monkeypatch, route):
     monkeypatch.setattr(service.catalog_service, "get_artwork", lambda *a: ART)
     monkeypatch.setattr(service, "classify_artwork", lambda *a: route)

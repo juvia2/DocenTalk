@@ -2,7 +2,7 @@
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from langchain_core.documents import Document
 from pydantic import BaseModel, ConfigDict, Field
@@ -121,23 +121,33 @@ def is_non_engagement_question(question: str) -> bool:
     )
 
 
-def direct_chat_response(artwork: object, body: ChatRequest) -> ChatResponse | None:
-    """Answer catalog identity and immediate wording corrections without RAG drift."""
+def direct_chat_response(
+    artwork: object,
+    body: ChatRequest,
+    lang: Lang = "ko",
+    artist_name_en: Callable[[], str | None] | None = None,
+) -> ChatResponse | None:
+    """Answer catalog identity and immediate wording corrections without RAG drift.
+
+    The question patterns are Korean, but a reader who chose English may still type Korean,
+    so the reply follows ``lang`` (English name when known, never hiding the Korean one).
+    ``artist_name_en`` is called only when a reply is actually built, so ordinary questions
+    do not pay for an artist lookup.
+    """
     if is_no_artist_name_instruction(body.question):
-        return ChatResponse(
-            answer="알겠습니다. 이후 작품 설명에서는 작가 이름을 생략할게요. 다시 물으시면 알려드리겠습니다.",
-            refused=False,
-            sources=[],
-        )
+        return ChatResponse(answer=msg("direct_omit_artist", lang), refused=False, sources=[])
     name = getattr(artwork, "artist_name", None)
     if not isinstance(name, str) or not name.strip():
         return None
     if is_artist_name_repair(body):
-        answer = f"앞선 답변에서 작가 이름을 바로 말씀드리지 못했어요. 이 작품의 작가는 {name}입니다."
+        key = "direct_artist_repair"
     elif is_artist_name_question(body.question):
-        answer = f"이 작품의 작가는 {name}입니다."
+        key = "direct_artist"
     else:
         return None
+    if lang == "en" and artist_name_en and (english := artist_name_en()):
+        name = english
+    answer = msg(key, lang, name=name)
     return ChatResponse(answer=answer, refused=False, sources=[])
 
 

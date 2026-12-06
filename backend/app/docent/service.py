@@ -90,8 +90,9 @@ def _titles(works, lang: Lang = "ko") -> str:
 def _personal_answer(works, lang: Lang = "ko") -> str:
     if not works:
         return msg("personal_none", lang)
+    # 추천 이유(reason)는 한국어로만 만들어지므로 영어 답변에서는 제목만 보인다.
     items = [
-        f"{_title(work, lang)} — {work.reason}" if work.reason else _title(work, lang)
+        f"{_title(work, lang)} — {work.reason}" if lang == "ko" and work.reason else _title(work, lang)
         for work in works[:3]
     ]
     return f"{msg('personal_lead', lang)} " + " · ".join(items)
@@ -106,7 +107,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         route.kind == "rag"
         and len(getattr(route, "artists", ())) <= 1
         and not getattr(route, "names", ())
-        and (direct := direct_chat_response(art, body)) is not None
+        and (direct := direct_chat_response(art, body, lang, lambda: artist_name_en(db, art, lang))) is not None
     ):
         return direct
     if not docent_scope.is_artwork_request(art, body):

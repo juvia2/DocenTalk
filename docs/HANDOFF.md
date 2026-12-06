@@ -707,11 +707,11 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 미완료·알려진 공백:
   - 본 DB `alembic upgrade head`·`load_catalog`·`data/processed` 재생성·`frontend/assets/catalog.json` 재생성은 하지 않았다(사용자 승인 필요). **영어 열이 없는 옛 `processed`로 `load_catalog`를 돌리면 DB의 영어 열이 NULL로 지워진다.** 번역을 적재한 뒤에는 `preprocess` → `load_catalog` 순서를 지킨다.
   - 번역 초안 실제 생성(Claude 크레딧)·검수·승인은 하지 않았다. 재료·국적·소장처 영어 대응표와 영어 거절·안내 문구는 사용자 검수 전이다.
-  - 영어화하지 않은 것: f-string 오류 문구(`mypage_service` 등 "컬렉션에는 작품을 N점까지…"), 추천 문구의 `reason`, 컬렉션 도우미·테마·자동 컬렉션 문구, `direct_chat_response`(한국어 패턴 전용, 영어 질문은 RAG로 감), 전시 데이터(제목·소개).
-  - 영어 평가셋과 실제 Claude 영어 답변 품질은 확인하지 않았다(LLM을 호출하지 않음). 독립 리뷰(서브에이전트·Codex)는 받지 않았고 저자 자체 점검만 했다.
+  - 영어화하지 않은 것: f-string 오류 문구(`mypage_service` 등 "컬렉션에는 작품을 N점까지…"), 컬렉션 도우미·테마·자동 컬렉션 문구, 전시 데이터(제목·소개). 영어 답변에서 개인 추천의 `reason`은 한국어로만 만들어져 **제목만 보인다**(이유 생략). 작가 이름·표현 정정의 직접 답변(`direct_chat_response`)은 질문 인식이 한국어 패턴 전용이라 영어 질문은 RAG로 가고, 영어 화면에서 한국어로 물으면 영어로 답한다.
+  - 영어 평가셋과 실제 Claude 영어 답변 품질은 확인하지 않았다(LLM을 호출하지 않음). Codex 리뷰(2026-12-06, 베이스 대비 브랜치 전체)를 받았고 P2 2건(영어 화면의 한국어 직접 답변, 영어 추천에 붙는 한국어 이유)을 재현 테스트로 확인해 고쳤다. 서브에이전트 리뷰는 받지 않았다.
   - 프론트의 `artlog_api.dart:110`이 서버 문구가 "컬렉션은 "으로 시작하는지 비교한다. 영어 문구에서는 맞지 않는다(프론트 단계에서 수정).
 - 다음 작업:
-  1. 사용자: 브랜치 검토 → (선택) `/codex:review` → `main` 병합 여부 결정. 병합 때 이 파일은 `main`의 다른 세션 변경과 충돌할 수 있다.
+  1. 사용자: 브랜치 검토 → `main` 병합 여부 결정(Codex 리뷰는 반영 완료). 병합 때 이 파일은 `main`의 다른 세션 변경과 충돌할 수 있다.
   2. 2단계 프론트 기반: `gen-l10n`·`intl`, 언어 상태·전환(`KO | EN`), `ArtlogApi.uri()`와 SSE 요청에 `lang`, 한국어 ARB 추출.
   3. 3단계 번역(사용자 승인 후): `translate_catalog` 실행 → `sheet`로 검수 → `approve` → `preprocess` → 본 DB `alembic upgrade head`·`load_catalog` → 데모 카탈로그 재생성.
   4. 영어 평가셋 작성(사용자 검수)과 `eval_docent`에 언어 인자.

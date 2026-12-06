@@ -145,6 +145,19 @@ MESSAGES: dict[str, dict[Lang, str]] = {
         "ko": "로그인 후 감상 기록이 쌓이면 더 정교한 추천을 받아볼 수 있어요.",
         "en": "Once you sign in and build up a viewing history, you'll get more tailored recommendations.",
     },
+    # 작가 이름·표현 정정에 서버가 바로 답하는 문구 (grounding.direct_chat_response)
+    "direct_omit_artist": {
+        "ko": "알겠습니다. 이후 작품 설명에서는 작가 이름을 생략할게요. 다시 물으시면 알려드리겠습니다.",
+        "en": "Understood. I'll leave out the artist's name in later explanations. Just ask again and I'll tell you.",
+    },
+    "direct_artist_repair": {
+        "ko": "앞선 답변에서 작가 이름을 바로 말씀드리지 못했어요. 이 작품의 작가는 {name}입니다.",
+        "en": "I didn't give you the artist's name earlier. The artist of this work is {name}.",
+    },
+    "direct_artist": {
+        "ko": "이 작품의 작가는 {name}입니다.",
+        "en": "The artist of this work is {name}.",
+    },
     "login_similar_lead": {
         "ko": "현재 작품과 비슷한 작품을 먼저 만나보세요.",
         "en": "For now, start with works similar to this one.",

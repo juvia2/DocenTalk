@@ -47,8 +47,13 @@ async def answer_events(
         route.kind == "rag"
         and len(getattr(route, "artists", ())) <= 1
         and not getattr(route, "names", ())
-        and (direct := direct_chat_response(art, body)) is not None
+        and (direct := direct_chat_response(art, body, lang)) is not None
     ):
+        if lang == "en" and (
+            english := await run_in_threadpool(docent_service.artist_name_en, db, art, lang)
+        ):
+            # 직접 답변이 만들어질 때만 작가 영어 이름을 조회해 같은 답을 영어 이름으로 다시 만든다.
+            direct = direct_chat_response(art, body, lang, lambda: english) or direct
         yield "token", direct.answer
         if user_id is not None:
             await run_in_threadpool(
