@@ -22,6 +22,7 @@ from app.db.session import DbSession
 from app.docent import stream as docent_stream
 from app.exhibitions import gate, registry
 from app.exhibitions.registry import Site
+from app.i18n import LangParam, translate
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.schemas.exhibition import (
     EnterRequest,
@@ -162,9 +163,10 @@ async def ask_stream(
     body: ChatRequest,
     view: SiteView,
     db: Annotated[Session, Depends(site_db)],
+    lang: LangParam,
     token: PassHeader = None,
 ) -> StreamingResponse:
-    """전시 작품 도슨트. 홍보용 작품도 대화는 현장에서만 열린다. 대화는 저장하지 않는다."""
+    """전시 작품 도슨트. 홍보용 작품도 대화는 현장에서만 열린다. 대화는 저장하지 않는다. `lang=en`이면 영어로 답한다."""
     _find(view, artwork_id)
     if not _unlocked(view, token):
         raise HTTPException(403, ON_SITE_ONLY)
@@ -174,7 +176,7 @@ async def ask_stream(
         registry.current.set(view.site)
         try:
             async for event, payload in docent_stream.answer_events(
-                db, artwork_id=artwork_id, body=body, user_id=None
+                db, artwork_id=artwork_id, body=body, user_id=None, lang=lang
             ):
                 if event == "done":
                     assert isinstance(payload, ChatResponse)
@@ -185,12 +187,12 @@ async def ask_stream(
                 else:
                     yield _frame(event, {"content": payload})
         except HTTPException as exc:
-            yield _frame("error", {"message": str(exc.detail)})
+            yield _frame("error", {"message": translate(str(exc.detail), lang)})
         except NotFoundError as exc:
-            yield _frame("error", {"message": exc.detail})
+            yield _frame("error", {"message": translate(exc.detail, lang)})
         except Exception as exc:  # noqa: BLE001 -- SSE boundary must end with a safe error frame.
             logger.error("Exhibition docent stream failed for %s/%s: %s", view.site.slug, artwork_id, type(exc).__name__)
-            yield _frame("error", {"message": "AI 응답을 완료하지 못했어요. 다시 시도해 주세요."})
+            yield _frame("error", {"message": translate("AI 응답을 완료하지 못했어요. 다시 시도해 주세요.", lang)})
 
     return StreamingResponse(
         events(),
