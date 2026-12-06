@@ -34,6 +34,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from app.services.museum_names import museum_of
+from scripts.catalog_translations import public_text, read_translations, stale_reason
 
 ROOT = Path(__file__).resolve().parents[2]
 # 전시 단위 데이터 폴더(proposals/<전시>/data)를 본 데이터와 섞지 않고 따로 돌릴 때 바꾼다
@@ -50,6 +51,7 @@ CORRECTIONS = DATA / "mappings" / "document_corrections.json"
 ALIASES = DATA / "mappings" / "artist_aliases.json"
 THUMBNAILS = DATA / "mappings" / "image_thumbnails.json"
 LOCAL_IMAGES = DATA / "mappings" / "local_images.json"
+TRANSLATIONS = DATA / "mappings" / "translations.en.json"  # 영어 번역 (scripts/catalog_translations.py)
 OUTPUT_FILES = ("movements.jsonl", "artists.jsonl", "artworks.jsonl", "documents.jsonl", "artist_aliases.jsonl")
 
 MIN_CONTENT = 200  # 이보다 짧은 문서는 경고
@@ -584,7 +586,8 @@ def build() -> dict:
     apply_document_corrections(cat, read_document_corrections())
     apply_reviews(cat, read_reviews())
     apply_catalog_exclusions(cat, mapping)
-    cat["aliases"] = json.loads(ALIASES.read_text(encoding="utf-8"))["artists"]
+    apply_translations(cat, read_translations(TRANSLATIONS))
+    cat["aliases"] =json.loads(ALIASES.read_text(encoding="utf-8"))["artists"]
     normalize_artist_slugs(cat)
     return cat
 
@@ -611,6 +614,35 @@ def apply_catalog_exclusions(cat: dict, mapping: dict) -> None:
         doc["related_artwork_slugs"] = [
             slug for slug in doc.get("related_artwork_slugs", []) if slug not in excluded
         ]
+
+
+def apply_translations(cat: dict, translations: dict) -> None:
+    """승인된 영어 번역만 `description_en`·`summary_en` 으로 합친다. 없으면 None (화면은 한국어를 쓴다).
+
+    한국어가 바뀌어 낡았거나 승인 뒤 영어가 바뀐 번역은 경고로 알리고, 아직 승인 전인 초안은 건수만 알린다.
+    대상 작품·작가·사조가 이미 없는 번역도 경고한다.
+    """
+    pending = 0
+
+    def merge(kind: str, rows: dict, field: str, target: str, section: dict) -> None:
+        nonlocal pending
+        for slug, row in rows.items():
+            entry = section.get(slug, {}).get(field)
+            row[target] = public_text(entry, row.get(field))
+            reason = stale_reason(entry, row.get(field))
+            if reason == "승인 없음":
+                pending += 1
+            elif reason:
+                warnings.append(f"번역 {kind}/{slug}/{field}: {reason} (영어 대신 한국어를 보여 줌)")
+        for slug in section.keys() - rows.keys():
+            warnings.append(f"번역 {kind}/{slug}/{field}: 대상이 없음")
+
+    merge("artworks", cat["artworks"], "description", "description_en", translations["artworks"])
+    merge("artists", cat["artists"], "summary", "summary_en", translations["artists"])
+    merge("movements", {m["slug"]: m for m in cat["movements"]}, "description", "description_en",
+          translations["movements"])
+    if pending:
+        warnings.append(f"번역 승인 대기 {pending}건 (scripts.catalog_translations sheet / approve)")
 
 
 def normalize_artist_slugs(cat: dict) -> None:

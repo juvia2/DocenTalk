@@ -36,6 +36,7 @@ def build() -> dict:
                 "movement_id": a.get("movement_slug") or "",
                 "movement_name": movement_name(a.get("movement_slug")),
                 "summary": a.get("summary") or "",
+                "summary_en": a.get("summary_en") or "",
                 "portrait_url": a.get("portrait_url") or "",
             }
             for a in artists.values()
@@ -54,6 +55,7 @@ def build() -> dict:
                 "movement_name": movement_name(w.get("movement_slug")),
                 "image_url": w["image_url"],
                 "description": w.get("description") or "",
+                "description_en": w.get("description_en") or "",
                 "medium": w.get("medium") or "",
                 "dimensions": w.get("dimensions") or "",
                 "collection": w.get("collection") or "",
