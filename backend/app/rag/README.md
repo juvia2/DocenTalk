@@ -22,7 +22,7 @@
 | `metadata` 키 | 설명 |
 | --- | --- |
 | `chunk_id`, `chunk_index` | 청크 id(= Chroma id = `document_chunks.id`)와 문서 안 순서 |
-| `document_id`, `doc_key`, `doc_type` | 문서 id, 고유 키, `artist_bio` / `artwork_commentary` / `artist_comparison` |
+| `document_id`, `doc_key`, `doc_type` | 문서 id, 고유 키, `artist_bio` / `artwork_commentary` / `artist_comparison` / `art_history` |
 | `title`, `source_name`, `source_url`, `license` | 출처 표시. `license`는 괄호까지 자르지 않고 보여 줌 (handoff 6절) |
 | `distance` | 코사인 거리 (작을수록 가까움) |
 | `pinned` | `True`면 거리 순위가 아니라 규칙으로 들어온 청크: 그 작품을 언급한 연표 사건, 범위 안 `답변 시 주의` 보정문 |

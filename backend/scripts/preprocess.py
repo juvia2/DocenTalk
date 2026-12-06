@@ -55,7 +55,9 @@ OUTPUT_FILES = ("movements.jsonl", "artists.jsonl", "artworks.jsonl", "documents
 MIN_CONTENT = 200  # 이보다 짧은 문서는 경고
 MIN_ARTWORKS = 3  # 기획서 기준: 작가당 대표작 5점, 최소 3점
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-DOC_TYPES = {"artist_bio", "artwork_commentary", "artist_comparison"}
+DOC_TYPES = {"artist_bio", "artwork_commentary", "artist_comparison", "art_history"}
+NOTES = "_art-history"  # 미술사 노트 폴더. 사조 노트의 파일 이름은 사조 slug 와 같다
+NOTE_TOPICS = {"사조", "시대·지역", "개념·기법"}
 # dataset.json 의 review_status 가 이 값일 때만 검수 완료로 본다. 그 밖의 값은 모두 needs_review=true
 REVIEWED = {"검수 완료", "reviewed", "approved"}
 
@@ -354,6 +356,7 @@ def read_timeline(folder: Path, cat: dict) -> None:
 
 
 def read_comparisons(folder: Path, cat: dict) -> None:
+    """작가 폴더 밖의 문서(_comparisons, _art-history)를 읽는다. 문서 키는 '폴더 이름/파일 이름'."""
     for path in sorted(folder.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if "document" in data:  # 고흐·고갱 비교 문서 형식
@@ -370,13 +373,29 @@ def read_comparisons(folder: Path, cat: dict) -> None:
             for fname, s in data.items():
                 content, lang, title, source_name, needs_review, _ = read_md_document(folder, fname, s)
                 cat["documents"].append({
-                    "doc_key": f"_comparisons/{fname.removesuffix('.md')}",
+                    "doc_key": f"{folder.name}/{fname.removesuffix('.md')}",
                     "doc_type": s["doc_type"], "title": title, "content": content,
                     "artist_slugs": s["artist_slugs"], "artwork_slug": None,
                     "source_url": s["source_url"], "source_name": source_name, "license": s.get("license"),
                     "lang": lang, "topic": s.get("topic"), "related_artwork_slugs": [],
                     "needs_review": needs_review,
+                    "basis_doc_keys": list(s.get("basis_doc_keys", [])),
+                    "basis_external_sources": list(s.get("basis_external_sources", [])),
                 })
+
+
+def art_history_warnings(cat: dict) -> list[str]:
+    """미술사 노트가 아직 닿지 않은 작가·사조. 작품·작가 문서를 더할 때 노트 보강을 빠뜨리지 않게 한다."""
+    notes = [d for d in cat["documents"] if d["doc_type"] == "art_history"]
+    linked = {s for d in notes for s in d["artist_slugs"]}
+    in_basis = {k.split("/")[0] for d in notes for k in d.get("basis_doc_keys", [])}
+    keys = {d["doc_key"] for d in notes}
+    out = [f"작가 {s}: 연결된 미술사 노트 없음" for s in cat["artists"] if s not in linked]
+    out += [f"사조 {m['slug']}: 미술사 노트 없음 (data/raw/{NOTES}/{m['slug']}.md)"
+            for m in cat["movements"] if f"{NOTES}/{m['slug']}" not in keys]
+    out += [f"작가 {s}: 어느 미술사 노트의 근거에도 없음 (이 작가의 문서가 노트에 반영되지 않음)"
+            for s in cat["artists"] if s not in in_basis]
+    return out
 
 
 # ---------------------------------------------------------------- 검증
@@ -422,6 +441,11 @@ def validate(cat: dict) -> list[str]:
             errors.append(f"문서 {k}: 생애 문서는 작가 1명이어야 함")
         if d["doc_type"] == "artist_comparison" and len(d["artist_slugs"]) < 2:
             errors.append(f"문서 {k}: 비교 문서는 작가 2명 이상이어야 함")
+        if d["doc_type"] == "art_history":
+            if not d["artist_slugs"]:
+                errors.append(f"문서 {k}: 미술사 노트는 작가 1명 이상에 연결해야 함")
+            if d["topic"] not in NOTE_TOPICS:
+                errors.append(f"문서 {k}: topic '{d['topic']}' (허용: {', '.join(sorted(NOTE_TOPICS))})")
         for s in d["artist_slugs"]:
             if s not in artists:
                 errors.append(f"문서 {k}: 작가 '{s}' 없음")
@@ -457,6 +481,7 @@ def validate(cat: dict) -> list[str]:
     for slug in artists:
         if slug not in cat["aliases"]:
             errors.append(f"작가 {slug}: 별칭 없음 (data/mappings/artist_aliases.json 에 추가)")
+    warnings.extend(art_history_warnings(cat))
     return errors
 
 
@@ -550,6 +575,7 @@ def build() -> dict:
             continue
         read_timeline(folder, cat)
     read_comparisons(RAW / "_comparisons", cat)
+    read_comparisons(RAW / NOTES, cat)
     initialize_editorial_metadata(cat)
     apply_overrides(cat, mapping)
     apply_image_thumbnails(cat, read_image_thumbnails())

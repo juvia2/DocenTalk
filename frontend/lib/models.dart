@@ -234,6 +234,7 @@ class Source {
     'artist_bio' => '작가 이야기',
     'artwork_commentary' => '작품 해설',
     'artist_comparison' => '작가 비교',
+    'art_history' => '미술사',
     _ => '근거 자료',
   };
   factory Source.fromJson(Json j) => Source(

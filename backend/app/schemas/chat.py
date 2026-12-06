@@ -14,7 +14,7 @@ from app.schemas.catalog import ArtworkCard
 from app.schemas.mypage import CollectionSuggestion
 
 ChatRoleName = Literal["user", "assistant"]
-DocType = Literal["artist_bio", "artwork_commentary", "artist_comparison"]
+DocType = Literal["artist_bio", "artwork_commentary", "artist_comparison", "art_history"]
 
 
 class ChatTurn(BaseModel):

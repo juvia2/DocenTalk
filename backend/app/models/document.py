@@ -36,6 +36,7 @@ class DocumentType(str, Enum):
     ARTIST_BIO = "artist_bio"
     ARTWORK_COMMENTARY = "artwork_commentary"
     ARTIST_COMPARISON = "artist_comparison"
+    ART_HISTORY = "art_history"
 
 
 class Document(Base):

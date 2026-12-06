@@ -17,7 +17,7 @@ TiDB 테이블에 대응하는 SQLAlchemy 모델입니다. 최신 스키마 기�
 | `theme_collection.py` | `ThemeCollectionCache` → `theme_collection_cache` |
 | `__init__.py` | 모든 모델을 import해 Alembic에 metadata 공개 |
 
-PK·FK는 `BigInteger`로 통일합니다. 문서 종류는 `artist_bio`·`artwork_commentary`·`artist_comparison`입니다. 벡터는 `VectorType(EMBEDDING_DIMENSION)`과 `deferred=True`로 정의합니다.
+PK·FK는 `BigInteger`로 통일합니다. 문서 종류는 `artist_bio`·`artwork_commentary`·`artist_comparison`·`art_history`입니다. 벡터는 `VectorType(EMBEDDING_DIMENSION)`과 `deferred=True`로 정의합니다.
 
 좋아요·작가 팔로우·회원 팔로우는 복합 PK로 중복을 막습니다. 열람은 사용자×날짜×작품, 채팅방은 사용자×작품, 감상평은 사용자×작품(작품 없는 메모는 여러 편 허용)의 제약을 사용합니다. 테마 캐시는 사용자당 한 행이며 저장 컬렉션과 분리됩니다.
 
