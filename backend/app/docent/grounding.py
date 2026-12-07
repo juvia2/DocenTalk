@@ -205,8 +205,21 @@ def context(
     }
 
 
+_EMOJI = re.compile(
+    " ?[\U0001F000-\U0001FAFF☀-➿⬀-⯿⌚⌛⏩-⏺"
+    "️‍⃣\U000E0020-\U000E007F]+"
+)
+
+
+def strip_emoji(text: str) -> str:
+    """The docent never uses emoji; the prompt asks for it and this guarantees it."""
+    return _EMOJI.sub("", text).strip()
+
+
 def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
     """Reject malformed model output and assemble public sources from server data."""
+    if isinstance(raw, dict) and isinstance(raw.get("answer"), str):
+        raw = {**raw, "answer": strip_emoji(raw["answer"])}
     allowed = {doc.metadata["document_id"] for doc in docs}
     draft = parse_grounded_draft(json.dumps(raw, ensure_ascii=False), allowed)
     if len(draft.answer) > 4000 or len(draft.used_document_ids) > 40:

@@ -21,6 +21,7 @@ from app.docent.grounding import (
     direct_chat_response,
     no_evidence,
     retrieval_question,
+    strip_emoji,
     validate_response,
 )
 from app.i18n import Lang
@@ -148,7 +149,7 @@ async def answer_events(
                     continue
                 latest = partial
                 text = partial.get("answer")
-                if not isinstance(text, str) or text == shown:
+                if not isinstance(text, str) or (text := strip_emoji(text)) == shown:
                     continue
                 if text.startswith(shown):
                     yield "token", text[len(shown):]
