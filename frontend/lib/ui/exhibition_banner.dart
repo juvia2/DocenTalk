@@ -147,23 +147,23 @@ class _Slide extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              e.title,
+              keepWords(e.title),
               style: serif(wide ? 40 : 28, color: museumText, height: 1.3),
             ),
             const SizedBox(height: 14),
             if (e.organizer.isNotEmpty)
-              Text(e.organizer, style: sans(14, color: museumText)),
+              Text(keepWords(e.organizer), style: sans(14, color: museumText)),
             Text(
-              [
+              keepWords([
                 if (e.venue.isNotEmpty) e.venue,
                 exhibitionPeriod(e.startDate, e.endDate),
-              ].join(' · '),
+              ].join(' · ')),
               style: sans(14, color: museumMuted),
             ),
             if (e.summary.isNotEmpty) ...[
               const SizedBox(height: 16),
               Text(
-                e.summary,
+                keepWords(e.summary),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: sans(15, color: museumMuted, height: 1.8),

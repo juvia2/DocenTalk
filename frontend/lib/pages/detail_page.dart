@@ -270,9 +270,11 @@ class _DetailPageState extends State<DetailPage> {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      art.description.isEmpty
-                          ? '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.'
-                          : art.description,
+                      keepWords(
+                        art.description.isEmpty
+                            ? '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.'
+                            : art.description,
+                      ),
                       style: sans(14, color: muted, height: 2),
                     ),
                     const SizedBox(height: 17),

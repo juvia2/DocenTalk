@@ -359,7 +359,7 @@ class _ReviewRow extends StatelessWidget {
           style: sans(12, color: muted),
         ),
         const SizedBox(height: 6),
-        Text(review.content, style: sans(14, height: 1.8)),
+        Text(keepWords(review.content), style: sans(14, height: 1.8)),
       ],
     ),
   );

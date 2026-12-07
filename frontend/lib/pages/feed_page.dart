@@ -643,7 +643,7 @@ class _VisitedExhibitionsState extends State<_VisitedExhibitions> {
             ListTile(
               key: ValueKey('visited-${v.slug}'),
               contentPadding: EdgeInsets.zero,
-              title: Text(v.title, style: serif(17, height: 1.4)),
+              title: Text(keepWords(v.title), style: serif(17, height: 1.4)),
               subtitle: Text(
                 [
                   if (v.venueName.isNotEmpty) v.venueName,

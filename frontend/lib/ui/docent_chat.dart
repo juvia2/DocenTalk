@@ -241,7 +241,7 @@ class _DocentChatState extends State<DocentChat> {
                                         ),
                                       ),
                                       child: Text(
-                                        m.content,
+                                        keepWords(m.content),
                                         style: sans(
                                           13,
                                           color: onInk,
@@ -258,7 +258,7 @@ class _DocentChatState extends State<DocentChat> {
                                       ),
                                     ),
                                     child: Text(
-                                      m.content,
+                                      keepWords(m.content),
                                       style: sans(
                                         13,
                                         color: m.refused ? muted : ink,

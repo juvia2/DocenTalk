@@ -13,6 +13,14 @@ import 'museum_artwork_images.dart';
 export 'surfaces.dart';
 export 'motion.dart';
 
+/// Korean wraps between any two syllables by default. A word joiner next to a
+/// Hangul syllable leaves only the spaces as line-break points. Joining only
+/// there keeps emoji (surrogate pairs, ZWJ sequences) intact.
+String keepWords(String s) => s.replaceAll(
+  RegExp(r'(?<=[\uac00-\ud7a3])(?=[^\s\u2060])|(?<=[^\s\u2060])(?=[\uac00-\ud7a3])'),
+  '\u2060',
+);
+
 TextStyle sans(
   double size, {
   Color color = ink,
@@ -235,12 +243,12 @@ class PageHeader extends StatelessWidget {
                 Eyebrow(eyebrow),
                 const SizedBox(height: 12),
                 Text(
-                  title,
+                  keepWords(title),
                   style: serif(compact(context) ? 30 : 40, height: 1.3),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 10),
-                  Text(subtitle!, style: sans(14, color: muted)),
+                  Text(keepWords(subtitle!), style: sans(14, color: muted)),
                 ],
               ],
             ),

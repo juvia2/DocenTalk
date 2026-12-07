@@ -161,7 +161,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
             ),
             const SizedBox(height: 24),
             if (e.summary.isNotEmpty)
-              Text(e.summary, style: sans(14, color: muted, height: 1.8)),
+              Text(keepWords(e.summary), style: sans(14, color: muted, height: 1.8)),
             if (e.officialUrl.isNotEmpty)
               Align(
                 alignment: Alignment.centerLeft,
@@ -339,7 +339,7 @@ class _GuideRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(a.title, style: serif(17, height: 1.4)),
+                      Text(keepWords(a.title), style: serif(17, height: 1.4)),
                       if (a.year.isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(a.year, style: sans(12, color: muted)),

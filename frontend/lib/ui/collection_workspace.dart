@@ -456,7 +456,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                                   ),
                                 ),
                                 const SizedBox(height: 16),
-                                Text(group.name, style: serif(20)),
+                                Text(keepWords(group.name), style: serif(20)),
                                 const SizedBox(height: 5),
                                 Text(
                                   '${group.count}점 · 나만 보기',
@@ -465,7 +465,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                                 if (group.description.isNotEmpty) ...[
                                   const SizedBox(height: 9),
                                   Text(
-                                    group.description,
+                                    keepWords(group.description),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: sans(12, color: muted),
@@ -593,7 +593,7 @@ class _SpecialCollectionCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    title,
+                    keepWords(title),
                     style: serif(20),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -613,7 +613,7 @@ class _SpecialCollectionCard extends StatelessWidget {
             ),
             const SizedBox(height: 5),
             Text(
-              subtitle,
+              keepWords(subtitle),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: sans(11, color: muted),

@@ -335,9 +335,11 @@ class _ImpressionCommentState extends State<ImpressionComment> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  long && !expanded
-                      ? '${e.content.characters.take(160)}…'
-                      : e.content,
+                  keepWords(
+                    long && !expanded
+                        ? '${e.content.characters.take(160)}…'
+                        : e.content,
+                  ),
                   style: sans(13, height: 1.8),
                 ),
                 if (long)

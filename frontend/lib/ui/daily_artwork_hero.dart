@@ -114,7 +114,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
       start: const Duration(milliseconds: 120),
       children: [
         Text(
-          current.title,
+          keepWords(current.title),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: serif(mobile ? 30 : 42, color: Colors.white, height: 1.3),

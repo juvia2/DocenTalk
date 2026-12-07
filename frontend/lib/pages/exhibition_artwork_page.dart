@@ -104,7 +104,7 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
               ),
             if (art.description.isNotEmpty) ...[
               const SizedBox(height: 16),
-              Text(art.description, style: sans(14, height: 1.9)),
+              Text(keepWords(art.description), style: sans(14, height: 1.9)),
             ],
             if (art.sourceUrl.isNotEmpty)
               TextButton(

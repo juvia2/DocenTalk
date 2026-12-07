@@ -189,7 +189,7 @@ class _CollectionPageState extends State<CollectionPage> {
                     const Eyebrow('A PERSONAL EXHIBITION', color: museumMuted),
                     const SizedBox(height: 18),
                     Text(
-                      c.name,
+                      keepWords(c.name),
                       style: serif(
                         compact(context) ? 28 : 38,
                         color: museumText,
@@ -198,9 +198,11 @@ class _CollectionPageState extends State<CollectionPage> {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      c.description.isEmpty
-                          ? '내가 고른 그림, 나만의 시선으로.'
-                          : c.description,
+                      keepWords(
+                        c.description.isEmpty
+                            ? '내가 고른 그림, 나만의 시선으로.'
+                            : c.description,
+                      ),
                       style: sans(13, color: museumMuted),
                     ),
                     const SizedBox(height: 22),
@@ -511,7 +513,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                               ),
                               const SizedBox(height: 18),
                               Text(
-                                c.name,
+                                keepWords(c.name),
                                 style: serif(
                                   compact(context) ? 28 : 38,
                                   color: museumText,
@@ -520,7 +522,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                               ),
                               const SizedBox(height: 14),
                               Text(
-                                c.description,
+                                keepWords(c.description),
                                 style: sans(13, color: museumMuted),
                               ),
                               const SizedBox(height: 22),
