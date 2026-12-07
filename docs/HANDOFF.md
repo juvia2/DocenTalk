@@ -695,7 +695,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 미확인: 영어 이름으로 작가를 알아보는지(`artist_aliases.jsonl`), 서버가 DB에 저장하는 한국어 문구의 영어 화면 표시, 검수 대기 문서 26건에서 만든 설명이 있는지.
 - 다음 작업: 설계 승인됨(2026-12-06), 0단계 완료 → 백엔드(마이그레이션 `20261205_0016`, 번역 파이프라인, `catalog_i18n`, 분류기 영어 패턴) → 프론트 기반(`gen-l10n`, 전환 UI) → 번역 초안·사용자 검수 → 화면 이관 → 영어 평가. 본 DB 마이그레이션·적재는 사용자 승인 뒤에 한다.
 
-## 2026-12-06 영어 지원 1단계(백엔드) 구현 (Claude Code, 브랜치 `feat/english-backend`, 미병합·미푸시)
+## 2026-12-06 영어 지원 1단계(백엔드) 구현 (Claude Code, 브랜치 `feat/english-backend`, 2026-12-07 `main` 병합·미푸시)
 작업 폴더 `/Users/ju/Documents/work_pieces/Docentalk-english`(별도 워크트리, 베이스 `c82fde1`). 계획 `docs/superpowers/plans/2026-12-06-english-localization-backend.md`, 설계 `docs/superpowers/specs/2026-12-05-english-localization-design.md`. 작업 단위마다 커밋했다(10건).
 - 변경:
   - 언어 값·오류 문구: `app/i18n.py`(`?lang=ko|en`, 없거나 그 밖이면 한국어, `en-US`·`EN`은 영어). 서버가 던지는 한국어 오류 문구는 예외 핸들러가 `?lang=en`일 때 표(`EN_MESSAGES`)로 영어로 바꾼다. 표에 없으면 한국어 그대로이고, 새 한국어 오류 리터럴이 표에 없으면 테스트가 실패한다.
@@ -711,7 +711,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 영어 평가셋과 실제 Claude 영어 답변 품질은 확인하지 않았다(LLM을 호출하지 않음). Codex 리뷰(2026-12-06, 베이스 대비 브랜치 전체)를 받았고 P2 2건(영어 화면의 한국어 직접 답변, 영어 추천에 붙는 한국어 이유)을 재현 테스트로 확인해 고쳤다. 서브에이전트 리뷰는 받지 않았다.
   - 프론트의 `artlog_api.dart:110`이 서버 문구가 "컬렉션은 "으로 시작하는지 비교한다. 영어 문구에서는 맞지 않는다(프론트 단계에서 수정).
 - 다음 작업:
-  1. 사용자: 브랜치 검토 → `main` 병합 여부 결정(Codex 리뷰는 반영 완료). 병합 때 이 파일은 `main`의 다른 세션 변경과 충돌할 수 있다.
+  1. 사용자 승인: 본 DB `alembic upgrade head`(0016, TEXT NULL 열 3개 추가). **적용 전에는 `main`의 백엔드를 본 DB에 새로 띄우면 안 된다.** 모델이 `*_en` 열을 읽어 카탈로그 요청이 실패한다.
   2. 2단계 프론트 기반: `gen-l10n`·`intl`, 언어 상태·전환(`KO | EN`), `ArtlogApi.uri()`와 SSE 요청에 `lang`, 한국어 ARB 추출.
   3. 3단계 번역(사용자 승인 후): `translate_catalog` 실행 → `sheet`로 검수 → `approve` → `preprocess` → 본 DB `alembic upgrade head`·`load_catalog` → 데모 카탈로그 재생성.
   4. 영어 평가셋 작성(사용자 검수)과 `eval_docent`에 언어 인자.
@@ -836,3 +836,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 수묵담채 노트의 첫 문장 정의는 직접 정의한 출처가 없어 두 서술을 이은 것이다.
   - 네덜란드 황금기 노트는 렘브란트 문서에만 기대 "렘브란트를 통해 본 황금기"에 가깝다.
 - 다음 작업: ① 위 문제 4건 ② 60문항(39 + 맥락 21) 사람 판정 ③ 2·3단계(앞뒤 흐름, 통사 연표, 동서 교류, 제도) 계획 ④ 작품·작가 문서를 더할 때 `docs/collection-guide.md` 8절대로 노트 보강.
+
+## 2026-12-07 영어 지원 백엔드 main 병합 (Claude Code, 사용자 지시)
+- `feat/english-backend`를 `main`에 병합했다(`--no-ff`, 충돌 없음). **푸시는 안 했다.** 워크트리 `Docentalk-english`와 브랜치는 남겨 두었다.
+- 검증(병합 결과): `pytest -q` 412 통과, ruff 통과, `alembic heads` 하나(`20261205_0016`).
+- 주의: 본 DB는 `0016`을 적용하지 않았다. 포트 8011에서 이미 돌던 서버(`--reload` 없음)는 옛 코드를 계속 쓰지만, 재시작하면 `0016` 적용이 먼저다.
+- `frontend/lib`의 미커밋 변경 12개 파일은 다른 작업의 것이라 손대지 않았다.
