@@ -842,3 +842,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 검증(병합 결과): `pytest -q` 412 통과, ruff 통과, `alembic heads` 하나(`20261205_0016`).
 - 본 DB `docentalk`에 `alembic upgrade head` 적용(사용자 승인): `20261204_0015` → `20261205_0016`. `alembic check` 차이 없음. 작품 278·작가 10·사조 6행 그대로이고 영어 값은 0건. 새 코드로 `GET /api/artworks/1?lang=ko|en` 200 확인(번역이 없어 영어 요청도 `description_lang`="ko"). 포트 8011에서 돌던 서버는 재시작하지 않았다.
 - `frontend/lib`의 미커밋 변경 12개 파일은 다른 작업의 것이라 손대지 않았다.
+
+## 2026-12-07 한국어 단어 단위 줄바꿈 커밋 (Claude Code, 사용자 지시)
+- 미커밋이던 `frontend/lib` 12개 파일을 확인해 커밋했다. `keepWords()`(`ui/design.dart`)가 U+2060을 넣어 제목·설명·채팅·감상·관람평이 띄어쓰기에서만 줄바꿈된다.
+- 고친 결함: 원래 정규식은 모든 글자 사이에 끼워 넣어 이모지(`😀😀`)가 깨졌다. 한글에 맞닿은 자리에만 넣도록 바꿨다(수정 전 실패 확인). 테스트 `frontend/test/keep_words_test.dart`.
+- 검증: `flutter test --platform chrome` 5개 통과(웹 전용 코드라 `--platform chrome` 필요), `flutter analyze` 문제 없음, `flutter build web` 성공, 작품 리스트·《키스》 상세 화면 캡처 확인.
+- 알려진 한계: 화면이 `SelectionArea`라 한글을 복사하면 보이지 않는 U+2060이 함께 복사된다.
