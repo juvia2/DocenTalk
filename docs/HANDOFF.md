@@ -881,6 +881,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 미완료: 화보 이름·직물 디자이너 이름을 직접 묻는 문항은 없어 보정문과 고친 표기가 답에 쓰이는지는 확인하지 않았다. 네덜란드 황금기 노트 분량(2,053자) 결정. 모네 검수 대기 문서. 60문항 사람 판정. 푸시는 하지 않았다.
 
 ## 2026-12-07 작품 설명의 AI 지시문 수정안 (Claude Code, 승인 대기)
-- 작품 설명에 남은 지시문·작성 메모를 `docs/reviews-2026-12-07-description-instructions.md`에 전/후로 정리했다(작품 56점, 문장 84개, 삭제 10개). 56점 모두 직접 작성한 해설이다. **`data/`는 아직 바꾸지 않았다.**
+- 작품 설명에 남은 지시문·작성 메모를 `docs/reviews-2026-12-07-description-instructions.md`에 전/후로 정리했다(작품 56점, 문장 85개, 삭제 11개). 56점 모두 직접 작성한 해설이다. **`data/`는 아직 바꾸지 않았다.**
 - 검색은 표현 목록 기반이라 빠진 문장이 있을 수 있다.
 - 승인 후 순서: `data/raw` 수정(2문장은 원본이 "소장처 해설") → 해당 문서 재승인 → `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `load_catalog` → `build_demo_catalog`.
+- 사용자 지적 반영: "해석이 갈린다"고만 쓰지 않고 해석을 이름으로 든다(은둔자들 수정안). 도슨트 프롬프트에도 같은 규칙을 넣었다(`PROMPT_VERSION` 1.6.3, 실제 Claude 호출은 안 함).

@@ -19,9 +19,16 @@ from app.rag.prompts import (
 )
 
 
+def test_differing_interpretations_must_be_named():
+    for style in STYLE_RULES:
+        for lang in ("ko", "en"):
+            prompt = build_system_prompt(style, lang)
+            assert "어떤 해석들인지" in prompt and "세 가지" in prompt and "지어내지 않습니다" in prompt
+
+
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.6.2"
+    assert PROMPT_VERSION == "docent-grounded-1.6.3"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
