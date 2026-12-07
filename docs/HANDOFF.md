@@ -885,3 +885,8 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 검색은 표현 목록 기반이라 빠진 문장이 있을 수 있다.
 - 승인 후 순서: `data/raw` 수정(2문장은 원본이 "소장처 해설") → 해당 문서 재승인 → `preprocess` → `load_documents` → `build_chunks` → `sync_chroma --reset` → `load_catalog` → `build_demo_catalog`.
 - 사용자 지적 반영: "해석이 갈린다"고만 쓰지 않고 해석을 이름으로 든다(은둔자들 수정안). 도슨트 프롬프트에도 같은 규칙을 넣었다(`PROMPT_VERSION` 1.6.3, 실제 Claude 호출은 안 함).
+
+## 2026-12-07 미술사 노트 분량 기준 변경 (Claude Code, 사용자 결정)
+- `docs/collection-guide.md` 8절과 설계 문서의 "800~1,500자"를 "800자 이상, 상한 없음, 출처에 내용이 없으면 예외"로 바꾸고 주제 단위로 나누는 기준을 더했다. 결정은 `docs/DECISIONS.md` 2026-12-07.
+- 네덜란드 황금기 회화 노트는 그대로 둔다. 페르메이르·라위스달처럼 풍속화·정물화·풍경화에 연결되는 작가가 추가되면 그때 떼어 낸다.
+- 코드·데이터 변경 없음(분량을 검사하는 코드는 원래 없다). 현재 노트 21건은 모두 800자 이상이다(최소 1,206자).
