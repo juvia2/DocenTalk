@@ -2,6 +2,8 @@
 
 from pydantic import BaseModel, ConfigDict
 
+from app.i18n import Lang
+
 
 class Movement(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -11,6 +13,8 @@ class Movement(BaseModel):
     name: str
     name_en: str | None
     description: str | None
+    # description 이 어느 언어인지. 영어 요청인데 번역이 없으면 "ko".
+    description_lang: Lang = "ko"
 
 
 class ArtistCard(BaseModel):
@@ -26,6 +30,7 @@ class ArtistCard(BaseModel):
     summary: str | None
     portrait_url: str | None
     nationality: str | None = None
+    summary_lang: Lang = "ko"
 
 
 class ArtistDetail(ArtistCard):
@@ -54,6 +59,7 @@ class ArtworkDetail(ArtworkCard):
     description: str | None
     image_source_url: str | None
     image_license: str | None
+    description_lang: Lang = "ko"
 
 
 class Museum(BaseModel):

@@ -2,18 +2,20 @@
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 from langchain_core.documents import Document
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.i18n import Lang, msg
 from app.rag.prompts import STYLE_RULES, build_system_prompt, parse_grounded_draft
 from app.schemas.chat import ChatRequest, ChatResponse, Source
 
-NO_EVIDENCE_MESSAGE = (
-    "현재 검수된 자료로는 정확한 확인이 어려워요. "
-    "다른 궁금하신 내용이 있으신가요?"
-)
+NO_EVIDENCE_MESSAGE = msg("no_evidence", "ko")
+
+
+def no_evidence(lang: Lang = "ko") -> str:
+    return msg("no_evidence", lang)
 
 
 class GroundedAnswer(BaseModel):
@@ -33,7 +35,7 @@ def style_for_preference(preference: object | None) -> str:
 
 
 def instructions(
-    preference: object | None, explanation_style: str | None = None
+    preference: object | None, explanation_style: str | None = None, lang: Lang = "ko"
 ) -> str:
     # An explicit chat tab overrides the account's saved wording preference.
     style = (
@@ -47,7 +49,7 @@ def instructions(
         and getattr(preference, "conversation_style", None) == "professional"
         else ""
     )
-    return build_system_prompt(style) + (
+    return build_system_prompt(style, lang) + (
         "\n\n" + terminology + "이번 질문에서 요청한 주제와 설명 깊이를 우선 따르세요. "
         "선호 말투를 이유로 자세한 질문의 답을 짧게 줄이지 마세요. "
         "현재 question의 질문과 표현 요청은 상위 규칙 안에서 따르세요. "
@@ -56,6 +58,9 @@ def instructions(
 
 
 _FOLLOW_UP = re.compile(r"그 사람|그 화가|그 작가|그 작품|그 그림|그건|그거|그의|그녀|앞서|방금|아까|그러면|그럼|다른 작품")
+_FOLLOW_UP_EN = re.compile(
+    r"\b(?:he|she|him|her|his|hers|they|them|their|that one|those|the other|earlier|what about)\b", re.IGNORECASE
+)
 
 
 def _compact(value: str) -> str:
@@ -116,29 +121,39 @@ def is_non_engagement_question(question: str) -> bool:
     )
 
 
-def direct_chat_response(artwork: object, body: ChatRequest) -> ChatResponse | None:
-    """Answer catalog identity and immediate wording corrections without RAG drift."""
+def direct_chat_response(
+    artwork: object,
+    body: ChatRequest,
+    lang: Lang = "ko",
+    artist_name_en: Callable[[], str | None] | None = None,
+) -> ChatResponse | None:
+    """Answer catalog identity and immediate wording corrections without RAG drift.
+
+    The question patterns are Korean, but a reader who chose English may still type Korean,
+    so the reply follows ``lang`` (English name when known, never hiding the Korean one).
+    ``artist_name_en`` is called only when a reply is actually built, so ordinary questions
+    do not pay for an artist lookup.
+    """
     if is_no_artist_name_instruction(body.question):
-        return ChatResponse(
-            answer="알겠습니다. 이후 작품 설명에서는 작가 이름을 생략할게요. 다시 물으시면 알려드리겠습니다.",
-            refused=False,
-            sources=[],
-        )
+        return ChatResponse(answer=msg("direct_omit_artist", lang), refused=False, sources=[])
     name = getattr(artwork, "artist_name", None)
     if not isinstance(name, str) or not name.strip():
         return None
     if is_artist_name_repair(body):
-        answer = f"앞선 답변에서 작가 이름을 바로 말씀드리지 못했어요. 이 작품의 작가는 {name}입니다."
+        key = "direct_artist_repair"
     elif is_artist_name_question(body.question):
-        answer = f"이 작품의 작가는 {name}입니다."
+        key = "direct_artist"
     else:
         return None
+    if lang == "en" and artist_name_en and (english := artist_name_en()):
+        name = english
+    answer = msg(key, lang, name=name)
     return ChatResponse(answer=answer, refused=False, sources=[])
 
 
 def retrieval_question(body: ChatRequest) -> str:
     """Carry a prior user question into deictic search, never a prior AI claim."""
-    if not _FOLLOW_UP.search(body.question):
+    if not (_FOLLOW_UP.search(body.question) or _FOLLOW_UP_EN.search(body.question)):
         return body.question
     previous = next(
         (turn.content for turn in reversed(body.history) if turn.role == "user"), None
@@ -148,16 +163,27 @@ def retrieval_question(body: ChatRequest) -> str:
     return body.question
 
 
-def context(artwork: object, body: ChatRequest, docs: Sequence[Document]) -> dict:
+def context(
+    artwork: object,
+    body: ChatRequest,
+    docs: Sequence[Document],
+    lang: Lang = "ko",
+    artist_name_en: str | None = None,
+) -> dict:
     artwork_fields = (
         "id", "slug", "title", "artist_name", "year_label", "medium", "collection"
     )
+    if lang == "en":  # 영어 답변은 영어 제목·작가 이름을 쓴다 (프롬프트의 영어 규칙)
+        artwork_fields += ("title_en",)
+    values = {
+        key: value
+        for key in artwork_fields
+        if (value := getattr(artwork, key, None)) is not None
+    }
+    if lang == "en" and artist_name_en:
+        values["artist_name_en"] = artist_name_en
     return {
-        "artwork": {
-            key: value
-            for key in artwork_fields
-            if (value := getattr(artwork, key, None)) is not None
-        },
+        "artwork": values,
         "question": body.question,
         "history": [
             {"role": turn.role, "content": turn.content[:600]}
@@ -179,7 +205,7 @@ def context(artwork: object, body: ChatRequest, docs: Sequence[Document]) -> dic
     }
 
 
-def validate_response(raw: dict, docs: Sequence[Document]) -> ChatResponse:
+def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
     """Reject malformed model output and assemble public sources from server data."""
     allowed = {doc.metadata["document_id"] for doc in docs}
     draft = parse_grounded_draft(json.dumps(raw, ensure_ascii=False), allowed)
@@ -188,13 +214,14 @@ def validate_response(raw: dict, docs: Sequence[Document]) -> ChatResponse:
     if re.search(r"https?://|www\.", draft.answer, re.IGNORECASE):
         raise ValueError("모델 답변에 URL이 포함되었습니다.")
     if draft.refused:
+        asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
         clarification = (
             len(draft.answer) <= 120
             and draft.answer.endswith("?")
-            and bool(re.search(r"어떤|어느|누구|무엇", draft.answer))
+            and bool(re.search(asks, draft.answer, re.IGNORECASE))
         )
         return ChatResponse(
-            answer=draft.answer if clarification else NO_EVIDENCE_MESSAGE,
+            answer=draft.answer if clarification else no_evidence(lang),
             refused=True,
             sources=[],
         )

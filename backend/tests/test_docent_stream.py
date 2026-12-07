@@ -93,7 +93,7 @@ def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids
     else:
         assert events[-1][1].sources[0].document_id == 4
     assert saved[0]["response"] == events[-1][1]
-    assert styles == [(None, 3, "deep")]
+    assert styles == [(None, 3, "deep", "ko")]  # 마지막은 응답 언어 (lang 기본값)
 
 
 @pytest.mark.parametrize("question", [

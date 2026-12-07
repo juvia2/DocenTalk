@@ -695,6 +695,27 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 미확인: 영어 이름으로 작가를 알아보는지(`artist_aliases.jsonl`), 서버가 DB에 저장하는 한국어 문구의 영어 화면 표시, 검수 대기 문서 26건에서 만든 설명이 있는지.
 - 다음 작업: 설계 승인됨(2026-12-06), 0단계 완료 → 백엔드(마이그레이션 `20261205_0016`, 번역 파이프라인, `catalog_i18n`, 분류기 영어 패턴) → 프론트 기반(`gen-l10n`, 전환 UI) → 번역 초안·사용자 검수 → 화면 이관 → 영어 평가. 본 DB 마이그레이션·적재는 사용자 승인 뒤에 한다.
 
+## 2026-12-06 영어 지원 1단계(백엔드) 구현 (Claude Code, 브랜치 `feat/english-backend`, 미병합·미푸시)
+작업 폴더 `/Users/ju/Documents/work_pieces/Docentalk-english`(별도 워크트리, 베이스 `c82fde1`). 계획 `docs/superpowers/plans/2026-12-06-english-localization-backend.md`, 설계 `docs/superpowers/specs/2026-12-05-english-localization-design.md`. 작업 단위마다 커밋했다(10건).
+- 변경:
+  - 언어 값·오류 문구: `app/i18n.py`(`?lang=ko|en`, 없거나 그 밖이면 한국어, `en-US`·`EN`은 영어). 서버가 던지는 한국어 오류 문구는 예외 핸들러가 `?lang=en`일 때 표(`EN_MESSAGES`)로 영어로 바꾼다. 표에 없으면 한국어 그대로이고, 새 한국어 오류 리터럴이 표에 없으면 테스트가 실패한다.
+  - DB: 마이그레이션 `20261205_0016`(`artworks.description_en`, `artists.summary_en`, `art_movements.description_en`, 모두 TEXT NULL). **본 DB에는 적용하지 않았다.**
+  - 카탈로그 API: `lang=en`이면 승인된 영어 설명(없으면 한국어와 `description_lang`·`summary_lang`="ko"), 연도·재료·국적·소장처 영어 표기(`services/catalog_i18n.py`, 소유·대여 정보는 줄이지 않음). 작품 카드 목록은 연도 표기만 영어.
+  - 번역 파이프라인: `data/mappings/translations.en.json`(아직 만들지 않음) ← `scripts/translate_catalog.py`(Claude 초안, `--dry-run`) → `scripts/catalog_translations.py sheet|approve --reviewer <이름>`(승인은 사람이 직접) → `preprocess`가 한국어 해시와 승인이 모두 맞는 번역만 `*_en`으로 합침 → `load_catalog`.
+  - 도슨트: 분류기 영어 규칙·영어 거절 문구, `is_comparison` 영어 힌트, 영어 프롬프트(한국어 규칙 본문은 그대로, 답변 언어 지시만 교체), 영어 근거 없음·추천 문구, 영어 후속 질문 검색어, SSE 오류 프레임 번역. 일반 채팅과 전시 채팅 스트림 모두 `lang`을 받는다.
+- 검증: `pytest` 407개 통과(베이스 275개), `ruff` 통과. 오프라인 `alembic upgrade 20261204_0015:20261205_0016 --sql`에 열 추가 3줄, `alembic heads` 하나. 전처리를 `DOCENTALK_DATA_DIR` 임시 사본으로 돌려 작품 278·작가 10·사조 6행 모두에 `*_en: null` 키가 생기는 것을 확인했다(저장소 `data/processed`는 재생성하지 않음). `translate_catalog --dry-run`: 289건(작품 278·작가 10·사조 1), 한국어 173,809자(호출·저장 없음). 자체 점검에서 영어 규칙이 "restaurant가 나오는 그림 질문"을 잘못 거절하던 결함을 찾아 고쳤다(수정 전 코드에서 테스트가 실패함을 확인).
+- 미완료·알려진 공백:
+  - 본 DB `alembic upgrade head`·`load_catalog`·`data/processed` 재생성·`frontend/assets/catalog.json` 재생성은 하지 않았다(사용자 승인 필요). **영어 열이 없는 옛 `processed`로 `load_catalog`를 돌리면 DB의 영어 열이 NULL로 지워진다.** 번역을 적재한 뒤에는 `preprocess` → `load_catalog` 순서를 지킨다.
+  - 번역 초안 실제 생성(Claude 크레딧)·검수·승인은 하지 않았다. 재료·국적·소장처 영어 대응표와 영어 거절·안내 문구는 사용자 검수 전이다.
+  - 영어화하지 않은 것: f-string 오류 문구(`mypage_service` 등 "컬렉션에는 작품을 N점까지…"), 컬렉션 도우미·테마·자동 컬렉션 문구, 전시 데이터(제목·소개). 영어 답변에서 개인 추천의 `reason`은 한국어로만 만들어져 **제목만 보인다**(이유 생략). 작가 이름·표현 정정의 직접 답변(`direct_chat_response`)은 질문 인식이 한국어 패턴 전용이라 영어 질문은 RAG로 가고, 영어 화면에서 한국어로 물으면 영어로 답한다.
+  - 영어 평가셋과 실제 Claude 영어 답변 품질은 확인하지 않았다(LLM을 호출하지 않음). Codex 리뷰(2026-12-06, 베이스 대비 브랜치 전체)를 받았고 P2 2건(영어 화면의 한국어 직접 답변, 영어 추천에 붙는 한국어 이유)을 재현 테스트로 확인해 고쳤다. 서브에이전트 리뷰는 받지 않았다.
+  - 프론트의 `artlog_api.dart:110`이 서버 문구가 "컬렉션은 "으로 시작하는지 비교한다. 영어 문구에서는 맞지 않는다(프론트 단계에서 수정).
+- 다음 작업:
+  1. 사용자: 브랜치 검토 → `main` 병합 여부 결정(Codex 리뷰는 반영 완료). 병합 때 이 파일은 `main`의 다른 세션 변경과 충돌할 수 있다.
+  2. 2단계 프론트 기반: `gen-l10n`·`intl`, 언어 상태·전환(`KO | EN`), `ArtlogApi.uri()`와 SSE 요청에 `lang`, 한국어 ARB 추출.
+  3. 3단계 번역(사용자 승인 후): `translate_catalog` 실행 → `sheet`로 검수 → `approve` → `preprocess` → 본 DB `alembic upgrade head`·`load_catalog` → 데모 카탈로그 재생성.
+  4. 영어 평가셋 작성(사용자 검수)과 `eval_docent`에 언어 인자.
+
 ## 2026-12-05 육상묘 왕력 사실 확인 · 보정문 4건 · 평가 문항 교체 (Claude Code)
 - 사실 확인(육상묘): 영조실록 영조 1년(1725) 12월 23일(병술) 기사에 "淑嬪廟成"(숙빈묘 완성)과 "즉위 초에 터를 골라 건립을 명했다"가 있다. 영조 즉위 1724년이므로 1725년은 영조 1년이고 영조 6년은 1730년이다. 건축역사연구 21권 6호(2012)도 실록 같은 기사를 인용해 "영조 1년(1725) 완성"으로 적는다. 한국민족문화대백과 원문의 "영조 6년"이 오기다. 실록 본문은 위키문헌 전사본(`/1년`)으로 읽었고 공식 DB(sillok.history.go.kr) 주소로는 열지 않았다.
 - 왕력 전수 점검: 전체 349문서에서 "연도(왕 N년)" 형식 50쌍을 왕력표와 대조했다. 어긋남은 육상묘 1건과 김홍도 `genre-painting-history` 1건이다. 인조 15년=1637은 맞는 표기다(반정 해가 1년). 이 점검은 왕력 표기만 본다. 그 밖의 사실 오류는 찾지 않았다.

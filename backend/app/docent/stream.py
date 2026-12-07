@@ -17,12 +17,13 @@ from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent import service as docent_service
 from app.docent.grounding import (
-    NO_EVIDENCE_MESSAGE,
     context,
     direct_chat_response,
+    no_evidence,
     retrieval_question,
     validate_response,
 )
+from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
 from app.schemas.chat import ChatRequest, ChatResponse
@@ -35,19 +36,24 @@ ChatEvent = tuple[EventName, str | ChatResponse]
 
 
 async def answer_events(
-    db: Session, *, artwork_id: int, body: ChatRequest, user_id: int | None
+    db: Session, *, artwork_id: int, body: ChatRequest, user_id: int | None, lang: Lang = "ko"
 ) -> AsyncIterator[ChatEvent]:
     """Stream provisional text, then replace it with a validated final answer."""
 
     # Synchronous DB and retrieval calls share one session outside the event loop.
-    art = await run_in_threadpool(catalog_service.get_artwork, db, artwork_id)
+    art = await run_in_threadpool(catalog_service.get_artwork, db, artwork_id, lang)
     route = await run_in_threadpool(classify_artwork, db, artwork_id, body.question)
     if (
         route.kind == "rag"
         and len(getattr(route, "artists", ())) <= 1
         and not getattr(route, "names", ())
-        and (direct := direct_chat_response(art, body)) is not None
+        and (direct := direct_chat_response(art, body, lang)) is not None
     ):
+        if lang == "en" and (
+            english := await run_in_threadpool(docent_service.artist_name_en, db, art, lang)
+        ):
+            # 직접 답변이 만들어질 때만 작가 영어 이름을 조회해 같은 답을 영어 이름으로 다시 만든다.
+            direct = direct_chat_response(art, body, lang, lambda: english) or direct
         yield "token", direct.answer
         if user_id is not None:
             await run_in_threadpool(
@@ -64,7 +70,7 @@ async def answer_events(
         docent_scope.is_artwork_request, art, body
     ):
         response = ChatResponse(
-            answer=refusal_message(Route("refuse", "off_topic")),
+            answer=refusal_message(Route("refuse", "off_topic"), lang),
             refused=True,
             sources=[],
         )
@@ -82,7 +88,7 @@ async def answer_events(
         return
     if route.kind != "rag":
         response = await run_in_threadpool(
-            docent_service.answer, db, artwork_id, body, user_id=user_id
+            docent_service.answer, db, artwork_id, body, user_id=user_id, lang=lang
         )
         yield "token", response.answer
     else:
@@ -107,7 +113,7 @@ async def answer_events(
         if not docs:
             logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
             response = ChatResponse(
-                answer=NO_EVIDENCE_MESSAGE,
+                answer=no_evidence(lang),
                 refused=True,
                 sources=[],
             )
@@ -119,8 +125,9 @@ async def answer_events(
 
             parser = JsonOutputParser(pydantic_object=docent_service.GroundedAnswer)
             preferences = await run_in_threadpool(
-                docent_service.instructions, db, user_id, body.explanation_style
+                docent_service.instructions, db, user_id, body.explanation_style, lang
             )
+            artist_en = await run_in_threadpool(docent_service.artist_name_en, db, art, lang)
             instruction = preferences + "\n\n" + parser.get_format_instructions()
             model = ChatAnthropic(
                 model=settings.assistant_model,
@@ -134,7 +141,7 @@ async def answer_events(
             async for partial in (model | parser).astream(
                 [
                     ("system", instruction),
-                    ("human", json.dumps(context(art, body, docs), ensure_ascii=False)),
+                    ("human", json.dumps(context(art, body, docs, lang, artist_en), ensure_ascii=False)),
                 ]
             ):
                 if not isinstance(partial, dict):
@@ -150,14 +157,14 @@ async def answer_events(
                 shown = text
 
             try:
-                response = validate_response(latest, docs)
+                response = validate_response(latest, docs, lang)
             except (ValueError, AttributeError, TypeError) as exc:
                 logger.warning(
                     "answer validation failed: %s: %s | docs=%d latest=%r",
                     type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
                 )
                 response = ChatResponse(
-                    answer=NO_EVIDENCE_MESSAGE,
+                    answer=no_evidence(lang),
                     refused=True,
                     sources=[],
                 )

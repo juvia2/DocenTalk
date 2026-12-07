@@ -31,9 +31,11 @@ artworks = load_processed("artworks.jsonl")  # list[dict]
 
 | 파일 | 한 줄의 필드 | 적재되는 테이블 |
 | --- | --- | --- |
-| `movements.jsonl` | `slug`, `name`, `name_en`, `description` | `art_movements` |
-| `artists.jsonl` | `slug`, `name`, `name_en`, `movement_slug`, `birth_year`, `death_year`, `nationality`, `summary`, `portrait_url` | `artists` |
-| `artworks.jsonl` | `slug`, `artist_slug`, `movement_slug`, `title`, `title_en`, `year_label`, `year_start`, `medium`, `dimensions`, `collection`, `description`, `image_url`, `image_source_url`, `image_license`, `is_featured` | `artworks` |
+| `movements.jsonl` | `slug`, `name`, `name_en`, `description`, `description_en` | `art_movements` |
+| `artists.jsonl` | `slug`, `name`, `name_en`, `movement_slug`, `birth_year`, `death_year`, `nationality`, `summary`, `summary_en`, `portrait_url` | `artists` |
+| `artworks.jsonl` | `slug`, `artist_slug`, `movement_slug`, `title`, `title_en`, `year_label`, `year_start`, `medium`, `dimensions`, `collection`, `description`, `description_en`, `image_url`, `image_source_url`, `image_license`, `is_featured` | `artworks` |
+
+`*_en`(`description_en`·`summary_en`)은 `data/mappings/translations.en.json`에서 **한국어 해시와 사용자 승인이 모두 맞는 번역만** 담긴다. 번역이 없거나 낡았거나 승인 전이면 `null`이고 화면은 한국어를 쓴다(`scripts/catalog_translations.py`). 이 열이 없는 옛 산출물도 적재 스크립트가 `null`로 읽는다.
 | `artist_aliases.jsonl` | `slug`, `name`, `status` (`collected`/`pending_review`/`planned`), `aliases`, `confusable` | (DB 적재 안 함. 챗봇 작가 인식용) |
 | `documents.jsonl` | `doc_key`, `doc_type`, `title`, `content`, `artist_slugs`, `artwork_slug`, `source_url`, `source_name`, `license`, `lang`, `topic`, `related_artwork_slugs`, `basis_doc_keys`, `basis_external_sources`, `needs_review` | `documents`, `document_artists`, `document_artworks`, `document_basis_documents` |
 

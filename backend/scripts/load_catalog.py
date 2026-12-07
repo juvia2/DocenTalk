@@ -22,11 +22,11 @@ from app.models import Artist, ArtMovement, Artwork
 from scripts import preprocess
 from scripts.preprocess import load_processed
 
-MOVEMENT_FIELDS = ("name", "name_en", "description")
-ARTIST_FIELDS = ("name", "name_en", "birth_year", "death_year", "nationality", "summary", "portrait_url")
+MOVEMENT_FIELDS = ("name", "name_en", "description", "description_en")
+ARTIST_FIELDS = ("name", "name_en", "birth_year", "death_year", "nationality", "summary", "summary_en", "portrait_url")
 ARTWORK_FIELDS = (
     "title", "title_en", "year_label", "year_start", "medium", "dimensions", "collection",
-    "description", "image_url", "image_source_url", "image_license", "is_featured",
+    "description", "description_en", "image_url", "image_source_url", "image_license", "is_featured",
 )
 
 
