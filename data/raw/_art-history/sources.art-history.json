@@ -11,7 +11,7 @@
     "source_name": "게티 미술·건축 용어집 (AAT)",
     "source_url": "http://vocab.getty.edu/aat/300021503",
     "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
-    "collected_at": "2026-12-04",
+    "collected_at": "2026-12-07",
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
@@ -22,11 +22,35 @@
       {
         "source_name": "게티 미술·건축 용어집 (AAT): Post-Impressionist",
         "source_url": "http://vocab.getty.edu/aat/300021508"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Impressionist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/impressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Plein air paintings",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/plein-air"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Post-Impressionist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/post-impressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Claude Monet",
+        "source_url": "https://www.nationalgallery.org.uk/artists/claude-monet"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Claude Monet, The Gare St-Lazare",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/claude-monet-the-gare-st-lazare"
+      },
+      {
+        "source_name": "테이트 미술 용어: Impressionism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/i/impressionism"
       }
     ],
     "basis_doc_keys": [
-      "claude-monet/context",
-      "claude-monet/technique",
+      "claude-monet/impression-sunrise",
+      "claude-monet/bathers-at-la-grenouillere",
       "paul-cezanne/bio",
       "paul-gauguin/gauguin-bio-stockbroker-artist"
     ]
@@ -135,8 +159,8 @@
     ],
     "source_name": "게티 미술·건축 용어집 (AAT)",
     "source_url": "http://vocab.getty.edu/aat/300440791",
-    "license": "직접 작성한 한국어 글. 용어 정의는 Art & Architecture Thesaurus (AAT)®, ODC Attribution License.",
-    "collected_at": "2026-12-06",
+    "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT·ULAN (ODC Attribution License).",
+    "collected_at": "2026-12-07",
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
@@ -155,16 +179,54 @@
       {
         "source_name": "게티 미술·건축 용어집 (AAT): still lifes",
         "source_url": "http://vocab.getty.edu/aat/300015638"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): Delft School",
+        "source_url": "http://vocab.getty.edu/aat/300440777"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): vanitas (still lifes)",
+        "source_url": "http://vocab.getty.edu/aat/300249151"
+      },
+      {
+        "source_name": "게티 미술·건축 용어집 (AAT): tronies",
+        "source_url": "http://vocab.getty.edu/aat/300435257"
+      },
+      {
+        "source_name": "게티 예술가 인명 사전 (ULAN): Vermeer, Johannes",
+        "source_url": "http://vocab.getty.edu/ulan/500032927"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: The Genres",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/the-genres"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Genres",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/genre"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Still lives",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/still-life"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Johannes Vermeer",
+        "source_url": "https://www.nationalgallery.org.uk/artists/johannes-vermeer"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Frans Hals",
+        "source_url": "https://www.nationalgallery.org.uk/artists/frans-hals"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Jacob van Ruisdael",
+        "source_url": "https://www.nationalgallery.org.uk/artists/jacob-van-ruisdael"
       }
     ],
     "basis_doc_keys": [
       "rembrandt/context",
       "rembrandt/bio",
-      "rembrandt/technique",
       "rembrandt/the-raising-of-lazarus",
       "rembrandt/the-night-watch",
-      "rembrandt/syndics-of-the-drapers-guild",
-      "rembrandt/self-portrait-at-the-age-of-34"
+      "rembrandt/syndics-of-the-drapers-guild"
     ]
   },
   "impasto.md": {
@@ -316,7 +378,7 @@
     "source_name": "게티 미술·건축 용어집 (AAT)",
     "source_url": "http://vocab.getty.edu/aat/300021508",
     "license": "직접 작성한 한국어 글. 용어 정의는 게티 AAT·ULAN (ODC Attribution License), 클리블랜드 미술관 오픈 액세스 (CC0).",
-    "collected_at": "2026-12-06",
+    "collected_at": "2026-12-07",
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
@@ -335,6 +397,14 @@
       {
         "source_name": "클리블랜드 미술관 오픈 액세스: Paul Cézanne, The Brook",
         "source_url": "https://clevelandart.org/art/1958.20"
+      },
+      {
+        "source_name": "테이트 미술 용어: Post-impressionism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/p/post-impressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Post-Impressionist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/post-impressionism"
       }
     ],
     "basis_doc_keys": [
@@ -635,7 +705,7 @@
     "source_name": "한국학중앙연구원 한국민족문화대백과사전",
     "source_url": "https://encykorea.aks.ac.kr/Article/E0012163",
     "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (자유이용, 출처표시), 게티 AAT (ODC Attribution License).",
-    "collected_at": "2026-12-06",
+    "collected_at": "2026-12-07",
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
@@ -646,13 +716,18 @@
       {
         "source_name": "게티 미술·건축 용어집 (AAT): Wen ren",
         "source_url": "http://vocab.getty.edu/aat/300106509"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 개자원화보",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0001708"
       }
     ],
     "basis_doc_keys": [
       "jeong-seon/bio",
       "jeong-seon/yuksangmyodo",
       "jeong-seon/places-geumgangsan",
-      "kim-hong-do/people"
+      "kim-hong-do/people",
+      "jeong-seon/pagyoseolhudo"
     ]
   },
   "dohwaseo-court-painters.md": {
@@ -741,13 +816,21 @@
     "source_name": "한국학중앙연구원 한국민족문화대백과사전",
     "source_url": "https://encykorea.aks.ac.kr/Article/E0031370",
     "license": "직접 작성한 한국어 글. 근거: [수묵화], 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
-    "collected_at": "2026-12-06",
+    "collected_at": "2026-12-07",
     "lang": "ko",
     "needs_review": true,
     "basis_external_sources": [
       {
         "source_name": "한국민족문화대백과사전: 수묵화",
         "source_url": "https://encykorea.aks.ac.kr/Article/E0031370"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 감로왕도",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0000733"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 수채화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0031726"
       }
     ],
     "basis_doc_keys": [
