@@ -711,7 +711,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 영어 평가셋과 실제 Claude 영어 답변 품질은 확인하지 않았다(LLM을 호출하지 않음). Codex 리뷰(2026-12-06, 베이스 대비 브랜치 전체)를 받았고 P2 2건(영어 화면의 한국어 직접 답변, 영어 추천에 붙는 한국어 이유)을 재현 테스트로 확인해 고쳤다. 서브에이전트 리뷰는 받지 않았다.
   - 프론트의 `artlog_api.dart:110`이 서버 문구가 "컬렉션은 "으로 시작하는지 비교한다. 영어 문구에서는 맞지 않는다(프론트 단계에서 수정).
 - 다음 작업:
-  1. 사용자 승인: 본 DB `alembic upgrade head`(0016, TEXT NULL 열 3개 추가). **적용 전에는 `main`의 백엔드를 본 DB에 새로 띄우면 안 된다.** 모델이 `*_en` 열을 읽어 카탈로그 요청이 실패한다.
+  1. ✅ 본 DB `0016` 적용 완료(2026-12-07).
   2. 2단계 프론트 기반: `gen-l10n`·`intl`, 언어 상태·전환(`KO | EN`), `ArtlogApi.uri()`와 SSE 요청에 `lang`, 한국어 ARB 추출.
   3. 3단계 번역(사용자 승인 후): `translate_catalog` 실행 → `sheet`로 검수 → `approve` → `preprocess` → 본 DB `alembic upgrade head`·`load_catalog` → 데모 카탈로그 재생성.
   4. 영어 평가셋 작성(사용자 검수)과 `eval_docent`에 언어 인자.
@@ -840,5 +840,5 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 ## 2026-12-07 영어 지원 백엔드 main 병합 (Claude Code, 사용자 지시)
 - `feat/english-backend`를 `main`에 병합했다(`--no-ff`, 충돌 없음). **푸시는 안 했다.** 워크트리 `Docentalk-english`와 브랜치는 남겨 두었다.
 - 검증(병합 결과): `pytest -q` 412 통과, ruff 통과, `alembic heads` 하나(`20261205_0016`).
-- 주의: 본 DB는 `0016`을 적용하지 않았다. 포트 8011에서 이미 돌던 서버(`--reload` 없음)는 옛 코드를 계속 쓰지만, 재시작하면 `0016` 적용이 먼저다.
+- 본 DB `docentalk`에 `alembic upgrade head` 적용(사용자 승인): `20261204_0015` → `20261205_0016`. `alembic check` 차이 없음. 작품 278·작가 10·사조 6행 그대로이고 영어 값은 0건. 새 코드로 `GET /api/artworks/1?lang=ko|en` 200 확인(번역이 없어 영어 요청도 `description_lang`="ko"). 포트 8011에서 돌던 서버는 재시작하지 않았다.
 - `frontend/lib`의 미커밋 변경 12개 파일은 다른 작업의 것이라 손대지 않았다.
