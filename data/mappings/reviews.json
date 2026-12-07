@@ -28,8 +28,8 @@
     },
     "_art-history/dutch-golden-age": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "ba7b43c8737f386070ab0c0c6bc265d56f7ee784b6425e92d395cd41e89c28da"
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "68a57f39537cb9d0409490e3afcbd2db97c7a1612d7ed9bb551aba75c0854de5"
     },
     "_art-history/expressionism": {
       "reviewer": "ju (승인)",
@@ -48,13 +48,13 @@
     },
     "_art-history/impressionism": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "5fc5f6ff944389ed25ae466fd632ba144fffd2804ea5933df4ab024a7b012da5"
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "5229d2fe50388262171d5ffb4021307e504f6604936f44cd157976e86e8cbaf4"
     },
     "_art-history/ink-and-light-color": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "1a19337c9c8c850e9733ad1ab6e5357c0a1a17ede0d0db84b0a78baaeb851924"
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "53dab777848c1095b12b2b1a8cf733872f72ca65e54405284116283193376147"
     },
     "_art-history/japonisme": {
       "reviewer": "ju (승인)",
@@ -78,8 +78,8 @@
     },
     "_art-history/post-impressionism": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "76ba728f737193073167238c6f4ee0872a832b2e665f0cf391d885e1263db610"
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "0862e86161db166b55f0907a78b2985dbfd7beb00f1115a24ceb8f8eeb31043c"
     },
     "_art-history/series-painting": {
       "reviewer": "ju (승인)",
@@ -88,8 +88,8 @@
     },
     "_art-history/southern-school-literati-painting": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "0f0d4ce37976068ac4cbd5d781a1318da35036024a3d8c8665c6581a3919ba0d"
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "f0b678e3cbe3084eb96143e1e7461255f4f35570da39978e07e148ebc93107d5"
     },
     "_art-history/synthetism": {
       "reviewer": "ju (승인)",
@@ -587,9 +587,9 @@
       "content_sha256": "0a3a237d260a09f68c24e027f2930b02125bbc6f6c6f8ad19b959c775e39c874"
     },
     "gustav-klimt/portrait-of-johanna-staude": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "1ed99ab1ce1e583c3df8f1cf45193f820c6f1c17cf53e775380a97833499c440"
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "ab92fbe967a36f26c085b6eb86222a2b44da38c95e5e108dd091f2a4f4aa41aa"
     },
     "gustav-klimt/portrait-of-sonja-knips": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -777,9 +777,9 @@
       "content_sha256": "a869867f30f22cdc5a28fbd96328f45154eb51e23babdb0623e26b461dadd064"
     },
     "jeong-seon/pagyoseolhudo": {
-      "reviewer": "A(PM·전처리) 요청 / Codex AI 심화 보강·재검토",
-      "reviewed_on": "2026-10-12",
-      "content_sha256": "448be1c064ec48c4d668feb08dcf1d6ccc7cac7c53fc4d2025beae33b8ed082d"
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "98aafb8b6360ba17cd4d7c66d8d369ee1c6ceb9b440a66769a76178649a870e8"
     },
     "jeong-seon/people-kim-chang-heup": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
