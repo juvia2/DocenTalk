@@ -127,9 +127,9 @@
       "content_sha256": "ffa74dbf97c3ba14302b043976eb82be1d30aca8f0668fba46d787a87f856e0f"
     },
     "caravaggio/basket-of-fruit": {
-      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
-      "reviewed_on": "2026-12-04",
-      "content_sha256": "c864ac2cc5deade44b836e999a39afb20b2da92548599afac5f4adc8371fd7c0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "b5db41d5c185e69e29a0f79fdb599b885151a8fb61d6b3ca27bbed9533dd7f59"
     },
     "caravaggio/bio": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
@@ -297,9 +297,9 @@
       "content_sha256": "f931d256f2630868d642edeb242be3053ca4181da3fc05ea906f36b94b66235a"
     },
     "egon-schiele/autumn-tree-in-stirred-air": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "80da8ee6c3435b7668b5dc53412106fbefa7933554d779d1a165ae98af5917b5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "962b7f8d3f4cebd0e5d75b8cdce44e17bc8535963d7a3dde50218a45a4273ba6"
     },
     "egon-schiele/bio": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -307,9 +307,9 @@
       "content_sha256": "4bcf60e0141b0564c455a60c8fbb30595e055c3753d309777216b6818d3067b5"
     },
     "egon-schiele/blind-mother-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "4d536ffbbc1518be5e570a6ac7c2d508707c7187d770c9f79ca386b0132179b2"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a01f97dbc26fa344832bf353f42d10c48d1a5fd3d387848c6947925679b1dcff"
     },
     "egon-schiele/calvary-schiele": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -317,9 +317,9 @@
       "content_sha256": "f1cd1b52ff875fcfc69dea9b167f32e71e0ce28ed2a6afa572c5680731e10e9f"
     },
     "egon-schiele/caress-cardinal-and-nun": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c49bab21b63e5e88b92ea22820b0990f06767b56772dda2ab0a6146ccbfef9c5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "c4202cdaa06eafe38cfa06d7510b94551a8b561db824fdbd79b2573781e632d4"
     },
     "egon-schiele/context": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -327,9 +327,9 @@
       "content_sha256": "5693cf798ab888c5a8e6a4edae48148f1de6e7a7da13403be2bd34551f5ba6ce"
     },
     "egon-schiele/crescent-of-houses-ii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0a057fec202dc7f21146892e6e786207b3531c14426590a5233abf02c1449789"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "b2a8f80317ff49e0a92f564faa414c2e9041c1df658542008a9f558e61835c91"
     },
     "egon-schiele/dead-city-iii": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -337,19 +337,19 @@
       "content_sha256": "74162d7f273455d2c9afdb15f10cccdbb3e4e6a3a92c16f72fa848425587714d"
     },
     "egon-schiele/dead-mother-i": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "2bd1f0f920856763204047a3bd946627e63eab7f7611145c89869d87f4f4d98c"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "3c12c4d2b8b4d563cf18e0ec6d9e3ea60a868995291a01bc1ac14ffefcce9bd2"
     },
     "egon-schiele/death-and-the-maiden-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "92be21548164c5f4acd47742ddf730ac3f7e905e362f7e45a1c5778847890034"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a1e6672763d2fca0b99b4c8887da95ceb8dcfadfabc5b83c72b7903ba0726295"
     },
     "egon-schiele/house-wall-on-the-river": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "db92d8c10418bb9da65bd36e6db8d4a34c794650038a2caa9169ad4d18a2df8a"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "3e3b56175c770cc3d7ae555ebb857ecddfa30d13c3b0b5da50cb7b5f898abbc6"
     },
     "egon-schiele/house-with-shingle-roof": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -357,14 +357,14 @@
       "content_sha256": "a964d2b4d23f290e62949264c9e970a782702f4fc174cb92377c3d44c0dd47cc"
     },
     "egon-schiele/houses-by-the-sea": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "96d9392452bda22313955477ef118f651b37c68cc5f446e684aa9db9275cf67f"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "0fcbfbcd419476958adc879dea6bb49df8ea705a97938143dd9d8e4a37485043"
     },
     "egon-schiele/krumau-on-the-vltava": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0e0a3136d6e64ac823c0036ae102b588ea058b715d8b6d0ff83b113271d8dfe0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "1fbb85eccb967085c1712a8f0545562c49a3b5ba33d68cc28b1f226e333100c4"
     },
     "egon-schiele/landscape": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -372,39 +372,39 @@
       "content_sha256": "166fd1d8c855c25ad5c5de6e8885c349fdea2fc22c6d23c8fb1311de39129310"
     },
     "egon-schiele/landscape-with-ravens": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "1979c43e3f50a7a970faded9f084a76b35f225b965b9a7005ed802ee17ea7afc"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "0f7113e096fa339d263c30a10a253e0bbcb00d45283f55742dfad2e7cc317c12"
     },
     "egon-schiele/lyricist-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "ebd862a641e79be45362cc5a57a56ae21f213b8044f338a68f4f7bcb32ea7367"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "672b8d0afb022c7acc0fd3260e5f6b906f7050e292e52ed73de4321ef959f662"
     },
     "egon-schiele/mother-and-child-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c5e139d3177de5af8a6b31bfa55b9b67aafb03090d0c55d2a677fcd2be1635cf"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "780da871e73b100d1c42de9616dbbfdf222b88cca256d1876bf5c8fc79b2dace"
     },
     "egon-schiele/mother-with-two-children-ii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "e79d1bff55b55aa9e6cdc07dbe96dbcdf10b131706bd94b04f10b5cf4c454798"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "da9a5c00233011541bd10360208edc9c16e4a7757bfbfe740a7226c25923e724"
     },
     "egon-schiele/mourning-woman": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c90b17f0e426b9c4250de918de3a33c5a76f0f2e5432d5452aaf7712b81bff49"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "e586c7f3217fda815ca7611d0657edf70094237a1ae3c689c102abba154e84c6"
     },
     "egon-schiele/portrait-of-wally": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "61891cc946b2a557eaa5e28646003f8afd85af68e9809024db990b0f950da9f5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "8a61953a722e9ff472719b224a85a6df5a43c3d08a55247b38f43fdc1c7916a7"
     },
     "egon-schiele/reclining-woman-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "a7af12d876a5fc95d13324490e2fae397a22cb92611e01a82938195d09e1845b"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "4a23331d9c20d2522a28eb98d89c1b90028a25439894c358ea50cf7614a060bd"
     },
     "egon-schiele/seated-male-nude-self-portrait": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -412,24 +412,24 @@
       "content_sha256": "b7a8e39c6d788f6215abe3230573aa599542d624b408a68c80ca8aad21ca7b8e"
     },
     "egon-schiele/self-portrait-with-chinese-lantern-plant": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "3a3911b6f2d1220257384d72bf2bcd92fbd62d80da0e42a5ad2eb3a34365b5fc"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "26122886de7278994724f8b6846f23b905a15372c3c6bb05edfb859add0639cb"
     },
     "egon-schiele/self-portrait-with-lowered-head": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "8cbcb627ba046fdd1b1f2310174f0e277c9c3a8108c209ca9c8ae1b8119589e3"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "f76b80d3df690b74b7815f2ef5f818ca5182adbb5bf380221f0a5c3e339d5817"
     },
     "egon-schiele/self-seers-ii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "a750ef9debcdd2faabc607552a3ef81daf0bf9753f89b3a410849f9d75ad292c"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "9d31d55bfc8fe1d79b3e1f57b7e8ec3cda9335887253b3ba6385500207285fb2"
     },
     "egon-schiele/setting-sun-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "3d03214e4a2662662922f5fb7f6842972458ddc10015426d38da5bb301834fc6"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "3771fb69a65cfdbfed513510aa3f4e8bcc74336b3a67b5a502c95a1acad0d5bd"
     },
     "egon-schiele/small-town-iii": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -452,19 +452,19 @@
       "content_sha256": "3de4d515f6506dfc7762f28fc6841d983f93a5c128ad21fedbb23d74ca4595f1"
     },
     "egon-schiele/the-family-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "aa3222b0e2e2c394b35b47d9b26a7ca1ba2793420a30ea47afa875ed1543bd5a"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a535b8c959088e9ead854a719adc06014e19b96070e9b85286e06b6cd7c52abc"
     },
     "egon-schiele/the-hermits-schiele": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "b88838bb5e1c4c3ad308c09632845abd52cc3f4f511cbec5433e697fcaa8c4d0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "73dca8478e6d821647a93ef1f0702b9b3c9c07f8617705071e9915170c5fa65b"
     },
     "egon-schiele/transfiguration-the-blind-ii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "812645f8519c93e7055bdcc9afa49bcdcd610fe7f85030f4d873f162c27c25e0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "0c5c9b32631bce67809a830fbe19195748d2c26677712e08ee7dab401a3cf530"
     },
     "gustav-klimt/a-morning-by-the-pond": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -472,19 +472,19 @@
       "content_sha256": "a17b283edbe5f4c5e6066107c14bff92b2b1ebfc736f948e0ca7f23d8887cf0c"
     },
     "gustav-klimt/adam-and-eve-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "ea46106b804727af4eac31eb00962dc86470708884bf3686260d14ff496d811f"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "9c7817f8cb4cc90221d54c195f587c207d6b950e64e786c863576869403e4e8a"
     },
     "gustav-klimt/after-the-rain-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "a19a6919af03ff662e7b7feda53e571c080aa011a5d2e1fde7b81c8b7df166f2"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "dac0d10a64e23ae40f790ef05c7635f7f38487be5b8b57ecb6e73c94577da586"
     },
     "gustav-klimt/allegory-of-sacred-music": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "d9314e262e15ed83d6fb9935e315be61c512d1cc24d256bc150d595bcb5d4bf2"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "1e581d571cc509de657d96ccd75d10ee0639de2bd968b2218318b49b9d0d71f6"
     },
     "gustav-klimt/avenue-to-schloss-kammer": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -492,9 +492,9 @@
       "content_sha256": "bcf85310ab6a340313294bc2e131582b2dd36821645daec088b805e93b0c635e"
     },
     "gustav-klimt/beethoven-frieze": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0dd71bceec6da216f311bbacd9c96310934ba0f4cd5678f93afe7d850b0660da"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "2424cf0453d2f731110d9fe196e72864e9c77fb4aa00996c058310a96833a1e7"
     },
     "gustav-klimt/bio": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -507,19 +507,19 @@
       "content_sha256": "3ca8edd4ba1fb5a6f7f1dfc299bd62a32b67be28ca347ffaa46107650bda84e1"
     },
     "gustav-klimt/cottage-garden-with-sunflowers": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "6b8c240499d5ed91918ceca48f22781f9987561b67aef54366ccbfa27ebb7757"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "6c7bd01970e003cd3971cfc90ab3649f4244f7e9407bd1a73a44ad98e5758033"
     },
     "gustav-klimt/death-and-life": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "9cb53cec4fdf7a5f74680c380eeaf40fd9050f5d0454adbda1cca6529b52bd8c"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "610dbca3ad329afca8a08ebe157fcfafe7dab40ceb73e5d770bf7846313b84ad"
     },
     "gustav-klimt/dusk-lady-at-fireplace": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "284a09d1a99094346004bec760cb00b1f548873f94fbbb334a292f7da2562c0c"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a5a907a691610a790a0e3bb6b4eb353eec37c1066736442094923faba7f02f71"
     },
     "gustav-klimt/flowering-poppies": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -532,19 +532,19 @@
       "content_sha256": "24cc2c062a3732fc9bc88bca82ff98a45c20a5a058e837edae24bdec56b11db5"
     },
     "gustav-klimt/josef-lewinsky-as-carlos": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "67e59c5de36410a15e8bcdbe0b0392ba555711c9858d990c1c9d9795817320d8"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "edf981300b5aacb1bd890f83af5012d9dd62fa028eda9bb1c54fac3440a0bd65"
     },
     "gustav-klimt/judith-i": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0ae4edeabb751d01ad9935d652790d8e19a3a72de77b58ac4705cc997748e555"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a5b2a4eeb47309fe9b83c8b0ab557ebd5b7beef97381f0b4911deca8d40fe0fa"
     },
     "gustav-klimt/lady-in-white-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "9b05c961f17cb907172df0b81f5a1003e034aa00d2b9a4448ba6e639a26d6ab0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "b9d09d92ee94d29c02be114fdafa719fb52d1476733957f7cc51071d6d86de32"
     },
     "gustav-klimt/landscape": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -552,39 +552,39 @@
       "content_sha256": "4bd0711aa9c33fd7d9460aae7213b276c345114d750f8b6c12917c241b95f50a"
     },
     "gustav-klimt/male-nude-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c0153822ca87e585d20a5dd75803a4990a4c6c63fe003785351d8c367aa3e7ae"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "e2b6686eac8dca2ea826ccb1da9933d9e0814694e00b76fa47ab1aac29620dcf"
     },
     "gustav-klimt/mother-with-two-children-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "b5341f7a2ad334e2947ef1006ca9f3c425a5f6f2d62e8cd8068c21e1e190140b"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "17154a46aa75715cc19b09905eadbfba7585ec5ea9b5592a06a7b4c30d852877"
     },
     "gustav-klimt/old-man-on-deathbed": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0117d6d858f24bf14239d496fb8c0a1c88562174faf0a47d48d7781c75f2f0d5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "ab1333ffbeb6afc7ca4f98f00bbae96b545c1cd6d7ba18ede99b1b468fa750ed"
     },
     "gustav-klimt/on-lake-attersee": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "84cfa8f897c70229862d715afc0ed9dbc347073d5bb16d26459a35d753000904"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "dac3bbf2631e48bb8808036a31a4c1e9d74c7d7d921661dbcff4fd4b12bd08d1"
     },
     "gustav-klimt/orchard-in-the-evening": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "d341ec64982290325ec905aff3eaa10fff70838a919f2282cccd06dd4fd142c0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "2a692930f744ffec3834ed39b9dab0e8284c71f974c4d66afccf863aac5a22e3"
     },
     "gustav-klimt/portrait-of-amalie-zuckerkandl": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "1644fee9fb4dece138e89c548c8ce390c1793340dafb0e8d5500dc3620062464"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "d168bd4f76be82ef27d3dda7bc08e2348dce1b309eee493c20f17e9b35b68f11"
     },
     "gustav-klimt/portrait-of-fritza-riedler": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0a3a237d260a09f68c24e027f2930b02125bbc6f6c6f8ad19b959c775e39c874"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "b966d7344112705be01b86933f1a367b4da43b89f58eecf8b92bb5003521dae4"
     },
     "gustav-klimt/portrait-of-johanna-staude": {
       "reviewer": "ju (승인)",
@@ -592,9 +592,9 @@
       "content_sha256": "ab92fbe967a36f26c085b6eb86222a2b44da38c95e5e108dd091f2a4f4aa41aa"
     },
     "gustav-klimt/portrait-of-sonja-knips": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "68eff02eaa67357e0f0c6987258df1acd07cc3496cc8088902716e2d2dc964fa"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "fdafe8db9d18b85cb322c982de169145ac30f9bca98ebb2e1701e86f627239d0"
     },
     "gustav-klimt/red-sketchbook-klimt": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -602,14 +602,14 @@
       "content_sha256": "8d17677df6f75a52d3dfaac715bde07a28f997533d4841a252040b87d1d08ce9"
     },
     "gustav-klimt/schloss-kammer-at-attersee-iii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c84dbbd41dad5e667897362a88b412384805f1fea579bc3c855cbf49ab7a99bf"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "af57a0e5477ef0fb594268bd712cef1c0e9eb9a51fe4940c2da505755bfcb7df"
     },
     "gustav-klimt/sunflower-klimt": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "1dfd956e8c06b6d4dc56eed437d107cad14f47d7ba996a12cd8c4a006141b650"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "bd4a5fc752a1ff2fee31762a6a0707a1c9f8e5893efc5d61d1f881714e0971c3"
     },
     "gustav-klimt/technique": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -617,14 +617,14 @@
       "content_sha256": "d96c8e2b597a0705fbe6736de8dc92ecbbb0dbb6684c0bb821b196039cd734a8"
     },
     "gustav-klimt/the-kiss": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "c26375038e883e99bbfb6c6af2f5552735955f9ba5f8c54cd6f0c6a1346e6fa0"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "73c4b57e650d36665a628be8c14820e7db6c5216685f84601248b4385d053882"
     },
     "gustav-klimt/the-large-poplar-ii": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "0e613a9eabb2eda4b44f92cbe5162076076b743107322bc005dc64562cad719e"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "4d54d6f152af0b43bc4cdfc2a3f615c5c23bf2e66de4067af97c27e7d338c71a"
     },
     "gustav-klimt/upper-austrian-farmhouse": {
       "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
@@ -632,9 +632,9 @@
       "content_sha256": "aa33df76ca4f3a3aaa45eeaec70cfe20d53d3125ec804bebff391c9b67ce7e34"
     },
     "gustav-klimt/water-serpents-i": {
-      "reviewer": "ju (최종 승인; Codex AI 사전 검수)",
-      "reviewed_on": "2026-10-13",
-      "content_sha256": "953df64614aabcfe0bfcedb047cfd1feea02fc153d3cd770868a0d2a9df4bc10"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "37dcc2ec1f8eac9cfae68af4e6c281950fd83ebdadfe98b428b3129fe924ae79"
     },
     "jeong-seon/artwork-world": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -1417,9 +1417,9 @@
       "content_sha256": "0a7e89586e2001338e0ec3566aaed075c78160adf9856985afef90173163b187"
     },
     "rembrandt/a-woman-bathing-in-a-stream": {
-      "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
-      "reviewed_on": "2026-12-04",
-      "content_sha256": "9a80660d957a8be9782f45b5da3c142babaa383616ff71134a7b73c033de62fb"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "cf5d521a67b504d33692da492799571d46402ea35947db211c427f287c4eb9ed"
     },
     "rembrandt/belshazzars-feast": {
       "reviewer": "ju (승인; Claude 숫자 대조 사전 검수)",
@@ -1592,34 +1592,34 @@
       "content_sha256": "88318d4cf46ef4acab059f84aaf1b729eb8009e10e020fb378f55c2c6ae3537f"
     },
     "vincent-van-gogh/daubignys-garden": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "894befac86a408e53c860487f44860832d4f728c8596d67e72895bdd5bc5f5c5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "c76abad10acd74be410bfc96e253bd90a504f37cdaa92016682300faa4024ed7"
     },
     "vincent-van-gogh/fishing-boats-on-the-beach-at-les-saintes-maries": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "11294059420373501ee457027bc5dc93ae482b1775ce97132d92d0a08fc001d5"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "6c0128f107de53b15334432f71bc1adeaddf28f43f889104fc80c1aa4ca14eab"
     },
     "vincent-van-gogh/garden-of-the-asylum": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "d6fb2c9962543767f488b3c85f6131f34e8af000d2b7fa5332b8fb0d9fab0afc"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "daf502633c5c14751a980e17bbcb19e6d1851ae0911649f41b9e26f44cd4cc03"
     },
     "vincent-van-gogh/gauguins-chair": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "82ac308ba73fc22a448cbef4edc5396a9439b25cf57c1ce00cbb0f3d0d2df2bd"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "b153c9d78b8cabde9f8235ab99d822d206fa78c8c9a1a4fb594e84e034c22979"
     },
     "vincent-van-gogh/in-the-cafe-agostina-segatori": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "859504a17e3acf451d83c98f2bc02b9a4618aadfe7e4ed14330b6e76d200c072"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "19d19b857938e276206f1f77265f65bfcae1d06d21b478c1d6a89d98543d40d7"
     },
     "vincent-van-gogh/irises-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "fab72cf26ee1ad198302909a5537c5cab759bb5f8c19760977eea2ce4c6287e2"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "0c39bd32ffaf32ac0788db8691a58e8d5acbc34a9b4a230fde2d80d64bc1160f"
     },
     "vincent-van-gogh/landscape": {
       "reviewer": "ju",
@@ -1637,9 +1637,9 @@
       "content_sha256": "08959016d14b342339e5d990e4e839d177d495482440f387cefb9268908d50fc"
     },
     "vincent-van-gogh/piles-of-french-novels": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "490687b95e18013bd05bc008df7c88a8a969e84e8526aa84275fc227de415f02"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "7b97a08e86c28435569ae0ebf005b5191cc9a3635ebdffff82c765e75a2fc254"
     },
     "vincent-van-gogh/seascape-near-les-saintes-maries-de-la-mer": {
       "reviewer": "ju",
@@ -1647,24 +1647,24 @@
       "content_sha256": "6629daad54dde064000fee120947b67d86dbc5e30d415223893105096092883e"
     },
     "vincent-van-gogh/self-portrait-as-a-painter": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a2b7f3c1ee2d0908b29e143d6604f4b2c3f54fe6405940aef694dd264cabbb68"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "a85e21b7f6c41bac3b636076e6774b5c64487c74b4216914a774676678d19921"
     },
     "vincent-van-gogh/self-portrait-with-grey-felt-hat": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "42105c099cfb9fde6263ec41cf1082605a0081b164187fa75212092bc7b2e95d"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "271b81d3dfc194c94054cacaf63fa74c7d9e301a375e434499a06c7143632e5e"
     },
     "vincent-van-gogh/self-portrait-with-straw-hat-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "92eecea34b83161905bc0733cfa457f80c0aaaeb6c83630d1181efdb1476dc70"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "8a2ca935dbfda20764fc03dde5faba523997e0cb5d0341ac4affac9595a5452e"
     },
     "vincent-van-gogh/shoes-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "a759c7c847e63a8ba9594cc727ff6ec31bc27fed7bf81ecc323df4a33cd8ac63"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "33319d2ebfe25478583ceacc39c372e9d1338f128e733dd7607a0bdd945f7462"
     },
     "vincent-van-gogh/still-life-with-bible": {
       "reviewer": "ju",
@@ -1672,9 +1672,9 @@
       "content_sha256": "637438f12904eb040a6fcf999b2984d10d3a78525956f14c0812600c5dd07df0"
     },
     "vincent-van-gogh/sunflowers-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "e3f39a61a8232a654558496e8abe40e20605d7d8b04462ed261300a49689f871"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "aa8814532c391a7a22c5cccb4e473e52f6cc999321247a57749a8689b072adaa"
     },
     "vincent-van-gogh/technique": {
       "reviewer": "ju",
@@ -1692,9 +1692,9 @@
       "content_sha256": "137b5d8ec9d0bd937bce8a83f30ef6045367f8f0080e6b540b0fd8ff211627a4"
     },
     "vincent-van-gogh/the-langlois-bridge": {
-      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
-      "reviewed_on": "2026-12-05",
-      "content_sha256": "3525cd99cbf758f629b99de841e906339cc68a40dd63d6e3f967aa38f960a634"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "3abbde51c21405d8d4d10916557605486d87be0fc9ee9a1fc5850eb1926ae310"
     },
     "vincent-van-gogh/the-old-church-tower-at-nuenen": {
       "reviewer": "ju",
@@ -1702,9 +1702,9 @@
       "content_sha256": "a0215427b5639c9269d182be21ea4bae8c9747a404c6d96448aa212512469af5"
     },
     "vincent-van-gogh/the-potato-eaters": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "ecaa933ddbc290165ac7e5f0ea4667ca9ca37c8e3ef8784a7bef8d7900e53e9a"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "8204376ba8b7ac228662eb5b9f0b3409b805e500ab7caea7b1a8b57cf26cff3e"
     },
     "vincent-van-gogh/the-raising-of-lazarus-after-rembrandt": {
       "reviewer": "ju",
@@ -1712,29 +1712,29 @@
       "content_sha256": "e51325a21ec42a36a45445e0230d83656249ed068ecbe9c78cafc567212a1f79"
     },
     "vincent-van-gogh/the-sower-van-gogh": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "10e11d52d501bd8fca5cc427d033856c06494f4e89db5cc57defe5ea374e453b"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "07fd5989fa0de561c99c90de7b075cb884ac4c5464a4a5142962649ae1614aec"
     },
     "vincent-van-gogh/the-yellow-house": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "ff36ada6711f7a7124c3a6ad169a75da9a95750f79f3113490e82beb71df5198"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "7dac3ba72a4cb9d5499b1492502c856aee7814a2ff294f76b74e65e2b7db9a05"
     },
     "vincent-van-gogh/the-zouave": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "b3dcd67ebb673966f4da68b0e46de916e7b6594f2ad96136f397588a6a3a4a9d"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "60ce769d7f6f6719038cc6459178f195a717013389ef7fb8ea4f8103208af256"
     },
     "vincent-van-gogh/tree-roots": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "c85bf4edb5bca7c8662bc1e8581d06dbf9f19d47284cc945eb9b330fa1747595"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "e86241a4aca91c04a209a4cc07c6623e52d9360bd39adaa1ae1787967848b10e"
     },
     "vincent-van-gogh/wheatfield-under-thunderclouds": {
-      "reviewer": "ju",
-      "reviewed_on": "2026-11-12",
-      "content_sha256": "1182d44e70fa328f8ff1ce8a6956ff7ba660f8e13e40aecef6d641ae99e160d7"
+      "reviewer": "ju (승인; Claude 지시문 수정)",
+      "reviewed_on": "2026-12-07",
+      "content_sha256": "e3b00a1fdbef1baac18f6bceed4119426f7106979f39f4a7cef710b37cd62c48"
     },
     "vincent-van-gogh/wheatfield-with-a-reaper": {
       "reviewer": "ju",

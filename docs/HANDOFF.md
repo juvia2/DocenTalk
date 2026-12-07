@@ -895,3 +895,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 설명문 존댓말 변환 미리보기: `docs/reviews-2026-12-07-polite-descriptions.md`(지시문·해석 수정까지 반영한 최종 글, 3,277문장 변환). 원본은 안 바꿨다. 승인 대기.
 - 미리보기를 훑다 놓친 작성 메모를 더 찾아 고쳤다. 수정안은 67점 121문장(삭제 11)이고 두 검토 문서를 다시 만들었다. 원본 데이터는 그대로다.
 - 사용자 결정: 작품 설명은 "-이다"체 유지(현재 278점 전부 "-이다"체). 존댓말 미리보기 삭제. 작가 소개 7명 21문장은 존댓말이 섞여 있어 처리 결정 대기. 지시문 수정안(67점 121문장) 적용 승인 대기.
+
+## 2026-12-07 작품 설명 지시문 수정 · 작가 소개 말투 통일 적용 (Claude Code, 사용자 지시)
+- 변경: 작품 해설 67점 121문장(AI 지시문·작성 메모 수정, 해석 보강, 삭제 11), 작가 7명 소개를 "-이다"체로(`data/mappings/catalog.json`). 해석을 더한 2점의 근거 주소는 `sources.json`의 `related_source_urls`에 적었다.
+- 승인·적재(본 DB): 수정한 67건만 `review --approve --reviewer "ju (승인; Claude 지시문 수정)"` → `preprocess` → `build_demo_catalog` → `load_documents`(갱신 67, 청크 159 삭제) → `build_chunks`(157) → `sync_chroma --reset`(청크 880, TiDB 일치) → `load_catalog`(작가 7·작품 68 갱신). 검토 필요 26건 그대로.
+- 검증: DB 작품 설명 278점이 `processed`와 일치, `pytest` 426 통과, ruff 통과, `eval_retrieval` 23/23(전부 22)·맥락 21/21. `eval_docent`(Claude 호출)는 돌리지 않았다.
+- 미완료: 포트 8011 서버 재시작 필요(옛 코드, 검색 색인도 새로 만들었다). 지시문 찾기는 표현 기반이라 남은 문장이 있을 수 있다. 《골리앗의 머리를 든 다윗》의 "심리학적 해석도 있다"는 그대로다.

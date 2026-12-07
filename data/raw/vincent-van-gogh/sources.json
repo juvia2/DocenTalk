@@ -141,7 +141,9 @@
     "display_full_description": true,
     "usage_terms_url": "https://www.vangoghmuseum.nl/en/about/organisation/terms-and-conditions/use-and-permissions-of-collection-images",
     "related_source_urls": [
-      "https://www.vangoghmuseum.nl/en/collection/s0048V1962"
+      "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
+      "https://plato.stanford.edu/entries/heidegger-aesthetics/",
+      "https://ojs.cuni.cz/paideia/article/download/1735/1312/8894"
     ],
     "related_artwork_slugs": [
       "gauguins-chair"

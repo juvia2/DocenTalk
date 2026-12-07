@@ -5,15 +5,15 @@
       "rows": 6
     },
     "artists.jsonl": {
-      "sha256": "3c475eb760994eeaf43059ab866067c33fd5b3d45468867de4fd07338e5c2eec",
+      "sha256": "2a5191e72076b516cd128f396755ed9b2feb47c7c1a08a653a5c5abd4e1a6a0c",
       "rows": 10
     },
     "artworks.jsonl": {
-      "sha256": "0005fd4660560b52e19f0afa9864fd00377a686a2b3302975549b5fd57a8ae66",
+      "sha256": "bf330d901d3768e2538edd498f80447ea00bf824ca2315b7082dfae0a2fd4a0e",
       "rows": 278
     },
     "documents.jsonl": {
-      "sha256": "23f8f6506e90d14b4e195eb0b0315999430f1192fc3767671b88fe8296a622ca",
+      "sha256": "43de3c6fadb3b2b573af400843352fd021a631ae113562baf28f0ca92697501b",
       "rows": 371
     },
     "artist_aliases.jsonl": {
