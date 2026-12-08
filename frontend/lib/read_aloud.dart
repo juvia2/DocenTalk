@@ -39,6 +39,13 @@ class ReadAloud extends ChangeNotifier {
   int _generation = 0;
   Future<void>? _run;
   bool get active => _run != null;
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   void enqueue(SpokenSentence s) {
     _queue.add(_Item(s));
@@ -89,7 +96,7 @@ class ReadAloud extends ChangeNotifier {
     } on ApiException catch (e) {
       if (e.status == 429 && !deviceVoice) {
         deviceVoice = true;
-        notifyListeners();
+        if (!_disposed) notifyListeners();
       }
       return null;
     } catch (_) {

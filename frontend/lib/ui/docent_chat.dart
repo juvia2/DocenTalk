@@ -23,6 +23,7 @@ class _DocentChatState extends State<DocentChat> {
   // Message rows that have already played their entrance.
   final entered = <int>{};
   List<ChatTurn> get messages => conversation!.messages;
+  bool streaming(int i) => conversation!.busy && i == messages.length - 1;
   bool get busy => !conversation!.canSend;
   String? get error => conversation!.error;
 
@@ -249,13 +250,14 @@ class _DocentChatState extends State<DocentChat> {
                                     tr.dChatDocent,
                                     style: sans(11, color: green),
                                   ),
-                                  // The answer still streaming gets its button
-                                  // once it is complete.
-                                  if (!conversation!.busy ||
-                                      i < messages.length - 1)
+                                  // The answer still streaming offers only ■,
+                                  // and only while it is being read aloud.
+                                  if (!streaming(i) ||
+                                      conversation!.speakingAnswer)
                                     _PlayButton(
                                       reader: conversation!.reader,
                                       turn: m,
+                                      streaming: streaming(i),
                                       onPlay: () => conversation!.play(m),
                                       onStop: conversation!.stopReading,
                                     ),
@@ -622,16 +624,18 @@ class _PlayButton extends StatelessWidget {
     required this.turn,
     required this.onPlay,
     required this.onStop,
+    this.streaming = false,
   });
   final ReadAloud reader;
   final ChatTurn turn;
+  final bool streaming;
   final VoidCallback onPlay, onStop;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: reader,
     builder: (context, _) {
-      final playing = identical(reader.playing, turn);
+      final playing = streaming || identical(reader.playing, turn);
       return IconButton(
         tooltip: playing ? tr.dChatStopAnswer : tr.dChatPlayAnswer,
         onPressed: playing ? onStop : onPlay,

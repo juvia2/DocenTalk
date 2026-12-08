@@ -37,6 +37,8 @@ class DocentConversation extends ChangeNotifier {
   int _revision = 0;
   // Read this answer's sentences as they arrive; cleared by a manual play/stop.
   bool _speakAnswer = false;
+  // The streaming answer is being read aloud, so it shows a stop button.
+  bool get speakingAnswer => busy && _speakAnswer;
   String identity = '';
   bool get canSend => !busy && !loading && !resetting && historyError == null;
   bool _current(int revision) => !_disposed && revision == _revision;
@@ -94,6 +96,9 @@ class DocentConversation extends ChangeNotifier {
     final revision = _revision;
     reader.stop();
     _speakAnswer = state.autoplayAnswers == true;
+    // Still inside the sending tap: a remembered choice needs this audio
+    // element unlocked too, or the browser blocks the untapped playback.
+    if (_speakAnswer) reader.speaker.unlock();
     // An unanswered failed question must not become successful conversation
     // context or be duplicated when it is retried.
     if (failedQuestion != null &&
@@ -177,13 +182,21 @@ class DocentConversation extends ChangeNotifier {
   /// Call inside the tap: the unlock lets the browser start the audio.
   void play(ChatTurn turn) {
     reader.speaker.unlock();
-    _speakAnswer = false;
+    _endAnswerReading();
     unawaited(reader.playTurn(turn));
   }
 
   void stopReading() {
-    _speakAnswer = false;
+    _endAnswerReading();
     reader.stop();
+  }
+
+  // Notify only when the streaming answer's ■ goes away: every notify also
+  // scrolls the chat to the bottom.
+  void _endAnswerReading() {
+    final shown = speakingAnswer;
+    _speakAnswer = false;
+    if (shown) notifyListeners();
   }
 
   /// Hide the offer under an answer (after it was accepted or declined).

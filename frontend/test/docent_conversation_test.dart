@@ -29,7 +29,7 @@ class FakeSpeaker implements Speaker {
   @override
   void stop() => log.add('stop');
   @override
-  void unlock() {}
+  void unlock() => log.add('unlock');
 }
 
 const _stream =
@@ -88,6 +88,7 @@ void main() {
     await asking;
     expect(c.messages.last.speech.map((s) => s.sig), ['a', 'b']);
     expect(speaker.log.where((l) => l != 'stop'), isEmpty);
+    expect(c.speakingAnswer, isFalse);
   });
 
   test('autoplay reads each sentence and a new question stops it', () async {
@@ -95,6 +96,8 @@ void main() {
     final asking = c.ask('질문');
     await pumpEventQueue();
     expect(speaker.log.where((l) => l != 'stop'), [
+      // A remembered choice still unlocks audio inside the sending tap.
+      'unlock',
       'play 첫 문장.',
       'play 둘째 문장.',
     ]);
@@ -117,6 +120,22 @@ void main() {
     speaker.hold!.complete();
     speaker.hold = null;
     await pumpEventQueue();
+    expect(c.reader.playing, isNull);
+  });
+
+  test('stopping a streamed answer drops the rest of it', () async {
+    final c = await open(autoplay: true);
+    speaker.hold = Completer<void>();
+    final asking = c.ask('질문');
+    await pumpEventQueue();
+    expect(c.speakingAnswer, isTrue);
+    c.stopReading();
+    expect(c.speakingAnswer, isFalse);
+    speaker.hold!.complete();
+    speaker.hold = null;
+    release.complete();
+    await asking;
+    expect(speaker.log, isNot(contains('play 둘째 문장.')));
     expect(c.reader.playing, isNull);
   });
 

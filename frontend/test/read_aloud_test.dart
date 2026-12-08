@@ -260,4 +260,15 @@ void main() {
       throwsA(isA<ApiException>().having((e) => e.status, 'status', 429)),
     );
   });
+
+  test('a quota answer after dispose does not notify', () async {
+    final answer = Completer<Uint8List>();
+    final reader = ReadAloud(speaker, (_) => answer.future);
+    reader.enqueue(s1);
+    reader
+      ..stop()
+      ..dispose();
+    answer.completeError(ApiException('quota', status: 429));
+    await pumpEventQueue();
+  });
 }
