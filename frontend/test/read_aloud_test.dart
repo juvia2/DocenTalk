@@ -145,12 +145,28 @@ void main() {
   test('falls back to device voice when fetch fails', () async {
     final reader = ReadAloud(
       speaker,
-      (s) async => throw const ApiException('x', status: 503),
+      (s) async => throw const ApiException('x', status: 502),
     );
     await reader.playTurn(const ChatTurn('assistant', 'x', speech: [s1]));
     expect(log.last, 'device one ko');
     expect(reader.deviceVoice, isFalse);
   });
+
+  test(
+    '503 (server voice not configured) switches to device voice for the rest',
+    () async {
+      final fetched = <String>[];
+      final reader = ReadAloud(speaker, (s) async {
+        fetched.add(s.text);
+        throw const ApiException('x', status: 503);
+      });
+      await reader.playTurn(
+        const ChatTurn('assistant', 'x', speech: [s1, s2, s3]),
+      );
+      expect(reader.deviceVoice, isTrue);
+      expect(fetched, ['one', 'two']);
+    },
+  );
 
   test('unsigned sentence and failed playback use the device voice', () async {
     speaker.failMp3 = true;

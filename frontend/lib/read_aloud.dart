@@ -30,7 +30,7 @@ class ReadAloud extends ChangeNotifier {
   final Speaker speaker;
   final Future<Uint8List> Function(SpokenSentence) fetch;
   ChatTurn? playing;
-  // Set once the server's daily free quota is used up; stays on afterwards.
+  // Set once the server's daily free quota is used up or its voice is not configured; stays on afterwards.
   bool deviceVoice = false;
 
   // The first item is the one playing; the second is being prefetched.
@@ -94,7 +94,8 @@ class ReadAloud extends ChangeNotifier {
     try {
       return await fetch(s);
     } on ApiException catch (e) {
-      if (e.status == 429 && !deviceVoice) {
+      // 429: daily quota used up; 503: server voice not configured. Neither will recover this session.
+      if ((e.status == 429 || e.status == 503) && !deviceVoice) {
         deviceVoice = true;
         if (!_disposed) notifyListeners();
       }
