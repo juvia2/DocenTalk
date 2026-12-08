@@ -1005,6 +1005,10 @@
       {
         "source_name": "한국민족문화대백과사전: 책가도",
         "source_url": "https://encykorea.aks.ac.kr/Article/E0055679"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
       }
     ],
     "basis_doc_keys": [
@@ -1019,7 +1023,111 @@
       "egon-schiele/bio",
       "gustav-klimt/bio",
       "rembrandt/bio",
-      "caravaggio/bio"
+      "caravaggio/bio",
+      "_art-history/joseon-early-and-middle-painting"
+    ]
+  },
+  "joseon-early-and-middle-painting.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "조선 초기·중기 회화",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0065600",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 안견파",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0069639"
+      }
+    ],
+    "basis_doc_keys": [
+      "jeong-seon/technique",
+      "kim-hong-do/genre-painting-history"
+    ]
+  },
+  "painters-around-jeong-seon-and-kim-hong-do.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "정선·김홍도 주변의 화가들",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0065600",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 심사정",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0033798"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 강세황",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0001236"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 김득신",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0009036"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 이인문",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0045600"
+      }
+    ],
+    "basis_doc_keys": [
+      "jeong-seon/technique",
+      "kim-hong-do/bio-aks"
+    ]
+  },
+  "joseon-final-period-painting.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "조선 말기 회화",
+    "artist_slugs": [
+      "jeong-seon",
+      "kim-hong-do"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0065600",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 회화",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0065600"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 장승업",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0048622"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 허련",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0063044"
+      }
+    ],
+    "basis_doc_keys": [
+      "jeong-seon/technique",
+      "kim-hong-do/bio-aks"
     ]
   }
 }

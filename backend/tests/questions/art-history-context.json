@@ -456,6 +456,63 @@
         "source_required": true,
         "forbidden_claims": []
       }
+    },
+    {
+      "id": "context-025",
+      "category": "art_history_context",
+      "artwork_slug": "geumgang-jeondo",
+      "question": "정선 이전에는 조선에서 어떤 산수화를 그렸어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "안견",
+          "절파"
+        ],
+        "target_doc_keys": [
+          "_art-history/joseon-early-and-middle-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-026",
+      "category": "art_history_context",
+      "artwork_slug": "ssireum",
+      "question": "김홍도랑 같은 시대에 활동한 화가는 누가 있어? 신윤복이나 김득신은 뭐가 달라?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "신윤복",
+          "김득신"
+        ],
+        "target_doc_keys": [
+          "_art-history/painters-around-jeong-seon-and-kim-hong-do"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-027",
+      "category": "art_history_context",
+      "artwork_slug": "gunseondo",
+      "question": "김홍도가 죽은 뒤에 조선 그림은 어떻게 달라졌어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "김정희",
+          "장승업"
+        ],
+        "target_doc_keys": [
+          "_art-history/joseon-final-period-painting"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
     }
   ]
 }
