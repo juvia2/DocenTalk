@@ -66,8 +66,8 @@ def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids
             return self
 
         async def astream(self, messages):
-            yield {"answer": "근거"}
-            yield {"answer": "근거 있는 답변", "refused": False, "used_document_ids": used_ids}
+            yield {"sentences": [{"text": "근거"}]}
+            yield {"refused": False, "sentences": [{"text": "근거 있는 답변", "document_ids": used_ids}]}
 
     monkeypatch.setattr(docent_stream, "JsonOutputParser", FakeParser)
     monkeypatch.setattr(docent_stream, "ChatAnthropic", FakeModel)

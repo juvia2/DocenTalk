@@ -148,8 +148,11 @@ async def answer_events(
                 if not isinstance(partial, dict):
                     continue
                 latest = partial
-                text = partial.get("answer")
-                if not isinstance(text, str) or (text := strip_emoji(text)) == shown:
+                parts = [
+                    t for s in partial.get("sentences") or []
+                    if isinstance(s, dict) and isinstance(t := s.get("text"), str)
+                ]
+                if not parts or (text := strip_emoji(" ".join(parts))) == shown:
                     continue
                 if text.startswith(shown):
                     yield "token", text[len(shown):]
@@ -173,7 +176,7 @@ async def answer_events(
                 if response.refused:
                     logger.warning(
                         "model refused: docs=%d answer=%r",
-                        len(docs), str((latest or {}).get("answer"))[:80],
+                        len(docs), response.answer[:80],
                     )
             if response.answer != shown:
                 yield "replace", response.answer

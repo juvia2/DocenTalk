@@ -27,25 +27,25 @@ ART = SimpleNamespace(
 def test_korean_prompt_is_unchanged():
     prompt = build_system_prompt("standard")
     assert prompt == build_system_prompt("standard", "ko")
-    assert "한국어 존댓말" in prompt and "answer(한국어 문자열)" in prompt
+    assert "한국어 존댓말" in prompt and "text(문자열 한 문장)" in prompt
 
 
 def test_english_prompt_switches_answer_language():
     prompt = build_system_prompt("standard", "en")
-    assert "answer(영어 문자열)" in prompt
-    assert "answer(한국어 문자열)" not in prompt and "한국어 존댓말" not in prompt
+    assert "text(영어 문자열 한 문장)" in prompt
+    assert "text(문자열 한 문장)" not in prompt and "한국어 존댓말" not in prompt
     assert "title_en" in prompt and "artist_name_en" in prompt
 
 
 def test_prompt_markers_exist_so_edits_fail_loudly():
     assert "한국어 존댓말로" in BASE_DOCENT_PROMPT
-    assert "answer(한국어 문자열)" in OUTPUT_RULES
+    assert "text(문자열 한 문장)" in OUTPUT_RULES
 
 
 def test_instructions_follow_lang():
-    assert "answer(영어 문자열)" in grounding.instructions(None, "standard", "en")
+    assert "text(영어 문자열 한 문장)" in grounding.instructions(None, "standard", "en")
     assert grounding.instructions(None, "standard") == grounding.instructions(None, "standard", "ko")
-    assert "answer(한국어 문자열)" in grounding.instructions(None, "standard")
+    assert "text(문자열 한 문장)" in grounding.instructions(None, "standard")
 
 
 def test_context_has_english_names_only_for_en():
@@ -78,9 +78,9 @@ def _doc():
 
 def test_english_clarification_question_is_kept_but_other_refusals_use_english_fallback():
     docs = [_doc()]
-    ask = {"answer": "Which painting do you mean?", "refused": True, "used_document_ids": []}
+    ask = {"refused": True, "sentences": [{"text": "Which painting do you mean?", "document_ids": []}]}
     assert validate_response(ask, docs, "en").answer == "Which painting do you mean?"
-    nope = {"answer": "I cannot say.", "refused": True, "used_document_ids": []}
+    nope = {"refused": True, "sentences": [{"text": "I cannot say.", "document_ids": []}]}
     assert validate_response(nope, docs, "en").answer == no_evidence("en")
     assert validate_response(nope, docs).answer == grounding.NO_EVIDENCE_MESSAGE
 

@@ -1,15 +1,19 @@
 """Shared prompt input and citation validation for JSON and SSE docent answers."""
 
 import json
+import logging
 import re
 from collections.abc import Callable, Sequence
 
 from langchain_core.documents import Document
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.docent.speech import speech_for, spoken
 from app.i18n import Lang, msg
 from app.rag.prompts import STYLE_RULES, build_system_prompt, parse_grounded_draft
 from app.schemas.chat import ChatRequest, ChatResponse, Source
+
+logger = logging.getLogger(__name__)
 
 NO_EVIDENCE_MESSAGE = msg("no_evidence", "ko")
 
@@ -18,12 +22,18 @@ def no_evidence(lang: Lang = "ko") -> str:
     return msg("no_evidence", lang)
 
 
+class SentenceDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1, max_length=1000)
+    document_ids: list[int] = Field(max_length=10)
+
+
 class GroundedAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    answer: str = Field(min_length=1, max_length=4000)
     refused: bool
-    used_document_ids: list[int] = Field(max_length=40)
+    sentences: list[SentenceDraft] = Field(max_length=40)
 
 
 def style_for_preference(preference: object | None) -> str:
@@ -216,41 +226,70 @@ def strip_emoji(text: str) -> str:
     return _EMOJI.sub("", text).strip()
 
 
-def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
-    """Reject malformed model output and assemble public sources from server data."""
-    if isinstance(raw, dict) and isinstance(raw.get("answer"), str):
-        raw = {**raw, "answer": strip_emoji(raw["answer"])}
-    allowed = {doc.metadata["document_id"] for doc in docs}
-    draft = parse_grounded_draft(json.dumps(raw, ensure_ascii=False), allowed)
-    if len(draft.answer) > 4000 or len(draft.used_document_ids) > 40:
-        raise ValueError("응답 길이가 계약을 초과했습니다.")
-    if re.search(r"https?://|www\.", draft.answer, re.IGNORECASE):
-        raise ValueError("모델 답변에 URL이 포함되었습니다.")
-    if draft.refused:
-        asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
-        clarification = (
-            len(draft.answer) <= 120
-            and draft.answer.endswith("?")
-            and bool(re.search(asks, draft.answer, re.IGNORECASE))
-        )
-        return ChatResponse(
-            answer=draft.answer if clarification else no_evidence(lang),
-            refused=True,
-            sources=[],
-        )
-    used = set(draft.used_document_ids)
+def check_sentence(item: object, allowed: set[int]) -> tuple[str, tuple[int, ...]] | None:
+    """A sentence may go out only with 1+ retrieved document ids and no URL; None otherwise."""
+    if not isinstance(item, dict) or set(item) != {"text", "document_ids"}:
+        return None
+    text, ids = item["text"], item["document_ids"]
+    if not isinstance(text, str) or not isinstance(ids, list) or len(ids) > 10:
+        return None
+    text = strip_emoji(text)
+    if not text or len(text) > 1000 or re.search(r"https?://|www\.", text, re.IGNORECASE):
+        return None
+    if not ids or any(type(i) is not int or i not in allowed for i in ids):
+        return None
+    return text, tuple(dict.fromkeys(ids))
+
+
+def assemble(
+    passed: list[tuple[str, tuple[int, ...]]], docs: Sequence[Document], lang: Lang = "ko"
+) -> ChatResponse:
+    if not passed:
+        answer = no_evidence(lang)
+        return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
     sources = {}
     for doc in docs:
         document_id = doc.metadata["document_id"]
-        if document_id not in used:
-            continue
         source = Source.model_validate(doc.metadata)
         if document_id not in sources or (
             source.basis_sources and not sources[document_id].basis_sources
         ):
             sources[document_id] = source
+    used = dict.fromkeys(i for _, ids in passed for i in ids)
+    texts = [text for text, _ in passed]
     return ChatResponse(
-        answer=draft.answer,
+        answer=" ".join(texts),
         refused=False,
-        sources=[sources[document_id] for document_id in draft.used_document_ids],
+        sources=[sources[i] for i in used],
+        speech=[spoken(t, lang) for t in texts],
     )
+
+
+def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
+    """Reject malformed model output; keep only sentences backed by retrieved documents."""
+    draft = parse_grounded_draft(json.dumps(raw, ensure_ascii=False))
+    if draft.refused:
+        items = [s for s in draft.sentences if isinstance(s, dict) and isinstance(s.get("text"), str)]
+        if len(items) != len(draft.sentences) or any(s.get("document_ids") for s in items):
+            raise ValueError("거절 문장 형식이 계약과 다릅니다.")
+        answer = " ".join(t for s in items if (t := strip_emoji(s["text"])))
+        if not answer:
+            raise ValueError("거절 문장이 비어 있습니다.")
+        asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
+        clarification = (
+            len(answer) <= 120
+            and answer.endswith("?")
+            and bool(re.search(asks, answer, re.IGNORECASE))
+        )
+        answer = answer if clarification else no_evidence(lang)
+        return ChatResponse(
+            answer=answer, refused=True, sources=[], speech=speech_for(answer, lang)
+        )
+    allowed = {doc.metadata["document_id"] for doc in docs}
+    passed = []
+    for item in draft.sentences:
+        if (checked := check_sentence(item, allowed)) is None:
+            logger.warning("sentence skipped: %r", str(item)[:120])
+        else:
+            passed.append(checked)
+    return assemble(passed, docs, lang)

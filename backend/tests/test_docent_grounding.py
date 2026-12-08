@@ -97,11 +97,15 @@ def test_context_keeps_recent_turns_without_full_repeated_essays():
     assert all(len(turn["content"]) <= 600 for turn in data["history"])
 
 
+def _raw(*sentences, refused=False):
+    return {
+        "refused": refused,
+        "sentences": [{"text": t, "document_ids": ids} for t, ids in sentences],
+    }
+
+
 def test_public_source_uses_retrieved_metadata_only():
-    result = validate_response(
-        {"answer": "자료에 따르면 1889년입니다.", "refused": False, "used_document_ids": [4]},
-        [_doc()],
-    )
+    result = validate_response(_raw(("자료에 따르면 1889년입니다.", [4])), [_doc()])
     assert not result.refused
     assert result.sources[0].source_url == "https://example.org/artwork"
     assert result.sources[0].license == "CC BY 4.0"
@@ -115,44 +119,65 @@ def test_editorial_basis_survives_multiple_chunks_from_one_document():
     note.metadata["basis_sources"] = [
         {"source_name": "기관 원문", "source_url": "https://example.org/original"}
     ]
-    result = validate_response(
-        {"answer": "서비스의 감상 포인트입니다.", "refused": False, "used_document_ids": [4]},
-        [note, plain],
-    )
+    result = validate_response(_raw(("서비스의 감상 포인트입니다.", [4])), [note, plain])
     assert result.sources[0].basis_sources[0].source_name == "기관 원문"
 
 
 def test_model_refusal_uses_server_copy():
-    result = validate_response(
-        {"answer": "모델이 쓴 임의의 거절 문구", "refused": True, "used_document_ids": []},
-        [_doc()],
-    )
+    result = validate_response(_raw(("모델이 쓴 임의의 거절 문구", []), refused=True), [_doc()])
     assert result.refused and result.answer == NO_EVIDENCE_MESSAGE
     assert result.sources == []
+    assert " ".join(s.text for s in result.speech) == NO_EVIDENCE_MESSAGE
 
 
 def test_ambiguous_referent_can_be_clarified_without_a_document_claim():
-    result = validate_response(
-        {"answer": "어떤 사람을 말씀하시는 건가요?", "refused": True, "used_document_ids": []},
-        [_doc()],
-    )
+    result = validate_response(_raw(("어떤 사람을 말씀하시는 건가요?", []), refused=True), [_doc()])
     assert result.refused
     assert result.answer == "어떤 사람을 말씀하시는 건가요?"
     assert result.sources == []
+    assert [s.text for s in result.speech] == ["어떤 사람을 말씀하시는 건가요?"]
 
 
-def test_model_cannot_put_a_url_in_answer():
+def test_refusal_sentence_cannot_cite_documents():
     with pytest.raises(ValueError):
-        validate_response(
-            {"answer": "근거는 https://invented.example 입니다.", "refused": False, "used_document_ids": [4]},
-            [_doc()],
-        )
+        validate_response(_raw(("확인할 수 없어요.", [4]), refused=True), [_doc()])
 
 
-@pytest.mark.parametrize("ids", [[], [999], [4, 4], [True]])
-def test_invalid_document_ids_are_rejected(ids):
+def test_unverified_middle_sentence_is_skipped():
+    raw = _raw(
+        ("첫 문장.", [4]),
+        ("근거 없는 문장.", []),
+        ("가짜 근거.", [999]),
+        ("주소 www.x.com 문장.", [4]),
+        ("끝 문장.", [4]),
+    )
+    r = validate_response(raw, [_doc()], "ko")
+    assert r.answer == "첫 문장. 끝 문장." and not r.refused
+    assert [s.text for s in r.speech] == ["첫 문장.", "끝 문장."]
+    assert [s.document_id for s in r.sources] == [4]
+
+
+def test_all_sentences_rejected_gives_no_evidence():
+    r = validate_response(_raw(("x.", [])), [_doc()], "ko")
+    assert r.refused and r.answer == NO_EVIDENCE_MESSAGE
+    assert " ".join(s.text for s in r.speech) == NO_EVIDENCE_MESSAGE
+
+
+def test_sources_follow_first_use_order():
+    r = validate_response(_raw(("가.", [5]), ("나.", [4, 5])), [_doc(4), _doc(5)])
+    assert [s.document_id for s in r.sources] == [5, 4]
+
+
+@pytest.mark.parametrize("ids", [[], [999], [True]])
+def test_invalid_document_ids_skip_the_sentence(ids):
+    assert validate_response(_raw(("확인했습니다.", ids)), [_doc()]).refused
+
+
+@pytest.mark.parametrize("raw", [
+    {"refused": False},
+    {"refused": "no", "sentences": []},
+    {"refused": False, "sentences": [], "answer": "x"},
+])
+def test_malformed_shape_is_rejected(raw):
     with pytest.raises(ValueError):
-        validate_response(
-            {"answer": "확인했습니다.", "refused": False, "used_document_ids": ids},
-            [_doc()],
-        )
+        validate_response(raw, [_doc()])

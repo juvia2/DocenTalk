@@ -173,8 +173,8 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         response = validate_response(draft.model_dump(), docs, lang)
     except (ValueError, AttributeError) as exc:
         logger.warning(
-            "answer validation failed: %s: %s | docs=%d draft.refused=%s used_ids=%s",
-            type(exc).__name__, str(exc)[:200], len(docs), draft.refused, draft.used_document_ids,
+            "answer validation failed: %s: %s | docs=%d draft.refused=%s sentences=%d",
+            type(exc).__name__, str(exc)[:200], len(docs), draft.refused, len(draft.sentences),
         )
         return ChatResponse(
             answer=no_evidence(lang),
@@ -183,7 +183,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         )
     if response.refused:
         logger.warning(
-            "model refused: docs=%d draft.refused=%s used_ids=%s answer=%r",
-            len(docs), draft.refused, draft.used_document_ids, draft.answer[:80],
+            "model refused: docs=%d draft.refused=%s sentences=%d answer=%r",
+            len(docs), draft.refused, len(draft.sentences), response.answer[:80],
         )
     return response

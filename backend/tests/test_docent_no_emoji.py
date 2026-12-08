@@ -36,13 +36,13 @@ def test_prompt_forbids_emoji_outright(style, lang):
     ],
 )
 def test_final_answer_has_no_emoji(raw, clean):
-    draft = {"answer": raw, "refused": False, "used_document_ids": [4]}
+    draft = {"refused": False, "sentences": [{"text": raw, "document_ids": [4]}]}
     assert validate_response(draft, [DOC]).answer == clean
 
 
-def test_emoji_only_answer_is_rejected():
-    with pytest.raises(ValueError):
-        validate_response({"answer": "😊👍", "refused": False, "used_document_ids": [4]}, [DOC])
+def test_emoji_only_answer_is_refused():
+    draft = {"refused": False, "sentences": [{"text": "😊👍", "document_ids": [4]}]}
+    assert validate_response(draft, [DOC]).refused
 
 
 def test_streamed_text_never_contains_emoji(monkeypatch):
@@ -61,8 +61,9 @@ def test_streamed_text_never_contains_emoji(monkeypatch):
             return self
 
         async def astream(self, messages):
-            yield {"answer": "밤 😊"}
-            yield {"answer": "밤 😊 하늘 ✨", "refused": False, "used_document_ids": [4]}
+            yield {"sentences": [{"text": "밤 😊"}]}
+            yield {"refused": False, "sentences": [
+                {"text": "밤 😊", "document_ids": [4]}, {"text": "하늘 ✨", "document_ids": [4]}]}
 
     monkeypatch.setattr(stream, "ChatAnthropic", FakeModel)
 
