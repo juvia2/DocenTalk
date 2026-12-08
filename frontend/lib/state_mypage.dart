@@ -26,13 +26,13 @@ extension MyPageState on ArtlogState {
 
   void _requireMember() {
     if (!authenticated) {
-      throw const ApiException('로그인 후 이용할 수 있어요.', status: 401);
+      throw ApiException(tr.aApiLoginRequired, status: 401);
     }
   }
 
   void _checkMember(int revision) {
     if (revision != _identityRevision) {
-      throw const ApiException('계정이 바뀌었어요. 다시 확인해 주세요.', status: 401);
+      throw ApiException(tr.aStateAccountChangedCheck, status: 401);
     }
   }
 
@@ -48,7 +48,7 @@ extension MyPageState on ArtlogState {
       _localKey('collections'),
       jsonEncode(rows.map((c) => c.toJson()).toList()),
     )) {
-      throw const ApiException('전시를 저장하지 못했어요.');
+      throw ApiException(tr.aCollectionSaveFailed);
     }
   }
 
@@ -74,12 +74,12 @@ extension MyPageState on ArtlogState {
     if (name.trim().isEmpty ||
         name.trim().length > 80 ||
         description.length > 500) {
-      throw const ApiException('전시 이름은 1~80자, 소개는 500자까지 입력해 주세요.');
+      throw ApiException(tr.aCollectionLengthLimit);
     }
     late ArtCollection result;
     if (id == null && artworkIds.toSet().length > maxCollectionArtworks) {
-      throw const ApiException(
-        '전시에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
+      throw ApiException(
+        tr.aCollectionArtworkLimit(maxCollectionArtworks),
       );
     }
     if (config.demo) {
@@ -87,13 +87,13 @@ extension MyPageState on ArtlogState {
       if (rows.any(
         (c) => c.id != id && c.name.toLowerCase() == name.trim().toLowerCase(),
       )) {
-        throw const ApiException('같은 이름의 전시가 있어요.');
+        throw ApiException(tr.aCollectionDuplicateName);
       }
       if (id != null && !rows.any((c) => c.id == id)) {
-        throw const ApiException('전시를 찾을 수 없어요.');
+        throw ApiException(tr.aCollectionMissing);
       }
       if (id == null && rows.length >= maxSavedCollections) {
-        throw const ApiException('전시는 $maxSavedCollections개까지 만들 수 있어요.');
+        throw ApiException(tr.aCollectionCountLimit(maxSavedCollections));
       }
       final old = rows.where((c) => c.id == id).firstOrNull;
       final initial = old == null
@@ -149,15 +149,15 @@ extension MyPageState on ArtlogState {
       final rows = _demoCollections();
       final old = rows.where((c) => c.id == id).firstOrNull;
       if (old == null || workFor(artworkId) == null) {
-        throw const ApiException('작품이나 전시를 찾을 수 없어요.');
+        throw ApiException(tr.aCollectionItemMissing);
       }
       final ids = old.artworkIds.toSet();
       if (remove) {
         ids.remove(artworkId);
       } else {
         if (ids.length >= maxCollectionArtworks && !ids.contains(artworkId)) {
-          throw const ApiException(
-            '전시에는 작품을 $maxCollectionArtworks점까지 담을 수 있어요.',
+          throw ApiException(
+            tr.aCollectionArtworkLimit(maxCollectionArtworks),
           );
         }
         ids.add(artworkId);
@@ -185,7 +185,7 @@ extension MyPageState on ArtlogState {
     _requireMember();
     if (!config.demo) return api.collectionItems(id, cursor: cursor);
     final row = _demoCollections().where((c) => c.id == id).firstOrNull;
-    if (row == null) throw const ApiException('전시를 찾을 수 없어요.');
+    if (row == null) throw ApiException(tr.aCollectionMissing);
     final works = row.artworkIds.map(workFor).whereType<Artwork>().toList();
     final offset = int.tryParse(cursor ?? '0') ?? 0;
     return ArtworkPage(
@@ -213,7 +213,7 @@ extension MyPageState on ArtlogState {
         for (final id in day.value.toSet())
           MemberActivity(
             kind: 'view',
-            title: workFor(id)?.title ?? '감상한 작품',
+            title: workFor(id)?.title ?? tr.aCollectionViewedArtwork,
             at: '${day.key}T12:00:00+09:00',
             artworkId: id,
             date: day.key,
@@ -221,7 +221,7 @@ extension MyPageState on ArtlogState {
       for (final d in _demoDiary())
         MemberActivity(
           kind: 'diary',
-          title: '감상·비평을 남겼어요',
+          title: tr.aCollectionWroteReview,
           at: '${d.date}T12:00:00+09:00',
           date: d.date,
           artworkId: d.artwork?.id,
@@ -234,8 +234,8 @@ extension MyPageState on ArtlogState {
     _requireMember();
     if (config.demo) {
       if (generate) {
-        throw const ApiException(
-          '미리보기에서는 AI를 호출하지 않아요. 서버 연결 후 취향 소개를 만들 수 있어요.',
+        throw ApiException(
+          tr.aCollectionDemoNoTaste,
         );
       }
       return TasteIntro(
@@ -256,11 +256,11 @@ extension MyPageState on ArtlogState {
   }) async {
     _requireMember();
     if (message.trim().isEmpty || message.runes.length > 500) {
-      throw const ApiException('요청은 1~500자로 적어 주세요.');
+      throw ApiException(tr.aCollectionRequestLength);
     }
     if (config.demo) {
-      return const CollectionReply(
-        '미리보기에서는 AI 채팅을 호출하지 않아요. 위의 전시 만들기와 작품 담기는 직접 사용해 볼 수 있어요.',
+      return CollectionReply(
+        tr.aCollectionDemoNoChat,
       );
     }
     return api.collectionChat(message, collectionId: collectionId);
@@ -274,7 +274,7 @@ extension MyPageState on ArtlogState {
         p.artworkId != null) {
       await collect(p.collectionId!, p.artworkId!);
     } else {
-      throw const ApiException('요청 내용을 다시 확인해 주세요.');
+      throw ApiException(tr.aCollectionCheckRequest);
     }
   }
 
@@ -315,7 +315,7 @@ extension MyPageState on ArtlogState {
     return (
       AutoCollection(
         key: key,
-        name: works.isEmpty ? '자동 폴더' : _autoName(key, works.first),
+        name: works.isEmpty ? tr.aAutoFolder : _autoName(key, works.first),
         description: _autoDescriptions[key.split('-').first] ?? '',
         count: works.length,
         cover: works.firstOrNull,
@@ -324,21 +324,21 @@ extension MyPageState on ArtlogState {
     );
   }
 
-  static const _autoDescriptions = {
-    'recent': '최근에 감상한 순서대로 모았어요.',
-    'frequent': '여러 번 다시 본 작품이에요.',
-    'artist': '이 작가의 작품 중 감상한 그림이에요.',
-    'month': '이 달에 감상한 작품이에요.',
+  static Map<String, String> get _autoDescriptions => {
+    'recent': tr.aAutoRecentDescription,
+    'frequent': tr.aAutoFrequentDescription,
+    'artist': tr.aAutoArtistDescription,
+    'month': tr.aAutoMonthDescription,
   };
 
   String _autoName(String key, Artwork first) {
-    if (key == 'recent') return '최근 본 작품';
-    if (key == 'frequent') return '자주 본 작품';
-    if (key.startsWith('artist-')) return '${artistName(first)} 모음';
+    if (key == 'recent') return tr.aAutoRecent;
+    if (key == 'frequent') return tr.aAutoFrequent;
+    if (key.startsWith('artist-')) return tr.aAutoArtist(artistName(first));
     final [year, month] = key.substring(6).split('-');
     return year == seoulDate().substring(0, 4)
-        ? '${int.parse(month)}월의 감상'
-        : '$year년 ${int.parse(month)}월의 감상';
+        ? tr.aAutoMonth('${int.parse(month)}')
+        : tr.aAutoMonthYear(year, '${int.parse(month)}');
   }
 
   /// Demo view history (date -> artworks in viewing order), same rules as the server.

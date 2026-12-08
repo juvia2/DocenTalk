@@ -63,7 +63,7 @@ class ArtlogApi {
     final revision = expectedSessionRevision ?? _sessionRevision;
     void checkSession() {
       if ((authenticated || sessionBound) && revision != _sessionRevision) {
-        throw const ApiException('로그인 상태가 바뀌었어요. 다시 시도해 주세요.', status: 401);
+        throw ApiException(tr.aApiSessionChanged, status: 401);
       }
     }
 
@@ -73,7 +73,7 @@ class ArtlogApi {
         : await tokenProvider!(false);
     checkSession();
     if (authenticated && accessToken == null) {
-      throw const ApiException('로그인 후 이용할 수 있어요.', status: 401);
+      throw ApiException(tr.aApiLoginRequired, status: 401);
     }
     final request = http.Request(method, uri(path, query));
     request.headers['Accept'] = 'application/json';
@@ -129,25 +129,25 @@ class ArtlogApi {
           }
         }
         throw ApiException(switch (response.statusCode) {
-          401 => '로그인이 만료되었어요. 다시 로그인해 주세요.',
-          403 => '이 기능을 이용할 권한이 없어요.',
-          404 => '요청한 자료를 찾을 수 없어요.',
-          409 => '같은 이름이 있는지 확인하고, 취향 소개를 만들 때는 작품을 먼저 담아 주세요.',
-          422 => '입력 내용을 확인해 주세요. 글자 수와 날짜가 올바른지 확인해 주세요.',
-          429 => '요청이 잠시 많아요. 조금 뒤 다시 시도해 주세요.',
-          501 => '이 기능은 준비 중이에요. 조금 뒤 다시 이용해 주세요.',
-          503 => '서비스를 잠시 이용하기 어려워요. 조금 뒤 다시 시도해 주세요.',
-          _ => '자료를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+          401 => tr.aApiSessionExpired,
+          403 => tr.aApiForbidden,
+          404 => tr.aApiNotFound,
+          409 => tr.aApiConflict,
+          422 => tr.aApiInvalidInput,
+          429 => tr.aApiTooManyRequests,
+          501 => tr.aApiNotReady,
+          503 => tr.aApiUnavailable,
+          _ => tr.aApiLoadFailed,
         }, status: response.statusCode);
       }
       if (response.bodyBytes.isEmpty || response.statusCode == 204) return null;
       return jsonDecode(utf8.decode(response.bodyBytes));
     } on TimeoutException {
-      throw const ApiException('응답이 늦어지고 있어요. 다시 시도해 주세요.');
+      throw ApiException(tr.aApiTimeout);
     } on http.ClientException {
-      throw const ApiException('서버에 연결하지 못했어요. 연결 상태를 확인해 주세요.');
+      throw ApiException(tr.aApiNoConnection);
     } on FormatException {
-      throw const ApiException('서버 응답 형식을 확인해 주세요.');
+      throw ApiException(tr.aApiBadResponse);
     }
   }
 
@@ -360,7 +360,7 @@ class ArtlogApi {
     String style = 'standard',
   }) async {
     if (question.trim().isEmpty || question.runes.length > 500) {
-      throw const ApiException('질문은 1~500자까지 보낼 수 있어요.', status: 422);
+      throw ApiException(tr.aApiQuestionLength, status: 422);
     }
     final previous = history.length > 12
         ? history.sublist(history.length - 12)
@@ -417,11 +417,11 @@ class ArtlogApi {
     bool retryAuthentication = true,
   }) async {
     if (question.trim().isEmpty || question.runes.length > 500) {
-      throw const ApiException('질문은 1~500자까지 보낼 수 있어요.', status: 422);
+      throw ApiException(tr.aApiQuestionLength, status: 422);
     }
     void checkSession() {
       if (revision != _sessionRevision) {
-        throw const ApiException('로그인 상태가 바뀌었어요. 다시 시도해 주세요.', status: 401);
+        throw ApiException(tr.aApiSessionChanged, status: 401);
       }
     }
 
@@ -490,7 +490,7 @@ class ArtlogApi {
         if (exhibition != null && response.statusCode == 403) {
           // The pass expired (or was never valid): lock the guide again.
           ExhibitionAccess.clear(exhibition);
-          throw const ApiException('전시장 위치를 다시 확인해 주세요.', status: 403);
+          throw ApiException(tr.aApiVenueCheckAgain, status: 403);
         }
         // Exhibitions have no non-streaming endpoint to fall back to.
         if (exhibition == null &&
@@ -514,17 +514,17 @@ class ArtlogApi {
         }
         if (response.statusCode == 401) onUnauthorized?.call();
         throw ApiException(switch (response.statusCode) {
-          401 => '로그인이 만료되었어요. 다시 로그인해 주세요.',
-          404 => '요청한 작품을 찾을 수 없어요.',
-          422 => '질문은 1~500자까지 보낼 수 있어요.',
-          429 => '요청이 잠시 많아요. 조금 뒤 다시 시도해 주세요.',
-          503 => 'AI 서비스를 잠시 이용하기 어려워요.',
-          _ => '답변을 불러오지 못했어요. 다시 시도해 주세요.',
+          401 => tr.aApiSessionExpired,
+          404 => tr.aApiArtworkNotFound,
+          422 => tr.aApiQuestionLength,
+          429 => tr.aApiTooManyRequests,
+          503 => tr.aApiAiUnavailable,
+          _ => tr.aApiAnswerFailed,
         }, status: response.statusCode);
       }
       if (!(response.headers['content-type']?.contains('text/event-stream') ??
           false)) {
-        throw const ApiException('서버의 채팅 스트림 형식을 확인해 주세요.');
+        throw ApiException(tr.aApiBadStream);
       }
 
       String event = 'message';
@@ -547,7 +547,7 @@ class ArtlogApi {
           reply = ChatReply.fromJson(object(payload));
         } else if (event == 'error') {
           throw ApiException(
-            object(payload)['message'] as String? ?? 'AI 응답이 중단되었어요.',
+            object(payload)['message'] as String? ?? tr.aApiAiStopped,
           );
         }
       }
@@ -571,14 +571,14 @@ class ArtlogApi {
       }
       if (data.isNotEmpty) await dispatch();
       checkSession();
-      if (reply == null) throw const ApiException('답변이 완료되기 전에 연결이 끊겼어요.');
+      if (reply == null) throw ApiException(tr.aApiStreamCut);
       return reply!;
     } on TimeoutException {
-      throw const ApiException('응답이 늦어지고 있어요. 다시 시도해 주세요.');
+      throw ApiException(tr.aApiTimeout);
     } on http.ClientException {
-      throw const ApiException('서버에 연결하지 못했어요. 연결 상태를 확인해 주세요.');
+      throw ApiException(tr.aApiNoConnection);
     } on FormatException {
-      throw const ApiException('서버의 채팅 응답 형식을 확인해 주세요.');
+      throw ApiException(tr.aApiBadChatResponse);
     }
   }
 
@@ -669,7 +669,7 @@ class ArtlogApi {
       ),
     );
     final value = text(j['access_token']);
-    if (value.isEmpty) throw const ApiException('로그인 응답에 access_token이 없어요.');
+    if (value.isEmpty) throw ApiException(tr.aApiNoAccessToken);
     token = value;
     return value;
   }

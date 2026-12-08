@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../mypage.dart';
 import '../state.dart';
@@ -102,7 +103,9 @@ class _CollectionPageState extends State<CollectionPage> {
       await load(reset: true);
       if (!mounted || identity != owner) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(remove ? '전시에서 꺼냈어요.' : '전시에 담았어요.')),
+        SnackBar(
+          content: Text(remove ? tr.dCollectionRemoved : tr.dCollectionAdded),
+        ),
       );
     } catch (e) {
       if (mounted && identity == owner) showError(context, e);
@@ -126,8 +129,8 @@ class _CollectionPageState extends State<CollectionPage> {
       return PageWidth(
         vertical: 40,
         child: EmptyView(
-          '내가 만든 전시는 로그인 후 볼 수 있어요.',
-          action: ArtButton('로그인', onTap: () => ensureLogin(context)),
+          tr.dCollectionLoginRequired,
+          action: ArtButton(tr.dCommonLogin, onTap: () => ensureLogin(context)),
         ),
       );
     }
@@ -137,10 +140,12 @@ class _CollectionPageState extends State<CollectionPage> {
         child: loading
             ? const Center(child: CircularProgressIndicator())
             : EmptyView(
-                error ?? '전시를 찾을 수 없어요.',
-                description: error == null ? '삭제되었거나 이 계정의 전시가 아닐 수 있어요.' : '',
+                error ?? tr.dCollectionNotFound,
+                description: error == null
+                    ? tr.dCollectionNotFoundDetail
+                    : '',
                 action: ArtButton(
-                  error == null ? '아카이브 폴더로' : '다시 불러오기',
+                  error == null ? tr.dCollectionToFolders : tr.dCommonReload,
                   onTap: error == null
                       ? () => context.go('/library?tab=collections')
                       : () => load(reset: true),
@@ -174,7 +179,7 @@ class _CollectionPageState extends State<CollectionPage> {
                   ? context.pop()
                   : context.go('/library?tab=collections'),
               icon: const Icon(Icons.arrow_back, size: 17),
-              label: const Text('아카이브 폴더'),
+              label: Text(tr.dCollectionFolders),
             ),
           ),
           const SizedBox(height: 20),
@@ -200,7 +205,7 @@ class _CollectionPageState extends State<CollectionPage> {
                     Text(
                       keepWords(
                         c.description.isEmpty
-                            ? '내가 고른 그림, 나만의 시선으로.'
+                            ? tr.dCollectionDefaultDescription
                             : c.description,
                       ),
                       style: sans(13, color: museumMuted),
@@ -211,21 +216,21 @@ class _CollectionPageState extends State<CollectionPage> {
                       runSpacing: 8,
                       children: [
                         Text(
-                          '${c.count}점의 작품',
+                          tr.dCollectionWorkCount(c.count),
                           style: sans(12, color: museumText),
                         ),
-                        const Row(
+                        Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.lock_outline,
                               size: 14,
                               color: museumMuted,
                             ),
-                            SizedBox(width: 5),
+                            const SizedBox(width: 5),
                             Text(
-                              '나만 보기',
-                              style: TextStyle(
+                              tr.dCollectionPrivate,
+                              style: const TextStyle(
                                 fontSize: 12,
                                 color: museumMuted,
                               ),
@@ -259,7 +264,7 @@ class _CollectionPageState extends State<CollectionPage> {
             runSpacing: 10,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('전시에 담긴 그림', style: serif(24)),
+              Text(tr.dCollectionWorksHeading, style: serif(24)),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -267,17 +272,21 @@ class _CollectionPageState extends State<CollectionPage> {
                   TextButton.icon(
                     onPressed: loading || busy.isNotEmpty ? null : edit,
                     icon: const Icon(Icons.edit_outlined, size: 16),
-                    label: const Text('소개 편집'),
+                    label: Text(tr.dCollectionEditIntro),
                   ),
                   TextButton.icon(
                     onPressed: loading || busy.isNotEmpty
                         ? null
                         : () => setState(() => managing = !managing),
                     icon: Icon(managing ? Icons.check : Icons.tune, size: 16),
-                    label: Text(managing ? '정리 완료' : '작품 정리'),
+                    label: Text(
+                      managing
+                          ? tr.dCollectionManageDone
+                          : tr.dCollectionManage,
+                    ),
                   ),
                   ArtButton(
-                    '작품 담기',
+                    tr.dCollectionAddWork,
                     icon: Icons.add,
                     onTap: () => Scrollable.ensureVisible(
                       searchKey.currentContext!,
@@ -295,12 +304,15 @@ class _CollectionPageState extends State<CollectionPage> {
           if (error != null)
             EmptyView(
               error!,
-              action: ArtButton('다시 시도', onTap: () => load(reset: true)),
+              action: ArtButton(
+                tr.dCommonRetry,
+                onTap: () => load(reset: true),
+              ),
             ),
           if (works.isEmpty && !loading)
             EmptyView(
-              '첫 그림을 기다리는 전시예요.',
-              description: '아래에서 작품을 찾아 전시에 담아 보세요.',
+              tr.dCollectionEmpty,
+              description: tr.dCollectionEmptyDetail,
             ),
           LayoutBuilder(
             builder: (context, bounds) {
@@ -338,7 +350,9 @@ class _CollectionPageState extends State<CollectionPage> {
                                   size: 17,
                                 ),
                                 label: Text(
-                                  busy.contains(art.id) ? '변경 중…' : '전시에서 꺼내기',
+                                  busy.contains(art.id)
+                                      ? tr.dCollectionChanging
+                                      : tr.dCollectionRemoveWork,
                                 ),
                               ),
                           ],
@@ -356,27 +370,31 @@ class _CollectionPageState extends State<CollectionPage> {
             ),
           if (cursor != null && !loading)
             Center(
-              child: ArtButton('그림 더 보기', outline: true, onTap: () => load()),
+              child: ArtButton(
+                tr.dCollectionMore,
+                outline: true,
+                onTap: () => load(),
+              ),
             ),
           const SizedBox(height: 44),
           const Divider(),
           const SizedBox(height: 24),
-          Text('전시에 다음 그림을 더해보세요', style: serif(24)),
+          Text(tr.dCollectionSearchHeading, style: serif(24)),
           const SizedBox(height: 10),
-          Text('작품이나 작가를 검색해 전시에 담을 수 있어요.', style: sans(12, color: muted)),
+          Text(tr.dCollectionSearchHelp, style: sans(12, color: muted)),
           const SizedBox(height: 20),
           TextField(
             key: searchKey,
             controller: search,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              labelText: '담고 싶은 작품 찾기',
-              hintText: '작품명 또는 작가',
-              prefixIcon: Icon(Icons.search),
+            decoration: InputDecoration(
+              labelText: tr.dCollectionSearchLabel,
+              hintText: tr.dCollectionSearchHint,
+              prefixIcon: const Icon(Icons.search),
             ),
           ),
           const SizedBox(height: 16),
-          if (q.isNotEmpty && results.isEmpty) const EmptyView('일치하는 작품이 없어요.'),
+          if (q.isNotEmpty && results.isEmpty) EmptyView(tr.dCollectionNoMatch),
           for (final art in results)
             ListTile(
               leading: SizedBox(
@@ -387,7 +405,7 @@ class _CollectionPageState extends State<CollectionPage> {
               title: Text(art.title, style: sans(13)),
               subtitle: Text(s.artistName(art), style: sans(11, color: muted)),
               trailing: IconButton(
-                tooltip: '${art.title} 담기',
+                tooltip: tr.dCollectionAddTooltip(art.title),
                 onPressed: loading || busy.isNotEmpty || known.contains(art.id)
                     ? null
                     : () => collect(art),
@@ -441,7 +459,9 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('‘${saved.name}’ 전시로 저장했어요.')));
+      ).showSnackBar(
+        SnackBar(content: Text(tr.dCollectionSavedAs(saved.name))),
+      );
       context.go('/collection/${Uri.encodeComponent(saved.id)}');
     } catch (e) {
       if (mounted) showError(context, e);
@@ -465,14 +485,17 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                   ? context.pop()
                   : context.go('/library?tab=collections'),
               icon: const Icon(Icons.arrow_back, size: 17),
-              label: const Text('아카이브 폴더'),
+              label: Text(tr.dCollectionFolders),
             ),
           ),
           const SizedBox(height: 20),
           if (!s.authenticated)
             EmptyView(
-              '감상 기록 폴더는 로그인 후 볼 수 있어요.',
-              action: ArtButton('로그인', onTap: () => ensureLogin(context)),
+              tr.dCollectionAutoLoginRequired,
+              action: ArtButton(
+                tr.dCommonLogin,
+                onTap: () => ensureLogin(context),
+              ),
             )
           else
             FutureBuilder<(AutoCollection, List<Artwork>)>(
@@ -482,7 +505,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                   return EmptyView(
                     ArtlogState.message(snap.error!),
                     action: ArtButton(
-                      '다시 불러오기',
+                      tr.dCommonReload,
                       onTap: () => setState(
                         () => future = s.autoCollection(widget.collectionKey),
                       ),
@@ -527,7 +550,7 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                               ),
                               const SizedBox(height: 22),
                               Text(
-                                '${works.length}점 · 감상 기록에 따라 자동으로 바뀌어요',
+                                tr.dCollectionAutoCount(works.length),
                                 style: sans(12, color: museumText),
                               ),
                             ],
@@ -555,9 +578,9 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                     const SizedBox(height: 24),
                     if (works.isEmpty)
                       EmptyView(
-                        '아직 이 폴더에 해당하는 감상 기록이 없어요.',
+                        tr.dCollectionAutoEmpty,
                         action: ArtButton(
-                          '작품 둘러보기',
+                          tr.dCollectionBrowse,
                           onTap: () => context.go('/artworks'),
                         ),
                       )
@@ -565,7 +588,9 @@ class _AutoCollectionPageState extends State<AutoCollectionPage> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: ArtButton(
-                          saving ? '저장 중…' : '내가 만든 전시로 저장',
+                          saving
+                              ? tr.dCollectionSaving
+                              : tr.dCollectionSaveAsMine,
                           key: const ValueKey('auto-collection-save'),
                           icon: Icons.bookmark_add_outlined,
                           onTap: saving ? null : () => save(c, works),

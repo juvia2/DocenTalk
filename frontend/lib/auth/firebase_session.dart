@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import '../config.dart';
+import '../l10n/strings.dart';
 import 'auth_session.dart';
 
 class FirebaseSession implements AuthSession {
@@ -10,7 +11,7 @@ class FirebaseSession implements AuthSession {
 
   static Future<FirebaseSession> initialize(FirebaseWebConfig config) async {
     if (!config.complete) {
-      throw const AuthFailure('로그인 서비스가 아직 설정되지 않았어요. 잠시 뒤 다시 이용해 주세요.');
+      throw AuthFailure(tr.aAuthNotConfigured);
     }
     final app = await Firebase.initializeApp(
       options: FirebaseOptions(
@@ -23,7 +24,7 @@ class FirebaseSession implements AuthSession {
     );
     final auth = FirebaseAuth.instanceFor(app: app);
     await auth.setPersistence(Persistence.LOCAL);
-    await auth.setLanguageCode('ko');
+    await auth.setLanguageCode(appLang);
     await auth.authStateChanges().first;
     // A Google sign-in or link that left the page finishes here.
     AuthFailure? redirectFailure;
@@ -145,30 +146,30 @@ class FirebaseSession implements AuthSession {
     if (e.code == 'credential-already-in-use' ||
         (linking && e.code == 'email-already-in-use')) {
       return AccountExists(
-        '이미 가입한 계정이에요. 그 계정으로 로그인해 주세요.',
+        tr.aAuthAccountExists,
         credential: e.credential,
       );
     }
     return AuthFailure(switch (e.code) {
-      'invalid-email' => '이메일 주소를 확인해 주세요.',
+      'invalid-email' => tr.aAuthInvalidEmail,
       'invalid-credential' ||
       'wrong-password' ||
-      'user-not-found' => '이메일 또는 비밀번호를 확인해 주세요.',
-      'email-already-in-use' => '이미 가입된 이메일이에요. 로그인해 주세요.',
+      'user-not-found' => tr.aAuthWrongCredential,
+      'email-already-in-use' => tr.aAuthEmailInUse,
       'weak-password' ||
-      'password-does-not-meet-requirements' => '비밀번호는 8자 이상으로 설정해 주세요.',
-      'user-disabled' => '이 계정은 사용할 수 없어요. 관리자에게 문의해 주세요.',
-      'too-many-requests' => '시도가 많아 잠시 쉬어가야 해요. 조금 뒤 다시 이용해 주세요.',
-      'operation-not-allowed' => '이 로그인 방법은 아직 준비 중이에요. 다른 방법으로 로그인해 주세요.',
+      'password-does-not-meet-requirements' => tr.aAuthWeakPassword,
+      'user-disabled' => tr.aAuthUserDisabled,
+      'too-many-requests' => tr.aAuthTooManyAttempts,
+      'operation-not-allowed' => tr.aAuthMethodNotReady,
       'popup-closed-by-user' ||
-      'cancelled-popup-request' => 'Google 로그인이 취소됐어요. 다시 시작할 수 있어요.',
-      'popup-blocked' => '브라우저에서 팝업을 허용한 뒤 Google 로그인을 다시 눌러주세요.',
+      'cancelled-popup-request' => tr.aAuthPopupCancelled,
+      'popup-blocked' => tr.aAuthPopupBlocked,
       'unauthorized-domain' =>
-        '이 주소에서는 Google 로그인을 사용할 수 없어요. Docentalk 운영 주소를 이용해 주세요.',
+        tr.aAuthUnauthorizedDomain,
       'account-exists-with-different-credential' =>
-        '이미 다른 방법으로 가입한 이메일이에요. 처음 가입한 방법으로 로그인해 주세요.',
-      'network-request-failed' => '로그인 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',
-      _ => '로그인을 완료하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+        tr.aAuthDifferentMethod,
+      'network-request-failed' => tr.aAuthNetwork,
+      _ => tr.aAuthFailed,
     });
   }
 }

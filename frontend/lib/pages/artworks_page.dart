@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import '../ui/design.dart';
@@ -60,10 +61,10 @@ class _ArtworksPageState extends State<ArtworksPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const PageHeader(
+          PageHeader(
             eyebrow: 'THE COLLECTION',
-            title: '작품 리스트',
-            subtitle: '그림과 작가를 한 번에 찾아보세요.',
+            title: tr.bNavArtworks,
+            subtitle: tr.bListSubtitle,
           ),
           const SizedBox(height: 26),
           TextField(
@@ -75,12 +76,12 @@ class _ArtworksPageState extends State<ArtworksPage> {
               visible = 12;
             }),
             decoration: InputDecoration(
-              hintText: '작가 이름이나 그림 제목으로 검색',
+              hintText: tr.bListSearchHint,
               prefixIcon: const Icon(Icons.search, size: 20),
               suffixIcon: query.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: '검색어 지우기',
+                      tooltip: tr.bListSearchClear,
                       onPressed: () {
                         search.clear();
                         setState(() => query = '');
@@ -95,7 +96,10 @@ class _ArtworksPageState extends State<ArtworksPage> {
           if (!artistsView)
             UnderlineTabs(
               keyPrefix: 'artworks-tab-',
-              items: [('', '전체'), for (final m in s.movements) (m.id, m.name)],
+              items: [
+                ('', tr.bListAll),
+                for (final m in s.movements) (m.id, m.name),
+              ],
               selected: movement,
               onSelected: (id) => setState(() {
                 movement = id;
@@ -104,12 +108,12 @@ class _ArtworksPageState extends State<ArtworksPage> {
             ),
           const SizedBox(height: 24),
           if (!artistsView) ...[
-            Text('총 ${works.length}점의 작품', style: sans(12, color: muted)),
+            Text(tr.bListTotal(works.length), style: sans(12, color: muted)),
             const SizedBox(height: 16),
             if (works.isEmpty)
-              const EmptyView(
-                '찾는 그림이 없어요.',
-                description: '다른 사조를 고르거나 검색어를 바꿔 보세요.',
+              EmptyView(
+                tr.bListEmpty,
+                description: tr.bListEmptyHint,
               )
             else
               ArtworkGrid(works.take(visible).toList()),
@@ -118,7 +122,7 @@ class _ArtworksPageState extends State<ArtworksPage> {
                 padding: const EdgeInsets.only(top: 32),
                 child: Center(
                   child: ArtButton(
-                    '더보기',
+                    tr.bListMore,
                     key: const ValueKey('artworks-more'),
                     icon: Icons.add,
                     outline: true,
@@ -148,7 +152,10 @@ class _ViewToggle extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final item in [(false, '그림 리스트'), (true, '작가 리스트')])
+        for (final item in [
+          (false, tr.bListViewWorks),
+          (true, tr.bArtistList),
+        ])
           Semantics(
             selected: artists == item.$1,
             child: TextButton(

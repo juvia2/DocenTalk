@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../exhibition.dart';
+import '../l10n/strings.dart';
 import '../pages/exhibition_page.dart';
 import 'design.dart';
 
@@ -64,7 +65,7 @@ class _ExhibitionBannerState extends State<ExhibitionBanner> {
                     children: [
                       IconButton(
                         key: const ValueKey('exhibition-banner-prev'),
-                        tooltip: '이전 전시',
+                        tooltip: tr.bBannerPrevious,
                         onPressed: () => turn(-1),
                         icon: const Icon(Icons.chevron_left),
                         color: museumText,
@@ -75,7 +76,7 @@ class _ExhibitionBannerState extends State<ExhibitionBanner> {
                       ),
                       IconButton(
                         key: const ValueKey('exhibition-banner-next'),
-                        tooltip: '다음 전시',
+                        tooltip: tr.bBannerNext,
                         onPressed: () => turn(1),
                         icon: const Icon(Icons.chevron_right),
                         color: museumText,
@@ -113,7 +114,7 @@ class _Slide extends StatelessWidget {
                 children: [
                   Semantics(
                     button: true,
-                    label: '${e.title} 전시 보기',
+                    label: tr.bBannerViewSubject(e.title),
                     child: InkWell(
                       onTap: open,
                       child: SizedBox(
@@ -142,7 +143,7 @@ class _Slide extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              e.isSample ? '지금 열리는 전시 · 예시' : '지금 열리는 전시',
+              e.isSample ? tr.bBannerNowSample : tr.bBannerNow,
               style: sans(13, color: green, weight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
@@ -203,13 +204,13 @@ class _Slide extends StatelessWidget {
               children: [
                 ArtButton(
                   key: ValueKey('exhibition-banner-${e.slug}'),
-                  '전시 보기',
+                  tr.bBannerView,
                   onTap: open,
                 ),
                 TextButton(
                   onPressed: open,
                   child: Text(
-                    '관람평 ${e.reviewCount}',
+                    tr.bBannerReviews('${e.reviewCount}'),
                     style: sans(13, color: museumText),
                   ),
                 ),

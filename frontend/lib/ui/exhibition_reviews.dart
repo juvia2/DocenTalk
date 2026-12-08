@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import '../exhibition.dart';
+import '../l10n/strings.dart';
 import '../state.dart';
 import 'collection_workspace.dart';
 import 'design.dart';
-
-const _connectPrompt = '관람평을 남기려면 계정을 연결해 주세요';
 
 String _reviewDate(String iso) {
   // The server sends naive UTC; without a zone Dart would read it as local.
   final zoned = RegExp(r'(Z|[+-]\d\d:?\d\d)$').hasMatch(iso);
   final d = DateTime.tryParse(zoned ? iso : '${iso}Z')?.toLocal();
   if (d == null) return '';
+  if (isEnglish) return DateFormat.yMMMd('en_US').format(d);
   String two(int v) => v.toString().padLeft(2, '0');
   return '${d.year}.${two(d.month)}.${two(d.day)}';
 }
@@ -144,16 +145,16 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
       builder: (dialog) => AccountGuard(
         state: s,
         child: SurfaceDialog(
-          title: Text('관람평을 지울까요?', style: serif(21)),
-          content: Text('지운 관람평은 되돌릴 수 없어요.', style: sans(13)),
+          title: Text(tr.dReviewDeleteTitle, style: serif(21)),
+          content: Text(tr.dReviewDeleteBody, style: sans(13)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialog, false),
-              child: const Text('취소'),
+              child: Text(tr.dCommonCancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(dialog, true),
-              child: const Text('지우기'),
+              child: Text(tr.dReviewDelete),
             ),
           ],
         ),
@@ -181,10 +182,10 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
     // Guests look signed out, so they get the same prompt to connect.
     if (!s.authenticated || m?.reason == 'guest') {
       return _Notice(
-        _connectPrompt,
+        tr.dReviewConnectPrompt,
         action: ArtButton(
           key: const ValueKey('review-login'),
-          s.isGuest ? '계정 연결하기' : '로그인하기',
+          s.isGuest ? tr.dReviewConnect : tr.dReviewLogin,
           outline: true,
           onTap: () => ensureLogin(context),
         ),
@@ -201,7 +202,7 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('내 관람평', style: sans(12, color: muted)),
+            Text(tr.dReviewMine, style: sans(12, color: muted)),
             const SizedBox(height: 8),
             Text(own.content, style: sans(14, height: 1.8)),
             const SizedBox(height: 8),
@@ -218,25 +219,25 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
                             input.text = own.content;
                             editing = true;
                           }),
-                    child: const Text('고치기'),
+                    child: Text(tr.dReviewEdit),
                   ),
                 TextButton(
                   key: const ValueKey('review-delete'),
                   onPressed: busy ? null : _delete,
-                  child: const Text('지우기'),
+                  child: Text(tr.dReviewDelete),
                 ),
               ],
             ),
             if (!m.canWrite && m.reason == 'expired')
-              Text('관람 후 30일이 지나 고칠 수 없어요', style: sans(12, color: muted)),
+              Text(tr.dReviewEditExpired, style: sans(12, color: muted)),
           ],
         ),
       );
     }
     if (!m.canWrite) {
       return _Notice(switch (m.reason) {
-        'expired' => '관람 후 30일이 지나 남길 수 없어요',
-        _ => '전시장에서 위치를 확인한 분만 남길 수 있어요',
+        'expired' => tr.dReviewWriteExpired,
+        _ => tr.dReviewVisitorsOnly,
       });
     }
     return Column(
@@ -251,7 +252,7 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
           maxLines: 8,
           style: sans(14),
           decoration: InputDecoration(
-            hintText: '전시를 보고 느낀 점을 남겨 주세요',
+            hintText: tr.dReviewHint,
             hintStyle: sans(13, color: muted),
           ),
         ),
@@ -263,13 +264,15 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
           children: [
             ArtButton(
               key: const ValueKey('review-save'),
-              busy ? '저장하고 있어요' : (editing ? '고친 내용 저장' : '관람평 남기기'),
+              busy
+                  ? tr.dReviewSaving
+                  : (editing ? tr.dReviewSaveEdit : tr.dReviewSubmit),
               onTap: busy ? null : _save,
             ),
             if (editing)
               TextButton(
                 onPressed: busy ? null : () => setState(() => editing = false),
-                child: const Text('취소'),
+                child: Text(tr.dCommonCancel),
               ),
           ],
         ),
@@ -284,7 +287,7 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
       key: const ValueKey('exhibition-reviews'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionTitle(eyebrow: 'REVIEWS', title: '관람평'),
+        SectionTitle(eyebrow: 'REVIEWS', title: tr.dReviewTitle),
         const SizedBox(height: 20),
         _composer(s),
         const SizedBox(height: 24),
@@ -297,7 +300,7 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
           Text(error!, style: sans(13, color: muted))
         else if (reviews.isEmpty)
           Text(
-            widget.ended ? '남겨진 관람평이 없어요.' : '아직 관람평이 없어요.',
+            widget.ended ? tr.dReviewNoneEnded : tr.dReviewNone,
             style: sans(13, color: muted),
           )
         else ...[
@@ -309,7 +312,9 @@ class _ExhibitionReviewsState extends State<ExhibitionReviews> {
                 child: TextButton(
                   key: const ValueKey('reviews-more'),
                   onPressed: loadingMore ? null : _more,
-                  child: Text(loadingMore ? '불러오고 있어요' : '관람평 더 보기'),
+                  child: Text(
+                    loadingMore ? tr.dReviewLoading : tr.dReviewMore,
+                  ),
                 ),
               ),
             ),
@@ -354,7 +359,7 @@ class _ReviewRow extends StatelessWidget {
           [
             review.authorNickname,
             _reviewDate(review.createdAt),
-            if (review.edited) '수정됨',
+            if (review.edited) tr.dReviewEdited,
           ].where((v) => v.isNotEmpty).join(' · '),
           style: sans(12, color: muted),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import '../ui/design.dart';
@@ -12,9 +13,9 @@ class ArtistGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = ArtlogScope.of(context);
     if (artists.isEmpty) {
-      return const EmptyView(
-        '검색된 작가가 없어요.',
-        description: '다른 이름이나 작품명으로 찾아보세요.',
+      return EmptyView(
+        tr.bArtistSearchEmpty,
+        description: tr.bArtistSearchEmptyHint,
       );
     }
     return LayoutBuilder(
@@ -48,7 +49,7 @@ class ArtistGrid extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4),
                               child: ArtImage(
                                 s.representativeImage(a),
-                                label: '${a.name}의 작품 일부',
+                                label: tr.bArtistWorkSample(a.name),
                               ),
                             ),
                           ),
@@ -64,16 +65,17 @@ class ArtistGrid extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(a.names.$1, style: english(17)),
-                                    Text(
-                                      a.names.$2,
-                                      style: sans(12, color: muted),
-                                    ),
+                                    if (!isEnglish || a.names.$2.isNotEmpty)
+                                      Text(
+                                        a.names.$2,
+                                        style: sans(12, color: muted),
+                                      ),
                                   ],
                                 ),
                               ),
                             ),
                             HoverLikeButton(
-                              label: '작가 좋아요',
+                              label: tr.bLikeArtist,
                               liked: s.follows.contains(a.id),
                               subject: a.name,
                               onPressed: s.pendingFollows.contains(a.id)
@@ -137,7 +139,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
           return EmptyView(
             ArtlogState.message(snapshot.error!),
             action: ArtButton(
-              '다시 불러오기',
+              tr.bReload,
               onTap: () => setState(() {
                 future = load();
               }),
@@ -160,7 +162,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                     ? artist.portrait
                     : works.firstOrNull?.image ?? '',
                 height: compact(context) ? 310 : 390,
-                label: '${artist.name}의 작품 일부',
+                label: tr.bArtistWorkSample(artist.name),
               ),
             ),
           ),
@@ -173,14 +175,23 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
             Text(artist.names.$1, style: serif(35)),
             const SizedBox(height: 6),
             Text(
-              '${artist.names.$2}  ${artist.years}',
+              [
+                artist.names.$2,
+                artist.years,
+              ].where((e) => e.isNotEmpty).join('  '),
               style: sans(15, color: muted),
             ),
             const SizedBox(height: 23),
             Text(artist.summary, style: sans(14, color: muted, height: 2)),
+            if (isEnglish &&
+                artist.summaryLang == 'ko' &&
+                artist.summary.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(tr.textInKorean, style: sans(11, color: muted)),
+            ],
             const SizedBox(height: 27),
             HoverLikeButton(
-              label: '작가 좋아요',
+              label: tr.bLikeArtist,
               liked: s.follows.contains(artist.id),
               subject: artist.name,
               onPressed: s.pendingFollows.contains(artist.id)
@@ -195,7 +206,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
             TextButton.icon(
               onPressed: () => context.go('/artworks?view=artists'),
               icon: const Icon(Icons.arrow_back, size: 16),
-              label: const Text('작가 리스트'),
+              label: Text(tr.bArtistList),
             ),
             const SizedBox(height: 25),
             LayoutBuilder(
@@ -215,11 +226,11 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
             const SizedBox(height: 50),
             SectionTitle(
               eyebrow: 'SELECTED WORKS',
-              title: '${artist.name}의 작품 ${works.length}',
+              title: tr.bArtistWorksCount(artist.name, '${works.length}'),
             ),
             const SizedBox(height: 24),
             works.isEmpty
-                ? const EmptyView('작품을 준비하고 있어요.')
+                ? EmptyView(tr.bArtistNoWorks)
                 : ArtworkGrid(works),
           ],
         );

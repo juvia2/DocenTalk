@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../state.dart';
 import '../auth/browser_env.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 
 import 'surfaces.dart';
@@ -403,7 +404,7 @@ class ArtImage extends StatelessWidget {
     builder: (context, constraints) {
       final small = constraints.maxWidth < 90 || constraints.maxHeight < 80;
       return Semantics(
-        label: image.isEmpty ? '제공되는 작품 이미지 없음' : '이미지를 불러오지 못했어요',
+        label: image.isEmpty ? tr.bImageNone : tr.bImageFailed,
         child: ColoredBox(
           color: line,
           child: Center(
@@ -414,7 +415,7 @@ class ArtImage extends StatelessWidget {
                 if (!small) ...[
                   const SizedBox(height: 8),
                   Text(
-                    image.isEmpty ? '제공되는 작품 이미지 없음' : '이미지를 불러오지 못했어요',
+                    image.isEmpty ? tr.bImageNone : tr.bImageFailed,
                     style: sans(11, color: muted),
                   ),
                 ],
@@ -637,7 +638,9 @@ class LikeButton extends StatelessWidget {
       size: 18,
       color: liked ? likeRed : ink,
     );
-    final tooltip = '$subject ${liked ? '좋아요 취소' : '좋아요'}';
+    final tooltip = liked
+        ? tr.bUnlikeSubject(subject)
+        : tr.bLikeSubject(subject);
     if (compactIcon) {
       return IconButton(
         tooltip: tooltip,
@@ -659,7 +662,7 @@ class LikeButton extends StatelessWidget {
           side: const BorderSide(color: line),
         ),
         icon: icon,
-        label: Text('좋아요', style: sans(12, color: ink)),
+        label: Text(tr.bLike, style: sans(12, color: ink)),
       ),
     );
   }
@@ -693,7 +696,9 @@ class _HoverLikeButtonState extends State<HoverLikeButton> {
     return Semantics(
       button: true,
       selected: widget.liked,
-      label: '${widget.subject} ${widget.label}${widget.liked ? ' 취소' : ''}',
+      label: widget.liked
+          ? tr.bLikeSemanticsUndo(widget.subject, widget.label)
+          : tr.bLikeSemantics(widget.subject, widget.label),
       excludeSemantics: true,
       child: MouseRegion(
         onEnter: (_) => setState(() => open = true),
@@ -836,11 +841,11 @@ class _LoginDialogState extends State<LoginDialog> {
     try {
       await Clipboard.setData(ClipboardData(text: Uri.base.toString()));
       if (mounted) {
-        setState(() => notice = '주소를 복사했어요. 기본 브라우저에 붙여 넣어 주세요.');
+        setState(() => notice = tr.bAuthAddressCopied);
       }
     } catch (_) {
       if (mounted) {
-        setState(() => error = '주소를 복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.');
+        setState(() => error = tr.bAuthCopyFailed);
       }
     }
   }
@@ -848,7 +853,7 @@ class _LoginDialogState extends State<LoginDialog> {
   Future<void> reset() async {
     if (busy) return;
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.text.trim())) {
-      setState(() => error = '비밀번호를 재설정할 이메일을 먼저 입력해 주세요.');
+      setState(() => error = tr.bAuthResetNeedsEmail);
       return;
     }
     setState(() {
@@ -859,7 +864,7 @@ class _LoginDialogState extends State<LoginDialog> {
     try {
       await widget.state.resetPassword(email.text.trim());
       if (mounted) {
-        setState(() => notice = '가입된 이메일이라면 재설정 안내를 보냈어요. 받은 편지함을 확인해 주세요.');
+        setState(() => notice = tr.bAuthResetSent);
       }
     } catch (e) {
       if (mounted) setState(() => error = ArtlogState.message(e));
@@ -880,7 +885,7 @@ class _LoginDialogState extends State<LoginDialog> {
     canPop: !busy,
     child: SurfaceDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      title: Text(signup ? '나만의 미술관 시작하기' : '나만의 미술관에 로그인', style: serif(21)),
+      title: Text(signup ? tr.bAuthSignupTitle : tr.bAuthLoginTitle, style: serif(21)),
       content: SizedBox(
         width: 340,
         child: SingleChildScrollView(
@@ -892,16 +897,16 @@ class _LoginDialogState extends State<LoginDialog> {
               children: [
                 if (firebase && widget.state.isGuest) ...[
                   Text(
-                    '관람 기록을 이어서 저장하려면 계정을 연결해 주세요.',
+                    tr.bAuthGuestLink,
                     style: sans(13, color: muted),
                   ),
                   const SizedBox(height: 16),
                 ],
                 if (firebase) ...[
                   SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: false, label: Text('로그인')),
-                      ButtonSegment(value: true, label: Text('회원가입')),
+                    segments: [
+                      ButtonSegment(value: false, label: Text(tr.bAuthLogin)),
+                      ButtonSegment(value: true, label: Text(tr.bAuthSignup)),
                     ],
                     selected: {signup},
                     onSelectionChanged: busy
@@ -910,7 +915,7 @@ class _LoginDialogState extends State<LoginDialog> {
                   ),
                   const SizedBox(height: 18),
                   ArtButton(
-                    'Google로 계속하기',
+                    tr.bAuthGoogle,
                     icon: Icons.login,
                     onTap: busy || !widget.state.canAuthenticate
                         ? null
@@ -919,7 +924,7 @@ class _LoginDialogState extends State<LoginDialog> {
                   if (inAppBlocked) ...[
                     const SizedBox(height: 10),
                     Text(
-                      '이 화면에서는 Google 로그인이 막혀 있어요. 기본 브라우저로 열어 주세요.',
+                      tr.bAuthInAppBlocked,
                       style: sans(12, color: warn),
                     ),
                     Align(
@@ -927,26 +932,26 @@ class _LoginDialogState extends State<LoginDialog> {
                       child: TextButton.icon(
                         onPressed: copyAddress,
                         icon: const Icon(Icons.content_copy, size: 16),
-                        label: const Text('주소 복사'),
+                        label: Text(tr.bAuthCopyAddress),
                       ),
                     ),
                   ],
                   const SizedBox(height: 7),
                   Text(
-                    'Google로 처음 이용하면 새 계정이 만들어져요.',
+                    tr.bAuthGoogleNewAccount,
                     style: sans(10, color: muted),
                   ),
                   const SizedBox(height: 15),
                   const Divider(),
                 ],
                 Text(
-                  signup ? '이메일로 새 계정을 만들어요.' : '이미 가입한 이메일로 로그인해 주세요.',
+                  signup ? tr.bAuthSignupHint : tr.bAuthLoginHint,
                   style: sans(12, color: muted),
                 ),
                 if (firebase && widget.state.config.demo) ...[
                   const SizedBox(height: 10),
                   Text(
-                    '작품 미리보기의 감상 기록은 이 브라우저에 저장돼요.',
+                    tr.bAuthDemoNote,
                     style: sans(10, color: muted),
                   ),
                 ],
@@ -957,13 +962,13 @@ class _LoginDialogState extends State<LoginDialog> {
                   enabled: !busy,
                   keyboardType: TextInputType.emailAddress,
                   autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(labelText: '이메일'),
+                  decoration: InputDecoration(labelText: tr.bAuthEmail),
                   validator: (v) =>
                       RegExp(
                         r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
                       ).hasMatch(v?.trim() ?? '')
                       ? null
-                      : '이메일 주소를 확인해 주세요.',
+                      : tr.bAuthEmailInvalid,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -974,10 +979,12 @@ class _LoginDialogState extends State<LoginDialog> {
                     signup ? AutofillHints.newPassword : AutofillHints.password,
                   ],
                   decoration: InputDecoration(
-                    labelText: '비밀번호',
-                    helperText: signup ? '8자 이상 입력해 주세요.' : null,
+                    labelText: tr.bAuthPassword,
+                    helperText: signup ? tr.bAuthPasswordHelper : null,
                     suffixIcon: IconButton(
-                      tooltip: obscure ? '비밀번호 표시' : '비밀번호 숨기기',
+                      tooltip: obscure
+                          ? tr.bAuthShowPassword
+                          : tr.bAuthHidePassword,
                       onPressed: busy
                           ? null
                           : () => setState(() => obscure = !obscure),
@@ -990,9 +997,9 @@ class _LoginDialogState extends State<LoginDialog> {
                     ),
                   ),
                   validator: (v) => (v ?? '').isEmpty
-                      ? '비밀번호를 입력해 주세요.'
+                      ? tr.bAuthPasswordRequired
                       : signup && v!.length < 8
-                      ? '비밀번호를 8자 이상 입력해 주세요.'
+                      ? tr.bAuthPasswordShort
                       : null,
                   onFieldSubmitted: (_) => submit(),
                 ),
@@ -1004,13 +1011,13 @@ class _LoginDialogState extends State<LoginDialog> {
                       onPressed: busy || !widget.state.canAuthenticate
                           ? null
                           : reset,
-                      child: const Text('비밀번호를 잊었어요'),
+                      child: Text(tr.bAuthForgot),
                     ),
                   ),
                 ],
                 if (!widget.state.canAuthenticate)
                   Text(
-                    widget.state.authError ?? '로그인 서비스를 준비하고 있어요.',
+                    widget.state.authError ?? tr.bAuthPreparing,
                     style: sans(12, color: warn),
                   ),
                 if (error != null)
@@ -1026,7 +1033,7 @@ class _LoginDialogState extends State<LoginDialog> {
                 if (firebase)
                   TextButton(
                     onPressed: busy ? null : () => changeMode(!signup),
-                    child: Text(signup ? '이미 계정이 있어요 · 로그인' : '처음 오셨나요? 회원가입'),
+                    child: Text(signup ? tr.bAuthHaveAccount : tr.bAuthNewHere),
                   ),
               ],
             ),
@@ -1036,14 +1043,14 @@ class _LoginDialogState extends State<LoginDialog> {
       actions: [
         TextButton(
           onPressed: busy ? null : () => Navigator.pop(context, false),
-          child: const Text('닫기'),
+          child: Text(tr.bClose),
         ),
         ArtButton(
           busy
-              ? '잠시만 기다려 주세요…'
+              ? tr.bAuthWait
               : signup
-              ? '회원가입'
-              : '로그인',
+              ? tr.bAuthSignup
+              : tr.bAuthLogin,
           onTap: busy || !widget.state.canAuthenticate ? null : submit,
         ),
       ],
@@ -1098,7 +1105,7 @@ class _ArtworkCardState extends State<ArtworkCard> {
                   fit: StackFit.expand,
                   children: [
                     Semantics(
-                      label: '${a.title} 작품 보기',
+                      label: tr.bViewArtworkSubject(a.title),
                       button: true,
                       child: InkWell(
                         onFocusChange: (value) =>
@@ -1138,7 +1145,9 @@ class _ArtworkCardState extends State<ArtworkCard> {
                       bottom: 4,
                       child: IconButton(
                         key: ValueKey('artwork-like-${a.id}'),
-                        tooltip: '${a.title} ${liked ? '좋아요 취소' : '좋아요'}',
+                        tooltip: liked
+                            ? tr.bUnlikeSubject(a.title)
+                            : tr.bLikeSubject(a.title),
                         isSelected: liked,
                         iconSize: 22,
                         style: const ButtonStyle(
@@ -1198,7 +1207,7 @@ class _ArtworkCardState extends State<ArtworkCard> {
                                     vertical: 8,
                                   ),
                                   child: Text(
-                                    '작품 보기 ↗',
+                                    tr.bViewArtworkArrow,
                                     style: sans(11, color: museumText),
                                   ),
                                 ),
@@ -1246,8 +1255,10 @@ class _ArtworkCardState extends State<ArtworkCard> {
           ),
           const SizedBox(height: 3),
           Text(s.artistNamesOf(a).$1, style: english(15, color: muted)),
-          const SizedBox(height: 2),
-          Text(s.artistNamesOf(a).$2, style: sans(11, color: muted)),
+          if (!isEnglish || s.artistNamesOf(a).$2.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(s.artistNamesOf(a).$2, style: sans(11, color: muted)),
+          ],
           if (compact(context))
             Text(
               a.year,

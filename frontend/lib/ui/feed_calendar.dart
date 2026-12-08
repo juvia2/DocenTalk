@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import 'design.dart';
+
+/// `{month}` for the calendar messages: a number in Korean, a name in English.
+/// en_US date symbols are built into intl, so no initialization is needed.
+String _monthLabel(int month) => isEnglish
+    ? DateFormat.MMMM('en_US').format(DateTime(2000, month))
+    : '$month';
 
 /// 감상 캘린더: each day shows the latest artwork viewed, and selecting a day
 /// lists that day's artworks on the right (7:3 on wide screens).
@@ -186,10 +194,10 @@ class _FeedCalendarState extends State<FeedCalendar> {
     final s = ArtlogScope.of(context);
     if (!s.authenticated) {
       return EmptyView(
-        '감상의 순간을 모아보세요.',
-        description: '로그인하면 감상 캘린더를 볼 수 있어요.',
+        tr.cCalendarLoggedOut,
+        description: tr.cCalendarLoginHint,
         action: ArtButton(
-          '로그인',
+          tr.cCommonLogin,
           onTap: () async {
             await ensureLogin(context);
             if (mounted) loadMonth();
@@ -209,7 +217,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
                 Text(s.libraryError!, style: sans(12, color: warn)),
                 TextButton(
                   onPressed: s.reloadLibrary,
-                  child: const Text('다시 불러오기'),
+                  child: Text(tr.cCommonReload),
                 ),
               ],
             ),
@@ -218,7 +226,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              '예시 캘린더를 보고 있어요. 실제 감상 기록과 구분되어 표시됩니다.',
+              tr.cCalendarSampleNotice,
               style: sans(11, color: muted),
             ),
           ),
@@ -226,7 +234,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
         if (calendarError != null)
           EmptyView(
             calendarError!,
-            action: ArtButton('다시 불러오기', onTap: loadMonth),
+            action: ArtButton(tr.cCommonReload, onTap: loadMonth),
           )
         else
           LayoutBuilder(
@@ -313,21 +321,24 @@ class _FeedCalendarState extends State<FeedCalendar> {
                       child: Row(
                         children: [
                           _smallArrow(
-                            '이전 달',
+                            tr.cCalendarPrevMonth,
                             Icons.chevron_left,
                             () => changeMonth(-1),
                           ),
                           const SizedBox(width: 10),
                           Flexible(
                             child: Text(
-                              '${month.year}년 ${month.month}월',
+                              tr.cCalendarMonth(
+                                month.year,
+                                _monthLabel(month.month),
+                              ),
                               overflow: TextOverflow.ellipsis,
                               style: serif(18, height: 1.3),
                             ),
                           ),
                           const SizedBox(width: 10),
                           _smallArrow(
-                            '다음 달',
+                            tr.cCalendarNextMonth,
                             Icons.chevron_right,
                             () => changeMonth(1),
                           ),
@@ -344,7 +355,10 @@ class _FeedCalendarState extends State<FeedCalendar> {
                         });
                         loadMonth();
                       },
-                      child: Text('오늘', style: sans(12, height: 1.2)),
+                      child: Text(
+                        tr.cCalendarToday,
+                        style: sans(12, height: 1.2),
+                      ),
                     ),
                   ],
                 ),
@@ -353,7 +367,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
                   spacing: 8,
                   children: [
                     Text(
-                      '$visited일의 감상 · 총 $totalViews회 감상',
+                      tr.cCalendarSummary(visited, totalViews),
                       style: sans(11, color: muted),
                     ),
                     if (s.config.demo)
@@ -363,7 +377,9 @@ class _FeedCalendarState extends State<FeedCalendar> {
                           loadMonth();
                         },
                         child: Text(
-                          sample ? '예시 끄기' : '예시 보기',
+                          sample
+                              ? tr.cCalendarSampleOff
+                              : tr.cCalendarSampleOn,
                           style: sans(11, color: green),
                         ),
                       ),
@@ -430,7 +446,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
     final art = info?.artwork;
     final today = date == seoulDate();
     return Semantics(
-      label: '${month.month}월 $d일, $count점 감상',
+      label: tr.cCalendarDayLabel(_monthLabel(month.month), d, count),
       button: true,
       selected: selected == date,
       child: InkWell(
@@ -517,10 +533,13 @@ class _FeedCalendarState extends State<FeedCalendar> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('이날 감상한 ${dayWorks.length}점', style: serif(23)),
+                    child: Text(
+                      tr.cCalendarSheetTitle(dayWorks.length),
+                      style: serif(23),
+                    ),
                   ),
                   IconButton(
-                    tooltip: '감상 작품 목록 닫기',
+                    tooltip: tr.cCalendarSheetClose,
                     onPressed: () => Navigator.pop(c),
                     icon: const Icon(Icons.close),
                   ),
@@ -569,7 +588,10 @@ class _FeedCalendarState extends State<FeedCalendar> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${int.parse(selected.substring(5, 7))}월 ${int.parse(selected.substring(8))}일의 작품',
+          tr.cCalendarDayTitle(
+            _monthLabel(int.parse(selected.substring(5, 7))),
+            int.parse(selected.substring(8)),
+          ),
           style: serif(20),
         ),
         const SizedBox(height: 14),
@@ -579,13 +601,13 @@ class _FeedCalendarState extends State<FeedCalendar> {
           Text(dayError!, style: sans(12)),
           TextButton(
             onPressed: () => loadDay(selected),
-            child: const Text('다시 불러오기'),
+            child: Text(tr.cCommonReload),
           ),
         ] else if (dayWorks.isEmpty) ...[
-          Text('이날 감상한 작품이 없어요.', style: sans(12, color: muted)),
+          Text(tr.cCalendarDayEmpty, style: sans(12, color: muted)),
           TextButton(
             onPressed: () => context.go('/artworks'),
-            child: const Text('작품 둘러보기 ↗'),
+            child: Text(tr.cCalendarBrowse),
           ),
         ] else ...[
           for (final a in dayWorks.take(3))
@@ -606,7 +628,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
                           Text(s.artistName(a), style: sans(10, color: muted)),
                           if (!s.config.demo && a.viewCount > 0)
                             Text(
-                              '이날 ${a.viewCount}회 감상',
+                              tr.cCalendarDayViews(a.viewCount),
                               style: sans(10, color: muted),
                             ),
                         ],
@@ -621,7 +643,7 @@ class _FeedCalendarState extends State<FeedCalendar> {
             TextButton.icon(
               onPressed: () => showDayWorks(s),
               icon: const Icon(Icons.grid_view_outlined, size: 16),
-              label: Text('전체 ${dayWorks.length}점 보기'),
+              label: Text(tr.cCalendarViewAll(dayWorks.length)),
             ),
         ],
       ],

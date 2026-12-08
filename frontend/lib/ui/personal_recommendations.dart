@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import 'design.dart';
@@ -44,8 +45,8 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
           children: [
             SectionTitle(
               eyebrow: 'CURATED FOR YOU',
-              title: '취향이 이어지는 다음 그림',
-              subtitle: '마음에 담은 작품과 감상 기록을 따라 골랐어요.',
+              title: tr.bRecTitle,
+              subtitle: tr.bRecSubtitle,
             ),
             const SizedBox(height: 24),
             FutureBuilder<List<Artwork>>(
@@ -65,8 +66,8 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
                 }
                 if (snapshot.data?.isEmpty ?? true) {
                   return EmptyView(
-                    '마음에 드는 그림에 좋아요를 눌러 보세요.',
-                    description: '좋아요와 감상 기록을 따라 다음 그림을 골라 드려요.',
+                    tr.bRecEmptyTitle,
+                    description: tr.bRecEmptyDescription,
                   );
                 }
                 return ArtworkGrid(
@@ -87,7 +88,7 @@ class _PersonalRecommendationsState extends State<PersonalRecommendations> {
   );
   Widget _error(Object error, VoidCallback retry) => EmptyView(
     ArtlogState.message(error),
-    action: ArtButton('추천 다시 불러오기', onTap: retry),
+    action: ArtButton(tr.bRecReload, onTap: retry),
   );
 }
 

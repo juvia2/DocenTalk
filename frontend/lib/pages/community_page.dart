@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../ui/design.dart';
 import '../ui/diary_feed.dart';
 
@@ -6,19 +7,19 @@ import '../ui/diary_feed.dart';
 class CommunityPage extends StatelessWidget {
   const CommunityPage({super.key});
   @override
-  Widget build(BuildContext context) => const PageWidth(
+  Widget build(BuildContext context) => PageWidth(
     vertical: 40,
     child: Column(
-      key: ValueKey('community-content'),
+      key: const ValueKey('community-content'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PageHeader(
           eyebrow: 'IMPRESSIONS',
-          title: '감상 피드',
-          subtitle: '한 점의 그림에서 시작된, 각자의 이야기.',
+          title: tr.cCommunityTitle,
+          subtitle: tr.cCommunitySubtitle,
         ),
-        SizedBox(height: 28),
-        DiaryFeedView(),
+        const SizedBox(height: 28),
+        const DiaryFeedView(),
       ],
     ),
   );

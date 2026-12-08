@@ -2,5 +2,974 @@
   "@@locale": "ko",
   "settings": "설정",
   "languageSwitch": "언어 바꾸기",
-  "textInKorean": "한국어 원문입니다."
+  "textInKorean": "한국어 원문입니다.",
+  "aApiSessionChanged": "로그인 상태가 바뀌었어요. 다시 시도해 주세요.",
+  "aApiLoginRequired": "로그인 후 이용할 수 있어요.",
+  "aApiSessionExpired": "로그인이 만료되었어요. 다시 로그인해 주세요.",
+  "aApiForbidden": "이 기능을 이용할 권한이 없어요.",
+  "aApiNotFound": "요청한 자료를 찾을 수 없어요.",
+  "aApiConflict": "같은 이름이 있는지 확인하고, 취향 소개를 만들 때는 작품을 먼저 담아 주세요.",
+  "aApiInvalidInput": "입력 내용을 확인해 주세요. 글자 수와 날짜가 올바른지 확인해 주세요.",
+  "aApiTooManyRequests": "요청이 잠시 많아요. 조금 뒤 다시 시도해 주세요.",
+  "aApiNotReady": "이 기능은 준비 중이에요. 조금 뒤 다시 이용해 주세요.",
+  "aApiUnavailable": "서비스를 잠시 이용하기 어려워요. 조금 뒤 다시 시도해 주세요.",
+  "aApiLoadFailed": "자료를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+  "aApiLoadFailedRetry": "자료를 불러오지 못했어요. 다시 시도해 주세요.",
+  "aApiTimeout": "응답이 늦어지고 있어요. 다시 시도해 주세요.",
+  "aApiNoConnection": "서버에 연결하지 못했어요. 연결 상태를 확인해 주세요.",
+  "aApiBadResponse": "서버 응답 형식을 확인해 주세요.",
+  "aApiQuestionLength": "질문은 1~500자까지 보낼 수 있어요.",
+  "aApiQuestionTooLong": "질문은 500자까지 보낼 수 있어요.",
+  "aApiVenueCheckAgain": "전시장 위치를 다시 확인해 주세요.",
+  "aApiArtworkNotFound": "요청한 작품을 찾을 수 없어요.",
+  "aApiAiUnavailable": "AI 서비스를 잠시 이용하기 어려워요.",
+  "aApiAnswerFailed": "답변을 불러오지 못했어요. 다시 시도해 주세요.",
+  "aApiBadStream": "서버의 채팅 스트림 형식을 확인해 주세요.",
+  "aApiAiStopped": "AI 응답이 중단되었어요.",
+  "aApiStreamCut": "답변이 완료되기 전에 연결이 끊겼어요.",
+  "aApiBadChatResponse": "서버의 채팅 응답 형식을 확인해 주세요.",
+  "aApiNoAccessToken": "로그인 응답에 access_token이 없어요.",
+  "aAuthNotConfigured": "로그인 서비스가 아직 설정되지 않았어요. 잠시 뒤 다시 이용해 주세요.",
+  "aAuthAccountExists": "이미 가입한 계정이에요. 그 계정으로 로그인해 주세요.",
+  "aAuthInvalidEmail": "이메일 주소를 확인해 주세요.",
+  "aAuthWrongCredential": "이메일 또는 비밀번호를 확인해 주세요.",
+  "aAuthEmailInUse": "이미 가입된 이메일이에요. 로그인해 주세요.",
+  "aAuthWeakPassword": "비밀번호는 8자 이상으로 설정해 주세요.",
+  "aAuthUserDisabled": "이 계정은 사용할 수 없어요. 관리자에게 문의해 주세요.",
+  "aAuthTooManyAttempts": "시도가 많아 잠시 쉬어가야 해요. 조금 뒤 다시 이용해 주세요.",
+  "aAuthMethodNotReady": "이 로그인 방법은 아직 준비 중이에요. 다른 방법으로 로그인해 주세요.",
+  "aAuthPopupCancelled": "Google 로그인이 취소됐어요. 다시 시작할 수 있어요.",
+  "aAuthPopupBlocked": "브라우저에서 팝업을 허용한 뒤 Google 로그인을 다시 눌러주세요.",
+  "aAuthUnauthorizedDomain": "이 주소에서는 Google 로그인을 사용할 수 없어요. Docentalk 운영 주소를 이용해 주세요.",
+  "aAuthDifferentMethod": "이미 다른 방법으로 가입한 이메일이에요. 처음 가입한 방법으로 로그인해 주세요.",
+  "aAuthNetwork": "로그인 서비스에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.",
+  "aAuthFailed": "로그인을 완료하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+  "aStateServerLoginCheckFailed": "서버에서 로그인 정보를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+  "aStateAuthCheckFailed": "로그인 상태를 확인하지 못했어요. 새로고침해 다시 시도해 주세요.",
+  "aStateLoginToSave": "로그인 후 저장할 수 있어요.",
+  "aStateProfileSaveFailed": "프로필을 저장하지 못했어요.",
+  "aStateAccountChanged": "계정이 바뀌었어요.",
+  "aStateAccountChangedCheck": "계정이 바뀌었어요. 다시 확인해 주세요.",
+  "aStateLikesLoadFailed": "좋아요 목록을 불러오지 못했어요. {reason}",
+  "@aStateLikesLoadFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "aStateUncategorized": "미분류",
+  "aStateArtistUnknown": "작가 정보 없음",
+  "aStateArtworkMissing": "이 작품을 찾을 수 없어요.",
+  "aStateArtistMissing": "이 작가를 찾을 수 없어요.",
+  "aStateLoginNotReady": "로그인 서비스가 준비되지 않았어요.",
+  "aStateRegisterNotReady": "회원가입 서비스가 준비되지 않았어요.",
+  "aStateResetNotReady": "비밀번호 재설정 서비스가 준비되지 않았어요.",
+  "aStateGooglePreparing": "Google 로그인을 준비하고 있어요.",
+  "aStateTransferPrepareFailed": "관람 기록을 옮길 준비를 하지 못했어요. 다시 시도해 주세요.",
+  "aStateTransferFailed": "관람 기록을 옮기지 못했어요. 새로고침하면 다시 시도해요.",
+  "aStateNoteSaveFailed": "이 브라우저에 메모를 저장하지 못했어요.",
+  "aStateDuplicateReview": "이 작품에는 이미 감상평을 남겼어요. 남긴 감상평을 수정해 주세요.",
+  "aStateLoginToWrite": "로그인 후 기록할 수 있어요.",
+  "aStateReviewMissing": "감상평을 찾을 수 없어요.",
+  "aStateReviewSaveFailed": "감상평을 저장하지 못했어요.",
+  "aStateLoginNeeded": "로그인이 필요해요.",
+  "aStateReviewDeleteFailed": "감상평을 삭제하지 못했어요.",
+  "aCollectionSaveFailed": "전시를 저장하지 못했어요.",
+  "aCollectionLengthLimit": "전시 이름은 1~80자, 소개는 500자까지 입력해 주세요.",
+  "aCollectionArtworkLimit": "전시에는 작품을 {count}점까지 담을 수 있어요.",
+  "@aCollectionArtworkLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aCollectionDuplicateName": "같은 이름의 전시가 있어요.",
+  "aCollectionMissing": "전시를 찾을 수 없어요.",
+  "aCollectionCountLimit": "전시는 {count}개까지 만들 수 있어요.",
+  "@aCollectionCountLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aCollectionItemMissing": "작품이나 전시를 찾을 수 없어요.",
+  "aCollectionViewedArtwork": "감상한 작품",
+  "aCollectionWroteReview": "감상·비평을 남겼어요",
+  "aCollectionDemoNoTaste": "미리보기에서는 AI를 호출하지 않아요. 서버 연결 후 취향 소개를 만들 수 있어요.",
+  "aCollectionRequestLength": "요청은 1~500자로 적어 주세요.",
+  "aCollectionDemoNoChat": "미리보기에서는 AI 채팅을 호출하지 않아요. 위의 전시 만들기와 작품 담기는 직접 사용해 볼 수 있어요.",
+  "aCollectionCheckRequest": "요청 내용을 다시 확인해 주세요.",
+  "aAutoFolder": "자동 폴더",
+  "aAutoRecentDescription": "최근에 감상한 순서대로 모았어요.",
+  "aAutoFrequentDescription": "여러 번 다시 본 작품이에요.",
+  "aAutoArtistDescription": "이 작가의 작품 중 감상한 그림이에요.",
+  "aAutoMonthDescription": "이 달에 감상한 작품이에요.",
+  "aAutoRecent": "최근 본 작품",
+  "aAutoFrequent": "자주 본 작품",
+  "aAutoArtist": "{name} 모음",
+  "@aAutoArtist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aAutoMonth": "{month}월의 감상",
+  "@aAutoMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "aAutoMonthYear": "{year}년 {month}월의 감상",
+  "@aAutoMonthYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "aSocialMe": "나",
+  "aSocialViewer": "감상가",
+  "aSocialSettingSaveFailed": "설정을 저장하지 못했어요.",
+  "aSocialMemberMissing": "이용자를 찾을 수 없어요.",
+  "aSocialDemoNoFollow": "미리보기에서는 다른 감상가를 팔로우할 수 없어요.",
+  "aImageWikimedia": "위키미디어 공용",
+  "aImageNationalMuseumKorea": "국립중앙박물관",
+  "aImageVanGoghMuseum": "반 고흐 미술관",
+  "aImageRijksmuseum": "암스테르담 국립미술관",
+  "aImageArtInstituteChicago": "시카고 미술관",
+  "aImageMet": "메트로폴리탄 미술관",
+  "aImageCleveland": "클리블랜드 미술관",
+  "aImageGetty": "게티 미술관",
+  "aImageStaedel": "슈테델 미술관",
+  "aSourceArtistBio": "작가 이야기",
+  "aSourceCommentary": "작품 해설",
+  "aSourceComparison": "작가 비교",
+  "aSourceArtHistory": "미술사",
+  "aSourceOther": "근거 자료",
+  "bAppTitle": "Docentalk · 일상에 한 점",
+  "bAuthConnectFailed": "로그인 서비스에 연결하지 못했어요. 새로고침해 다시 시도해 주세요.",
+  "bPageNotFound": "이 페이지를 찾을 수 없어요.",
+  "bBrowseArtworks": "작품 둘러보기",
+  "bReload": "다시 불러오기",
+  "bBackToTop": "맨 위로",
+  "bHomeLink": "Docentalk 홈",
+  "bNavDiscover": "발견하기",
+  "bNavArtworks": "작품 리스트",
+  "bNavCommunity": "감상 피드",
+  "bNavMyFeed": "내 피드",
+  "bSettingsClose": "설정 닫기",
+  "bDrawerSignInPrompt": "로그인하고 감상과 그림을 아카이브해 보세요.",
+  "bAuthLogin": "로그인",
+  "bDrawerMe": "나",
+  "bDrawerMeInitial": "나",
+  "bDrawerFollowPublic": "팔로잉/팔로워 공개",
+  "bDrawerFollowHint": "끄면 다른 감상가에게 팔로우 목록과 수가 보이지 않아요.",
+  "bDrawerLogout": "로그아웃",
+  "bFooterTagline": "© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.",
+  "bImageNone": "제공되는 작품 이미지 없음",
+  "bImageFailed": "이미지를 불러오지 못했어요",
+  "bLike": "좋아요",
+  "bLikeSubject": "{subject} 좋아요",
+  "@bLikeSubject": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "bUnlikeSubject": "{subject} 좋아요 취소",
+  "@bUnlikeSubject": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "bLikeArtwork": "작품 좋아요",
+  "bLikeArtist": "작가 좋아요",
+  "bLikeSemantics": "{subject} {label}",
+  "@bLikeSemantics": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "bLikeSemanticsUndo": "{subject} {label} 취소",
+  "@bLikeSemanticsUndo": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "bAuthAddressCopied": "주소를 복사했어요. 기본 브라우저에 붙여 넣어 주세요.",
+  "bAuthCopyFailed": "주소를 복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.",
+  "bAuthResetNeedsEmail": "비밀번호를 재설정할 이메일을 먼저 입력해 주세요.",
+  "bAuthResetSent": "가입된 이메일이라면 재설정 안내를 보냈어요. 받은 편지함을 확인해 주세요.",
+  "bAuthSignupTitle": "나만의 미술관 시작하기",
+  "bAuthLoginTitle": "나만의 미술관에 로그인",
+  "bAuthGuestLink": "관람 기록을 이어서 저장하려면 계정을 연결해 주세요.",
+  "bAuthSignup": "회원가입",
+  "bAuthGoogle": "Google로 계속하기",
+  "bAuthInAppBlocked": "이 화면에서는 Google 로그인이 막혀 있어요. 기본 브라우저로 열어 주세요.",
+  "bAuthCopyAddress": "주소 복사",
+  "bAuthGoogleNewAccount": "Google로 처음 이용하면 새 계정이 만들어져요.",
+  "bAuthSignupHint": "이메일로 새 계정을 만들어요.",
+  "bAuthLoginHint": "이미 가입한 이메일로 로그인해 주세요.",
+  "bAuthDemoNote": "작품 미리보기의 감상 기록은 이 브라우저에 저장돼요.",
+  "bAuthEmail": "이메일",
+  "bAuthEmailInvalid": "이메일 주소를 확인해 주세요.",
+  "bAuthPassword": "비밀번호",
+  "bAuthPasswordHelper": "8자 이상 입력해 주세요.",
+  "bAuthShowPassword": "비밀번호 표시",
+  "bAuthHidePassword": "비밀번호 숨기기",
+  "bAuthPasswordRequired": "비밀번호를 입력해 주세요.",
+  "bAuthPasswordShort": "비밀번호를 8자 이상 입력해 주세요.",
+  "bAuthForgot": "비밀번호를 잊었어요",
+  "bAuthPreparing": "로그인 서비스를 준비하고 있어요.",
+  "bAuthHaveAccount": "이미 계정이 있어요 · 로그인",
+  "bAuthNewHere": "처음 오셨나요? 회원가입",
+  "bClose": "닫기",
+  "bAuthWait": "잠시만 기다려 주세요…",
+  "bViewArtworkSubject": "{title} 작품 보기",
+  "@bViewArtworkSubject": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "bViewArtworkArrow": "작품 보기 ↗",
+  "bRecTitle": "취향이 이어지는 다음 그림",
+  "bRecSubtitle": "마음에 담은 작품과 감상 기록을 따라 골랐어요.",
+  "bRecEmptyTitle": "마음에 드는 그림에 좋아요를 눌러 보세요.",
+  "bRecEmptyDescription": "좋아요와 감상 기록을 따라 다음 그림을 골라 드려요.",
+  "bRecReload": "추천 다시 불러오기",
+  "bArtistSearchEmpty": "검색된 작가가 없어요.",
+  "bArtistSearchEmptyHint": "다른 이름이나 작품명으로 찾아보세요.",
+  "bArtistWorkSample": "{name}의 작품 일부",
+  "@bArtistWorkSample": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bArtistList": "작가 리스트",
+  "bArtistWorksCount": "{name}의 작품 {count}",
+  "@bArtistWorksCount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "bArtistNoWorks": "작품을 준비하고 있어요.",
+  "bDetailCloseZoom": "확대 화면 닫기",
+  "bDetailEnlarge": "크게 보기",
+  "bDetailPortraitPending": "{name} 작가 사진 준비 중",
+  "@bDetailPortraitPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bDetailArtistInitial": "작",
+  "bDetailPortrait": "{name} 작가 사진",
+  "@bDetailPortrait": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bDetailTabNote": "감상 노트",
+  "bDetailTabInfo": "작품 정보 · 출처",
+  "bDetailPause": "잠시 멈추어, 그림을 바라보세요.",
+  "bDetailShareImpression": "작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.",
+  "bDetailArtist": "작가",
+  "bDetailDate": "제작 시기",
+  "bDetailMedium": "재료",
+  "bDetailDimensions": "크기",
+  "bDetailCollection": "소장처",
+  "bDetailImageSource": "이미지 출처",
+  "bDetailImageLicense": "이미지 이용",
+  "bDetailPendingInfo": "정보 확인 중",
+  "bDetailSourceLink": "원본 작품 정보와 이용 조건",
+  "bDetailBreadcrumb": "작품 리스트  ›  {artist}",
+  "@bDetailBreadcrumb": {
+    "placeholders": {
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "bDetailAddToExhibition": "내 전시에 담기",
+  "bDetailTalk": "도슨트와 대화 ↓",
+  "bDetailRelatedTitle": "함께 보면 좋은 작품",
+  "bDetailRelatedDemo": "작가와 사조를 따라 골라본 미리보기 작품이에요.",
+  "bDetailRelated": "이 작품과 함께 살펴볼 만한 그림이에요.",
+  "bDetailRelatedFailed": "추천 작품을 불러오지 못했어요.",
+  "bDetailRelatedRetry": "추천 다시 보기",
+  "bDetailRelatedEmpty": "다음 그림을 준비하고 있어요.",
+  "bGalleryEmptyTitle": "아직 전시 준비 중이에요.",
+  "bGalleryEmptyDescription": "새로운 작품이 도착하면 이곳에서 만나볼 수 있어요.",
+  "bGalleryCollectionTitle": "둘러볼 수 있는 작품",
+  "bGalleryCollectionSubtitle": "작가와 사조를 따라, 다음 그림을 찾아보세요.",
+  "bGalleryMore": "그림 더 만나보기",
+  "bGalleryFeedTitle": "그림을 보는 다른 시선",
+  "bGalleryFeedSubtitle": "다른 감상가의 이야기를 만나고, 나의 생각도 남겨보세요.",
+  "bGalleryFeedButton": "감상 피드 둘러보기",
+  "bGalleryArtistsTitle": "그림 너머, 작가의 이야기",
+  "bGalleryAllArtists": "작가 모두 보기 ↗",
+  "bHeroView": "작품 감상하기",
+  "bHeroSlide": "오늘의 그림 {number}, {title}",
+  "@bHeroSlide": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "bHeroPrevious": "이전 오늘의 그림",
+  "bHeroNext": "다음 오늘의 그림",
+  "bHeroScroll": "스크롤하여 둘러보기",
+  "bListSubtitle": "그림과 작가를 한 번에 찾아보세요.",
+  "bListSearchHint": "작가 이름이나 그림 제목으로 검색",
+  "bListSearchClear": "검색어 지우기",
+  "bListAll": "전체",
+  "bListTotal": "총 {count}점의 작품",
+  "@bListTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bListEmpty": "찾는 그림이 없어요.",
+  "bListEmptyHint": "다른 사조를 고르거나 검색어를 바꿔 보세요.",
+  "bListMore": "더보기",
+  "bListViewWorks": "그림 리스트",
+  "bBannerPrevious": "이전 전시",
+  "bBannerNext": "다음 전시",
+  "bBannerViewSubject": "{title} 전시 보기",
+  "@bBannerViewSubject": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "bBannerNowSample": "지금 열리는 전시 · 예시",
+  "bBannerNow": "지금 열리는 전시",
+  "bBannerView": "전시 보기",
+  "bBannerReviews": "관람평 {count}",
+  "@bBannerReviews": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cCommonLogin": "로그인",
+  "cCommonCancel": "취소",
+  "cCommonDelete": "삭제",
+  "cCommonClose": "닫기",
+  "cCommonRetry": "다시 시도",
+  "cCommonReload": "다시 불러오기",
+  "cCommonBrowseArtworks": "작품 둘러보기",
+  "cFeedTabPosts": "공개 감상",
+  "cFeedTabFolders": "아카이브 폴더",
+  "cFeedTabArtists": "관심 작가",
+  "cFeedTabCalendar": "감상 캘린더",
+  "cFeedTabExhibitions": "다녀온 전시",
+  "cFeedLoggedOut": "나의 감상과 취향을 모아두는 공간이에요.",
+  "cFeedMyFeed": "나의 피드",
+  "cFeedIntroDemo": "공개 감상을 남기면 AI가 나를 한 줄로 소개해 드려요.",
+  "cFeedIntroHint": "공개 감상과 좋아요를 바탕으로 AI가 나를 한 줄로 소개해요.",
+  "cFeedIntroCreate": "AI 한 줄 소개 만들기",
+  "cFeedIntroUpdate": "AI 한 줄 소개 업데이트",
+  "cFeedFollowersLabel": "팔로워 ",
+  "cFeedFollowingLabel": "팔로잉 ",
+  "cFeedCountHidden": "비공개",
+  "cFeedFollowers": "팔로워",
+  "cFeedFollowing": "팔로잉",
+  "cFeedFollow": "팔로우",
+  "cFeedNoFollowers": "아직 팔로워가 없어요.",
+  "cFeedNoFollowing": "아직 팔로우한 감상가가 없어요.",
+  "cFeedNoImpressions": "아직 남긴 감상이 없어요. 작품을 보고 첫 감상을 남겨 보세요.",
+  "cFeedImpressionCount": "감상 {count}",
+  "@cFeedImpressionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cFeedRefreshImpressions": "감상 새로고침",
+  "cFeedNoArtwork": "작품 없이 남긴 감상",
+  "cFeedPrivateImpression": "비공개 감상",
+  "cFeedMoreImpressions": "감상 더 보기",
+  "cFeedNoLikedArtists": "마음에 드는 작가에게 좋아요를 눌러 보세요.",
+  "cFeedBrowseArtists": "작가 둘러보기",
+  "cFeedVisitsError": "다녀온 전시를 불러오지 못했어요.",
+  "cFeedNoVisits": "아직 다녀온 전시가 없어요.",
+  "cFeedNoVisitsHint": "전시장에서 위치를 확인하면 이곳에 관람 기록이 남아요.",
+  "cFeedVisitedOn": "{date} 관람",
+  "@cFeedVisitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cFeedReviewed": "관람평 남김",
+  "cFeedNotReviewed": "관람평 없음",
+  "cFeedLikedWorks": "좋아요한 작품",
+  "cFeedLikedSubtitle": "작품에 좋아요를 누르면 이곳에 자동으로 담겨요.",
+  "cFeedLoginToView": "로그인 후 볼 수 있어요.",
+  "cFeedNoLikedWorks": "아직 좋아요한 작품이 없어요.",
+  "cFeedToCommunity": "감상 피드로",
+  "cFeedNoIntro": "아직 AI 한 줄 소개가 없어요.",
+  "cFeedToMyFeed": "내 피드로",
+  "cFeedNoPublic": "아직 공개한 감상이 없어요.",
+  "cCommunityTitle": "감상 피드",
+  "cCommunitySubtitle": "한 점의 그림에서 시작된, 각자의 이야기.",
+  "cCalendarLoggedOut": "감상의 순간을 모아보세요.",
+  "cCalendarLoginHint": "로그인하면 감상 캘린더를 볼 수 있어요.",
+  "cCalendarSampleNotice": "예시 캘린더를 보고 있어요. 실제 감상 기록과 구분되어 표시됩니다.",
+  "cCalendarPrevMonth": "이전 달",
+  "cCalendarNextMonth": "다음 달",
+  "cCalendarMonth": "{year}년 {month}월",
+  "@cCalendarMonth": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "cCalendarToday": "오늘",
+  "cCalendarSummary": "{days}일의 감상 · 총 {views}회 감상",
+  "@cCalendarSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "views": {
+        "type": "int"
+      }
+    }
+  },
+  "cCalendarSampleOff": "예시 끄기",
+  "cCalendarSampleOn": "예시 보기",
+  "cCalendarDayLabel": "{month}월 {day}일, {count}점 감상",
+  "@cCalendarDayLabel": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCalendarSheetTitle": "이날 감상한 {count}점",
+  "@cCalendarSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCalendarSheetClose": "감상 작품 목록 닫기",
+  "cCalendarDayTitle": "{month}월 {day}일의 작품",
+  "@cCalendarDayTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "cCalendarDayEmpty": "이날 감상한 작품이 없어요.",
+  "cCalendarBrowse": "작품 둘러보기 ↗",
+  "cCalendarDayViews": "이날 {count}회 감상",
+  "@cCalendarDayViews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCalendarViewAll": "전체 {count}점 보기",
+  "@cCalendarViewAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cDiaryDeleteTitle": "이 감상을 삭제할까요?",
+  "cDiaryDeleteBody": "피드와 감상 기록에서 삭제되며 되돌릴 수 없어요.",
+  "cDiaryDeleted": "감상을 삭제했어요.",
+  "cDiaryDeleteTooltip": "감상 삭제",
+  "cDiaryArtworkCount": "이 작품의 감상 {count}",
+  "@cDiaryArtworkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cDiaryRecent": "최근 감상",
+  "cDiaryRefresh": "감상 피드 새로고침",
+  "cDiaryNoComments": "아직 남겨진 감상이 없어요. 첫 감상을 남겨 보세요.",
+  "cDiaryNoPublic": "아직 공개된 감상평이 없어요.",
+  "cDiaryNoPublicHint": "그림을 보고 떠오른 생각을 나눠보세요.",
+  "cDiaryMore": "감상평 더 보기",
+  "cDiaryOnlyMe": "나만 보는 감상",
+  "cDiaryCollapse": "접기",
+  "cDiaryExpand": "더 보기",
+  "cDiaryReplaceTitle": "이 작품의 감상을 바꿀까요?",
+  "cDiaryReplaceBody": "감상은 작품마다 한 편 남길 수 있어요. 이 작품에 남긴 감상이 이 내용으로 바뀌어요.",
+  "cDiaryReplace": "바꾸기",
+  "cDiaryHint": "이 그림에 대한 감상을 남겨 보세요",
+  "cDiaryVisibilityLabel": "감상 공개",
+  "cDiaryPublic": "공개",
+  "cDiaryPrivate": "비공개",
+  "cDiarySaving": "저장 중",
+  "cDiaryPost": "게시",
+  "cDiaryMe": "나",
+  "cDiaryFollowing": "팔로잉",
+  "cDiaryFollow": "+ 팔로우",
+  "cDiaryViewArtwork": "{title} 작품 보기",
+  "@cDiaryViewArtwork": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "cDiaryAuthorTitle": "{author}의 감상",
+  "@cDiaryAuthorTitle": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "cDiaryRead": "감상 읽기",
+  "cCollectionCreateTitle": "새 전시 만들기",
+  "cCollectionEditTitle": "전시 편집",
+  "cCollectionEditorIntro": "나만의 기준으로 작은 전시를 꾸려 보세요. 지금은 나만 볼 수 있어요. 최대 {collections}개, 각 {artworks}점까지 저장할 수 있어요.",
+  "@cCollectionEditorIntro": {
+    "placeholders": {
+      "collections": {
+        "type": "int"
+      },
+      "artworks": {
+        "type": "int"
+      }
+    }
+  },
+  "cCollectionName": "전시 이름",
+  "cCollectionNameHint": "예: 비 오는 날의 풍경",
+  "cCollectionDescription": "취향 한 줄 (선택)",
+  "cCollectionSaving": "저장 중…",
+  "cCollectionSave": "전시 저장",
+  "cCollectionThemeError": "AI 취향 모음을 불러오지 못했어요. {error}",
+  "@cCollectionThemeError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cCollectionDeleteTitle": "전시를 삭제할까요?",
+  "cCollectionDeleteBody": "‘{name}’의 묶음이 삭제돼요. 좋아요와 다이어리 기록은 그대로 남아요.",
+  "@cCollectionDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cCollectionHeading": "아카이브 폴더",
+  "cCollectionRefresh": "아카이브 새로고침",
+  "cCollectionNew": "새 전시",
+  "cCollectionIntro": "그림을 둘러보고 마음에 드는 작품에 좋아요해 보세요. AI가 끌린 그림들의 분위기를 읽고 ‘잔잔한 저녁에 어울리는 그림’ 같은 감성 폴더를 만들어 드려요.",
+  "cCollectionWhenTitle": "AI 취향 폴더는 언제 생기나요?",
+  "cCollectionWhenBody": "작품 3점 정도를 감상하거나 좋아요하면 분위기가 다른 2~4개의 폴더가 생기고, 아직 보지 않은 어울리는 그림도 함께 담겨요.\n좋아요가 바뀌거나 새 작품을 3점 이상 더 보면 새로 꾸며져요.\n마음에 드는 폴더는 상세에서 ‘내가 만든 전시로 저장’을 눌러 직접 편집할 수 있어요.",
+  "cCollectionFinding": "감상한 그림에서 어울리는 분위기를 찾고 있어요…",
+  "cCollectionLoadError": "내가 만든 전시를 불러오지 못했어요. {error}",
+  "@cCollectionLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cCollectionAiBadge": "AI 취향",
+  "cCollectionThemeSubtitle": "{count}점 · {description}",
+  "@cCollectionThemeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "cCollectionPrivateCount": "{count}점 · 나만 보기",
+  "@cCollectionPrivateCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCollectionEdit": "편집",
+  "cCollectionDeleteTooltip": "{name} 전시 삭제",
+  "@cCollectionDeleteTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cCollectionLikedTitle": "좋아요한 작품",
+  "cCollectionDefaultBadge": "기본",
+  "cCollectionLikedSubtitle": "{count}점 · 좋아요를 누르면 자동으로 담겨요",
+  "@cCollectionLikedSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCollectionAdded": "내가 만든 전시에 담았어요.",
+  "cCollectionPickTitle": "이 그림을 어디에 담을까요?",
+  "cCollectionCount": "{count}점",
+  "@cCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cCollectionCreateFirst": "전시를 먼저 만들어 보세요.",
+  "dCollectionRemoved": "전시에서 꺼냈어요.",
+  "dCollectionAdded": "전시에 담았어요.",
+  "dCollectionLoginRequired": "내가 만든 전시는 로그인 후 볼 수 있어요.",
+  "dCommonLogin": "로그인",
+  "dCollectionNotFound": "전시를 찾을 수 없어요.",
+  "dCollectionNotFoundDetail": "삭제되었거나 이 계정의 전시가 아닐 수 있어요.",
+  "dCollectionToFolders": "아카이브 폴더로",
+  "dCommonReload": "다시 불러오기",
+  "dCollectionFolders": "아카이브 폴더",
+  "dCollectionDefaultDescription": "내가 고른 그림, 나만의 시선으로.",
+  "dCollectionWorkCount": "{count}점의 작품",
+  "@dCollectionWorkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dCollectionPrivate": "나만 보기",
+  "dCollectionWorksHeading": "전시에 담긴 그림",
+  "dCollectionEditIntro": "소개 편집",
+  "dCollectionManageDone": "정리 완료",
+  "dCollectionManage": "작품 정리",
+  "dCollectionAddWork": "작품 담기",
+  "dCommonRetry": "다시 시도",
+  "dCollectionEmpty": "첫 그림을 기다리는 전시예요.",
+  "dCollectionEmptyDetail": "아래에서 작품을 찾아 전시에 담아 보세요.",
+  "dCollectionChanging": "변경 중…",
+  "dCollectionRemoveWork": "전시에서 꺼내기",
+  "dCollectionMore": "그림 더 보기",
+  "dCollectionSearchHeading": "전시에 다음 그림을 더해보세요",
+  "dCollectionSearchHelp": "작품이나 작가를 검색해 전시에 담을 수 있어요.",
+  "dCollectionSearchLabel": "담고 싶은 작품 찾기",
+  "dCollectionSearchHint": "작품명 또는 작가",
+  "dCollectionNoMatch": "일치하는 작품이 없어요.",
+  "dCollectionAddTooltip": "{title} 담기",
+  "@dCollectionAddTooltip": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dCollectionSavedAs": "‘{name}’ 전시로 저장했어요.",
+  "@dCollectionSavedAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dCollectionAutoLoginRequired": "감상 기록 폴더는 로그인 후 볼 수 있어요.",
+  "dCollectionAutoCount": "{count}점 · 감상 기록에 따라 자동으로 바뀌어요",
+  "@dCollectionAutoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dCollectionAutoEmpty": "아직 이 폴더에 해당하는 감상 기록이 없어요.",
+  "dCollectionBrowse": "작품 둘러보기",
+  "dCollectionSaving": "저장 중…",
+  "dCollectionSaveAsMine": "내가 만든 전시로 저장",
+  "dChatResetTitle": "이 작품의 대화를 초기화할까요?",
+  "dChatResetBody": "저장된 질문과 답변이 삭제됩니다. 작품 감상 기록과 좋아요는 유지돼요.",
+  "dCommonCancel": "취소",
+  "dChatReset": "대화 초기화",
+  "dChatTitle": "도슨트와 대화",
+  "dChatSubtitle": "설명 방식을 고르고 작품에 관해 물어보세요.",
+  "dChatPreview": "미리보기",
+  "dChatOfferNotice": "같은 작품에 3번 이상 질문하고 답변을 받으면 내가 만든 전시에 담기를 제안해요. 이미 담은 작품은 제외해요. 제안은 대화마다 한 번이며, 제안만으로 저장되지는 않아요.",
+  "dChatEmptyTitle": "무엇이 궁금한가요?",
+  "dChatEmptyBody": "작품의 작은 디테일부터 작가의 이야기까지.",
+  "dChatLoadingHistory": "이 작품과 나눈 대화를 불러오고 있어요.",
+  "dChatHistoryError": "이전 대화를 불러오지 못했어요. {error}",
+  "@dChatHistoryError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatReloadHistory": "대화 다시 불러오기",
+  "dChatDocent": "도슨트",
+  "dChatResetting": "대화를 정리하고 있어요…",
+  "dChatAnswering": "도슨트가 답변하고 있어요…",
+  "dChatRetryAnswer": "답변 다시 요청하기",
+  "dChatQuestionWhere": "어디부터 보면 좋을까요?",
+  "dChatQuestionWhen": "언제 그린 작품인가요?",
+  "dChatQuestionArtist": "작가에 대해 알려주세요",
+  "dChatInputHint": "이 그림에 대해 궁금한 점을 물어보세요.",
+  "dChatSend": "질문 보내기",
+  "dChatDemoNote": "미리보기 답변입니다. 실제 AI 답변과 구분해 주세요.",
+  "dChatSourcesTitle": "답변의 근거 자료",
+  "dChatSourcePending": "출처 정보 확인 중",
+  "dChatSourceLicense": "이용 조건: {license}",
+  "@dChatSourceLicense": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatSourceOpen": "원문 확인하기",
+  "dChatBasisHeading": "편집 보강 근거",
+  "dChatBasisFallback": "근거 자료",
+  "dCommonClose": "닫기",
+  "dChatStyleEasy": "쉬운 말로 핵심을 설명",
+  "dChatStyleStandard": "미술 용어와 표현 효과를 함께 설명",
+  "dChatStyleDeep": "기법과 관련 맥락까지 폭넓고 깊이 있게 설명",
+  "dChatStyleSemantics": "{name} 설명, {detail}",
+  "@dChatStyleSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatOfferCreate": "‘{name}’ 만들기",
+  "@dChatOfferCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatOfferCreated": "‘{name}’ 전시를 만들었어요.",
+  "@dChatOfferCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatOfferAddTo": "{name}에 담기",
+  "@dChatOfferAddTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatOfferAdded": "‘{name}’에 담았어요.",
+  "@dChatOfferAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dChatOfferNew": "새 전시",
+  "dChatOfferDecline": "괜찮아요",
+  "dExhibitionRecheck": "전시장 위치를 다시 확인해 주세요.",
+  "dExhibitionLocationUnavailable": "지금은 위치 확인을 할 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "dExhibitionLocationDenied": "위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용한 뒤 다시 눌러 주세요.",
+  "dExhibitionLocationUnsupported": "이 브라우저에서는 위치를 확인할 수 없어요.",
+  "dExhibitionLocationFailed": "위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.",
+  "dExhibitionVenueOnly": "전시장 안에서만 전체 가이드를 열 수 있어요.",
+  "dExhibitionClosed": "지금은 전시 기간이 아니에요.",
+  "dExhibitionLoadFailed": "전시 안내를 불러오지 못했어요.",
+  "dExhibitionClosedDetail": "이 안내는 전시가 열리는 동안에만 볼 수 있어요.",
+  "dExhibitionExplore": "도슨톡 둘러보기",
+  "dExhibitionSampleEyebrow": "EXHIBITION GUIDE · 예시",
+  "dExhibitionOfficial": "공식 전시 안내 보기",
+  "dExhibitionWorksInOrder": "작품 {count}점 · 관람 순서",
+  "@dExhibitionWorksInOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dExhibitionPreviewWorks": "미리 보는 작품 {count}점",
+  "@dExhibitionPreviewWorks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dExhibitionEndedEyebrow": "종료된 전시",
+  "dExhibitionEndedBody": "전시가 끝나 작품과 해설은 볼 수 없어요.",
+  "dExhibitionGateTitle": "전체 작품과 해설, 도슨트 대화는 전시장에서 열려요.",
+  "dExhibitionGatePrivacy": "위치는 전시장 안에 계신지 확인하는 데만 쓰고 저장하지 않아요.",
+  "dExhibitionChecking": "위치를 확인하고 있어요",
+  "dExhibitionUnlock": "전시장에 계신가요? 위치를 확인하고 전체 가이드 열기",
+  "dExhibitionShownUntil": "지금은 걸려 있지 않아요 ({until}까지 전시)",
+  "@dExhibitionShownUntil": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "dExhibitionShownFrom": "지금은 걸려 있지 않아요 ({from}부터 전시)",
+  "@dExhibitionShownFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "dExhibitionShownBetween": "지금은 걸려 있지 않아요 ({from} ~ {until} 전시)",
+  "@dExhibitionShownBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "dExhibitionWorkSemantics": "{number}번 {title}",
+  "@dExhibitionWorkSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dExhibitionPeriod": "{start} ~ {end}",
+  "@dExhibitionPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dMuseumCount": "소장품 전체가 아니라, Docentalk에 해설이 준비된 {count}점이에요.",
+  "@dMuseumCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dArtworkLoadFailed": "작품을 불러오지 못했어요.",
+  "dMuseumEmpty": "이 미술관의 작품이 아직 없어요.",
+  "dArtworkVenueOnly": "전시장에서 열리는 작품이에요.",
+  "dArtworkNotFound": "이 전시의 작품을 찾을 수 없어요.",
+  "dArtworkVenueOnlyDetail": "전시장 위치를 확인하면 해설과 도슨트 대화가 열려요.",
+  "dArtworkToGuide": "전시 안내로 가기",
+  "dArtworkMedium": "재료",
+  "dArtworkSize": "크기",
+  "dArtworkHeldBy": "소장처",
+  "dArtworkImageSource": "이미지 출처",
+  "dArtworkImageLicense": "이미지 이용",
+  "dArtworkOriginal": "원본 작품 정보와 이용 조건",
+  "dArtworkLockedBody": "해설 전문과 도슨트 대화는 전시장에서 열려요.",
+  "dArtworkBackToGuide": "‹ 전시 안내",
+  "dReviewConnectPrompt": "관람평을 남기려면 계정을 연결해 주세요",
+  "dReviewDeleteTitle": "관람평을 지울까요?",
+  "dReviewDeleteBody": "지운 관람평은 되돌릴 수 없어요.",
+  "dReviewDelete": "지우기",
+  "dReviewConnect": "계정 연결하기",
+  "dReviewLogin": "로그인하기",
+  "dReviewMine": "내 관람평",
+  "dReviewEdit": "고치기",
+  "dReviewEditExpired": "관람 후 30일이 지나 고칠 수 없어요",
+  "dReviewWriteExpired": "관람 후 30일이 지나 남길 수 없어요",
+  "dReviewVisitorsOnly": "전시장에서 위치를 확인한 분만 남길 수 있어요",
+  "dReviewHint": "전시를 보고 느낀 점을 남겨 주세요",
+  "dReviewSaving": "저장하고 있어요",
+  "dReviewSaveEdit": "고친 내용 저장",
+  "dReviewSubmit": "관람평 남기기",
+  "dReviewTitle": "관람평",
+  "dReviewNoneEnded": "남겨진 관람평이 없어요.",
+  "dReviewNone": "아직 관람평이 없어요.",
+  "dReviewLoading": "불러오고 있어요",
+  "dReviewMore": "관람평 더 보기",
+  "dReviewEdited": "수정됨"
 }

@@ -43,7 +43,7 @@ Future<void> main() async {
     } catch (e) {
       authError = e is AuthFailure
           ? e.message
-          : '로그인 서비스에 연결하지 못했어요. 새로고침해 다시 시도해 주세요.';
+          : tr.bAuthConnectFailed;
     }
   }
   final state = ArtlogState(
@@ -239,8 +239,8 @@ class _ArtlogAppState extends State<ArtlogApp> {
       ],
       errorBuilder: (context, _) => Scaffold(
         body: EmptyView(
-          '이 페이지를 찾을 수 없어요.',
-          action: ArtButton('작품 둘러보기', onTap: () => context.go('/gallery')),
+          tr.bPageNotFound,
+          action: ArtButton(tr.bBrowseArtworks, onTap: () => context.go('/gallery')),
         ),
       ),
     );
@@ -257,7 +257,7 @@ class _ArtlogAppState extends State<ArtlogApp> {
   Widget build(BuildContext context) => ArtlogScope(
     state: widget.state,
     child: MaterialApp.router(
-      title: 'Docentalk · 일상에 한 점',
+      title: tr.bAppTitle,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       locale: Locale(appLang),

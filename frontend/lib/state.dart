@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'api/artlog_api.dart';
 import 'config.dart';
+import 'l10n/strings.dart';
 import 'models.dart';
 import 'member_profile.dart';
 import 'diary.dart';
@@ -26,7 +27,7 @@ class ArtlogState extends ChangeNotifier {
   }) {
     api.onUnauthorized = () {
       if (session != null) {
-        libraryError = '서버에서 로그인 정보를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+        libraryError = tr.aStateServerLoginCheckFailed;
         notifyListeners();
       } else {
         unawaited(logout());
@@ -37,7 +38,7 @@ class ArtlogState extends ChangeNotifier {
       _authSubscription = session!.changes.listen(
         _authChanged,
         onError: (Object e) {
-          authError = '로그인 상태를 확인하지 못했어요. 새로고침해 다시 시도해 주세요.';
+          authError = tr.aStateAuthCheckFailed;
           notifyListeners();
         },
       );
@@ -161,21 +162,21 @@ class ArtlogState extends ChangeNotifier {
   }
 
   Future<void> saveMemberProfile(MemberProfile profile) async {
-    if (!authenticated) throw const AuthFailure('로그인 후 저장할 수 있어요.');
+    if (!authenticated) throw AuthFailure(tr.aStateLoginToSave);
     final revision = _identityRevision;
     if (config.demo) {
       if (!await prefs.setString(_profileKey, jsonEncode(profile.toJson()))) {
-        throw const AuthFailure('프로필을 저장하지 못했어요.');
+        throw AuthFailure(tr.aStateProfileSaveFailed);
       }
     } else {
       final result = await api.saveProfile(profile);
-      if (revision != _identityRevision) throw const AuthFailure('계정이 바뀌었어요.');
+      if (revision != _identityRevision) throw AuthFailure(tr.aStateAccountChanged);
       _serverProfile = result;
       profileLoaded = true;
       profileError = null;
     }
     if (revision != _identityRevision) {
-      throw const AuthFailure('계정이 바뀌었어요. 다시 확인해 주세요.');
+      throw AuthFailure(tr.aStateAccountChangedCheck);
     }
     notifyListeners();
   }
@@ -274,7 +275,7 @@ class ArtlogState extends ChangeNotifier {
       }
     } catch (e) {
       if (revision == _identityRevision) {
-        libraryError = '좋아요 목록을 불러오지 못했어요. ${message(e)}';
+        libraryError = tr.aStateLikesLoadFailed(message(e));
       }
     }
     if (revision == _identityRevision) notifyListeners();
@@ -311,10 +312,13 @@ class ArtlogState extends ChangeNotifier {
   bool get isGuest => hasVisitor && !authenticated;
   String artistMovement(Artist a) => a.movement.isNotEmpty
       ? a.movement
-      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? '미분류';
-  String artistName(Artwork a) => a.artistName.isNotEmpty
-      ? a.artistName
-      : artistFor(a.artistId)?.name ?? '작가 정보 없음';
+      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? tr.aStateUncategorized;
+  String artistName(Artwork a) {
+    final listed = artistFor(a.artistId)?.name;
+    // 서버 작품 카드에는 한국어 작가 이름만 있어, 영어는 작가 목록의 이름을 먼저 쓴다.
+    if (isEnglish && listed != null) return listed;
+    return a.artistName.isNotEmpty ? a.artistName : listed ?? tr.aStateArtistUnknown;
+  }
   String artistEnglish(Artwork a) => a.artistEnglish.isNotEmpty
       ? a.artistEnglish
       : artistFor(a.artistId)?.english ?? '';
@@ -328,7 +332,7 @@ class ArtlogState extends ChangeNotifier {
       );
   String movementName(Artwork a) => a.movement.isNotEmpty
       ? a.movement
-      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? '미분류';
+      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? tr.aStateUncategorized;
   Artist? artistFor(String id) =>
       _artists[id] ?? artists.where((a) => a.id == id).firstOrNull;
   Artwork? workFor(String id) =>
@@ -377,7 +381,7 @@ class ArtlogState extends ChangeNotifier {
     if (config.demo) {
       final result = workFor(id);
       if (result == null) {
-        throw const ApiException('이 작품을 찾을 수 없어요.', status: 404);
+        throw ApiException(tr.aStateArtworkMissing, status: 404);
       }
       return result;
     }
@@ -394,7 +398,7 @@ class ArtlogState extends ChangeNotifier {
     }
     final result = artistFor(id);
     if (result == null) {
-      throw const ApiException('이 작가를 찾을 수 없어요.', status: 404);
+      throw ApiException(tr.aStateArtistMissing, status: 404);
     }
     return result;
   }
@@ -402,7 +406,7 @@ class ArtlogState extends ChangeNotifier {
   Future<void> login(String email, String password) async {
     if (config.firebaseAuth) {
       final auth = session;
-      if (auth == null) throw AuthFailure(authError ?? '로그인 서비스가 준비되지 않았어요.');
+      if (auth == null) throw AuthFailure(authError ?? tr.aStateLoginNotReady);
       // Logging in means an existing account, so a guest's visits move to it
       // instead of linking (a mistyped email would create a new account).
       if (isGuest) {
@@ -424,7 +428,7 @@ class ArtlogState extends ChangeNotifier {
 
   Future<void> register(String email, String password) async {
     final auth = session;
-    if (auth == null) throw const AuthFailure('회원가입 서비스가 준비되지 않았어요.');
+    if (auth == null) throw AuthFailure(tr.aStateRegisterNotReady);
     if (isGuest) {
       try {
         await auth.linkEmail(email, password);
@@ -439,14 +443,14 @@ class ArtlogState extends ChangeNotifier {
 
   Future<void> resetPassword(String email) async {
     final auth = session;
-    if (auth == null) throw const AuthFailure('비밀번호 재설정 서비스가 준비되지 않았어요.');
+    if (auth == null) throw AuthFailure(tr.aStateResetNotReady);
     await auth.resetPassword(email);
   }
 
   Future<void> loginWithGoogle() async {
     final auth = session;
     if (auth == null || !config.firebaseAuth) {
-      throw const AuthFailure('Google 로그인을 준비하고 있어요.');
+      throw AuthFailure(tr.aStateGooglePreparing);
     }
     if (isGuest) {
       try {
@@ -480,7 +484,7 @@ class ArtlogState extends ChangeNotifier {
       setSessionValue(_transferKey, await api.guestTransferCode());
     } catch (_) {
       // Signing in drops the guest for good, so stay a guest and let them retry.
-      throw const AuthFailure('관람 기록을 옮길 준비를 하지 못했어요. 다시 시도해 주세요.');
+      throw AuthFailure(tr.aStateTransferPrepareFailed);
     }
     try {
       await signIn();
@@ -520,7 +524,7 @@ class ArtlogState extends ChangeNotifier {
         setSessionValue(_transferKey, null);
       } else if (!_disposed) {
         // 401/403, a session switch or the network: keep the code for a retry.
-        libraryError = '관람 기록을 옮기지 못했어요. 새로고침하면 다시 시도해요.';
+        libraryError = tr.aStateTransferFailed;
         notifyListeners();
       }
     }
@@ -556,7 +560,7 @@ class ArtlogState extends ChangeNotifier {
 
   Future<void> toggleLike(String id) async {
     if (!authenticated) {
-      throw const ApiException('로그인 후 이용할 수 있어요.', status: 401);
+      throw ApiException(tr.aApiLoginRequired, status: 401);
     }
     final revision = _identityRevision;
     if (pendingLikes.contains(id)) return;
@@ -580,7 +584,7 @@ class ArtlogState extends ChangeNotifier {
 
   Future<void> toggleFollow(String id) async {
     if (!authenticated) {
-      throw const ApiException('로그인 후 이용할 수 있어요.', status: 401);
+      throw ApiException(tr.aApiLoginRequired, status: 401);
     }
     final revision = _identityRevision;
     if (pendingFollows.contains(id)) return;
@@ -717,7 +721,7 @@ class ArtlogState extends ChangeNotifier {
   String note(String date) => prefs.getString(_noteKey(date)) ?? '';
   Future<void> saveNote(String date, String value) async {
     if (!await prefs.setString(_noteKey(date), value)) {
-      throw const ApiException('이 브라우저에 메모를 저장하지 못했어요.');
+      throw ApiException(tr.aStateNoteSaveFailed);
     }
   }
 
@@ -743,8 +747,7 @@ class ArtlogState extends ChangeNotifier {
       });
   }
 
-  static const duplicateArtworkMessage =
-      '이 작품에는 이미 감상평을 남겼어요. 남긴 감상평을 수정해 주세요.';
+  static String get duplicateArtworkMessage => tr.aStateDuplicateReview;
 
   /// Creates an entry when [id] is null, otherwise updates it. A member may
   /// write any number of entries a day but only one per artwork.
@@ -756,7 +759,7 @@ class ArtlogState extends ChangeNotifier {
     String? id,
   }) async {
     if (!authenticated) {
-      throw const ApiException('로그인 후 기록할 수 있어요.', status: 401);
+      throw ApiException(tr.aStateLoginToWrite, status: 401);
     }
     final revision = _identityRevision;
     DiaryEntry result;
@@ -764,11 +767,11 @@ class ArtlogState extends ChangeNotifier {
       final entries = _demoDiary();
       final previous = entries.where((e) => e.id == id).firstOrNull;
       if (id != null && previous == null) {
-        throw const ApiException('감상평을 찾을 수 없어요.', status: 404);
+        throw ApiException(tr.aStateReviewMissing, status: 404);
       }
       if (artworkId != null &&
           entries.any((e) => e.artwork?.id == artworkId && e.id != id)) {
-        throw const ApiException(duplicateArtworkMessage, status: 409);
+        throw ApiException(duplicateArtworkMessage, status: 409);
       }
       result = DiaryEntry(
         id: id ?? '${DateTime.now().microsecondsSinceEpoch}',
@@ -786,13 +789,13 @@ class ArtlogState extends ChangeNotifier {
         _diaryKey,
         jsonEncode(entries.map((e) => e.toJson()).toList()),
       )) {
-        throw const ApiException('감상평을 저장하지 못했어요.');
+        throw ApiException(tr.aStateReviewSaveFailed);
       }
     } else {
       result = await api.saveDiary(date, content, isPublic, artworkId, id: id);
     }
     if (revision != _identityRevision) {
-      throw const ApiException('계정이 바뀌었어요. 다시 확인해 주세요.');
+      throw ApiException(tr.aStateAccountChangedCheck);
     }
     await prefs.remove(_noteKey(result.date));
     ++diaryRevision;
@@ -808,7 +811,7 @@ class ArtlogState extends ChangeNotifier {
   }
 
   Future<void> deleteDiary(String id) async {
-    if (!authenticated) throw const ApiException('로그인이 필요해요.', status: 401);
+    if (!authenticated) throw ApiException(tr.aStateLoginNeeded, status: 401);
     final revision = _identityRevision;
     if (config.demo) {
       final entries = _demoDiary()..removeWhere((e) => e.id == id);
@@ -816,7 +819,7 @@ class ArtlogState extends ChangeNotifier {
         _diaryKey,
         jsonEncode(entries.map((e) => e.toJson()).toList()),
       )) {
-        throw const ApiException('감상평을 삭제하지 못했어요.');
+        throw ApiException(tr.aStateReviewDeleteFailed);
       }
     } else {
       await api.deleteDiary(id);
@@ -852,7 +855,7 @@ class ArtlogState extends ChangeNotifier {
       ? e.message
       : e is AuthFailure
       ? e.message
-      : '자료를 불러오지 못했어요. 다시 시도해 주세요.';
+      : tr.aApiLoadFailedRetry;
   @override
   void notifyListeners() {
     if (!_disposed) super.notifyListeners();

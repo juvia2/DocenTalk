@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'l10n/strings.dart';
 import 'models.dart';
 import 'state.dart';
 
@@ -78,7 +79,7 @@ class DocentConversation extends ChangeNotifier {
     final question = raw.trim();
     if (question.isEmpty || !canSend) return;
     if (question.runes.length > 500) {
-      error = '질문은 500자까지 보낼 수 있어요.';
+      error = tr.aApiQuestionTooLong;
       notifyListeners();
       return;
     }

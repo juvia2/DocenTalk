@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../ui/design.dart';
 import '../ui/personal_recommendations.dart';
 import '../ui/daily_artwork_hero.dart';
@@ -18,10 +19,10 @@ class _GalleryPageState extends State<GalleryPage> {
   Widget build(BuildContext context) {
     final s = ArtlogScope.of(context);
     if (s.artworks.isEmpty) {
-      return const PageWidth(
+      return PageWidth(
         child: EmptyView(
-          '아직 전시 준비 중이에요.',
-          description: '새로운 작품이 도착하면 이곳에서 만나볼 수 있어요.',
+          tr.bGalleryEmptyTitle,
+          description: tr.bGalleryEmptyDescription,
         ),
       );
     }
@@ -54,8 +55,8 @@ class _GalleryPageState extends State<GalleryPage> {
                 SectionTitle(
                   key: collectionKey,
                   eyebrow: 'COLLECTION',
-                  title: '둘러볼 수 있는 작품',
-                  subtitle: '작가와 사조를 따라, 다음 그림을 찾아보세요.',
+                  title: tr.bGalleryCollectionTitle,
+                  subtitle: tr.bGalleryCollectionSubtitle,
                   trailing: Column(
                     children: [
                       Text(
@@ -73,7 +74,7 @@ class _GalleryPageState extends State<GalleryPage> {
                   child: Center(
                     child: OutlinedButton.icon(
                       key: const ValueKey('gallery-more-artworks'),
-                      label: const Text('그림 더 만나보기'),
+                      label: Text(tr.bGalleryMore),
                       icon: const Icon(Icons.add, size: 18),
                       onPressed: () => context.go('/artworks?view=works'),
                     ),
@@ -101,16 +102,19 @@ class _GalleryPageState extends State<GalleryPage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('그림을 보는 다른 시선', style: serif(24, color: museumText)),
+                      Text(
+                        tr.bGalleryFeedTitle,
+                        style: serif(24, color: museumText),
+                      ),
                       const SizedBox(height: 6),
                       Text(
-                        '다른 감상가의 이야기를 만나고, 나의 생각도 남겨보세요.',
+                        tr.bGalleryFeedSubtitle,
                         style: sans(13, color: museumMuted),
                       ),
                     ],
                   ),
                   ArtButton(
-                    '감상 피드 둘러보기',
+                    tr.bGalleryFeedButton,
                     onTap: () => context.go('/community'),
                   ),
                 ],
@@ -136,10 +140,13 @@ class _ArtistStories extends StatelessWidget {
           children: [
             SectionTitle(
               eyebrow: 'BEHIND THE CANVAS',
-              title: '그림 너머, 작가의 이야기',
+              title: tr.bGalleryArtistsTitle,
               trailing: TextButton(
                 onPressed: () => context.go('/artworks?view=artists'),
-                child: Text('작가 모두 보기 ↗', style: sans(11, color: museumText)),
+                child: Text(
+                  tr.bGalleryAllArtists,
+                  style: sans(11, color: museumText),
+                ),
               ),
             ),
             const SizedBox(height: 25),
@@ -184,10 +191,11 @@ class _ArtistStories extends StatelessWidget {
                                       a.names.$1,
                                       style: english(14, color: museumText),
                                     ),
-                                    Text(
-                                      a.names.$2,
-                                      style: sans(11, color: museumMuted),
-                                    ),
+                                    if (!isEnglish || a.names.$2.isNotEmpty)
+                                      Text(
+                                        a.names.$2,
+                                        style: sans(11, color: museumMuted),
+                                      ),
                                   ],
                                 ),
                               ),
