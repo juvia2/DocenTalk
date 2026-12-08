@@ -48,10 +48,10 @@
 | GET | `/api/artworks/{artwork_id}/similar` | `ArtworkCard[]` | | 비슷한 작품 3개, 가까운 순. 작품 벡터가 없으면 빈 배열 |
 | POST | `/api/artworks/{artwork_id}/chat` | `ChatResponse` | 선택 | 도슨트 질문. 로그인 상태면 질문과 답변을 저장 |
 | POST | `/api/artworks/{artwork_id}/chat/stream` | SSE | 선택 | 같은 질문을 실시간으로 전송하고 완료 시 저장 |
-| POST | `/api/tts` | `audio/mpeg` | | 서버가 서명한 답변 문장(`speech[]`의 `text`·`lang`·`sig`, 600자 이하)을 읽어준다. 서명 불일치 403, 목소리·비밀키·자격 증명 미설정 503, 하루 글자 상한(무료 월 사용량의 90%를 일수로 나눔) 도달 429 `{"detail":"tts_quota"}`, Google 오류 502 |
 | GET | `/api/artworks/{artwork_id}/chat/messages` | `ChatMessageOut[]` | 필요 | 이 작품과 나눈 내 대화, 오래된 순. 대화가 없으면 빈 배열. `?lang=`(ko 또는 en)을 따라 assistant 메시지에 `speech`(서명된 읽기 문장)가 붙는다. 답변 언어는 저장하지 않으므로 지금 화면 언어로 읽는다 |
 | DELETE | `/api/artworks/{artwork_id}/chat` | `204` | 필요 | 이 작품 대화 초기화. 대화가 없어도 `204` |
 | GET | `/api/me/chats` | `ChatSummary[]` | 필요 | 내가 대화한 작품, 최근 대화순 |
+| POST | `/api/tts` | `audio/mpeg` | | 서버가 서명한 답변 문장(`speech[]`의 `text`·`lang`·`sig`, 1000자 이하)을 읽어준다. 서명 불일치 403, 목소리·비밀키·자격 증명 미설정 503, 하루 글자 상한(무료 월 사용량의 90%를 일수로 나눔) 도달 429 `{"detail":"tts_quota"}`, Google 오류 502 |
 | PUT | `/api/artworks/{artwork_id}/like` | `204` | 필요 | 좋아요. 여러 번 호출해도 결과 동일 |
 | DELETE | `/api/artworks/{artwork_id}/like` | `204` | 필요 | 좋아요 취소. 좋아요가 없어도 `204` |
 | GET | `/api/me/likes` | `ArtworkCard[]` | 필요 | 좋아요한 작품, 최근순 |
@@ -141,6 +141,7 @@
 | `answer` | string | 답변 본문 |
 | `refused` | bool | 근거 문서가 없어 답변을 거절했으면 `true` |
 | `sources` | `Source[]` | 답변 근거. 거절이면 빈 배열일 수 있음 |
+| `speech` | `SpokenSentence[]` | 서버가 검증한 문장과 서명(`text`·`lang`·`sig`). `/api/tts`에 그대로 보낸다 |
 
 스트리밍 경로는 같은 `ChatRequest`를 받습니다. `Accept: text/event-stream`을 보내면 `sentence` (`{"text":"문장","lang":"ko","sig":"서명"}`), `done` (검증된 `ChatResponse`, `speech` 포함), `error` (`{"message":"안내 문구"}`) 이벤트를 순서대로 받습니다. `sentence`는 근거 검사를 통과한 문장만, 문장이 다 쓰인 뒤 한 번씩 옵니다(근거 없는 문장은 보내지 않음). `done`의 답변(문단 구분 포함)과 출처가 최종 결과이며 로그인 사용자의 대화도 이 시점에 저장됩니다. `history`는 브라우저가 보내며, 로그인 시 Firebase ID 토큰을 `Authorization: Bearer` 헤더에 포함합니다.
 
@@ -171,6 +172,7 @@
 | `content` | string | |
 | `refused` | bool | |
 | `sources` | `Source[]` | 질문이면 빈 배열 |
+| `speech` | `SpokenSentence[]` | assistant 메시지에만. 서버가 검증한 문장과 서명, `/api/tts`용 |
 | `created_at` | datetime | ISO 8601 |
 
 `ChatSummary` (내 대화 목록): `artwork`(`ArtworkCard`), `last_message`(string, 최근 메시지 미리보기), `updated_at`(datetime).

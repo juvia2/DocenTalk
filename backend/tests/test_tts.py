@@ -97,3 +97,9 @@ def test_tts_google_failure_is_502(client, monkeypatch):
 
     monkeypatch.setattr(tts_route, "synthesize", boom)
     assert client.post("/api/tts", json=body()).status_code == 502
+
+
+def test_tts_accepts_any_sentence_the_grounding_check_lets_through(client):
+    text = "가" * 1000  # grounding.check_sentence's ceiling
+    assert client.post("/api/tts", json=body(text)).status_code == 200
+    assert client.post("/api/tts", json=body("가" * 1001)).status_code == 422

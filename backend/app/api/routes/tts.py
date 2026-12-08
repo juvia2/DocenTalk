@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class TtsRequest(SpokenSentence):
-    text: str = Field(max_length=600)
+    text: str = Field(max_length=1000)
 
 
 @router.post("/tts")

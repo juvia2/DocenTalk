@@ -28,6 +28,7 @@ from app.docent.grounding import (
 from app.docent.speech import speech_for, spoken
 from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
+from app.rag.prompts import parse_grounded_draft
 from app.rag.retriever import retrieve
 from app.schemas.chat import ChatRequest, ChatResponse, SpokenSentence
 from app.services import catalog_service, chat_service
@@ -152,9 +153,14 @@ async def answer_events(
                     continue
                 latest = partial
                 items = partial.get("sentences")
-                # Only an explicit non-refusal streams; the last item may still be growing.
-                if partial.get("refused") is not False or not isinstance(items, list):
+                # Only a well-formed, explicit non-refusal streams; the last item may still be growing.
+                if (
+                    partial.get("refused") is not False
+                    or not isinstance(items, list)
+                    or not set(partial) <= {"refused", "sentences"}
+                ):
                     continue
+                items = items[:40]
                 for item in items[checked:-1]:
                     sentence, carry = check_carrying(item, allowed, carry)
                     if sentence is not None:
@@ -162,28 +168,34 @@ async def answer_events(
                         yield "sentence", spoken(sentence[0], lang)
                 checked = max(checked, len(items) - 1)
 
-            if isinstance(latest, dict) and latest.get("refused") is True:
-                try:
+            model_refused = False
+            try:
+                draft = parse_grounded_draft(json.dumps(latest, ensure_ascii=False))
+                if draft.refused:
+                    model_refused = True
                     response = validate_response(latest, docs, lang)
-                except (ValueError, AttributeError, TypeError) as exc:
-                    logger.warning(
-                        "answer validation failed: %s: %s | docs=%d latest=%r",
-                        type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
-                    )
-                    answer = no_evidence(lang)
-                    response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
-            else:
-                items = latest.get("sentences") if isinstance(latest, dict) else None
-                for item in items[checked:] if isinstance(items, list) else []:
-                    sentence, carry = check_carrying(item, allowed, carry)
-                    if sentence is not None:
-                        passed.append(sentence)
-                        yield "sentence", spoken(sentence[0], lang)
-                response = assemble(passed, docs, lang)
+                else:
+                    for item in draft.sentences[checked:]:
+                        sentence, carry = check_carrying(item, allowed, carry)
+                        if sentence is not None:
+                            passed.append(sentence)
+                            yield "sentence", spoken(sentence[0], lang)
+                    response = assemble(passed, docs, lang)
+            except (ValueError, AttributeError, TypeError) as exc:
+                logger.warning(
+                    "answer validation failed: %s: %s | docs=%d latest=%r",
+                    type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
+                )
+                answer = no_evidence(lang)
+                response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
             if response.refused:  # nothing the model wrote went out; only the server copy is said
                 for sentence in response.speech:
                     yield "sentence", sentence
-                logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
+                logger.warning(
+                    "%s: docs=%d answer=%r",
+                    "model refused" if model_refused else "no sentence passed",
+                    len(docs), response.answer[:80],
+                )
 
     if user_id is not None:
         await run_in_threadpool(

@@ -166,6 +166,48 @@ def test_paragraph_break_on_skipped_sentence_moves_to_next(monkeypatch):
     assert events[-1][1].answer == "첫 문장.\n\n셋째 문장."
 
 
+def test_stream_checks_and_emits_only_the_first_40_items(monkeypatch):
+    items = [{"text": f"{i}번째 문장.", "document_ids": [4]} for i in range(45)]
+    events, error, _, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": items[:20]},
+        {"refused": False, "sentences": items},
+    ])
+    assert error is None
+    assert _sentences(events) == [i["text"] for i in items[:40]]
+    assert len(events[-1][1].speech) == 40
+
+
+@pytest.mark.parametrize("final", [
+    {"sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": "false", "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": 0, "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": False, "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}], "extra": 1},
+])
+def test_stream_malformed_final_output_is_no_evidence_like_the_json_path(monkeypatch, final):
+    events, error, _, _ = _rag_events(monkeypatch, [final])
+    assert error is None
+    expected = [s.text for s in speech_for(no_evidence("ko"), "ko")]
+    assert _sentences(events) == expected
+    assert events[-1][1].refused and events[-1][1].sources == []
+
+
+def test_stream_partial_with_extra_keys_emits_nothing_midstream(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    events, _, _, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": [s1, {"text": "둘", "document_ids": [4]}], "extra": 1},
+        {"refused": False, "sentences": [s1, {"text": "둘.", "document_ids": [4]}], "extra": 1},
+    ])
+    assert _sentences(events) == [s.text for s in speech_for(no_evidence("ko"), "ko")]
+
+
+def test_all_sentences_failing_is_logged_apart_from_a_model_refusal(monkeypatch, caplog):
+    _rag_events(monkeypatch, [{"refused": False, "sentences": [{"text": "근거 없음.", "document_ids": []}]}])
+    assert "no sentence passed" in caplog.text and "model refused" not in caplog.text
+    caplog.clear()
+    _rag_events(monkeypatch, [{"refused": True, "sentences": [{"text": "자료가 없어요.", "document_ids": []}]}])
+    assert "model refused" in caplog.text
+
+
 @pytest.mark.parametrize("question", [
     "이거 내 컬렉션에 추가해줘",
     "나 오늘 저녁 뭐 먹을까?",
