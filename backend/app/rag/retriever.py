@@ -11,7 +11,9 @@
    - 미술사 노트(`art_history`)는 일반 순위에서 빼고 따로 NOTE_K 개까지 붙인다. 노트는 작가 여럿에 연결돼
      일반 자리에 두면 작가 기법·비교 문서를 밀어낸다 (평가 2026-12-06: 『야경』 질문에서 렘브란트 기법 문서가 빠짐).
      질문과 먼 노트(거리 NOTE_MAX_DISTANCE 초과)는 넣지 않는다. 같은 평가에서 맥락 질문의 노트는 0.33~0.51,
-     관련 없는 질문의 노트는 0.81 이상이었다.
+     관련 없는 질문의 노트는 0.81 이상이었다. 가장 가까운 노트에서는 청크를 NOTE_TOP_EXTRA 개 더 가져온다.
+     개관형 노트는 한 대목만으로 답이 안 된다 (평가 2026-12-08: "정선 이전의 산수화" 질문에 조선 초기·중기 노트의
+     여섯째 문단만 들어가 안견·절파가 답에서 빠짐).
    두 자리는 문서마다 하나씩 돌아가며 채운다. 한국어 원문과 영문 번역본이 함께 있는 작품(야경)이나
    비교 문서가 여러 건인 작가(테네브리즘·키아로스쿠로)에서 한 문서가 자리를 다 가져가지 않게 하기 위해서다.
 3. 거리와 상관없이 항상 넣을 청크를 붙인다: 그 작품을 언급한 연표 사건, 범위 안의 `답변 시 주의` 보정문.
@@ -45,7 +47,8 @@ from app.repositories import document_repository as repo
 TOP_K = 5
 OWN_K = 3  # 고른 작품 자신의 해설에 보장하는 자리
 COMPARISON_K = 2  # 비교 질문일 때 비교 문서에 보장하는 자리
-NOTE_K = 2  # 미술사 노트에 따로 주는 자리 (일반 순위와 별도)
+NOTE_K = 2  # 미술사 노트에 따로 주는 자리 (일반 순위와 별도, 노트마다 하나씩)
+NOTE_TOP_EXTRA = 1  # 가장 가까운 노트에서 더 가져오는 청크 수
 NOTE_MAX_DISTANCE = 0.6  # 이보다 먼 노트는 질문과 관련이 없다고 보고 넣지 않는다
 NOTE_TYPE = "art_history"
 MAX_PER_DOC = 2  # 일반 순위에서 한 문서가 받을 수 있는 최대 청크 수
@@ -79,7 +82,11 @@ def retrieve(
     general = {"$and": [in_scope, {"doc_type": {"$ne": NOTE_TYPE}}]}
     found = _cap_per_document(search(general, SEAT_POOL), k) + _one_per_document(own, OWN_K)
     notes = _fetch_with_distance(collection, vector, where={"$and": [in_scope, {"doc_type": NOTE_TYPE}]})
-    found += _one_per_document([h for h in notes if h["distance"] <= NOTE_MAX_DISTANCE], NOTE_K)
+    near = [h for h in notes if h["distance"] <= NOTE_MAX_DISTANCE]
+    found += _one_per_document(near, NOTE_K)
+    if near:
+        top = near[0]["metadata"]["document_id"]
+        found += [h for h in near[1:] if h["metadata"]["document_id"] == top][:NOTE_TOP_EXTRA]
     if is_comparison(question):
         comparisons = _fetch_with_distance(collection, vector, where={"$and": [in_scope, {"doc_type": "artist_comparison"}]})
         found += _one_per_document(comparisons, COMPARISON_K)

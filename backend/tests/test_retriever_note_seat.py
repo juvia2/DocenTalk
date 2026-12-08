@@ -13,6 +13,10 @@ ROWS = [
     ("6", 24, "artist_bio", None, [1.0, 0.7]),  # 일반 자리 다섯 번째
     ("7", 30, "art_history", None, [1.0, 0.2]),  # 가까운 노트
     ("8", 31, "art_history", None, [0.0, 1.0]),  # 먼 노트 (거리 1.0)
+    ("9", 30, "art_history", None, [1.0, 0.25]),  # 가장 가까운 노트의 둘째 청크
+    ("10", 30, "art_history", None, [1.0, 0.26]),  # 같은 노트의 셋째 청크 (자리 없음)
+    ("11", 32, "art_history", None, [1.0, 0.3]),  # 둘째로 가까운 노트
+    ("12", 32, "art_history", None, [1.0, 0.31]),  # 둘째 노트의 둘째 청크 (자리 없음)
 ]
 
 
@@ -57,5 +61,7 @@ def test_notes_get_their_own_seat_and_far_notes_are_left_out(monkeypatch):
     docs = retriever.retrieve(None, 7, "질문", collection=FakeCollection(), embed=lambda q: [1.0, 0.0])
     got = [d.metadata["document_id"] for d in docs]
 
-    assert set(got) == {10, 20, 21, 22, 23, 30}  # 일반 5자리는 그대로, 가까운 노트 1개가 더해짐
+    assert set(got) == {10, 20, 21, 22, 23, 30, 32}  # 일반 5자리는 그대로, 가까운 노트들이 더해짐
     assert 31 not in got  # 먼 노트는 넣지 않는다
+    # 가장 가까운 노트는 청크 2개(개관형 노트는 한 대목만으로 답이 안 됨), 다음 노트는 1개
+    assert sorted(d.metadata["chunk_id"] for d in docs if d.metadata["doc_type"] == "art_history") == [7, 9, 11]
