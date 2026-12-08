@@ -310,9 +310,14 @@ class ArtlogState extends ChangeNotifier {
   bool get hasVisitor =>
       config.firebaseAuth ? session?.user != null : authenticated;
   bool get isGuest => hasVisitor && !authenticated;
-  String artistMovement(Artist a) => a.movement.isNotEmpty
-      ? a.movement
-      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? tr.aStateUncategorized;
+  // 작품·작가에 붙은 사조 이름은 한국어라, 영어는 사조 목록의 이름을 먼저 쓴다.
+  String _movement(String id, String own) {
+    final listed = movements.where((m) => m.id == id).firstOrNull?.name;
+    if (isEnglish && listed != null) return listed;
+    return own.isNotEmpty ? own : listed ?? tr.aStateUncategorized;
+  }
+
+  String artistMovement(Artist a) => _movement(a.movementId, a.movement);
   String artistName(Artwork a) {
     final listed = artistFor(a.artistId)?.name;
     // 서버 작품 카드에는 한국어 작가 이름만 있어, 영어는 작가 목록의 이름을 먼저 쓴다.
@@ -330,9 +335,7 @@ class ArtlogState extends ChangeNotifier {
           artistFor(a.artistId)?.nationality ?? '',
         ),
       );
-  String movementName(Artwork a) => a.movement.isNotEmpty
-      ? a.movement
-      : movements.where((m) => m.id == a.movementId).firstOrNull?.name ?? tr.aStateUncategorized;
+  String movementName(Artwork a) => _movement(a.movementId, a.movement);
   Artist? artistFor(String id) =>
       _artists[id] ?? artists.where((a) => a.id == id).firstOrNull;
   Artwork? workFor(String id) =>

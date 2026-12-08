@@ -2,27 +2,33 @@
  "movements": [
   {
    "id": "baroque",
-   "name": "바로크"
+   "name": "바로크",
+   "name_en": "Baroque"
   },
   {
    "id": "expressionism",
-   "name": "표현주의"
+   "name": "표현주의",
+   "name_en": "Expressionism"
   },
   {
    "id": "impressionism",
-   "name": "인상주의"
+   "name": "인상주의",
+   "name_en": "Impressionism"
   },
   {
    "id": "joseon-late-painting",
-   "name": "조선 후기 회화"
+   "name": "조선 후기 회화",
+   "name_en": "Late Joseon Painting"
   },
   {
    "id": "post-impressionism",
-   "name": "후기 인상주의"
+   "name": "후기 인상주의",
+   "name_en": "Post-Impressionism"
   },
   {
    "id": "vienna-secession",
-   "name": "빈 분리파"
+   "name": "빈 분리파",
+   "name_en": "Vienna Secession"
   }
  ],
  "artists": [
