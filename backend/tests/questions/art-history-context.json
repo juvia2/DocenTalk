@@ -513,6 +513,118 @@
         "source_required": true,
         "forbidden_claims": []
       }
+    },
+    {
+      "id": "context-028",
+      "category": "art_history_context",
+      "artwork_slug": "bacchus",
+      "question": "카라바조가 나오기 전에는 어떤 그림이 유행했어? 매너리즘이 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "매너리즘"
+        ],
+        "target_doc_keys": [
+          "_art-history/renaissance-to-baroque"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-029",
+      "category": "art_history_context",
+      "artwork_slug": "belshazzars-feast",
+      "question": "렘브란트는 이탈리아에 간 적도 없는데 카라바조 화풍을 어떻게 알게 됐어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "라스트만"
+        ],
+        "target_doc_keys": [
+          "_art-history/spread-of-caravaggism"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-030",
+      "category": "art_history_context",
+      "artwork_slug": "impression-sunrise",
+      "question": "인상주의 전에는 어떤 화가들이 있었어? 바르비종파가 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "바르비종",
+          "쿠르베"
+        ],
+        "target_doc_keys": [
+          "_art-history/realism-and-barbizon-school"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-031",
+      "category": "art_history_context",
+      "artwork_slug": "the-yellow-christ",
+      "question": "나비파가 뭐야? 고갱이랑 무슨 관계야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "나비파",
+          "세뤼지에"
+        ],
+        "target_doc_keys": [
+          "_art-history/neo-impressionism-symbolism-nabis"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-032",
+      "category": "art_history_context",
+      "artwork_slug": "mont-sainte-victoire-with-large-pine",
+      "question": "세잔이 피카소한테 영향을 줬다던데 입체주의가 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "입체주의",
+          "피카소"
+        ],
+        "target_doc_keys": [
+          "_art-history/fauvism-and-cubism"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-033",
+      "category": "art_history_context",
+      "artwork_slug": "the-kiss",
+      "question": "클림트가 살던 때 빈은 어떤 도시였어? 빈 공방은 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "빈 공방",
+          "분리파"
+        ],
+        "target_doc_keys": [
+          "_art-history/vienna-around-1900"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
     }
   ]
 }

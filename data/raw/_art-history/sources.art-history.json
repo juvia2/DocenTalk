@@ -1129,5 +1129,382 @@
       "jeong-seon/technique",
       "kim-hong-do/bio-aks"
     ]
+  },
+  "renaissance-to-baroque.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "르네상스에서 바로크로",
+    "artist_slugs": [
+      "caravaggio",
+      "rembrandt"
+    ],
+    "source_name": "런던 내셔널 갤러리 용어집",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/mannerism",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Renaissance",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/renaissance"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: High Renaissance",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/high-renaissance"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Mannerist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/mannerism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: The Counter-Reformation",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/counter-reformation"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Baroque",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/baroque"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Michelangelo Merisi da Caravaggio",
+        "source_url": "https://www.nationalgallery.org.uk/artists/michelangelo-merisi-da-caravaggio"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Annibale Carracci",
+        "source_url": "https://www.nationalgallery.org.uk/artists/annibale-carracci"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Orazio Gentileschi",
+        "source_url": "https://www.nationalgallery.org.uk/artists/orazio-gentileschi"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Parmigianino",
+        "source_url": "https://www.nationalgallery.org.uk/artists/parmigianino"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Bronzino",
+        "source_url": "https://www.nationalgallery.org.uk/artists/bronzino"
+      },
+      {
+        "source_name": "테이트 미술 용어: Renaissance",
+        "source_url": "https://www.tate.org.uk/art/art-terms/r/renaissance"
+      },
+      {
+        "source_name": "테이트 미술 용어: Mannerist",
+        "source_url": "https://www.tate.org.uk/art/art-terms/m/mannerist"
+      },
+      {
+        "source_name": "테이트 미술 용어: Baroque",
+        "source_url": "https://www.tate.org.uk/art/art-terms/b/baroque"
+      }
+    ],
+    "basis_doc_keys": [
+      "rembrandt/context"
+    ]
+  },
+  "spread-of-caravaggism.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "카라바조 화풍의 확산",
+    "artist_slugs": [
+      "caravaggio",
+      "rembrandt"
+    ],
+    "source_name": "런던 내셔널 갤러리 용어집",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/caravaggesque",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Caravaggesque",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/caravaggesque"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Tenebrism",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/tenebrism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Michelangelo Merisi da Caravaggio",
+        "source_url": "https://www.nationalgallery.org.uk/artists/michelangelo-merisi-da-caravaggio"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Orazio Gentileschi",
+        "source_url": "https://www.nationalgallery.org.uk/artists/orazio-gentileschi"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Artemisia Gentileschi",
+        "source_url": "https://www.nationalgallery.org.uk/artists/artemisia-gentileschi"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Jusepe de Ribera",
+        "source_url": "https://www.nationalgallery.org.uk/artists/jusepe-de-ribera"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Hendrick ter Brugghen",
+        "source_url": "https://www.nationalgallery.org.uk/artists/hendrick-ter-brugghen"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Gerrit van Honthorst",
+        "source_url": "https://www.nationalgallery.org.uk/artists/gerrit-van-honthorst"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Pieter Lastman",
+        "source_url": "https://www.nationalgallery.org.uk/artists/pieter-lastman"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Rembrandt",
+        "source_url": "https://www.nationalgallery.org.uk/artists/rembrandt"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Annibale Carracci",
+        "source_url": "https://www.nationalgallery.org.uk/artists/annibale-carracci"
+      }
+    ],
+    "basis_doc_keys": [
+      "caravaggio/followers"
+    ]
+  },
+  "realism-and-barbizon-school.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "사실주의와 바르비종파",
+    "artist_slugs": [
+      "claude-monet",
+      "paul-cezanne",
+      "vincent-van-gogh"
+    ],
+    "source_name": "런던 내셔널 갤러리 용어집",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/barbizon-school",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Barbizon",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/barbizon-school"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Realism",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/realism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Naturalism",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/naturalism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Gustave Courbet",
+        "source_url": "https://www.nationalgallery.org.uk/artists/gustave-courbet"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Théodore Rousseau",
+        "source_url": "https://www.nationalgallery.org.uk/artists/theodore-rousseau"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Jean-François Millet",
+        "source_url": "https://www.nationalgallery.org.uk/artists/jean-francois-millet"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Charles-François Daubigny",
+        "source_url": "https://www.nationalgallery.org.uk/artists/charles-francois-daubigny"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Jean-Baptiste-Camille Corot",
+        "source_url": "https://www.nationalgallery.org.uk/artists/jean-baptiste-camille-corot"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Eugène Boudin",
+        "source_url": "https://www.nationalgallery.org.uk/artists/eugene-boudin"
+      },
+      {
+        "source_name": "테이트 미술 용어: Realism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/r/realism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Naturalism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/n/naturalism"
+      }
+    ],
+    "basis_doc_keys": [
+      "paul-cezanne/bio",
+      "vincent-van-gogh/context",
+      "vincent-van-gogh/daubignys-garden"
+    ]
+  },
+  "neo-impressionism-symbolism-nabis.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "신인상주의·상징주의·나비파",
+    "artist_slugs": [
+      "vincent-van-gogh",
+      "paul-gauguin",
+      "gustav-klimt"
+    ],
+    "source_name": "테이트 미술 용어",
+    "source_url": "https://www.tate.org.uk/art/art-terms/n/neo-impressionism",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "테이트 미술 용어: Neo-impressionism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/n/neo-impressionism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Symbolism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/symbolism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Nabis",
+        "source_url": "https://www.tate.org.uk/art/art-terms/n/nabis"
+      },
+      {
+        "source_name": "테이트 미술 용어: Synthetism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/synthetism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Art nouveau",
+        "source_url": "https://www.tate.org.uk/art/art-terms/a/art-nouveau"
+      },
+      {
+        "source_name": "테이트 미술 용어: Secession",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/secession"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Neo-Impressionism",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/neo-impressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Symbolist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/symbolism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Nabi",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/nabis"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Georges Seurat",
+        "source_url": "https://www.nationalgallery.org.uk/artists/georges-seurat"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Paul Signac",
+        "source_url": "https://www.nationalgallery.org.uk/artists/paul-signac"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Odilon Redon",
+        "source_url": "https://www.nationalgallery.org.uk/artists/odilon-redon"
+      }
+    ],
+    "basis_doc_keys": [
+      "vincent-van-gogh/technique",
+      "paul-gauguin/gauguin-bio-pont-aven-brittany"
+    ]
+  },
+  "fauvism-and-cubism.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "야수주의와 입체주의",
+    "artist_slugs": [
+      "paul-cezanne",
+      "paul-gauguin",
+      "vincent-van-gogh"
+    ],
+    "source_name": "테이트 미술 용어",
+    "source_url": "https://www.tate.org.uk/art/art-terms/c/cubism",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "테이트 미술 용어: Fauvism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/f/fauvism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Cubism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/c/cubism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Analytical cubism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/a/analytical-cubism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Synthetic cubism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/synthetic-cubism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Brücke",
+        "source_url": "https://www.tate.org.uk/art/art-terms/b/brucke"
+      },
+      {
+        "source_name": "테이트 미술 용어: Expressionism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/e/expressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Fauve",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/fauvism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Cubist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/cubism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Henri Matisse",
+        "source_url": "https://www.nationalgallery.org.uk/artists/henri-matisse"
+      }
+    ],
+    "basis_doc_keys": [
+      "paul-cezanne/influence"
+    ]
+  },
+  "vienna-around-1900.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "1900년 무렵의 빈",
+    "artist_slugs": [
+      "gustav-klimt",
+      "egon-schiele"
+    ],
+    "source_name": "레오폴트 미술관",
+    "source_url": "https://www.leopoldmuseum.org/en/collection/vienna-1900",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-09",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "레오폴트 미술관: Vienna 1900",
+        "source_url": "https://www.leopoldmuseum.org/en/collection/vienna-1900"
+      },
+      {
+        "source_name": "레오폴트 미술관: Ferdinand Hodler",
+        "source_url": "https://www.leopoldmuseum.org/en/exhibitions/85/vienna-1900"
+      },
+      {
+        "source_name": "테이트 미술 용어: Secession",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/secession"
+      },
+      {
+        "source_name": "테이트 미술 용어: Expressionism",
+        "source_url": "https://www.tate.org.uk/art/art-terms/e/expressionism"
+      },
+      {
+        "source_name": "테이트 미술 용어: Art nouveau",
+        "source_url": "https://www.tate.org.uk/art/art-terms/a/art-nouveau"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Gustav Klimt",
+        "source_url": "https://www.nationalgallery.org.uk/artists/gustav-klimt"
+      }
+    ],
+    "basis_doc_keys": [
+      "gustav-klimt/bio",
+      "gustav-klimt/context",
+      "egon-schiele/bio",
+      "egon-schiele/context"
+    ]
   }
 }
