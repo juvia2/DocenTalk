@@ -323,6 +323,23 @@ class CollectionSuggestion {
   }
 }
 
+/// One verified answer sentence with the server signature that lets
+/// `/api/tts` read it aloud.
+class SpokenSentence {
+  const SpokenSentence(this.text, this.lang, this.sig);
+  final String text, lang, sig;
+  factory SpokenSentence.fromJson(Json j) => SpokenSentence(
+    j['text'] as String? ?? '',
+    j['lang'] as String? ?? '',
+    j['sig'] as String? ?? '',
+  );
+  Json toJson() => {'text': text, 'lang': lang, 'sig': sig};
+}
+
+List<SpokenSentence> _speech(Object? value) => value == null
+    ? const []
+    : items(value).map((s) => SpokenSentence.fromJson(object(s))).toList();
+
 class ChatTurn {
   const ChatTurn(
     this.role,
@@ -330,10 +347,12 @@ class ChatTurn {
     this.sources = const [],
     this.refused = false,
     this.suggestion,
+    this.speech = const [],
   });
   final String role, content;
   final List<Source> sources;
   final bool refused;
+  final List<SpokenSentence> speech;
   // Shown under the latest answer only; never restored from saved history.
   final CollectionSuggestion? suggestion;
   factory ChatTurn.fromJson(Json j) {
@@ -350,6 +369,7 @@ class ChatTurn {
       sources: items(
         j['sources'],
       ).map((s) => Source.fromJson(object(s))).toList(),
+      speech: _speech(j['speech']),
     );
   }
   Json toHistory() => {
@@ -379,11 +399,18 @@ class ChatSummary {
 }
 
 class ChatReply {
-  const ChatReply(this.answer, this.refused, this.sources, [this.suggestion]);
+  const ChatReply(
+    this.answer,
+    this.refused,
+    this.sources, [
+    this.suggestion,
+    this.speech = const [],
+  ]);
   final String answer;
   final bool refused;
   final List<Source> sources;
   final CollectionSuggestion? suggestion;
+  final List<SpokenSentence> speech;
   factory ChatReply.fromJson(Json j) {
     if (j['answer'] is! String ||
         j['refused'] is! bool ||
@@ -399,6 +426,7 @@ class ChatReply {
       j['suggestion'] == null
           ? null
           : CollectionSuggestion.fromJson(object(j['suggestion'])),
+      _speech(j['speech']),
     );
   }
 }

@@ -99,19 +99,16 @@ class DocentConversation extends ChangeNotifier {
     error = failedQuestion = null;
     notifyListeners();
 
-    Future<void> reveal(String text, {bool replace = false}) async {
+    Future<void> reveal(SpokenSentence sentence) async {
       if (!_current(revision)) return;
-      if (replace) {
-        if (hasPendingAnswer) messages.removeLast();
-        messages.add(ChatTurn('assistant', text));
-        hasPendingAnswer = true;
-        notifyListeners();
-        return;
-      }
-      // Render each server delta once; artificial per-character waits delayed
-      // final citations and rebuilt the whole chat dozens of times per second.
+      // The final answer is the verified sentences joined with one space.
       final current = hasPendingAnswer ? messages.removeLast().content : '';
-      messages.add(ChatTurn('assistant', current + text));
+      messages.add(
+        ChatTurn(
+          'assistant',
+          current.isEmpty ? sentence.text : '$current ${sentence.text}',
+        ),
+      );
       hasPendingAnswer = true;
       notifyListeners();
     }
@@ -125,8 +122,7 @@ class DocentConversation extends ChangeNotifier {
               history,
               style: style,
               exhibition: exhibition,
-              onToken: (token) => reveal(token),
-              onReplace: (text) => reveal(text, replace: true),
+              onSentence: reveal,
             );
       if (!_current(revision)) return;
       if (hasPendingAnswer) messages.removeLast();
@@ -139,6 +135,7 @@ class DocentConversation extends ChangeNotifier {
           sources: reply.sources,
           refused: reply.refused,
           suggestion: offer,
+          speech: reply.speech,
         ),
       );
     } catch (e) {
@@ -164,6 +161,7 @@ class DocentConversation extends ChangeNotifier {
       turn.content,
       sources: turn.sources,
       refused: turn.refused,
+      speech: turn.speech,
     );
     notifyListeners();
   }
