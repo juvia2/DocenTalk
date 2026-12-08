@@ -74,6 +74,12 @@ class Settings(BaseSettings):
     # 전시장 위치 확인을 통과한 사람에게 주는 통행증의 서명 키. 없으면 통행증을 발급하지 않는다.
     exhibition_pass_secret: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_PASS_SECRET")
 
+    # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어별 목소리, 월 무료 글자 수 상한.
+    tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
+    tts_voice_ko: str = Field(default="", validation_alias="TTS_VOICE_KO")
+    tts_voice_en: str = Field(default="", validation_alias="TTS_VOICE_EN")
+    tts_free_chars_per_month: int = Field(default=1_000_000, validation_alias="TTS_FREE_CHARS_PER_MONTH")
+
     # 임베딩: 차원 수는 DB 컬럼(app.models.base.EMBEDDING_DIMENSION)이 기준이다.
     # 모델을 바꾸면 차원도 맞춰 Alembic 으로 컬럼을 바꾸고 청크·Chroma 를 전부 다시 만들어야 한다.
     # 임베딩은 Voyage AI(VOYAGE_API_KEY), 답변 생성은 Claude(ANTHROPIC_API_KEY)를 쓴다.
