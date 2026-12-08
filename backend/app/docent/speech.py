@@ -25,7 +25,7 @@ def sign(text: str, lang: str) -> str:
 
 def verify(text: str, lang: str, sig: str) -> bool:
     expected = sign(text, lang)
-    return bool(expected) and bool(sig) and hmac.compare_digest(expected, sig)
+    return bool(expected) and bool(sig) and hmac.compare_digest(expected.encode(), sig.encode())
 
 
 def spoken(text: str, lang: str) -> SpokenSentence:

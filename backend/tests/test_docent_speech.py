@@ -41,3 +41,8 @@ def test_spoken_rejects_unknown_lang(monkeypatch):
     _secret(monkeypatch, SecretStr("k"))
     with pytest.raises(ValidationError):
         spoken("x.", "fr")
+
+
+def test_non_ascii_sig_is_rejected_not_raised(monkeypatch):
+    _secret(monkeypatch, SecretStr("k"))
+    assert verify("문장.", "ko", "é") is False
