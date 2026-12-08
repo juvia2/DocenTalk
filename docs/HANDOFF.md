@@ -940,3 +940,4 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 영어 화면의 작품 검색은 영어 제목·작가 이름만 찾는다. 언어를 바꾸면 새로고침되어 로그인하지 않은 대화는 사라진다.
   - 로그인 뒤 화면(컬렉션·감상 작성·캘린더)과 전시 화면은 영어로 눈 확인을 하지 않았다.
 - 다음 작업: ① 영어 문구 검수 ② `main` 병합 ③ 번역 초안(`translate_catalog`, Claude 크레딧)·검수·승인·적재 ④ 영어 평가셋.
+- 병합 뒤(2026-12-08): 병합 상태에서 `pytest` 427·ruff·`flutter analyze`·`flutter test` 통과(충돌은 HANDOFF·DECISIONS 두 문서, 양쪽 절 유지). API 모드 웹 빌드를 다시 만들고 8011 서버를 재시작했다. `http://127.0.0.1:5184`에서 영어 작품 목록 확인.
