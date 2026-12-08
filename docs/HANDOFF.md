@@ -901,3 +901,4 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 승인·적재(본 DB): 수정한 67건만 `review --approve --reviewer "ju (승인; Claude 지시문 수정)"` → `preprocess` → `build_demo_catalog` → `load_documents`(갱신 67, 청크 159 삭제) → `build_chunks`(157) → `sync_chroma --reset`(청크 880, TiDB 일치) → `load_catalog`(작가 7·작품 68 갱신). 검토 필요 26건 그대로.
 - 검증: DB 작품 설명 278점이 `processed`와 일치, `pytest` 426 통과, ruff 통과, `eval_retrieval` 23/23(전부 22)·맥락 21/21. `eval_docent`(Claude 호출)는 돌리지 않았다.
 - 미완료: 포트 8011 서버 재시작 필요(옛 코드, 검색 색인도 새로 만들었다). 지시문 찾기는 표현 기반이라 남은 문장이 있을 수 있다. 《골리앗의 머리를 든 다윗》의 "심리학적 해석도 있다"는 그대로다.
+- 2026-12-08 포트 8011 서버를 새 코드로 재시작했다(`CORS_ORIGINS=http://127.0.0.1:5184` 유지, 로그는 세션 임시 폴더). `/api/health` 200, 작품 조회와 도슨트 채팅 1회(은둔자들) 확인: 존댓말, 해석 세 가지를 이름으로 답함, 이모지 없음.
