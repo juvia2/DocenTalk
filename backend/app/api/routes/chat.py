@@ -17,7 +17,13 @@ from app.docent import collection_suggestions
 from app.docent import service as docent_service
 from app.docent import stream as docent_stream
 from app.i18n import LangParam, translate
-from app.schemas.chat import ChatMessageOut, ChatRequest, ChatResponse, ChatSummary
+from app.schemas.chat import (
+    ChatMessageOut,
+    ChatRequest,
+    ChatResponse,
+    ChatSummary,
+    SpokenSentence,
+)
 from app.services import chat_service
 
 router = APIRouter(tags=["chat"])
@@ -47,7 +53,7 @@ def ask(
 async def ask_stream(
     artwork_id: int, body: ChatRequest, user: OptionalUser, db: DbSession, lang: LangParam
 ) -> StreamingResponse:
-    """Stream provisional LangChain text and one validated final response."""
+    """Stream grounded sentences as they complete, then one validated final response."""
 
     async def events():
         try:
@@ -65,8 +71,8 @@ async def ask_stream(
                         del frame["suggestion"]  # keep the done frame unchanged without an offer
                     yield _frame(event, frame)
                 else:
-                    assert isinstance(payload, str)
-                    yield _frame(event, {"content": payload})
+                    assert isinstance(payload, SpokenSentence)
+                    yield _frame(event, payload.model_dump())
         except HTTPException as exc:
             # 스트림 안의 오류 프레임은 예외 핸들러를 거치지 않으므로 여기서 직접 번역한다.
             yield _frame("error", {"message": translate(str(exc.detail), lang)})

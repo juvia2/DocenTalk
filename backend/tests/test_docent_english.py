@@ -150,10 +150,10 @@ def test_stream_gives_the_direct_reply_in_english(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None, lang=lang)]
 
     english = asyncio.run(collect("en"))
-    assert english[0] == ("token", "The artist of this work is Rembrandt van Rijn.")
+    assert english[0][0] == "sentence" and english[0][1].text == "The artist of this work is Rembrandt van Rijn."
     assert english[-1][0] == "done"
     korean = asyncio.run(collect("ko"))
-    assert korean[0] == ("token", "이 작품의 작가는 렘브란트입니다.")
+    assert korean[0][0] == "sentence" and korean[0][1].text == "이 작품의 작가는 렘브란트입니다."
 
 
 def _answer_patches(monkeypatch, route):
@@ -186,7 +186,7 @@ def test_stream_refusal_in_english(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None, lang="en")]
 
     events = asyncio.run(collect())
-    assert events[0][0] == "token" and not HANGUL.search(events[0][1])
+    assert events[0][0] == "sentence" and not HANGUL.search(events[0][1].text)
     assert events[-1][0] == "done" and events[-1][1].refused
 
 

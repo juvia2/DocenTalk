@@ -6,32 +6,31 @@ from types import SimpleNamespace
 import pytest
 
 from app.docent import stream as docent_stream
+from app.docent.grounding import no_evidence
+from app.docent.speech import speech_for
 from app.rag.classifier import classify
 from app.schemas.chat import ChatRequest, ChatTurn
 
+DOC_METADATA = {
+    "chunk_id": 9,
+    "document_id": 4,
+    "title": "작품 해설",
+    "doc_type": "artwork_commentary",
+    "source_name": "미술관",
+    "source_url": None,
+    "license": None,
+}
 
-@pytest.mark.parametrize("used_ids, refused", [([4], False), ([999], True), ([], True)])
-def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids, refused):
-    metadata = {
-        "chunk_id": 9,
-        "document_id": 4,
-        "title": "작품 해설",
-        "doc_type": "artwork_commentary",
-        "source_name": "미술관",
-        "source_url": None,
-        "license": None,
-    }
-    doc = SimpleNamespace(metadata=metadata, page_content="확인된 작품 자료")
+
+def _rag_events(monkeypatch, partials, error=None):
+    """Run the RAG stream over fake parser partials; return (events, error raised, saved, styles)."""
+    doc = SimpleNamespace(metadata=DOC_METADATA, page_content="확인된 작품 자료")
     monkeypatch.setattr(
         docent_stream.catalog_service,
         "get_artwork",
         lambda *args: SimpleNamespace(title="작품", artist_name="작가"),
     )
-    monkeypatch.setattr(
-        docent_stream,
-        "classify_artwork",
-        lambda *args: SimpleNamespace(kind="rag"),
-    )
+    monkeypatch.setattr(docent_stream, "classify_artwork", lambda *args: SimpleNamespace(kind="rag"))
     monkeypatch.setattr(docent_stream.docent_scope, "is_artwork_request", lambda *args: True)
     monkeypatch.setattr(docent_stream, "retrieve", lambda *args: [doc])
     monkeypatch.setattr(
@@ -66,34 +65,105 @@ def test_rag_stream_emits_deltas_and_verified_final_answer(monkeypatch, used_ids
             return self
 
         async def astream(self, messages):
-            yield {"sentences": [{"text": "근거"}]}
-            yield {"refused": False, "sentences": [{"text": "근거 있는 답변", "document_ids": used_ids}]}
+            for partial in partials:
+                yield partial
+            if error is not None:
+                raise error
 
     monkeypatch.setattr(docent_stream, "JsonOutputParser", FakeParser)
     monkeypatch.setattr(docent_stream, "ChatAnthropic", FakeModel)
 
-    async def collect():
-        return [
-            event
-            async for event in docent_stream.answer_events(
-                None,
-                artwork_id=1,
-                body=ChatRequest(question="무엇인가요?", explanation_style="deep"),
-                user_id=3,
-            )
-        ]
+    events = []
 
-    events = asyncio.run(collect())
-    assert events[:2] == [("token", "근거"), ("token", " 있는 답변")]
+    async def collect():
+        async for event in docent_stream.answer_events(
+            None,
+            artwork_id=1,
+            body=ChatRequest(question="무엇인가요?", explanation_style="deep"),
+            user_id=3,
+        ):
+            events.append(event)
+
+    try:
+        asyncio.run(collect())
+    except Exception as exc:  # noqa: BLE001 -- the test inspects what escaped
+        return events, exc, saved, styles
+    return events, None, saved, styles
+
+
+def _sentences(events):
+    return [payload.text for event, payload in events if event == "sentence"]
+
+
+@pytest.mark.parametrize("used_ids, refused", [([4], False), ([999], True), ([], True)])
+def test_rag_stream_emits_verified_sentences_and_final_answer(monkeypatch, used_ids, refused):
+    events, error, saved, styles = _rag_events(monkeypatch, [
+        {"sentences": [{"text": "근거"}]},
+        {"refused": False, "sentences": [{"text": "근거 있는 답변.", "document_ids": used_ids}]},
+    ])
+    assert error is None
+    assert {event for event, _ in events[:-1]} == {"sentence"}
     assert events[-1][0] == "done"
-    assert events[-1][1].refused is refused
+    final = events[-1][1]
+    assert final.refused is refused
     if refused:
-        assert events[-2][0] == "replace"
-        assert events[-1][1].sources == []
+        assert _sentences(events) == [s.text for s in speech_for(no_evidence("ko"), "ko")]
+        assert final.sources == []
     else:
-        assert events[-1][1].sources[0].document_id == 4
-    assert saved[0]["response"] == events[-1][1]
+        assert _sentences(events) == ["근거 있는 답변."]
+        assert final.sources[0].document_id == 4
+    assert [s.text for s in final.speech] == _sentences(events)
+    assert saved[0]["response"] == final
     assert styles == [(None, 3, "deep", "ko")]  # 마지막은 응답 언어 (lang 기본값)
+
+
+def test_sentence_is_emitted_once_after_next_item_starts(monkeypatch):
+    s1 = {"text": "1890년 2월. 생레미에서.", "document_ids": [4]}
+    events, error, _, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": [{"text": "1890년 2월.", "document_ids": [4]}]},
+        {"refused": False, "sentences": [s1]},
+        {"refused": False, "sentences": [s1, {"text": "끝", "document_ids": []}]},
+        {"refused": False, "sentences": [s1, {"text": "끝.", "document_ids": []}]},
+    ])
+    assert error is None
+    assert _sentences(events) == ["1890년 2월. 생레미에서."]  # 근거 없는 "끝."은 건너뜀
+    assert events[-1][1].answer == "1890년 2월. 생레미에서."
+
+
+def test_partial_last_sentence_is_not_emitted_on_error(monkeypatch):
+    first = {"text": "첫 문장.", "document_ids": [4]}
+    events, error, saved, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": [first]},
+        {"refused": False, "sentences": [first, {"text": "두 번째", "document_ids": [4]}]},
+    ], error=ConnectionError("cut"))
+    assert isinstance(error, ConnectionError)
+    assert events and {event for event, _ in events} == {"sentence"}
+    assert _sentences(events) == ["첫 문장."]
+    assert saved == []
+
+
+def test_refused_stream_sends_server_copy_only(monkeypatch):
+    events, error, _, _ = _rag_events(monkeypatch, [
+        {"refused": True, "sentences": [{"text": "자료가 없어요.", "document_ids": []}]},
+        {"refused": True, "sentences": [
+            {"text": "자료가 없어요.", "document_ids": []}, {"text": "죄송해요.", "document_ids": []}]},
+    ])
+    assert error is None
+    expected = [s.text for s in speech_for(no_evidence("ko"), "ko")]
+    assert _sentences(events) == expected
+    assert events[-1][1].refused and [s.text for s in events[-1][1].speech] == expected
+
+
+def test_paragraph_break_on_skipped_sentence_moves_to_next(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    s2 = {"text": "근거 없음.", "document_ids": [], "paragraph": True}
+    s3 = {"text": "셋째 문장.", "document_ids": [4]}
+    events, error, _, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": [s1, s2, s3]},
+    ])
+    assert error is None
+    assert _sentences(events) == ["첫 문장.", "셋째 문장."]
+    assert events[-1][1].answer == "첫 문장.\n\n셋째 문장."
 
 
 @pytest.mark.parametrize("question", [
@@ -137,7 +207,7 @@ def test_clear_unrelated_stream_refuses_without_artwork_answer(monkeypatch, ques
         ]
 
     events = asyncio.run(collect())
-    assert events[0] == ("token", "해당 작품과 작가에 대해서만 대화 할 수 있어요.")
+    assert events[0][0] == "sentence" and events[0][1].text == "해당 작품과 작가에 대해서만 대화 할 수 있어요."
     assert events[1][0] == "done"
     assert events[1][1].refused
     assert events[1][1].sources == []
@@ -169,7 +239,7 @@ def test_semantic_scope_gate_refuses_stream_before_retrieval(monkeypatch):
         ]
 
     events = asyncio.run(collect())
-    assert events[0] == ("token", "해당 작품과 작가에 대해서만 대화 할 수 있어요.")
+    assert events[0][0] == "sentence" and events[0][1].text == "해당 작품과 작가에 대해서만 대화 할 수 있어요."
     assert events[-1][0] == "done"
     assert events[-1][1].refused and events[-1][1].sources == []
 
@@ -205,6 +275,32 @@ def test_stream_answers_artist_identity_without_repeating_commentary(monkeypatch
         ]
 
     events = asyncio.run(collect())
-    assert events[0][0] == "token" and expected in events[0][1]
+    assert events[0][0] == "sentence"
+    assert expected in " ".join(p.text for e, p in events if e == "sentence")
+    assert [p for e, p in events if e == "sentence"] == events[-1][1].speech
     assert events[-1][0] == "done" and not events[-1][1].refused
     assert saved[0]["response"] == events[-1][1]
+
+
+def test_chat_route_frames_sentence_events(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.db.session import get_db
+    from app.main import app
+    from app.schemas.chat import ChatResponse, SpokenSentence
+
+    sentence = SpokenSentence(text="첫 문장.", lang="ko", sig="abc")
+
+    async def fake_events(db, *, artwork_id, body, user_id, lang="ko"):
+        yield "sentence", sentence
+        yield "done", ChatResponse(answer="첫 문장.", refused=False, sources=[], speech=[sentence])
+
+    monkeypatch.setattr(docent_stream, "answer_events", fake_events)
+    app.dependency_overrides[get_db] = lambda: None
+    try:
+        response = TestClient(app).post("/api/artworks/1/chat/stream", json={"question": "hi"})
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200
+    assert 'event: sentence\ndata: {"text": "첫 문장.", "lang": "ko", "sig": "abc"}\n\n' in response.text
+    assert '"speech": [{"text": "첫 문장.", "lang": "ko", "sig": "abc"}]' in response.text

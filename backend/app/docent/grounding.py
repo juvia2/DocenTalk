@@ -250,6 +250,19 @@ def check_sentence(item: object, allowed: set[int]) -> tuple[str, tuple[int, ...
     return text, tuple(dict.fromkeys(ids)), paragraph
 
 
+def check_carrying(
+    item: object, allowed: set[int], carry: bool
+) -> tuple[tuple[str, tuple[int, ...], bool] | None, bool]:
+    """check_sentence plus logging; a paragraph break on a skipped sentence moves to the next passed one.
+
+    Returns the passed sentence (or None) and the carry to pass with the next item.
+    """
+    if (checked := check_sentence(item, allowed)) is None:
+        logger.warning("sentence skipped: %r", str(item)[:120])
+        return None, carry or (isinstance(item, dict) and item.get("paragraph") is True)
+    return (checked[0], checked[1], checked[2] or carry), False
+
+
 def assemble(
     passed: list[tuple[str, tuple[int, ...], bool]], docs: Sequence[Document], lang: Lang = "ko"
 ) -> ChatResponse:
@@ -303,12 +316,9 @@ def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") ->
         )
     allowed = {doc.metadata["document_id"] for doc in docs}
     passed = []
-    carry = False  # a paragraph break on a skipped sentence moves to the next passed one
+    carry = False
     for item in draft.sentences:
-        if (checked := check_sentence(item, allowed)) is None:
-            logger.warning("sentence skipped: %r", str(item)[:120])
-            carry = carry or (isinstance(item, dict) and item.get("paragraph") is True)
-        else:
-            passed.append((checked[0], checked[1], checked[2] or carry))
-            carry = False
+        checked, carry = check_carrying(item, allowed, carry)
+        if checked is not None:
+            passed.append(checked)
     return assemble(passed, docs, lang)

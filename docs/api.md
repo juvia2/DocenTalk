@@ -141,7 +141,7 @@
 | `refused` | bool | 근거 문서가 없어 답변을 거절했으면 `true` |
 | `sources` | `Source[]` | 답변 근거. 거절이면 빈 배열일 수 있음 |
 
-스트리밍 경로는 같은 `ChatRequest`를 받습니다. `Accept: text/event-stream`을 보내면 `token` (`{"content":"추가 문자열"}`), `replace` (`{"content":"수정된 전체 문자열"}`), `done` (검증된 `ChatResponse`), `error` (`{"message":"안내 문구"}`) 이벤트를 순서대로 받습니다. `done`의 답변과 출처가 최종 결과이며 로그인 사용자의 대화도 이 시점에 저장됩니다. `history`는 브라우저가 보내며, 로그인 시 Firebase ID 토큰을 `Authorization: Bearer` 헤더에 포함합니다.
+스트리밍 경로는 같은 `ChatRequest`를 받습니다. `Accept: text/event-stream`을 보내면 `sentence` (`{"text":"문장","lang":"ko","sig":"서명"}`), `done` (검증된 `ChatResponse`, `speech` 포함), `error` (`{"message":"안내 문구"}`) 이벤트를 순서대로 받습니다. `sentence`는 근거 검사를 통과한 문장만, 문장이 다 쓰인 뒤 한 번씩 옵니다(근거 없는 문장은 보내지 않음). `done`의 답변(문단 구분 포함)과 출처가 최종 결과이며 로그인 사용자의 대화도 이 시점에 저장됩니다. `history`는 브라우저가 보내며, 로그인 시 Firebase ID 토큰을 `Authorization: Bearer` 헤더에 포함합니다.
 
 `Source`:
 

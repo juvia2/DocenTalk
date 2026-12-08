@@ -17,29 +17,31 @@ from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent import service as docent_service
 from app.docent.grounding import (
+    assemble,
+    check_carrying,
     context,
     direct_chat_response,
     no_evidence,
     retrieval_question,
-    strip_emoji,
     validate_response,
 )
+from app.docent.speech import speech_for, spoken
 from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.schemas.chat import ChatRequest, ChatResponse, SpokenSentence
 from app.services import catalog_service, chat_service
 
 logger = logging.getLogger(__name__)
 
-EventName = Literal["token", "replace", "done"]
-ChatEvent = tuple[EventName, str | ChatResponse]
+EventName = Literal["sentence", "done"]
+ChatEvent = tuple[EventName, SpokenSentence | ChatResponse]
 
 
 async def answer_events(
     db: Session, *, artwork_id: int, body: ChatRequest, user_id: int | None, lang: Lang = "ko"
 ) -> AsyncIterator[ChatEvent]:
-    """Stream provisional text, then replace it with a validated final answer."""
+    """Stream each sentence once it is complete and grounded, then the assembled final answer."""
 
     # Synchronous DB and retrieval calls share one session outside the event loop.
     art = await run_in_threadpool(catalog_service.get_artwork, db, artwork_id, lang)
@@ -55,7 +57,8 @@ async def answer_events(
         ):
             # 직접 답변이 만들어질 때만 작가 영어 이름을 조회해 같은 답을 영어 이름으로 다시 만든다.
             direct = direct_chat_response(art, body, lang, lambda: english) or direct
-        yield "token", direct.answer
+        for sentence in direct.speech:
+            yield "sentence", sentence
         if user_id is not None:
             await run_in_threadpool(
                 chat_service.save_exchange,
@@ -70,12 +73,10 @@ async def answer_events(
     if route.kind == "rag" and not await run_in_threadpool(
         docent_scope.is_artwork_request, art, body
     ):
-        response = ChatResponse(
-            answer=refusal_message(Route("refuse", "off_topic"), lang),
-            refused=True,
-            sources=[],
-        )
-        yield "token", response.answer
+        answer = refusal_message(Route("refuse", "off_topic"), lang)
+        response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
+        for sentence in response.speech:
+            yield "sentence", sentence
         if user_id is not None:
             await run_in_threadpool(
                 chat_service.save_exchange,
@@ -91,7 +92,8 @@ async def answer_events(
         response = await run_in_threadpool(
             docent_service.answer, db, artwork_id, body, user_id=user_id, lang=lang
         )
-        yield "token", response.answer
+        for sentence in response.speech:
+            yield "sentence", sentence
     else:
         try:
             docs = (
@@ -113,12 +115,10 @@ async def answer_events(
             ) from None
         if not docs:
             logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
-            response = ChatResponse(
-                answer=no_evidence(lang),
-                refused=True,
-                sources=[],
-            )
-            yield "token", response.answer
+            answer = no_evidence(lang)
+            response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
+            for sentence in response.speech:
+                yield "sentence", sentence
         else:
             settings = get_settings()
             if settings.anthropic_api_key is None:
@@ -137,8 +137,11 @@ async def answer_events(
                 max_retries=0,
                 max_tokens=8192,
             )
+            allowed = {doc.metadata["document_id"] for doc in docs}
             latest: dict | None = None
-            shown = ""
+            passed: list[tuple[str, tuple[int, ...], bool]] = []
+            checked = 0  # sentence items already checked; never re-sent
+            carry = False
             async for partial in (model | parser).astream(
                 [
                     ("system", instruction),
@@ -148,38 +151,39 @@ async def answer_events(
                 if not isinstance(partial, dict):
                     continue
                 latest = partial
-                parts = [
-                    t for s in partial.get("sentences") or []
-                    if isinstance(s, dict) and isinstance(t := s.get("text"), str)
-                ]
-                if not parts or (text := strip_emoji(" ".join(parts))) == shown:
+                items = partial.get("sentences")
+                # Only an explicit non-refusal streams; the last item may still be growing.
+                if partial.get("refused") is not False or not isinstance(items, list):
                     continue
-                if text.startswith(shown):
-                    yield "token", text[len(shown):]
-                else:
-                    yield "replace", text
-                shown = text
+                for item in items[checked:-1]:
+                    sentence, carry = check_carrying(item, allowed, carry)
+                    if sentence is not None:
+                        passed.append(sentence)
+                        yield "sentence", spoken(sentence[0], lang)
+                checked = max(checked, len(items) - 1)
 
-            try:
-                response = validate_response(latest, docs, lang)
-            except (ValueError, AttributeError, TypeError) as exc:
-                logger.warning(
-                    "answer validation failed: %s: %s | docs=%d latest=%r",
-                    type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
-                )
-                response = ChatResponse(
-                    answer=no_evidence(lang),
-                    refused=True,
-                    sources=[],
-                )
-            else:
-                if response.refused:
+            if isinstance(latest, dict) and latest.get("refused") is True:
+                try:
+                    response = validate_response(latest, docs, lang)
+                except (ValueError, AttributeError, TypeError) as exc:
                     logger.warning(
-                        "model refused: docs=%d answer=%r",
-                        len(docs), response.answer[:80],
+                        "answer validation failed: %s: %s | docs=%d latest=%r",
+                        type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
                     )
-            if response.answer != shown:
-                yield "replace", response.answer
+                    answer = no_evidence(lang)
+                    response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
+            else:
+                items = latest.get("sentences") if isinstance(latest, dict) else None
+                for item in items[checked:] if isinstance(items, list) else []:
+                    sentence, carry = check_carrying(item, allowed, carry)
+                    if sentence is not None:
+                        passed.append(sentence)
+                        yield "sentence", spoken(sentence[0], lang)
+                response = assemble(passed, docs, lang)
+            if response.refused:  # nothing the model wrote went out; only the server copy is said
+                for sentence in response.speech:
+                    yield "sentence", sentence
+                logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
 
     if user_id is not None:
         await run_in_threadpool(

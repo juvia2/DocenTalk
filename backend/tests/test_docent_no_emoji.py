@@ -72,5 +72,5 @@ def test_streamed_text_never_contains_emoji(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None)]
 
     events = asyncio.run(collect())
-    assert events[:-1] == [("token", "밤"), ("token", " 하늘")]
+    assert [(e, p.text) for e, p in events[:-1]] == [("sentence", "밤"), ("sentence", "하늘")]
     assert events[-1][1].answer == "밤 하늘"
