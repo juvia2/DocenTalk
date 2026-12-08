@@ -31,6 +31,11 @@
       "reviewed_on": "2026-12-07",
       "content_sha256": "68a57f39537cb9d0409490e3afcbd2db97c7a1612d7ed9bb551aba75c0854de5"
     },
+    "_art-history/east-and-west-in-the-same-years": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "6599fc95942acc4a664830089d988cf0056ae6f3247e41308e71d3bd39c44815"
+    },
     "_art-history/expressionism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
@@ -81,6 +86,11 @@
       "reviewed_on": "2026-12-07",
       "content_sha256": "0862e86161db166b55f0907a78b2985dbfd7beb00f1115a24ceb8f8eeb31043c"
     },
+    "_art-history/salons-and-independent-exhibitions": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "8278b1a978016d4604ad46e7e3018ee9aad6289a85924cd8bfe87ca769efb4bd"
+    },
     "_art-history/series-painting": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
@@ -105,6 +115,11 @@
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "1c66ff1a4b4548f00501ee79b07ba047ddbaec206981ce926117905efb828de5"
+    },
+    "_art-history/western-methods-in-late-joseon": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "b5420281fe5660f5d28f62e134f789edcf6bb00c7f042b907abed75a1010cc21"
     },
     "_comparisons/comparison-van-gogh-and-gauguin-arles": {
       "reviewer": "A(PM·전처리) 최종 승인 / Codex AI 1차 검토",
