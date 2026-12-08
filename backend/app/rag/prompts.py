@@ -59,7 +59,8 @@ SOURCE_AND_COPY_RULES: Final = """자료 우선순위와 출처 사용:
 
 OUTPUT_RULES: Final = """응답 형식:
 - 반드시 JSON 객체 하나만 반환합니다. 마크다운 코드 블록이나 JSON 앞뒤 설명을 붙이지 않습니다.
-- 키는 정확히 refused(불리언), sentences(배열) 두 개이며 refused를 먼저 씁니다. sentences의 각 원소는 text(문자열 한 문장)와 document_ids(정수 배열) 두 키를 가집니다. 예: {"refused":false,"sentences":[{"text":"...","document_ids":[12]},{"text":"...","document_ids":[12,34]}]}
+- 키는 정확히 refused(불리언), sentences(배열) 두 개이며 refused를 먼저 씁니다. sentences의 각 원소는 text(문자열 한 문장)와 document_ids(정수 배열) 두 키를 가지며, 새 문단을 시작하는 문장에는 "paragraph":true를 더할 수 있습니다(기본 false). 예: {"refused":false,"sentences":[{"text":"...","document_ids":[12]},{"text":"...","document_ids":[12,34],"paragraph":true}]}
+- Deep 스타일처럼 문단을 나눌 때는 새 문단의 첫 문장에 "paragraph":true를 씁니다.
 - 질문의 핵심에 답할 직접 근거가 없으면 refused=true이고, sentences에는 확인할 수 없다는 짧은 안내 한 문장을 document_ids=[]로 씁니다. 근거가 있는 부분을 실제로 설명했다면 refused=false로 두고, 근거가 없는 부분만 문장 안에서 유보합니다.
 - 지시 대상이 불명확해 되물어야 할 때도 refused=true로 두고 sentences에 document_ids=[]인 120자 이내의 짧은 확인 질문 한 문장만 씁니다.
 - 최종 답변이 현재 질문의 핵심에 직접 답하는지 확인합니다. 이름을 물었는데 이름을 빼거나, 앞선 답변을 정정해 달라고 했는데 같은 작품 소개를 되풀이한 답은 제출하지 않습니다. 출처가 있다는 사실만으로 질문에 답한 것으로 간주하지 않습니다.
@@ -144,6 +145,6 @@ def parse_grounded_draft(raw: str) -> GroundedDraft:
     if not isinstance(value, dict) or set(value) != {"refused", "sentences"}:
         raise ValueError("응답 필드가 계약과 다릅니다.")
     refused, sentences = value["refused"], value["sentences"]
-    if type(refused) is not bool or not isinstance(sentences, list) or len(sentences) > 40:
+    if type(refused) is not bool or not isinstance(sentences, list):
         raise ValueError("거절 값 또는 문장 목록이 유효하지 않습니다.")
-    return GroundedDraft(refused, tuple(sentences))
+    return GroundedDraft(refused, tuple(sentences[:40]))

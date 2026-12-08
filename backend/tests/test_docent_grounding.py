@@ -181,3 +181,56 @@ def test_invalid_document_ids_skip_the_sentence(ids):
 def test_malformed_shape_is_rejected(raw):
     with pytest.raises(ValueError):
         validate_response(raw, [_doc()])
+
+
+def test_url_in_clarifying_question_falls_back_to_server_copy():
+    r = validate_response(_raw(("어떤 작품인지 www.evil.com 에서 보셨나요?", []), refused=True), [_doc()])
+    assert r.answer == NO_EVIDENCE_MESSAGE
+
+
+def _flagged(*items):
+    return {"refused": False, "sentences": [
+        {"text": t, "document_ids": ids, "paragraph": p} for t, ids, p in items]}
+
+
+def test_paragraph_flag_joins_with_blank_line():
+    r = validate_response(_flagged(("가.", [4], True), ("나.", [4], False), ("다.", [4], True)), [_doc()])
+    assert r.answer == "가. 나.\n\n다."
+    assert [s.text for s in r.speech] == ["가.", "나.", "다."]
+
+
+def test_paragraph_break_carries_over_a_skipped_sentence():
+    r = validate_response(_flagged(("가.", [4], False), ("나.", [], True), ("다.", [4], False)), [_doc()])
+    assert r.answer == "가.\n\n다."
+
+
+def test_paragraph_must_be_a_bool():
+    r = validate_response(_flagged(("가.", [4], False), ("나.", [4], "yes")), [_doc()])
+    assert r.answer == "가."
+
+
+def test_sentence_length_and_id_count_are_enforced_by_skipping():
+    r = validate_response(_raw(("가.", [4]), ("x" * 1001, [4]), ("나.", list(range(11)))), [_doc()])
+    assert r.answer == "가."
+
+
+def test_more_than_40_sentences_keeps_the_first_40():
+    r = validate_response(_raw(*[(f"문장{i}.", [4]) for i in range(45)]), [_doc()])
+    assert len(r.speech) == 40
+
+
+def test_grounded_answer_model_does_not_reject_a_bad_sentence():
+    from app.docent.grounding import GroundedAnswer
+    GroundedAnswer(refused=False, sentences=[{"text": "x" * 2000, "document_ids": list(range(20))}] * 50)
+
+
+def test_non_dict_item_is_skipped_and_duplicate_ids_deduped():
+    r = validate_response(_raw(("가.", [4, 4])) | {"sentences": ["bad", {"text": "가.", "document_ids": [4, 4]}]}, [_doc()])
+    assert r.answer == "가." and [s.document_id for s in r.sources] == [4]
+
+
+def test_bad_metadata_on_uncited_doc_does_not_sink_answer():
+    bad = _doc(9)
+    bad.metadata["source_url"] = 123
+    r = validate_response(_raw(("가.", [4])), [_doc(), bad])
+    assert r.answer == "가."

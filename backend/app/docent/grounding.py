@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable, Sequence
 
 from langchain_core.documents import Document
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from app.docent.speech import speech_for, spoken
 from app.i18n import Lang, msg
@@ -25,15 +25,17 @@ def no_evidence(lang: Lang = "ko") -> str:
 class SentenceDraft(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    text: str = Field(min_length=1, max_length=1000)
-    document_ids: list[int] = Field(max_length=10)
+    # No size limits here: check_sentence skips a bad sentence instead of failing the whole answer.
+    text: str
+    document_ids: list[int]
+    paragraph: bool = False
 
 
 class GroundedAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     refused: bool
-    sentences: list[SentenceDraft] = Field(max_length=40)
+    sentences: list[SentenceDraft]
 
 
 def style_for_preference(preference: object | None) -> str:
@@ -145,7 +147,8 @@ def direct_chat_response(
     do not pay for an artist lookup.
     """
     if is_no_artist_name_instruction(body.question):
-        return ChatResponse(answer=msg("direct_omit_artist", lang), refused=False, sources=[])
+        answer = msg("direct_omit_artist", lang)
+        return ChatResponse(answer=answer, refused=False, sources=[], speech=speech_for(answer, lang))
     name = getattr(artwork, "artist_name", None)
     if not isinstance(name, str) or not name.strip():
         return None
@@ -158,7 +161,7 @@ def direct_chat_response(
     if lang == "en" and artist_name_en and (english := artist_name_en()):
         name = english
     answer = msg(key, lang, name=name)
-    return ChatResponse(answer=answer, refused=False, sources=[])
+    return ChatResponse(answer=answer, refused=False, sources=[], speech=speech_for(answer, lang))
 
 
 def retrieval_question(body: ChatRequest) -> str:
@@ -226,39 +229,50 @@ def strip_emoji(text: str) -> str:
     return _EMOJI.sub("", text).strip()
 
 
-def check_sentence(item: object, allowed: set[int]) -> tuple[str, tuple[int, ...]] | None:
-    """A sentence may go out only with 1+ retrieved document ids and no URL; None otherwise."""
-    if not isinstance(item, dict) or set(item) != {"text", "document_ids"}:
+_URL = re.compile(r"https?://|www\.", re.IGNORECASE)
+
+
+def check_sentence(item: object, allowed: set[int]) -> tuple[str, tuple[int, ...], bool] | None:
+    """A sentence may go out only with 1..10 retrieved document ids and no URL; None otherwise.
+
+    The last element is whether the sentence starts a new paragraph.
+    """
+    if not isinstance(item, dict) or not {"text", "document_ids"} <= set(item) <= {"text", "document_ids", "paragraph"}:
         return None
-    text, ids = item["text"], item["document_ids"]
-    if not isinstance(text, str) or not isinstance(ids, list) or len(ids) > 10:
+    text, ids, paragraph = item["text"], item["document_ids"], item.get("paragraph", False)
+    if not isinstance(text, str) or not isinstance(ids, list) or type(paragraph) is not bool:
         return None
     text = strip_emoji(text)
-    if not text or len(text) > 1000 or re.search(r"https?://|www\.", text, re.IGNORECASE):
+    if not text or len(text) > 1000 or _URL.search(text):
         return None
-    if not ids or any(type(i) is not int or i not in allowed for i in ids):
+    if not 1 <= len(ids) <= 10 or any(type(i) is not int or i not in allowed for i in ids):
         return None
-    return text, tuple(dict.fromkeys(ids))
+    return text, tuple(dict.fromkeys(ids)), paragraph
 
 
 def assemble(
-    passed: list[tuple[str, tuple[int, ...]]], docs: Sequence[Document], lang: Lang = "ko"
+    passed: list[tuple[str, tuple[int, ...], bool]], docs: Sequence[Document], lang: Lang = "ko"
 ) -> ChatResponse:
     if not passed:
         answer = no_evidence(lang)
         return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
+    used = dict.fromkeys(i for _, ids, _ in passed for i in ids)
     sources = {}
     for doc in docs:
         document_id = doc.metadata["document_id"]
+        if document_id not in used:
+            continue
         source = Source.model_validate(doc.metadata)
         if document_id not in sources or (
             source.basis_sources and not sources[document_id].basis_sources
         ):
             sources[document_id] = source
-    used = dict.fromkeys(i for _, ids in passed for i in ids)
-    texts = [text for text, _ in passed]
+    texts = [text for text, _, _ in passed]
+    answer = texts[0]
+    for text, (_, _, paragraph) in zip(texts[1:], passed[1:]):
+        answer += ("\n\n" if paragraph else " ") + text
     return ChatResponse(
-        answer=" ".join(texts),
+        answer=answer,
         refused=False,
         sources=[sources[i] for i in used],
         speech=[spoken(t, lang) for t in texts],
@@ -275,6 +289,8 @@ def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") ->
         answer = " ".join(t for s in items if (t := strip_emoji(s["text"])))
         if not answer:
             raise ValueError("거절 문장이 비어 있습니다.")
+        if _URL.search(answer):
+            answer = no_evidence(lang)
         asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
         clarification = (
             len(answer) <= 120
@@ -287,9 +303,12 @@ def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") ->
         )
     allowed = {doc.metadata["document_id"] for doc in docs}
     passed = []
+    carry = False  # a paragraph break on a skipped sentence moves to the next passed one
     for item in draft.sentences:
         if (checked := check_sentence(item, allowed)) is None:
             logger.warning("sentence skipped: %r", str(item)[:120])
+            carry = carry or (isinstance(item, dict) and item.get("paragraph") is True)
         else:
-            passed.append(checked)
+            passed.append((checked[0], checked[1], checked[2] or carry))
+            carry = False
     return assemble(passed, docs, lang)

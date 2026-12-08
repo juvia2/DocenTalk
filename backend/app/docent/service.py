@@ -23,6 +23,7 @@ from app.docent.grounding import (
     validate_response,
 )
 from app.docent.grounding import instructions as grounding_instructions
+from app.docent.speech import speech_for
 from app.i18n import Lang, msg
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
@@ -98,11 +99,15 @@ def _personal_answer(works, lang: Lang = "ko") -> str:
     return f"{msg('personal_lead', lang)} " + " · ".join(items)
 
 
+def _reply(text: str, lang: Lang, refused: bool = False) -> ChatResponse:
+    return ChatResponse(answer=text, refused=refused, sources=[], speech=speech_for(text, lang))
+
+
 def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
     art = catalog_service.get_artwork(db, artwork_id, lang)
     route = classify_artwork(db, artwork_id, body.question)
     if route.kind in ("refuse", "other_artist"):
-        return ChatResponse(answer=refusal_message(route, lang), refused=True, sources=[])
+        return _reply(refusal_message(route, lang), lang, refused=True)
     if (
         route.kind == "rag"
         and len(getattr(route, "artists", ())) <= 1
@@ -111,37 +116,31 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
     ):
         return direct
     if not docent_scope.is_artwork_request(art, body):
-        return ChatResponse(
-            answer=refusal_message(Route("refuse", "off_topic"), lang),
-            refused=True,
-            sources=[],
-        )
+        return _reply(refusal_message(Route("refuse", "off_topic"), lang), lang, refused=True)
     if route.kind in ("recommend_similar", "recommend_personal"):
         if route.kind == "recommend_personal" and user_id is None:
             works = recommendation_service.similar(db, artwork_id=artwork_id)
             login_hint = msg("login_hint", lang)
-            return ChatResponse(
-                answer=(
+            return _reply(
+                (
                     f"{login_hint} {msg('login_similar_lead', lang)} {_titles(works, lang)}"
                     if works
                     else f"{login_hint} {_similar_answer(works, lang)}"
                 ),
-                refused=False,
-                sources=[],
+                lang,
             )
         works = (
             recommendation_service.recommend_artworks(db, user_id=user_id)
             if route.kind == "recommend_personal"
             else recommendation_service.similar(db, artwork_id=artwork_id)
         )
-        return ChatResponse(
-            answer=(
+        return _reply(
+            (
                 _personal_answer(works, lang)
                 if route.kind == "recommend_personal"
                 else _similar_answer(works, lang)
             ),
-            refused=False,
-            sources=[],
+            lang,
         )
     try:
         docs = retrieve(db, artwork_id, retrieval_question(body))[:40]
@@ -159,11 +158,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         ) from None
     if not docs:
         logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
-        return ChatResponse(
-            answer=no_evidence(lang),
-            refused=True,
-            sources=[],
-        )
+        return _reply(no_evidence(lang), lang, refused=True)
     draft = generate(
         GroundedAnswer,
         instructions(db, user_id, body.explanation_style, lang),
@@ -176,11 +171,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
             "answer validation failed: %s: %s | docs=%d draft.refused=%s sentences=%d",
             type(exc).__name__, str(exc)[:200], len(docs), draft.refused, len(draft.sentences),
         )
-        return ChatResponse(
-            answer=no_evidence(lang),
-            refused=True,
-            sources=[],
-        )
+        return _reply(no_evidence(lang), lang, refused=True)
     if response.refused:
         logger.warning(
             "model refused: docs=%d draft.refused=%s sentences=%d answer=%r",
