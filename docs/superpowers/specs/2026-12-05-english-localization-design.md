@@ -1,6 +1,6 @@
 # 영어 지원(한국어·영어 2개 언어) 설계
 
-날짜: 2026-12-05 · 상태: 사용자 승인(2026-12-06), 0단계·1단계(백엔드) 구현 완료(브랜치 `feat/english-backend`, 미병합) · 규모: 프로젝트(여러 단계) · 1단계 계획: `docs/superpowers/plans/2026-12-06-english-localization-backend.md`
+날짜: 2026-12-05 · 상태: 사용자 승인(2026-12-06), 0·1단계 완료·병합, 2·4단계(화면) 구현 완료(브랜치 `feat/english-frontend`, 미병합) · 규모: 프로젝트(여러 단계) · 1단계 계획: `docs/superpowers/plans/2026-12-06-english-localization-backend.md`
 
 ## 의도와 이유
 
