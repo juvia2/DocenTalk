@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../auth/browser_env.dart';
+import '../l10n/strings.dart';
 import '../social.dart';
 import '../state.dart';
 import 'design.dart';
@@ -288,6 +291,7 @@ class _Header extends StatelessWidget {
                     ),
                   ),
               const SizedBox(width: 8),
+              const LanguageToggle(),
               Builder(
                 builder: (context) => IconButton(
                   key: const ValueKey('navigation-/mypage'),
@@ -658,6 +662,51 @@ class _AccountDrawerState extends State<AccountDrawer> {
   }
 }
 
+/// `KO | EN`. 고르면 저장하고 새로고침해 화면과 서버 데이터를 그 언어로 다시 받는다.
+class LanguageToggle extends StatelessWidget {
+  const LanguageToggle({super.key});
+
+  Future<void> _choose(String lang) async {
+    if (lang == appLang) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(langKey, lang);
+    } catch (_) {
+      return; // 저장소가 막힌 창에서는 새로고침해도 바뀌지 않으므로 그대로 둔다.
+    }
+    reloadPage();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: tr.languageSwitch,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final lang in const ['ko', 'en']) ...[
+          if (lang == 'en')
+            Text('|', style: sans(11, color: const Color(0xff6b6f68))),
+          TextButton(
+            key: ValueKey('language-$lang'),
+            onPressed: () => _choose(lang),
+            style: TextButton.styleFrom(
+              minimumSize: const Size(32, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+            ),
+            child: Text(
+              lang.toUpperCase(),
+              style: sans(
+                11,
+                color: lang == appLang ? Colors.white : const Color(0xff8c9188),
+              ),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+}
+
 class _Footer extends StatelessWidget {
   const _Footer();
   @override
@@ -676,6 +725,7 @@ class _Footer extends StatelessWidget {
           runSpacing: 12,
           children: [
             const _HomeLink(child: Brand(small: true, color: Colors.white)),
+            const LanguageToggle(),
             Text(
               '© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.',
               style: sans(11, color: const Color(0xffb3b8ae)),

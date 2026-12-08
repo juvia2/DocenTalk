@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'api/artlog_api.dart';
 import 'auth/auth_session.dart';
 import 'auth/firebase_session.dart';
 import 'config.dart';
+import 'l10n/strings.dart';
 import 'state.dart';
 import 'ui/design.dart';
 import 'ui/app_theme.dart';
@@ -26,8 +26,15 @@ import 'pages/exhibition_page.dart';
 import 'pages/exhibition_artwork_page.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
   const config = AppConfig();
+  final prefs = await SharedPreferences.getInstance();
+  useLang(
+    pickLang(
+      prefs.getString(langKey),
+      binding.platformDispatcher.locale.languageCode,
+    ),
+  );
   AuthSession? session;
   String? authError;
   if (config.firebaseAuth) {
@@ -42,7 +49,7 @@ Future<void> main() async {
   final state = ArtlogState(
     config,
     ArtlogApi(baseUrl: config.apiBaseUrl),
-    await SharedPreferences.getInstance(),
+    prefs,
     session: session,
     authError: authError,
   );
@@ -253,9 +260,9 @@ class _ArtlogAppState extends State<ArtlogApp> {
       title: 'Docentalk · 일상에 한 점',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
-      locale: const Locale('ko'),
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('ko'), Locale('en')],
+      locale: Locale(appLang),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: docentalkTheme(),
     ),
   );

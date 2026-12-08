@@ -5,6 +5,7 @@ import '../models.dart';
 import '../diary.dart';
 import '../exhibition.dart';
 import '../exhibition_access.dart';
+import '../l10n/strings.dart';
 import '../mypage.dart';
 import '../member_profile.dart';
 import '../social.dart';
@@ -38,8 +39,13 @@ class ArtlogApi {
     if (prefix.endsWith('/api')) {
       prefix = prefix.substring(0, prefix.length - 4);
     }
+    // 한국어 요청 주소는 그대로 두고, 영어일 때만 lang 을 붙인다.
+    final params = {...?query, if (isEnglish) 'lang': 'en'};
     return _base
-        .replace(path: '$prefix/api/$path', queryParameters: query)
+        .replace(
+          path: '$prefix/api/$path',
+          queryParameters: params.isEmpty ? null : params,
+        )
         .removeFragment();
   }
 
@@ -111,8 +117,14 @@ class ArtlogApi {
           final detail = object(
             jsonDecode(utf8.decode(response.bodyBytes)),
           )['detail'];
-          if (detail is String &&
-              (detail.startsWith('컬렉션은 ') || detail.startsWith('컬렉션에는 '))) {
+          // 한도 안내는 서버 문구를 그대로 보인다 (backend app/i18n.py 의 앞부분과 같아야 한다).
+          const limitMessages = [
+            '컬렉션은 ',
+            '컬렉션에는 ',
+            'Collections are limited ',
+            'A collection can hold ',
+          ];
+          if (detail is String && limitMessages.any(detail.startsWith)) {
             throw ApiException(detail, status: 409);
           }
         }
