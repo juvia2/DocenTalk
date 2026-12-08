@@ -34,7 +34,7 @@
     "_art-history/east-and-west-in-the-same-years": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-08",
-      "content_sha256": "6599fc95942acc4a664830089d988cf0056ae6f3247e41308e71d3bd39c44815"
+      "content_sha256": "2f9735d3746a9544bdaa3157ab99139c03a7db916702015c1eb2fd0efae809d8"
     },
     "_art-history/expressionism": {
       "reviewer": "ju (승인)",
@@ -66,10 +66,25 @@
       "reviewed_on": "2026-12-06",
       "content_sha256": "bf6e1a8fd13c91649493925a64da97a36d242bd89a7832fb7e8d356c13f213b1"
     },
+    "_art-history/joseon-early-and-middle-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "50b9f08af5fa058e21ce93c5ef52c0ddf917e217660c96261ef4255e28c10acb"
+    },
+    "_art-history/joseon-final-period-painting": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "09500f0fd6c304c6441237904b82a80d284a5d24adc9046fc924c7161893111d"
+    },
     "_art-history/joseon-late-painting": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "fe314bfde9b55e1d0bc8b264425f5040423cda38a268af2f9bd6e285ae3532f4"
+    },
+    "_art-history/painters-around-jeong-seon-and-kim-hong-do": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "9db3be8a2d63d54f5c077cdff7f07362dc0d70091c6e14c85bc9174f8f2b94ce"
     },
     "_art-history/plein-air": {
       "reviewer": "ju (승인)",
