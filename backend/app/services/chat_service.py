@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from sqlalchemy.orm import Session
 
 from app.core import timeutil
+from app.docent.speech import speech_for
 from app.models import ChatRole
 from app.repositories import chat_repository
 from app.schemas.chat import ChatMessageOut, ChatResponse, ChatSummary
@@ -61,9 +62,12 @@ def save_exchange(
 
 
 def list_messages(
-    db: Session, *, user_id: int, artwork_id: int
+    db: Session, *, user_id: int, artwork_id: int, lang: str
 ) -> list[ChatMessageOut]:
-    """Empty when the user never asked about this artwork."""
+    """Empty when the user never asked about this artwork.
+
+    The answer language is not stored, so saved answers are read in the current UI language.
+    """
 
     session_id = chat_repository.get_session_id(
         db, user_id=user_id, artwork_id=artwork_id
@@ -77,6 +81,7 @@ def list_messages(
             content=m.content,
             refused=m.refused,
             sources=m.sources or [],
+            speech=speech_for(m.content, lang) if m.role == ChatRole.ASSISTANT.value else [],
             created_at=m.created_at.replace(tzinfo=UTC),
         )
         for m in chat_repository.list_messages(db, session_id=session_id)

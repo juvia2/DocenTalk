@@ -49,7 +49,7 @@
 | POST | `/api/artworks/{artwork_id}/chat` | `ChatResponse` | 선택 | 도슨트 질문. 로그인 상태면 질문과 답변을 저장 |
 | POST | `/api/artworks/{artwork_id}/chat/stream` | SSE | 선택 | 같은 질문을 실시간으로 전송하고 완료 시 저장 |
 | POST | `/api/tts` | `audio/mpeg` | | 서버가 서명한 답변 문장(`speech[]`의 `text`·`lang`·`sig`, 600자 이하)을 읽어준다. 서명 불일치 403, 목소리·비밀키·자격 증명 미설정 503, 하루 글자 상한(무료 월 사용량의 90%를 일수로 나눔) 도달 429 `{"detail":"tts_quota"}`, Google 오류 502 |
-| GET | `/api/artworks/{artwork_id}/chat/messages` | `ChatMessageOut[]` | 필요 | 이 작품과 나눈 내 대화, 오래된 순. 대화가 없으면 빈 배열 |
+| GET | `/api/artworks/{artwork_id}/chat/messages` | `ChatMessageOut[]` | 필요 | 이 작품과 나눈 내 대화, 오래된 순. 대화가 없으면 빈 배열. `?lang=`(ko 또는 en)을 따라 assistant 메시지에 `speech`(서명된 읽기 문장)가 붙는다. 답변 언어는 저장하지 않으므로 지금 화면 언어로 읽는다 |
 | DELETE | `/api/artworks/{artwork_id}/chat` | `204` | 필요 | 이 작품 대화 초기화. 대화가 없어도 `204` |
 | GET | `/api/me/chats` | `ChatSummary[]` | 필요 | 내가 대화한 작품, 최근 대화순 |
 | PUT | `/api/artworks/{artwork_id}/like` | `204` | 필요 | 좋아요. 여러 번 호출해도 결과 동일 |
