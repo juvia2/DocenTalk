@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../mypage.dart';
 import '../state.dart';
@@ -111,7 +112,9 @@ class _CollectionEditorState extends State<_CollectionEditor> {
   @override
   Widget build(BuildContext context) => SurfaceDialog(
     title: Text(
-      widget.collection == null ? '새 전시 만들기' : '전시 편집',
+      widget.collection == null
+          ? tr.cCollectionCreateTitle
+          : tr.cCollectionEditTitle,
       style: serif(22),
     ),
     content: SizedBox(
@@ -122,7 +125,10 @@ class _CollectionEditorState extends State<_CollectionEditor> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '나만의 기준으로 작은 전시를 꾸려 보세요. 지금은 나만 볼 수 있어요. 최대 $maxSavedCollections개, 각 $maxCollectionArtworks점까지 저장할 수 있어요.',
+              tr.cCollectionEditorIntro(
+                maxSavedCollections,
+                maxCollectionArtworks,
+              ),
               style: sans(12, color: muted),
             ),
             const SizedBox(height: 20),
@@ -130,9 +136,9 @@ class _CollectionEditorState extends State<_CollectionEditor> {
               controller: name,
               enabled: !busy,
               maxLength: 80,
-              decoration: const InputDecoration(
-                labelText: '전시 이름',
-                hintText: '예: 비 오는 날의 풍경',
+              decoration: InputDecoration(
+                labelText: tr.cCollectionName,
+                hintText: tr.cCollectionNameHint,
               ),
             ),
             const SizedBox(height: 10),
@@ -142,7 +148,9 @@ class _CollectionEditorState extends State<_CollectionEditor> {
               maxLength: 500,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(labelText: '취향 한 줄 (선택)'),
+              decoration: InputDecoration(
+                labelText: tr.cCollectionDescription,
+              ),
             ),
             if (error != null) Text(error!, style: sans(12, color: warn)),
           ],
@@ -152,9 +160,12 @@ class _CollectionEditorState extends State<_CollectionEditor> {
     actions: [
       TextButton(
         onPressed: busy ? null : () => Navigator.pop(context),
-        child: const Text('취소'),
+        child: Text(tr.cCommonCancel),
       ),
-      ArtButton(busy ? '저장 중…' : '전시 저장', onTap: busy ? null : save),
+      ArtButton(
+        busy ? tr.cCollectionSaving : tr.cCollectionSave,
+        onTap: busy ? null : save,
+      ),
     ],
   );
 }
@@ -220,7 +231,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         if (current()) {
           setState(
             () =>
-                themeMessage = 'AI 취향 모음을 불러오지 못했어요. ${ArtlogState.message(e)}',
+                themeMessage = tr.cCollectionThemeError(ArtlogState.message(e)),
           );
         }
       } finally {
@@ -245,19 +256,16 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
       builder: (_) => AccountGuard(
         state: s,
         child: SurfaceDialog(
-          title: Text('전시를 삭제할까요?', style: serif(21)),
-          content: Text(
-            '‘${c.name}’의 묶음이 삭제돼요. 좋아요와 다이어리 기록은 그대로 남아요.',
-            style: sans(13),
-          ),
+          title: Text(tr.cCollectionDeleteTitle, style: serif(21)),
+          content: Text(tr.cCollectionDeleteBody(c.name), style: sans(13)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('취소'),
+              child: Text(tr.cCommonCancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('삭제'),
+              child: Text(tr.cCommonDelete),
             ),
           ],
         ),
@@ -286,7 +294,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         runSpacing: 12,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text('아카이브 폴더', style: serif(26)),
+          Text(tr.cCollectionHeading, style: serif(26)),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -295,7 +303,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                 height: 44,
                 child: IconButton(
                   key: const ValueKey('collections-refresh'),
-                  tooltip: '아카이브 새로고침',
+                  tooltip: tr.cCollectionRefresh,
                   onPressed: loading || themeLoading ? null : load,
                   style: editorialButtonStyle(
                     minimumSize: const Size(44, 44),
@@ -319,7 +327,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '새 전시',
+                        tr.cCollectionNew,
                         style: sans(
                           13,
                           height: 1.2,
@@ -338,22 +346,15 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         ],
       ),
       const SizedBox(height: 18),
-      Text(
-        '그림을 둘러보고 마음에 드는 작품에 좋아요해 보세요. AI가 끌린 그림들의 분위기를 읽고 '
-        '‘잔잔한 저녁에 어울리는 그림’ 같은 감성 폴더를 만들어 드려요.',
-        style: sans(12, color: muted),
-      ),
+      Text(tr.cCollectionIntro, style: sans(12, color: muted)),
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        title: Text('AI 취향 폴더는 언제 생기나요?', style: sans(12)),
+        title: Text(tr.cCollectionWhenTitle, style: sans(12)),
         childrenPadding: const EdgeInsets.only(bottom: 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '작품 3점 정도를 감상하거나 좋아요하면 분위기가 다른 2~4개의 폴더가 생기고, '
-            '아직 보지 않은 어울리는 그림도 함께 담겨요.\n'
-            '좋아요가 바뀌거나 새 작품을 3점 이상 더 보면 새로 꾸며져요.\n'
-            '마음에 드는 폴더는 상세에서 ‘내가 만든 전시로 저장’을 눌러 직접 편집할 수 있어요.',
+            tr.cCollectionWhenBody,
             style: sans(12, color: muted, height: 1.8),
           ),
         ],
@@ -371,7 +372,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  '감상한 그림에서 어울리는 분위기를 찾고 있어요…',
+                  tr.cCollectionFinding,
                   style: sans(12, color: muted),
                 ),
               ),
@@ -392,8 +393,8 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
         ),
       if (error != null)
         EmptyView(
-          '내가 만든 전시를 불러오지 못했어요. $error',
-          action: ArtButton('다시 불러오기', onTap: load),
+          tr.cCollectionLoadError(error!),
+          action: ArtButton(tr.cCommonReload, onTap: load),
         ),
       LayoutBuilder(
         builder: (context, c) {
@@ -414,8 +415,11 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                   child: _SpecialCollectionCard(
                     key: ValueKey('collection-auto-${theme.key}'),
                     title: theme.name,
-                    badge: 'AI 취향',
-                    subtitle: '${theme.count}점 · ${theme.description}',
+                    badge: tr.cCollectionAiBadge,
+                    subtitle: tr.cCollectionThemeSubtitle(
+                      theme.count,
+                      theme.description,
+                    ),
                     cover: theme.cover,
                     emptyIcon: Icons.photo_outlined,
                     onTap: () async {
@@ -459,7 +463,7 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                                 Text(keepWords(group.name), style: serif(20)),
                                 const SizedBox(height: 5),
                                 Text(
-                                  '${group.count}점 · 나만 보기',
+                                  tr.cCollectionPrivateCount(group.count),
                                   style: sans(11, color: muted),
                                 ),
                                 if (group.description.isNotEmpty) ...[
@@ -489,11 +493,13 @@ class _CollectionWorkspaceState extends State<CollectionWorkspace> {
                                     await load();
                                   }
                                 },
-                                child: const Text('편집'),
+                                child: Text(tr.cCollectionEdit),
                               ),
                               const Spacer(),
                               IconButton(
-                                tooltip: '${group.name} 전시 삭제',
+                                tooltip: tr.cCollectionDeleteTooltip(
+                                  group.name,
+                                ),
                                 onPressed: () => remove(group),
                                 icon: const Icon(
                                   Icons.delete_outline,
@@ -549,9 +555,9 @@ class _LikedCollectionCard extends StatelessWidget {
     final works = ArtlogScope.of(context).likedWorks;
     return _SpecialCollectionCard(
       key: const ValueKey('collection-liked-default'),
-      title: '좋아요한 작품',
-      badge: '기본',
-      subtitle: '${works.length}점 · 좋아요를 누르면 자동으로 담겨요',
+      title: tr.cCollectionLikedTitle,
+      badge: tr.cCollectionDefaultBadge,
+      subtitle: tr.cCollectionLikedSubtitle(works.length),
       cover: works.firstOrNull,
       emptyIcon: Icons.favorite_border,
       onTap: () => context.push('/collection/likes'),
@@ -665,7 +671,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
         Navigator.pop(context);
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('내가 만든 전시에 담았어요.')));
+        ).showSnackBar(SnackBar(content: Text(tr.cCollectionAdded)));
       }
     } catch (e) {
       if (mounted) setState(() => error = ArtlogState.message(e));
@@ -676,7 +682,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
 
   @override
   Widget build(BuildContext context) => SurfaceDialog(
-    title: Text('이 그림을 어디에 담을까요?', style: serif(21)),
+    title: Text(tr.cCollectionPickTitle, style: serif(21)),
     content: SizedBox(
       width: 420,
       height: 300,
@@ -687,7 +693,7 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
             return EmptyView(
               ArtlogState.message(snap.error!),
               action: ArtButton(
-                '다시 불러오기',
+                tr.cCommonReload,
                 onTap: () => setState(
                   () => future = widget.state.collections(force: true),
                 ),
@@ -704,14 +710,14 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
               for (final c in snap.data!)
                 ListTile(
                   title: Text(c.name),
-                  subtitle: Text('${c.count}점'),
+                  subtitle: Text(tr.cCollectionCount(c.count)),
                   trailing: const Icon(Icons.add_circle_outline),
                   onTap: busy ? null : () => add(c.id),
                 ),
               if (snap.data!.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Text('전시를 먼저 만들어 보세요.'),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(tr.cCollectionCreateFirst),
                 ),
             ],
           );
@@ -721,10 +727,10 @@ class _ArtworkCollectionPickerState extends State<_ArtworkCollectionPicker> {
     actions: [
       TextButton(
         onPressed: busy ? null : () => Navigator.pop(context),
-        child: const Text('닫기'),
+        child: Text(tr.cCommonClose),
       ),
       ArtButton(
-        '새 전시',
+        tr.cCollectionNew,
         onTap: busy
             ? null
             : () async {

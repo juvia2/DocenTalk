@@ -7,6 +7,8 @@ String get _agent => web.window.navigator.userAgent;
 bool get isInAppBrowser =>
     RegExp(r'KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line/').hasMatch(_agent);
 
+void reloadPage() => web.window.location.reload();
+
 // Storage can throw in private windows; then the value is simply missing.
 String? sessionValue(String key) {
   try {

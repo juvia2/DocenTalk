@@ -1,3 +1,4 @@
+import 'l10n/strings.dart';
 import 'models.dart';
 
 /// Another member as shown in follow lists. `id` is the opaque public id.
@@ -5,7 +6,7 @@ class MemberCard {
   const MemberCard({required this.id, required this.nickname});
   final String id, nickname;
   factory MemberCard.fromJson(Json j) =>
-      MemberCard(id: text(j['id']), nickname: text(j['nickname'], '감상가'));
+      MemberCard(id: text(j['id']), nickname: text(j['nickname'], tr.aSocialViewer));
 }
 
 /// Public profile header. Counts are null when the member hides follow lists.
@@ -25,7 +26,7 @@ class PublicMember extends MemberCard {
   final bool followListPublic, isFollowing, isMe;
   factory PublicMember.fromJson(Json j) => PublicMember(
     id: text(j['id']),
-    nickname: text(j['nickname'], '감상가'),
+    nickname: text(j['nickname'], tr.aSocialViewer),
     intro: j['intro'] as String?,
     followerCount: (j['follower_count'] as num?)?.toInt(),
     followingCount: (j['following_count'] as num?)?.toInt(),

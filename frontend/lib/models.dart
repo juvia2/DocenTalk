@@ -1,3 +1,5 @@
+import 'l10n/strings.dart';
+
 typedef Json = Map<String, dynamic>;
 
 String text(Object? value, [String fallback = '']) =>
@@ -15,9 +17,15 @@ List<dynamic> items(Object? value) {
 class Movement {
   const Movement({required this.id, required this.name});
   final String id, name;
-  factory Movement.fromJson(Json j) =>
-      Movement(id: text(j['id']), name: text(j['name']));
+  factory Movement.fromJson(Json j) => Movement(
+    id: text(j['id']),
+    name: _localized(text(j['name']), text(j['name_en'])).$1,
+  );
 }
+
+/// (이름, 영어 표기). 영어 화면에서는 영어 표기를 이름으로 올리고 아래 줄은 비워 같은 이름이 두 번 보이지 않게 한다.
+(String, String) _localized(String name, String english) =>
+    isEnglish && english.isNotEmpty ? (english, '') : (name, english);
 
 // 영어 표기와 원어 표기가 다른 서양 작가만 적는다 (대부분은 같다).
 const _nativeNames = {'Rembrandt van Rijn': 'Rembrandt Harmenszoon van Rijn'};
@@ -58,6 +66,7 @@ class Artist {
     this.portrait = '',
     this.reason = '',
     this.nationality = '',
+    this.summaryLang = 'ko',
   });
   (String, String) get names => artistNames(
     english,
@@ -74,35 +83,44 @@ class Artist {
       summary,
       portrait,
       reason,
-      nationality;
-  factory Artist.fromJson(Json j) => Artist(
-    id: text(j['id']),
-    slug: text(j['slug']),
-    name: text(j['name']),
-    english: text(j['name_en']),
-    nationality: text(j['nationality']),
-    years: text(
-      j['years'],
-      '${j['birth_year'] ?? '?'}–${j['death_year'] ?? '?'}',
-    ),
-    movementId: text(j['movement_id']),
-    movement: text(j['movement_name'], text(object(j['movement'])['name'])),
-    summary: text(j['summary']),
-    portrait: text(j['portrait_url']),
-    reason: text(j['reason']),
-  );
+      nationality,
+      summaryLang;
+  factory Artist.fromJson(Json j) {
+    final (name, english) = _localized(text(j['name']), text(j['name_en']));
+    final movement = object(j['movement']);
+    return Artist(
+      id: text(j['id']),
+      slug: text(j['slug']),
+      name: name,
+      english: english,
+      nationality: text(j['nationality']),
+      years: text(
+        j['years'],
+        '${j['birth_year'] ?? '?'}–${j['death_year'] ?? '?'}',
+      ),
+      movementId: text(j['movement_id']),
+      movement: text(
+        j['movement_name'],
+        _localized(text(movement['name']), text(movement['name_en'])).$1,
+      ),
+      summary: text(j['summary']),
+      summaryLang: text(j['summary_lang'], 'ko'),
+      portrait: text(j['portrait_url']),
+      reason: text(j['reason']),
+    );
+  }
 }
 
-const _imageSources = {
-  'wikimedia.org': '위키미디어 공용',
-  'museum.go.kr': '국립중앙박물관',
-  'vangoghmuseum.nl': '반 고흐 미술관',
-  'rijksmuseum.nl': '암스테르담 국립미술관',
-  'artic.edu': '시카고 미술관',
-  'metmuseum.org': '메트로폴리탄 미술관',
-  'clevelandart.org': '클리블랜드 미술관',
-  'getty.edu': '게티 미술관',
-  'staedelmuseum.de': '슈테델 미술관',
+Map<String, String> get _imageSources => {
+  'wikimedia.org': tr.aImageWikimedia,
+  'museum.go.kr': tr.aImageNationalMuseumKorea,
+  'vangoghmuseum.nl': tr.aImageVanGoghMuseum,
+  'rijksmuseum.nl': tr.aImageRijksmuseum,
+  'artic.edu': tr.aImageArtInstituteChicago,
+  'metmuseum.org': tr.aImageMet,
+  'clevelandart.org': tr.aImageCleveland,
+  'getty.edu': tr.aImageGetty,
+  'staedelmuseum.de': tr.aImageStaedel,
 };
 
 class Artwork {
@@ -129,6 +147,7 @@ class Artwork {
     this.isFeatured = false,
     this.viewCount = 0,
     this.imageAspectRatio,
+    this.descriptionLang = 'ko',
   });
   final String id,
       slug,
@@ -147,7 +166,8 @@ class Artwork {
       collection,
       sourceUrl,
       imageLicense,
-      reason;
+      reason,
+      descriptionLang;
   final bool asset, isFeatured;
   final int viewCount;
   final double? imageAspectRatio;
@@ -163,19 +183,29 @@ class Artwork {
 
   factory Artwork.fromJson(Json j) {
     final artist = object(j['artist']);
+    final movement = object(j['movement']);
+    final (title, titleEn) = _localized(text(j['title']), text(j['title_en']));
+    final (artistName, artistEnglish) = _localized(
+      text(j['artist_name'], text(artist['name'])),
+      text(j['artist_name_en'], text(artist['name_en'])),
+    );
     return Artwork(
       id: text(j['id']),
       slug: text(j['slug']),
-      title: text(j['title']),
-      titleEn: text(j['title_en']),
+      title: title,
+      titleEn: titleEn,
       artistId: text(j['artist_id'], text(artist['id'])),
-      artistName: text(j['artist_name'], text(artist['name'])),
-      artistEnglish: text(j['artist_name_en'], text(artist['name_en'])),
+      artistName: artistName,
+      artistEnglish: artistEnglish,
       year: text(j['year_label'], text(j['year_start'])),
       movementId: text(j['movement_id']),
-      movement: text(j['movement_name'], text(object(j['movement'])['name'])),
+      movement: text(
+        j['movement_name'],
+        _localized(text(movement['name']), text(movement['name_en'])).$1,
+      ),
       image: text(j['image_url']),
       description: text(j['description']),
+      descriptionLang: text(j['description_lang'], 'ko'),
       medium: text(j['medium']),
       dimensions: text(j['dimensions']),
       collection: text(j['collection']),
@@ -231,11 +261,11 @@ class Source {
   final String id, title, name, url, type, license;
   final List<BasisSource> basisSources;
   String get typeLabel => switch (type) {
-    'artist_bio' => '작가 이야기',
-    'artwork_commentary' => '작품 해설',
-    'artist_comparison' => '작가 비교',
-    'art_history' => '미술사',
-    _ => '근거 자료',
+    'artist_bio' => tr.aSourceArtistBio,
+    'artwork_commentary' => tr.aSourceCommentary,
+    'artist_comparison' => tr.aSourceComparison,
+    'art_history' => tr.aSourceArtHistory,
+    _ => tr.aSourceOther,
   };
   factory Source.fromJson(Json j) => Source(
     id: text(j['document_id']),

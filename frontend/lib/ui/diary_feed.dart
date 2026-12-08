@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../diary.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import 'design.dart';
@@ -48,17 +49,17 @@ class _ImpressionDeleteButtonState extends State<ImpressionDeleteButton> {
         builder: (c) => AccountGuard(
           state: s,
           child: SurfaceDialog(
-            title: const Text('이 감상을 삭제할까요?'),
-            content: const Text('피드와 감상 기록에서 삭제되며 되돌릴 수 없어요.'),
+            title: Text(tr.cDiaryDeleteTitle),
+            content: Text(tr.cDiaryDeleteBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('취소'),
+                child: Text(tr.cCommonCancel),
               ),
               TextButton(
                 key: const ValueKey('confirm-impression-delete'),
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('삭제'),
+                child: Text(tr.cCommonDelete),
               ),
             ],
           ),
@@ -76,7 +77,7 @@ class _ImpressionDeleteButtonState extends State<ImpressionDeleteButton> {
       widget.onDeleted?.call();
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('감상을 삭제했어요.')));
+      ).showSnackBar(SnackBar(content: Text(tr.cDiaryDeleted)));
     } catch (e) {
       if (mounted && s.userKey == identity) showError(context, e);
     } finally {
@@ -96,7 +97,7 @@ class _ImpressionDeleteButtonState extends State<ImpressionDeleteButton> {
     }
     return IconButton(
       key: ValueKey('delete-impression-${widget.entry.id}'),
-      tooltip: '감상 삭제',
+      tooltip: tr.cDiaryDeleteTooltip,
       onPressed: busy || !widget.enabled ? null : remove,
       icon: deleting
           ? const SizedBox(
@@ -185,12 +186,14 @@ class _DiaryFeedViewState extends State<DiaryFeedView> {
           children: [
             Expanded(
               child: Text(
-                comments ? '이 작품의 감상 ${entries.length}' : '최근 감상',
+                comments
+                    ? tr.cDiaryArtworkCount(entries.length)
+                    : tr.cDiaryRecent,
                 style: serif(20),
               ),
             ),
             IconButton(
-              tooltip: '감상 피드 새로고침',
+              tooltip: tr.cDiaryRefresh,
               onPressed: loading ? null : () => load(),
               icon: const Icon(Icons.refresh, size: 19),
             ),
@@ -218,7 +221,7 @@ class _DiaryFeedViewState extends State<DiaryFeedView> {
           EmptyView(
             error!,
             action: ArtButton(
-              '다시 불러오기',
+              tr.cCommonReload,
               onTap: () => load(more: entries.isNotEmpty),
             ),
           ),
@@ -227,18 +230,18 @@ class _DiaryFeedViewState extends State<DiaryFeedView> {
               ? Padding(
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   child: Text(
-                    '아직 남겨진 감상이 없어요. 첫 감상을 남겨 보세요.',
+                    tr.cDiaryNoComments,
                     style: sans(12, color: muted),
                   ),
                 )
-              : const EmptyView(
-                  '아직 공개된 감상평이 없어요.',
-                  description: '그림을 보고 떠오른 생각을 나눠보세요.',
+              : EmptyView(
+                  tr.cDiaryNoPublic,
+                  description: tr.cDiaryNoPublicHint,
                 ),
         if (!loading && error == null && cursor != null)
           Center(
             child: ArtButton(
-              '감상평 더 보기',
+              tr.cDiaryMore,
               outline: true,
               onTap: () => load(more: true),
             ),
@@ -325,9 +328,13 @@ class _ImpressionCommentState extends State<ImpressionComment> {
                     ),
                     if (!e.isPublic) ...[
                       const SizedBox(width: 6),
-                      const Tooltip(
-                        message: '나만 보는 감상',
-                        child: Icon(Icons.lock_outline, size: 13, color: muted),
+                      Tooltip(
+                        message: tr.cDiaryOnlyMe,
+                        child: const Icon(
+                          Icons.lock_outline,
+                          size: 13,
+                          color: muted,
+                        ),
                       ),
                     ],
                     ImpressionDeleteButton(entry: e),
@@ -345,7 +352,9 @@ class _ImpressionCommentState extends State<ImpressionComment> {
                 if (long)
                   TextButton(
                     onPressed: () => setState(() => expanded = !expanded),
-                    child: Text(expanded ? '접기' : '더 보기'),
+                    child: Text(
+                      expanded ? tr.cDiaryCollapse : tr.cDiaryExpand,
+                    ),
                   ),
               ],
             ),
@@ -394,18 +403,16 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
         final replace = await showDialog<bool>(
           context: context,
           builder: (c) => SurfaceDialog(
-            title: const Text('이 작품의 감상을 바꿀까요?'),
-            content: const Text(
-              '감상은 작품마다 한 편 남길 수 있어요. 이 작품에 남긴 감상이 이 내용으로 바뀌어요.',
-            ),
+            title: Text(tr.cDiaryReplaceTitle),
+            content: Text(tr.cDiaryReplaceBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('취소'),
+                child: Text(tr.cCommonCancel),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(c, true),
-                child: const Text('바꾸기'),
+                child: Text(tr.cDiaryReplace),
               ),
             ],
           ),
@@ -443,7 +450,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
       style: sans(13),
       onSubmitted: (_) => submit(),
       decoration: InputDecoration(
-        hintText: '이 그림에 대한 감상을 남겨 보세요',
+        hintText: tr.cDiaryHint,
         hintStyle: sans(12, color: muted),
         counterText: '',
       ),
@@ -453,7 +460,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
       children: [
         Semantics(
           toggled: isPublic,
-          label: '감상 공개',
+          label: tr.cDiaryVisibilityLabel,
           child: FilledButton(
             key: const ValueKey('impression-visibility'),
             onPressed: busy ? null : () => setState(() => isPublic = !isPublic),
@@ -463,7 +470,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             ),
             child: Text(
-              isPublic ? '공개' : '비공개',
+              isPublic ? tr.cDiaryPublic : tr.cDiaryPrivate,
               style: sans(
                 12,
                 height: 1.2,
@@ -483,7 +490,7 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           ),
           child: Text(
-            busy ? '저장 중' : '게시',
+            busy ? tr.cDiarySaving : tr.cDiaryPost,
             style: sans(13, height: 1.2, color: onInk, weight: FontWeight.w600),
           ),
         ),
@@ -491,7 +498,10 @@ class _ImpressionComposerState extends State<ImpressionComposer> {
     );
     return LayoutBuilder(
       builder: (context, c) {
-        final avatar = AuthorAvatar(name.isEmpty ? '나' : name, radius: 16);
+        final avatar = AuthorAvatar(
+          name.isEmpty ? tr.cDiaryMe : name,
+          radius: 16,
+        );
         // Narrow screens put the visibility toggle and button under the field.
         if (c.maxWidth < 520) {
           return Column(
@@ -640,7 +650,7 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                         ),
                         child: Text(
-                          following ? '팔로잉' : '+ 팔로우',
+                          following ? tr.cDiaryFollowing : tr.cDiaryFollow,
                           style: sans(
                             12,
                             height: 1.2,
@@ -664,7 +674,7 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
                             child: ArtImage(
                               art.image,
                               fit: BoxFit.cover,
-                              label: '${art.title} 작품 보기',
+                              label: tr.cDiaryViewArtwork(art.title),
                             ),
                           ),
                         ),
@@ -709,7 +719,7 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
                       onPressed: () => showDialog<void>(
                         context: context,
                         builder: (c) => SurfaceDialog(
-                          title: Text('${e.author}의 감상'),
+                          title: Text(tr.cDiaryAuthorTitle(e.author)),
                           content: SizedBox(
                             width: 520,
                             child: ConstrainedBox(
@@ -727,12 +737,12 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(c),
-                              child: const Text('닫기'),
+                              child: Text(tr.cCommonClose),
                             ),
                           ],
                         ),
                       ),
-                      child: const Text('감상 읽기'),
+                      child: Text(tr.cDiaryRead),
                     ),
                   ],
                 ),

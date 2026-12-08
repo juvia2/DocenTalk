@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../diary.dart';
 import '../exhibition.dart';
+import '../l10n/strings.dart';
 import '../mypage.dart';
 import '../social.dart';
 import '../state.dart';
@@ -11,12 +12,12 @@ import '../ui/feed_calendar.dart';
 import '../ui/diary_feed.dart';
 import 'exhibition_page.dart';
 
-const feedTabs = [
-  ('posts', '공개 감상'),
-  ('collections', '아카이브 폴더'),
-  ('artists', '관심 작가'),
-  ('calendar', '감상 캘린더'),
-  ('exhibitions', '다녀온 전시'),
+List<(String, String)> get feedTabs => [
+  ('posts', tr.cFeedTabPosts),
+  ('collections', tr.cFeedTabFolders),
+  ('artists', tr.cFeedTabArtists),
+  ('calendar', tr.cFeedTabCalendar),
+  ('exhibitions', tr.cFeedTabExhibitions),
 ];
 
 /// 내 피드: profile header, my impressions, collections, liked artists and calendar.
@@ -40,8 +41,8 @@ class _MyFeedPageState extends State<MyFeedPage> {
       return PageWidth(
         vertical: 40,
         child: EmptyView(
-          '나의 감상과 취향을 모아두는 공간이에요.',
-          action: ArtButton('로그인', onTap: () => ensureLogin(context)),
+          tr.cFeedLoggedOut,
+          action: ArtButton(tr.cCommonLogin, onTap: () => ensureLogin(context)),
         ),
       );
     }
@@ -138,7 +139,7 @@ class _MyHeaderState extends State<_MyHeader> {
         final member = snapshot.data;
         final name = nickname.isNotEmpty
             ? nickname
-            : member?.nickname ?? '나의 피드';
+            : member?.nickname ?? tr.cFeedMyFeed;
         final intro = taste?.summary;
         return MemberHeader(
           name: name,
@@ -153,10 +154,10 @@ class _MyHeaderState extends State<_MyHeader> {
                     child: Text(
                       intro ??
                           (s.config.demo
-                              ? '공개 감상을 남기면 AI가 나를 한 줄로 소개해 드려요.'
-                              : '공개 감상과 좋아요를 바탕으로 AI가 나를 한 줄로 소개해요.'),
+                              ? tr.cFeedIntroDemo
+                              : tr.cFeedIntroHint),
                       key: const ValueKey('feed-ai-intro'),
-                      maxLines: 1,
+                      maxLines: isEnglish ? 2 : 1,
                       overflow: TextOverflow.ellipsis,
                       style: sans(
                         13,
@@ -173,8 +174,8 @@ class _MyHeaderState extends State<_MyHeader> {
                       child: IconButton(
                         key: const ValueKey('feed-ai-intro-refresh'),
                         tooltip: intro == null
-                            ? 'AI 한 줄 소개 만들기'
-                            : 'AI 한 줄 소개 업데이트',
+                            ? tr.cFeedIntroCreate
+                            : tr.cFeedIntroUpdate,
                         onPressed: generating ? null : generate,
                         padding: EdgeInsets.zero,
                         style: IconButton.styleFrom(
@@ -290,12 +291,14 @@ class MemberHeader extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: followers ? '팔로워 ' : '팔로잉 ',
+                                text: followers
+                                    ? tr.cFeedFollowersLabel
+                                    : tr.cFeedFollowingLabel,
                                 style: sans(13, color: muted),
                               ),
                               TextSpan(
                                 text:
-                                    '${(followers ? m.followerCount : m.followingCount) ?? '비공개'}',
+                                    '${(followers ? m.followerCount : m.followingCount) ?? tr.cFeedCountHidden}',
                                 style: sans(13, weight: FontWeight.w600),
                               ),
                             ],
@@ -319,7 +322,10 @@ Future<void> showMemberList(
 }) => showDialog<void>(
   context: context,
   builder: (c) => SurfaceDialog(
-    title: Text(followers ? '팔로워' : '팔로잉', style: serif(22)),
+    title: Text(
+      followers ? tr.cFeedFollowers : tr.cFeedFollowing,
+      style: serif(22),
+    ),
     content: SizedBox(
       width: 380,
       height: 420,
@@ -338,7 +344,7 @@ Future<void> showMemberList(
           if (rows.isEmpty) {
             return Center(
               child: Text(
-                followers ? '아직 팔로워가 없어요.' : '아직 팔로우한 감상가가 없어요.',
+                followers ? tr.cFeedNoFollowers : tr.cFeedNoFollowing,
                 style: sans(13, color: muted),
               ),
             );
@@ -368,7 +374,10 @@ Future<void> showMemberList(
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기')),
+      TextButton(
+        onPressed: () => Navigator.pop(c),
+        child: Text(tr.cCommonClose),
+      ),
     ],
   ),
 );
@@ -432,7 +441,7 @@ class _ImpressionListState extends State<_ImpressionList> {
     hasMore: more,
     onMore: load,
     onRefresh: () => load(reset: true),
-    emptyMessage: '아직 남긴 감상이 없어요. 작품을 보고 첫 감상을 남겨 보세요.',
+    emptyMessage: tr.cFeedNoImpressions,
   );
 }
 
@@ -464,9 +473,14 @@ class ImpressionRows extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('감상 ${entries.length}', style: serif(22))),
+            Expanded(
+              child: Text(
+                tr.cFeedImpressionCount(entries.length),
+                style: serif(22),
+              ),
+            ),
             IconButton(
-              tooltip: '감상 새로고침',
+              tooltip: tr.cFeedRefreshImpressions,
               onPressed: loading ? null : onRefresh,
               icon: const Icon(Icons.refresh),
             ),
@@ -499,7 +513,7 @@ class ImpressionRows extends StatelessWidget {
                     : () => onOpen!(e),
                 title: Text(
                   e.artwork == null
-                      ? '작품 없이 남긴 감상'
+                      ? tr.cFeedNoArtwork
                       : '${e.artwork!.artistName.isEmpty ? s.artistName(e.artwork!) : e.artwork!.artistName} · ${e.artwork!.title}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -515,9 +529,13 @@ class ImpressionRows extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!e.isPublic)
-                      const Tooltip(
-                        message: '비공개 감상',
-                        child: Icon(Icons.lock_outline, size: 16, color: muted),
+                      Tooltip(
+                        message: tr.cFeedPrivateImpression,
+                        child: const Icon(
+                          Icons.lock_outline,
+                          size: 16,
+                          color: muted,
+                        ),
                       ),
                     const SizedBox(width: 8),
                     Text(
@@ -535,7 +553,10 @@ class ImpressionRows extends StatelessWidget {
             ),
           ),
         if (error != null)
-          EmptyView(error!, action: ArtButton('다시 시도', onTap: onMore)),
+          EmptyView(
+            error!,
+            action: ArtButton(tr.cCommonRetry, onTap: onMore),
+          ),
         if (loading)
           const Padding(
             padding: EdgeInsets.all(20),
@@ -545,7 +566,11 @@ class ImpressionRows extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 18),
             child: Center(
-              child: ArtButton('감상 더 보기', outline: true, onTap: onMore),
+              child: ArtButton(
+                tr.cFeedMoreImpressions,
+                outline: true,
+                onTap: onMore,
+              ),
             ),
           ),
       ],
@@ -561,9 +586,9 @@ class _LikedArtists extends StatelessWidget {
     final artists = s.followedArtists;
     if (artists.isEmpty) {
       return EmptyView(
-        '마음에 드는 작가에게 좋아요를 눌러 보세요.',
+        tr.cFeedNoLikedArtists,
         action: ArtButton(
-          '작가 둘러보기',
+          tr.cFeedBrowseArtists,
           onTap: () => context.go('/artworks?view=artists'),
         ),
       );
@@ -582,7 +607,9 @@ class _LikedArtists extends StatelessWidget {
                 child: ArtImage(s.representativeImage(a)),
               ),
               title: Text(a.names.$1, style: english(17)),
-              subtitle: Text(a.names.$2, style: sans(12, color: muted)),
+              subtitle: a.names.$2.isEmpty
+                  ? null
+                  : Text(a.names.$2, style: sans(12, color: muted)),
               trailing: LikeButton(
                 compactIcon: true,
                 liked: true,
@@ -620,7 +647,7 @@ class _VisitedExhibitionsState extends State<_VisitedExhibitions> {
     builder: (context, snap) {
       if (snap.hasError) {
         return EmptyView(
-          '다녀온 전시를 불러오지 못했어요.',
+          tr.cFeedVisitsError,
           description: ArtlogState.message(snap.error!),
         );
       }
@@ -632,9 +659,9 @@ class _VisitedExhibitionsState extends State<_VisitedExhibitions> {
         );
       }
       if (visits.isEmpty) {
-        return const EmptyView(
-          '아직 다녀온 전시가 없어요.',
-          description: '전시장에서 위치를 확인하면 이곳에 관람 기록이 남아요.',
+        return EmptyView(
+          tr.cFeedNoVisits,
+          description: tr.cFeedNoVisitsHint,
         );
       }
       return Column(
@@ -647,12 +674,12 @@ class _VisitedExhibitionsState extends State<_VisitedExhibitions> {
               subtitle: Text(
                 [
                   if (v.venueName.isNotEmpty) v.venueName,
-                  '${v.visitedOn.replaceAll('-', '.')} 관람',
+                  tr.cFeedVisitedOn(v.visitedOn.replaceAll('-', '.')),
                 ].join(' · '),
                 style: sans(12, color: muted),
               ),
               trailing: Text(
-                v.hasReview ? '관람평 남김' : '관람평 없음',
+                v.hasReview ? tr.cFeedReviewed : tr.cFeedNotReviewed,
                 style: sans(12, color: v.hasReview ? ink : muted),
               ),
               onTap: () => context.go(exhibitionPath(v.slug)),
@@ -677,25 +704,28 @@ class LikedCollectionPage extends StatelessWidget {
           TextButton.icon(
             onPressed: () => context.go('/library?tab=collections'),
             icon: const Icon(Icons.arrow_back, size: 16),
-            label: const Text('아카이브 폴더'),
+            label: Text(tr.cFeedTabFolders),
           ),
           const SizedBox(height: 18),
-          const PageHeader(
+          PageHeader(
             eyebrow: 'DEFAULT FOLDER',
-            title: '좋아요한 작품',
-            subtitle: '작품에 좋아요를 누르면 이곳에 자동으로 담겨요.',
+            title: tr.cFeedLikedWorks,
+            subtitle: tr.cFeedLikedSubtitle,
           ),
           const SizedBox(height: 28),
           if (!s.authenticated)
             EmptyView(
-              '로그인 후 볼 수 있어요.',
-              action: ArtButton('로그인', onTap: () => ensureLogin(context)),
+              tr.cFeedLoginToView,
+              action: ArtButton(
+                tr.cCommonLogin,
+                onTap: () => ensureLogin(context),
+              ),
             )
           else if (s.likedWorks.isEmpty)
             EmptyView(
-              '아직 좋아요한 작품이 없어요.',
+              tr.cFeedNoLikedWorks,
               action: ArtButton(
-                '작품 둘러보기',
+                tr.cCommonBrowseArtworks,
                 onTap: () => context.go('/artworks'),
               ),
             )
@@ -786,7 +816,10 @@ class _MemberPageState extends State<MemberPage> {
         if (snapshot.hasError && m == null) {
           return EmptyView(
             ArtlogState.message(snapshot.error!),
-            action: ArtButton('감상 피드로', onTap: () => context.go('/community')),
+            action: ArtButton(
+              tr.cFeedToCommunity,
+              onTap: () => context.go('/community'),
+            ),
           );
         }
         if (m == null) {
@@ -802,17 +835,17 @@ class _MemberPageState extends State<MemberPage> {
               name: m.nickname,
               member: m,
               intro: Text(
-                m.intro ?? '아직 AI 한 줄 소개가 없어요.',
+                m.intro ?? tr.cFeedNoIntro,
                 key: const ValueKey('member-intro'),
                 style: sans(13, color: m.intro == null ? muted : ink),
               ),
               action: m.isMe
                   ? OutlinedButton(
                       onPressed: () => context.go('/library'),
-                      child: const Text('내 피드로'),
+                      child: Text(tr.cFeedToMyFeed),
                     )
                   : ArtButton(
-                      m.isFollowing ? '팔로잉' : '팔로우',
+                      m.isFollowing ? tr.cFeedFollowing : tr.cFeedFollow,
                       key: const ValueKey('member-follow'),
                       outline: m.isFollowing,
                       icon: m.isFollowing ? Icons.check : Icons.person_add_alt,
@@ -829,7 +862,7 @@ class _MemberPageState extends State<MemberPage> {
               hasMore: more,
               onMore: load,
               onRefresh: () => load(reset: true),
-              emptyMessage: '아직 공개한 감상이 없어요.',
+              emptyMessage: tr.cFeedNoPublic,
             ),
           ],
         );

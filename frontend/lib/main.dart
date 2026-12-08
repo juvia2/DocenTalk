@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'api/artlog_api.dart';
 import 'auth/auth_session.dart';
 import 'auth/firebase_session.dart';
 import 'config.dart';
+import 'l10n/strings.dart';
 import 'state.dart';
 import 'ui/design.dart';
 import 'ui/app_theme.dart';
@@ -26,8 +26,15 @@ import 'pages/exhibition_page.dart';
 import 'pages/exhibition_artwork_page.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final binding = WidgetsFlutterBinding.ensureInitialized();
   const config = AppConfig();
+  final prefs = await SharedPreferences.getInstance();
+  useLang(
+    pickLang(
+      prefs.getString(langKey),
+      binding.platformDispatcher.locale.languageCode,
+    ),
+  );
   AuthSession? session;
   String? authError;
   if (config.firebaseAuth) {
@@ -36,13 +43,13 @@ Future<void> main() async {
     } catch (e) {
       authError = e is AuthFailure
           ? e.message
-          : '로그인 서비스에 연결하지 못했어요. 새로고침해 다시 시도해 주세요.';
+          : tr.bAuthConnectFailed;
     }
   }
   final state = ArtlogState(
     config,
     ArtlogApi(baseUrl: config.apiBaseUrl),
-    await SharedPreferences.getInstance(),
+    prefs,
     session: session,
     authError: authError,
   );
@@ -232,8 +239,8 @@ class _ArtlogAppState extends State<ArtlogApp> {
       ],
       errorBuilder: (context, _) => Scaffold(
         body: EmptyView(
-          '이 페이지를 찾을 수 없어요.',
-          action: ArtButton('작품 둘러보기', onTap: () => context.go('/gallery')),
+          tr.bPageNotFound,
+          action: ArtButton(tr.bBrowseArtworks, onTap: () => context.go('/gallery')),
         ),
       ),
     );
@@ -250,12 +257,12 @@ class _ArtlogAppState extends State<ArtlogApp> {
   Widget build(BuildContext context) => ArtlogScope(
     state: widget.state,
     child: MaterialApp.router(
-      title: 'Docentalk · 일상에 한 점',
+      title: tr.bAppTitle,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
-      locale: const Locale('ko'),
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('ko'), Locale('en')],
+      locale: Locale(appLang),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: docentalkTheme(),
     ),
   );

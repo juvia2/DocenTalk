@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models.dart';
 import '../docent_conversation.dart';
+import '../l10n/strings.dart';
 import '../state.dart';
 import 'collection_workspace.dart' show CollectionCover, editCollection;
 import 'design.dart';
@@ -57,16 +58,16 @@ class _DocentChatState extends State<DocentChat> {
     final approved = await showDialog<bool>(
       context: context,
       builder: (c) => SurfaceDialog(
-        title: const Text('이 작품의 대화를 초기화할까요?'),
-        content: const Text('저장된 질문과 답변이 삭제됩니다. 작품 감상 기록과 좋아요는 유지돼요.'),
+        title: Text(tr.dChatResetTitle),
+        content: Text(tr.dChatResetBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('취소'),
+            child: Text(tr.dCommonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('대화 초기화'),
+            child: Text(tr.dChatReset),
           ),
         ],
       ),
@@ -127,19 +128,16 @@ class _DocentChatState extends State<DocentChat> {
                       children: [
                         const Eyebrow('AI DOCENT'),
                         const SizedBox(height: 6),
-                        Text('도슨트와 대화', style: serif(20, height: 1.3)),
+                        Text(tr.dChatTitle, style: serif(20, height: 1.3)),
                         const SizedBox(height: 4),
-                        Text(
-                          '설명 방식을 고르고 작품에 관해 물어보세요.',
-                          style: sans(11, color: muted),
-                        ),
+                        Text(tr.dChatSubtitle, style: sans(11, color: muted)),
                       ],
                     ),
                   ),
                   if (s.config.demo)
-                    Text('미리보기', style: sans(11, color: muted)),
+                    Text(tr.dChatPreview, style: sans(11, color: muted)),
                   IconButton(
-                    tooltip: '대화 초기화',
+                    tooltip: tr.dChatReset,
                     onPressed: busy || messages.isEmpty ? null : reset,
                     icon: const Icon(Icons.restart_alt, size: 19),
                   ),
@@ -156,12 +154,7 @@ class _DocentChatState extends State<DocentChat> {
             if (s.authenticated && !s.config.demo)
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 4, 22, 8),
-                child: Text(
-                  '같은 작품에 3번 이상 질문하고 답변을 받으면 내가 만든 전시에 담기를 제안해요. '
-                  '이미 담은 작품은 제외해요. '
-                  '제안은 대화마다 한 번이며, 제안만으로 저장되지는 않아요.',
-                  style: sans(11, color: muted),
-                ),
+                child: Text(tr.dChatOfferNotice, style: sans(11, color: muted)),
               ),
             Expanded(
               child: ListView(
@@ -169,12 +162,9 @@ class _DocentChatState extends State<DocentChat> {
                 padding: const EdgeInsets.all(24),
                 children: [
                   if (messages.isEmpty) ...[
-                    Text('무엇이 궁금한가요?', style: serif(22)),
+                    Text(tr.dChatEmptyTitle, style: serif(22)),
                     const SizedBox(height: 8),
-                    Text(
-                      '작품의 작은 디테일부터 작가의 이야기까지.',
-                      style: sans(13, color: muted),
-                    ),
+                    Text(tr.dChatEmptyBody, style: sans(13, color: muted)),
                     const SizedBox(height: 20),
                   ],
                   if (conversation!.loading) ...[
@@ -182,9 +172,11 @@ class _DocentChatState extends State<DocentChat> {
                       children: [
                         const TypingDots(color: muted),
                         const SizedBox(width: 6),
-                        Text(
-                          '이 작품과 나눈 대화를 불러오고 있어요.',
-                          style: sans(11, color: muted),
+                        Flexible(
+                          child: Text(
+                            tr.dChatLoadingHistory,
+                            style: sans(11, color: muted),
+                          ),
                         ),
                       ],
                     ),
@@ -194,12 +186,12 @@ class _DocentChatState extends State<DocentChat> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '이전 대화를 불러오지 못했어요. ${conversation!.historyError}',
+                          tr.dChatHistoryError(conversation!.historyError!),
                           style: sans(12),
                         ),
                         TextButton(
                           onPressed: conversation!.restore,
-                          child: const Text('대화 다시 불러오기'),
+                          child: Text(tr.dChatReloadHistory),
                         ),
                       ],
                     ),
@@ -220,7 +212,7 @@ class _DocentChatState extends State<DocentChat> {
                               : CrossAxisAlignment.start,
                           children: [
                             if (m.role != 'user') ...[
-                              Text('도슨트', style: sans(11, color: green)),
+                              Text(tr.dChatDocent, style: sans(11, color: green)),
                               const SizedBox(height: 7),
                             ],
                             m.role == 'user'
@@ -306,11 +298,13 @@ class _DocentChatState extends State<DocentChat> {
                         children: [
                           const TypingDots(color: green),
                           const SizedBox(width: 6),
-                          Text(
-                            conversation!.resetting
-                                ? '대화를 정리하고 있어요…'
-                                : '도슨트가 답변하고 있어요…',
-                            style: sans(12, color: muted),
+                          Flexible(
+                            child: Text(
+                              conversation!.resetting
+                                  ? tr.dChatResetting
+                                  : tr.dChatAnswering,
+                              style: sans(12, color: muted),
+                            ),
                           ),
                         ],
                       ),
@@ -329,7 +323,7 @@ class _DocentChatState extends State<DocentChat> {
                           if (conversation!.failedQuestion != null)
                             TextButton(
                               onPressed: busy ? null : conversation!.retry,
-                              child: const Text('답변 다시 요청하기'),
+                              child: Text(tr.dChatRetryAnswer),
                             ),
                         ],
                       ),
@@ -349,9 +343,9 @@ class _DocentChatState extends State<DocentChat> {
                     runSpacing: 6,
                     children: [
                       for (final q in [
-                        '어디부터 보면 좋을까요?',
-                        '언제 그린 작품인가요?',
-                        '작가에 대해 알려주세요',
+                        tr.dChatQuestionWhere,
+                        tr.dChatQuestionWhen,
+                        tr.dChatQuestionArtist,
                       ])
                         SourceChip(
                           label: Text(q, style: sans(11, color: muted)),
@@ -373,7 +367,7 @@ class _DocentChatState extends State<DocentChat> {
                           textInputAction: TextInputAction.send,
                           onSubmitted: ask,
                           decoration: InputDecoration(
-                            hintText: '이 그림에 대해 궁금한 점을 물어보세요.',
+                            hintText: tr.dChatInputHint,
                             hintStyle: sans(11, color: muted),
                             counterText: '',
                           ),
@@ -381,7 +375,7 @@ class _DocentChatState extends State<DocentChat> {
                       ),
                       const SizedBox(width: 7),
                       IconButton.filled(
-                        tooltip: '질문 보내기',
+                        tooltip: tr.dChatSend,
                         style: editorialButtonStyle(dark: true),
                         onPressed: busy ? null : () => ask(input.text),
                         icon: const Icon(Icons.arrow_upward, size: 20),
@@ -391,7 +385,7 @@ class _DocentChatState extends State<DocentChat> {
                   if (s.config.demo) ...[
                     const SizedBox(height: 9),
                     Text(
-                      '미리보기 답변입니다. 실제 AI 답변과 구분해 주세요.',
+                      tr.dChatDemoNote,
                       style: sans(9, color: muted),
                       textAlign: TextAlign.center,
                     ),
@@ -408,7 +402,7 @@ class _DocentChatState extends State<DocentChat> {
   void _showSources(BuildContext context, List<Source> sources) => showDialog(
     context: context,
     builder: (c) => SurfaceDialog(
-      title: Text('답변의 근거 자료', style: serif(22)),
+      title: Text(tr.dChatSourcesTitle, style: serif(22)),
       content: SizedBox(
         width: 450,
         child: SingleChildScrollView(
@@ -427,24 +421,24 @@ class _DocentChatState extends State<DocentChat> {
                         style: sans(14, weight: FontWeight.w600),
                       ),
                       Text(
-                        '${source.name.isEmpty ? '출처 정보 확인 중' : source.name} · ${source.typeLabel}',
+                        '${source.name.isEmpty ? tr.dChatSourcePending : source.name} · ${source.typeLabel}',
                         style: sans(11, color: muted),
                       ),
                       if (source.license.isNotEmpty)
                         Text(
-                          '이용 조건: ${source.license}',
+                          tr.dChatSourceLicense(source.license),
                           style: sans(11, color: muted),
                         ),
                       if (source.url.isNotEmpty)
                         TextButton.icon(
                           onPressed: () => openSource(context, source.url),
                           icon: const Icon(Icons.open_in_new, size: 14),
-                          label: const Text('원문 확인하기'),
+                          label: Text(tr.dChatSourceOpen),
                         ),
                       if (source.basisSources.isNotEmpty) ...[
                         const SizedBox(height: 8),
                         Text(
-                          '편집 보강 근거',
+                          tr.dChatBasisHeading,
                           style: sans(11, weight: FontWeight.w600),
                         ),
                         for (final basis in source.basisSources)
@@ -454,7 +448,9 @@ class _DocentChatState extends State<DocentChat> {
                                       openSource(context, basis.url),
                                   icon: const Icon(Icons.open_in_new, size: 13),
                                   label: Text(
-                                    basis.name.isEmpty ? '근거 자료' : basis.name,
+                                    basis.name.isEmpty
+                                        ? tr.dChatBasisFallback
+                                        : basis.name,
                                   ),
                                 )
                               : Padding(
@@ -473,7 +469,10 @@ class _DocentChatState extends State<DocentChat> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기')),
+        TextButton(
+          onPressed: () => Navigator.pop(c),
+          child: Text(tr.dCommonClose),
+        ),
       ],
     ),
   );
@@ -484,10 +483,10 @@ class _StyleTabs extends StatelessWidget {
   const _StyleTabs({required this.value, required this.onChanged});
   final String value;
   final ValueChanged<String>? onChanged;
-  static const styles = [
-    ('easy', 'Easy', '쉬운 말로 핵심을 설명'),
-    ('standard', 'Standard', '미술 용어와 표현 효과를 함께 설명'),
-    ('deep', 'Deep', '기법과 관련 맥락까지 폭넓고 깊이 있게 설명'),
+  static List<(String, String, String)> get styles => [
+    ('easy', 'Easy', tr.dChatStyleEasy),
+    ('standard', 'Standard', tr.dChatStyleStandard),
+    ('deep', 'Deep', tr.dChatStyleDeep),
   ];
 
   @override
@@ -512,7 +511,7 @@ class _StyleTabs extends StatelessWidget {
                 child: Semantics(
                   selected: value == s.$1,
                   button: true,
-                  label: '${s.$2} 설명, ${s.$3}',
+                  label: tr.dChatStyleSemantics(s.$2, s.$3),
                   child: TextButton(
                     key: ValueKey('docent-style-${s.$1}'),
                     onPressed: onChanged == null
@@ -628,7 +627,7 @@ class _CollectOfferState extends State<_CollectOffer> {
               if (offer.createsCollection)
                 SourceChip(
                   label: Text(
-                    '‘${offer.name}’ 만들기',
+                    tr.dChatOfferCreate('${offer.name}'),
                     style: sans(11, weight: FontWeight.w600),
                   ),
                   onPressed: busy
@@ -639,35 +638,35 @@ class _CollectOfferState extends State<_CollectOffer> {
                             '',
                             artworkIds: offer.artworkIds,
                           );
-                          return '‘${c.name}’ 전시를 만들었어요.';
+                          return tr.dChatOfferCreated(c.name);
                         }),
                 )
               else ...[
                 for (final (id, name) in offer.collections)
                   SourceChip(
-                    label: Text('$name에 담기', style: sans(11)),
+                    label: Text(tr.dChatOfferAddTo(name), style: sans(11)),
                     onPressed: busy
                         ? null
                         : () => run(() async {
                             await s.collect(id, offer.artworkId);
-                            return '‘$name’에 담았어요.';
+                            return tr.dChatOfferAdded(name);
                           }),
                   ),
                 SourceChip(
                   avatar: const Icon(Icons.add, size: 13),
-                  label: Text('새 전시', style: sans(11)),
+                  label: Text(tr.dChatOfferNew, style: sans(11)),
                   onPressed: busy
                       ? null
                       : () => run(() async {
                           final c = await editCollection(context, s);
                           if (c == null) return null;
                           await s.collect(c.id, offer.artworkId);
-                          return '‘${c.name}’에 담았어요.';
+                          return tr.dChatOfferAdded(c.name);
                         }),
                 ),
               ],
               SourceChip(
-                label: Text('괜찮아요', style: sans(11, color: muted)),
+                label: Text(tr.dChatOfferDecline, style: sans(11, color: muted)),
                 onPressed: busy ? null : widget.onClose,
               ),
             ],

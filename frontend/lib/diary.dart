@@ -1,3 +1,4 @@
+import 'l10n/strings.dart';
 import 'models.dart';
 
 class DiaryEntry {
@@ -6,7 +7,7 @@ class DiaryEntry {
     required this.date,
     required this.content,
     this.isPublic = false,
-    this.author = '나',
+    required this.author,
     this.authorId = '',
     this.artwork,
   });
@@ -20,7 +21,10 @@ class DiaryEntry {
     date: text(j['entry_date']),
     content: text(j['content']),
     isPublic: j['is_public'] == true,
-    author: text(j['author_name'], '감상가'),
+    // 닉네임이 없는 회원은 서버가 '감상가'로 보낸다 (diary_service).
+    author: j['author_name'] == null || j['author_name'] == '감상가'
+        ? tr.aSocialViewer
+        : text(j['author_name']),
     authorId: text(j['author_id']),
     artwork: j['artwork'] == null
         ? null

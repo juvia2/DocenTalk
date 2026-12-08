@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../auth/browser_env.dart';
+import '../l10n/strings.dart';
 import '../social.dart';
 import '../state.dart';
 import 'design.dart';
@@ -43,7 +46,7 @@ class _AppShellState extends State<AppShell> {
                         : state.error != null
                         ? EmptyView(
                             state.error!,
-                            action: ArtButton('다시 불러오기', onTap: state.load),
+                            action: ArtButton(tr.bReload, onTap: state.load),
                           )
                         : Semantics(
                             container: true,
@@ -156,7 +159,7 @@ class _ReturnToTop extends StatelessWidget {
               duration: duration,
               child: IconButton(
                 key: const ValueKey('return-to-top'),
-                tooltip: '맨 위로',
+                tooltip: tr.bBackToTop,
                 style: IconButton.styleFrom(
                   backgroundColor: green,
                   foregroundColor: onInk,
@@ -205,7 +208,7 @@ class _HomeLink extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Docentalk 홈',
+    label: tr.bHomeLink,
     button: true,
     child: InkWell(
       onTap: () {
@@ -233,11 +236,11 @@ String _activeRoute(String location) => location.startsWith('/collection/')
     ? '/community'
     : location;
 
-const _menu = [
-  ('/gallery', '발견하기', Icons.home_outlined),
-  ('/artworks', '작품 리스트', Icons.grid_view_outlined),
-  ('/community', '감상 피드', Icons.dynamic_feed_outlined),
-  ('/library', '내 피드', Icons.person_outline),
+List<(String, String, IconData)> get _menu => [
+  ('/gallery', tr.bNavDiscover, Icons.home_outlined),
+  ('/artworks', tr.bNavArtworks, Icons.grid_view_outlined),
+  ('/community', tr.bNavCommunity, Icons.dynamic_feed_outlined),
+  ('/library', tr.bNavMyFeed, Icons.person_outline),
 ];
 
 /// One row: logo on the left, menu and the settings icon on the right.
@@ -288,10 +291,11 @@ class _Header extends StatelessWidget {
                     ),
                   ),
               const SizedBox(width: 8),
+              const LanguageToggle(),
               Builder(
                 builder: (context) => IconButton(
                   key: const ValueKey('navigation-/mypage'),
-                  tooltip: '설정',
+                  tooltip: tr.settings,
                   style: white,
                   onPressed: () => Scaffold.of(context).openEndDrawer(),
                   icon: const Icon(
@@ -542,9 +546,9 @@ class _AccountDrawerState extends State<AccountDrawer> {
                 children: [
                   Row(
                     children: [
-                      Expanded(child: Text('설정', style: serif(24))),
+                      Expanded(child: Text(tr.settings, style: serif(24))),
                       IconButton(
-                        tooltip: '설정 닫기',
+                        tooltip: tr.bSettingsClose,
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.close),
                       ),
@@ -553,12 +557,12 @@ class _AccountDrawerState extends State<AccountDrawer> {
                   const SizedBox(height: 20),
                   if (!s.authenticated) ...[
                     Text(
-                      '로그인하고 감상과 그림을 아카이브해 보세요.',
+                      tr.bDrawerSignInPrompt,
                       style: sans(13, color: muted),
                     ),
                     const SizedBox(height: 18),
                     ArtButton(
-                      '로그인',
+                      tr.bAuthLogin,
                       key: const ValueKey('drawer-login'),
                       onTap: () async {
                         if (await ensureLogin(context) && context.mounted) {
@@ -573,7 +577,7 @@ class _AccountDrawerState extends State<AccountDrawer> {
                           radius: 22,
                           backgroundColor: soft,
                           child: Text(
-                            name.isEmpty ? '나' : name.characters.first,
+                            name.isEmpty ? tr.bDrawerMeInitial : name.characters.first,
                             style: english(22),
                           ),
                         ),
@@ -583,7 +587,7 @@ class _AccountDrawerState extends State<AccountDrawer> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                name.isEmpty ? '나' : name,
+                                name.isEmpty ? tr.bDrawerMe : name,
                                 style: sans(15, weight: FontWeight.w600),
                               ),
                               if (s.email.isNotEmpty)
@@ -601,7 +605,7 @@ class _AccountDrawerState extends State<AccountDrawer> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.person_outline),
-                      title: const Text('내 피드'),
+                      title: Text(tr.bNavMyFeed),
                       onTap: () => go('/library'),
                     ),
                     const Divider(),
@@ -610,11 +614,11 @@ class _AccountDrawerState extends State<AccountDrawer> {
                       builder: (context, snapshot) => SwitchListTile(
                         key: const ValueKey('drawer-follow-visibility'),
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('팔로잉/팔로워 공개'),
+                        title: Text(tr.bDrawerFollowPublic),
                         subtitle: Text(
                           snapshot.hasError
                               ? ArtlogState.message(snapshot.error!)
-                              : '끄면 다른 감상가에게 팔로우 목록과 수가 보이지 않아요.',
+                              : tr.bDrawerFollowHint,
                           style: sans(11, color: muted),
                         ),
                         value: snapshot.data?.followListPublic ?? true,
@@ -635,7 +639,7 @@ class _AccountDrawerState extends State<AccountDrawer> {
                   key: const ValueKey('drawer-logout'),
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.logout),
-                  title: const Text('로그아웃'),
+                  title: Text(tr.bDrawerLogout),
                   onTap: () async {
                     final router = GoRouter.of(context);
                     final messenger = ScaffoldMessenger.of(context);
@@ -658,6 +662,51 @@ class _AccountDrawerState extends State<AccountDrawer> {
   }
 }
 
+/// `KO | EN`. 고르면 저장하고 새로고침해 화면과 서버 데이터를 그 언어로 다시 받는다.
+class LanguageToggle extends StatelessWidget {
+  const LanguageToggle({super.key});
+
+  Future<void> _choose(String lang) async {
+    if (lang == appLang) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(langKey, lang);
+    } catch (_) {
+      return; // 저장소가 막힌 창에서는 새로고침해도 바뀌지 않으므로 그대로 둔다.
+    }
+    reloadPage();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: tr.languageSwitch,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final lang in const ['ko', 'en']) ...[
+          if (lang == 'en')
+            Text('|', style: sans(11, color: const Color(0xff6b6f68))),
+          TextButton(
+            key: ValueKey('language-$lang'),
+            onPressed: () => _choose(lang),
+            style: TextButton.styleFrom(
+              minimumSize: const Size(32, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+            ),
+            child: Text(
+              lang.toUpperCase(),
+              style: sans(
+                11,
+                color: lang == appLang ? Colors.white : const Color(0xff8c9188),
+              ),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+}
+
 class _Footer extends StatelessWidget {
   const _Footer();
   @override
@@ -676,8 +725,9 @@ class _Footer extends StatelessWidget {
           runSpacing: 12,
           children: [
             const _HomeLink(child: Brand(small: true, color: Colors.white)),
+            const LanguageToggle(),
             Text(
-              '© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.',
+              tr.bFooterTagline,
               style: sans(11, color: const Color(0xffb3b8ae)),
             ),
           ],

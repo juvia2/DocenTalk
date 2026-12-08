@@ -6,7 +6,7 @@ extension SocialState on ArtlogState {
 
   String get _myNickname {
     final name = memberProfile?.nickname ?? '';
-    return name.isNotEmpty ? name : '나';
+    return name.isNotEmpty ? name : tr.aSocialMe;
   }
 
   bool get _demoFollowListPublic =>
@@ -38,7 +38,7 @@ extension SocialState on ArtlogState {
     late PublicMember result;
     if (config.demo) {
       if (!await prefs.setBool(_localKey('follow_list_public'), value)) {
-        throw const ApiException('설정을 저장하지 못했어요.');
+        throw ApiException(tr.aSocialSettingSaveFailed);
       }
       result = _demoMe();
     } else {
@@ -52,7 +52,7 @@ extension SocialState on ArtlogState {
   Future<PublicMember> member(String id) async {
     if (config.demo) {
       if (id == demoMemberId && authenticated) return _demoMe();
-      throw const ApiException('이용자를 찾을 수 없어요.', status: 404);
+      throw ApiException(tr.aSocialMemberMissing, status: 404);
     }
     return _cached(
       'social/member/$_identityRevision/$socialRevision/$id',
@@ -90,7 +90,7 @@ extension SocialState on ArtlogState {
   Future<void> followMember(String id, bool enable) async {
     _requireMember();
     if (config.demo) {
-      throw const ApiException('미리보기에서는 다른 감상가를 팔로우할 수 없어요.');
+      throw ApiException(tr.aSocialDemoNoFollow);
     }
     if (!pendingMemberFollows.add(id)) return;
     final revision = _identityRevision;

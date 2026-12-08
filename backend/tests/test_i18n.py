@@ -113,3 +113,17 @@ def test_named_error_constants_have_english():
 
 def test_english_messages_have_no_hangul():
     assert [v for v in EN_MESSAGES.values() if HANGUL.search(v)] == []
+
+
+def test_collection_limit_messages_have_english():
+    from app.core.collection_limits import (
+        MAX_COLLECTION_ARTWORKS,
+        MAX_SAVED_COLLECTIONS,
+    )
+
+    saved = f"컬렉션은 {MAX_SAVED_COLLECTIONS}개까지 만들 수 있어요."
+    works = f"컬렉션에는 작품을 {MAX_COLLECTION_ARTWORKS}점까지 담을 수 있어요."
+    # 화면(artlog_api.dart)이 이 앞부분으로 한도 안내를 알아본다.
+    assert translate(saved, "en").startswith("Collections are limited ")
+    assert translate(works, "en").startswith("A collection can hold ")
+    assert translate(saved, "ko") == saved

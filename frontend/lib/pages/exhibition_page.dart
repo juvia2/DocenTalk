@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import '../api/artlog_api.dart';
 import '../exhibition.dart';
 import '../exhibition_access.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../ui/design.dart';
 import '../ui/exhibition_reviews.dart';
 
-String _dots(String isoDate) => isoDate.replaceAll('-', '.');
+// 2026.03.05 in Korean, Mar 5, 2026 in English.
+String _day(String isoDate) {
+  final d = isEnglish ? DateTime.tryParse(isoDate) : null;
+  return d == null
+      ? isoDate.replaceAll('-', '.')
+      : DateFormat.yMMMd('en_US').format(d);
+}
+
 String exhibitionPeriod(String start, String end) =>
-    '${_dots(start)} ~ ${_dots(end)}';
+    tr.dExhibitionPeriod(_day(start), _day(end));
 
 String exhibitionPath(String slug) =>
     '/exhibition/${Uri.encodeComponent(slug)}';
@@ -58,7 +67,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
     // A stored pass the server no longer accepts (it lasts two hours).
     if (hadPass && !e.unlocked) {
       ExhibitionAccess.clear(widget.slug);
-      if (mounted) setState(() => notice = '전시장 위치를 다시 확인해 주세요.');
+      if (mounted) setState(() => notice = tr.dExhibitionRecheck);
     }
     return (e, null);
   }
@@ -80,7 +89,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
         // Entering records the visit, so it needs at least a guest account.
         await state.ensureVisitor();
       } catch (_) {
-        failed = '지금은 위치 확인을 할 수 없어요. 잠시 후 다시 시도해 주세요.';
+        failed = tr.dExhibitionLocationUnavailable;
       }
       if (failed != null) {
         if (mounted) {
@@ -100,13 +109,12 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
       ExhibitionAccess.save(widget.slug, pass);
     } on LocationFailure catch (failure) {
       failed = switch (failure) {
-        LocationFailure.denied =>
-          '위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용한 뒤 다시 눌러 주세요.',
-        LocationFailure.unsupported => '이 브라우저에서는 위치를 확인할 수 없어요.',
-        _ => '위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.',
+        LocationFailure.denied => tr.dExhibitionLocationDenied,
+        LocationFailure.unsupported => tr.dExhibitionLocationUnsupported,
+        _ => tr.dExhibitionLocationFailed,
       };
     } on ApiException catch (e) {
-      failed = e.status == 403 ? '전시장 안에서만 전체 가이드를 열 수 있어요.' : e.message;
+      failed = e.status == 403 ? tr.dExhibitionVenueOnly : e.message;
     }
     if (!mounted) return;
     setState(() {
@@ -126,10 +134,10 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
           final error = snap.error;
           final closed = error is ApiException && error.status == 404;
           return EmptyView(
-            closed ? '지금은 전시 기간이 아니에요.' : '전시 안내를 불러오지 못했어요.',
-            description: closed ? '이 안내는 전시가 열리는 동안에만 볼 수 있어요.' : '$error',
+            closed ? tr.dExhibitionClosed : tr.dExhibitionLoadFailed,
+            description: closed ? tr.dExhibitionClosedDetail : '$error',
             action: ArtButton(
-              '도슨톡 둘러보기',
+              tr.dExhibitionExplore,
               outline: true,
               onTap: () => context.go('/gallery'),
             ),
@@ -151,7 +159,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
           children: [
             PageHeader(
               eyebrow: e.isSample
-                  ? 'EXHIBITION GUIDE · 예시'
+                  ? tr.dExhibitionSampleEyebrow
                   : 'EXHIBITION GUIDE',
               title: e.title,
               subtitle: [
@@ -168,7 +176,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
                 child: TextButton(
                   key: const ValueKey('exhibition-official'),
                   onPressed: () => openSource(context, e.officialUrl),
-                  child: Text('공식 전시 안내 보기', style: sans(13)),
+                  child: Text(tr.dExhibitionOfficial, style: sans(13)),
                 ),
               ),
             const SizedBox(height: 16),
@@ -179,8 +187,8 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
             if (e.artworks.isNotEmpty) ...[
               Text(
                 e.unlocked
-                    ? '작품 ${e.artworks.length}점 · 관람 순서'
-                    : '미리 보는 작품 ${e.artworks.length}점',
+                    ? tr.dExhibitionWorksInOrder(e.artworks.length)
+                    : tr.dExhibitionPreviewWorks(e.artworks.length),
                 style: sans(12, color: muted),
               ),
               const SizedBox(height: 8),
@@ -196,7 +204,7 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
               child: TextButton(
                 key: const ValueKey('exhibition-to-gallery'),
                 onPressed: () => context.go('/gallery'),
-                child: Text('도슨톡 둘러보기', style: sans(13)),
+                child: Text(tr.dExhibitionExplore, style: sans(13)),
               ),
             ),
           ],
@@ -216,7 +224,7 @@ class _EndedExhibition extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       PageHeader(
-        eyebrow: '종료된 전시',
+        eyebrow: tr.dExhibitionEndedEyebrow,
         title: record.title,
         subtitle: [
           if (record.organizer.isNotEmpty) record.organizer,
@@ -226,7 +234,7 @@ class _EndedExhibition extends StatelessWidget {
       ),
       const SizedBox(height: 24),
       Text(
-        '전시가 끝나 작품과 해설은 볼 수 없어요.',
+        tr.dExhibitionEndedBody,
         style: sans(14, color: muted, height: 1.8),
       ),
       const SizedBox(height: 56),
@@ -236,7 +244,7 @@ class _EndedExhibition extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: TextButton(
           onPressed: () => context.go('/gallery'),
-          child: Text('도슨톡 둘러보기', style: sans(13)),
+          child: Text(tr.dExhibitionExplore, style: sans(13)),
         ),
       ),
     ],
@@ -262,16 +270,16 @@ class _Gate extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('전체 작품과 해설, 도슨트 대화는 전시장에서 열려요.', style: serif(17, height: 1.5)),
+        Text(tr.dExhibitionGateTitle, style: serif(17, height: 1.5)),
         const SizedBox(height: 8),
         Text(
-          '위치는 전시장 안에 계신지 확인하는 데만 쓰고 저장하지 않아요.',
+          tr.dExhibitionGatePrivacy,
           style: sans(13, color: muted, height: 1.7),
         ),
         const SizedBox(height: 16),
         ArtButton(
           key: const ValueKey('exhibition-unlock'),
-          checking ? '위치를 확인하고 있어요' : '전시장에 계신가요? 위치를 확인하고 전체 가이드 열기',
+          checking ? tr.dExhibitionChecking : tr.dExhibitionUnlock,
           onTap: checking ? null : onUnlock,
         ),
         if (notice != null) ...[
@@ -301,10 +309,10 @@ class _GuideRow extends StatelessWidget {
   final ExhibitionArtwork item;
 
   String get _rotation {
-    final from = _dots(item.showFrom), until = _dots(item.showUntil);
-    if (from.isEmpty) return '지금은 걸려 있지 않아요 ($until까지 전시)';
-    if (until.isEmpty) return '지금은 걸려 있지 않아요 ($from부터 전시)';
-    return '지금은 걸려 있지 않아요 ($from ~ $until 전시)';
+    final from = _day(item.showFrom), until = _day(item.showUntil);
+    if (from.isEmpty) return tr.dExhibitionShownUntil(until);
+    if (until.isEmpty) return tr.dExhibitionShownFrom(from);
+    return tr.dExhibitionShownBetween(from, until);
   }
 
   @override
@@ -312,7 +320,7 @@ class _GuideRow extends StatelessWidget {
     final Artwork a = item.art;
     return Semantics(
       button: true,
-      label: '$index번 ${a.title}',
+      label: tr.dExhibitionWorkSemantics(index, a.title),
       child: InkWell(
         key: ValueKey('exhibition-work-${a.slug}'),
         onTap: () => context.go(exhibitionArtworkPath(slug, a.id)),
@@ -397,27 +405,29 @@ class _MuseumPageState extends State<MuseumPage> {
       future: request,
       builder: (context, snap) {
         final works = snap.data;
+        // The route keeps the Korean name; English shows the original one.
+        final useOriginal = isEnglish && nameOriginal.isNotEmpty;
         return Column(
           key: const ValueKey('museum-content'),
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PageHeader(
-              eyebrow: nameOriginal.isEmpty ? 'MUSEUM' : nameOriginal,
-              title: widget.name,
-              subtitle: works == null
-                  ? null
-                  : '소장품 전체가 아니라, Docentalk에 해설이 준비된 ${works.length}점이에요.',
+              eyebrow: useOriginal || nameOriginal.isEmpty
+                  ? 'MUSEUM'
+                  : nameOriginal,
+              title: useOriginal ? nameOriginal : widget.name,
+              subtitle: works == null ? null : tr.dMuseumCount(works.length),
             ),
             const SizedBox(height: 24),
             if (snap.hasError)
-              EmptyView('작품을 불러오지 못했어요.', description: '${snap.error}')
+              EmptyView(tr.dArtworkLoadFailed, description: '${snap.error}')
             else if (works == null)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 80),
                 child: Center(child: CircularProgressIndicator()),
               )
             else if (works.isEmpty)
-              const EmptyView('이 미술관의 작품이 아직 없어요.')
+              EmptyView(tr.dMuseumEmpty)
             else
               ArtworkGrid(works),
           ],

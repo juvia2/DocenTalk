@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import 'design.dart';
 
@@ -96,7 +97,10 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
       spacing: 12,
       runSpacing: 12,
       children: [
-        ArtButton('작품 감상하기', onTap: () => context.go('/artwork/${current.id}')),
+        ArtButton(
+          tr.bHeroView,
+          onTap: () => context.go('/artwork/${current.id}'),
+        ),
         TextButton(
           style: editorialButtonStyle(dark: true, quiet: true).copyWith(
             side: const WidgetStatePropertyAll(
@@ -104,7 +108,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
             ),
           ),
           onPressed: widget.onExplore,
-          child: const Text('작품 둘러보기'),
+          child: Text(tr.bBrowseArtworks),
         ),
       ],
     );
@@ -146,7 +150,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ArtButton(
-                        '작품 감상하기',
+                        tr.bHeroView,
                         onTap: () => context.go('/artwork/${current.id}'),
                       ),
                       const SizedBox(height: 12),
@@ -158,7 +162,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                               ),
                             ),
                         onPressed: widget.onExplore,
-                        child: const Text('작품 둘러보기'),
+                        child: Text(tr.bBrowseArtworks),
                       ),
                     ],
                   ),
@@ -179,7 +183,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
               itemCount: widget.works.length,
               onPageChanged: (i) => setState(() => selected = i),
               itemBuilder: (context, i) => Semantics(
-                label: '오늘의 그림 ${i + 1}, ${widget.works[i].title}',
+                label: tr.bHeroSlide('${i + 1}', widget.works[i].title),
                 image: true,
                 child: ClipRect(
                   child: SlowZoom(
@@ -229,7 +233,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _ArrowButton(
-                          tooltip: '이전 오늘의 그림',
+                          tooltip: tr.bHeroPrevious,
                           icon: Icons.chevron_left,
                           onPressed: widget.works.length > 1
                               ? () => go(
@@ -268,7 +272,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                           ),
                         ),
                         _ArrowButton(
-                          tooltip: '다음 오늘의 그림',
+                          tooltip: tr.bHeroNext,
                           icon: Icons.chevron_right,
                           onPressed: widget.works.length > 1
                               ? () => go((selected + 1) % widget.works.length)
@@ -296,7 +300,7 @@ class _DailyArtworkHeroState extends State<DailyArtworkHero> {
                                 ),
                                 onPressed: widget.onExplore,
                                 icon: const Icon(Icons.south, size: 16),
-                                label: const Text('스크롤하여 둘러보기'),
+                                label: Text(tr.bHeroScroll),
                               ),
                             ),
                           ),

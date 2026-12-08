@@ -10,6 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   go_router: ^16.3.0
+  intl: any # flutter_localizations 가 버전을 고정한다
   http: ^1.5.0
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.2
@@ -23,6 +24,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - assets/branding/
     - assets/catalog.json

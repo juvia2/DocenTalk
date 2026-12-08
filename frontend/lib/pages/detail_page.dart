@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/strings.dart';
 import '../models.dart';
 import '../state.dart';
 import '../ui/design.dart';
@@ -65,7 +66,7 @@ class _DetailPageState extends State<DetailPage> {
           return EmptyView(
             ArtlogState.message(snapshot.error!),
             action: ArtButton(
-              '다시 불러오기',
+              tr.bReload,
               onTap: () {
                 setState(() {
                   future = _load();
@@ -136,7 +137,7 @@ class _DetailPageState extends State<DetailPage> {
                                   top: 15,
                                   right: 15,
                                   child: IconButton(
-                                    tooltip: '확대 화면 닫기',
+                                    tooltip: tr.bDetailCloseZoom,
                                     style: editorialButtonStyle(
                                       dark: true,
                                       quiet: true,
@@ -161,7 +162,7 @@ class _DetailPageState extends State<DetailPage> {
                           ),
                         ),
                         icon: const Icon(Icons.open_in_full, size: 15),
-                        label: Text('크게 보기', style: sans(12)),
+                        label: Text(tr.bDetailEnlarge, style: sans(12)),
                       ),
                     ),
                   ],
@@ -179,14 +180,15 @@ class _DetailPageState extends State<DetailPage> {
                       Eyebrow('${s.movementName(art)} · ${art.year}'),
                       const SizedBox(height: 9),
                       Text(art.title, style: serif(29)),
-                      Text(art.titleEn, style: english(24, color: muted)),
+                      if (!isEnglish || art.titleEn.isNotEmpty)
+                        Text(art.titleEn, style: english(24, color: muted)),
                     ],
                   ),
                 ),
                 const SizedBox(width: 10),
                 HoverLikeButton(
                   key: const ValueKey('detail-artwork-like'),
-                  label: '작품 좋아요',
+                  label: tr.bLikeArtwork,
                   liked: s.likes.contains(art.id),
                   subject: art.title,
                   onPressed: s.pendingLikes.contains(art.id)
@@ -201,13 +203,13 @@ class _DetailPageState extends State<DetailPage> {
                 children: [
                   artist.portrait.isEmpty
                       ? Semantics(
-                          label: '${artist.name} 작가 사진 준비 중',
+                          label: tr.bDetailPortraitPending(artist.name),
                           child: CircleAvatar(
                             radius: 21,
                             backgroundColor: soft,
                             child: Text(
                               artist.name.isEmpty
-                                  ? '작'
+                                  ? tr.bDetailArtistInitial
                                   : artist.name.characters.first,
                               style: sans(16),
                             ),
@@ -218,7 +220,7 @@ class _DetailPageState extends State<DetailPage> {
                             artist.portrait,
                             width: 42,
                             height: 42,
-                            label: '${artist.name} 작가 사진',
+                            label: tr.bDetailPortrait(artist.name),
                           ),
                         ),
                   const SizedBox(width: 11),
@@ -230,7 +232,10 @@ class _DetailPageState extends State<DetailPage> {
                         children: [
                           Text(artist.names.$1, style: english(15)),
                           Text(
-                            '${artist.names.$2} · ${artist.years}',
+                            [
+                              artist.names.$2,
+                              artist.years,
+                            ].where((e) => e.isNotEmpty).join(' · '),
                             style: sans(10, color: muted),
                           ),
                         ],
@@ -239,7 +244,7 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                   HoverLikeButton(
                     key: const ValueKey('detail-artist-like'),
-                    label: '작가 좋아요',
+                    label: tr.bLikeArtist,
                     liked: s.follows.contains(artist.id),
                     subject: artist.name,
                     onPressed: s.pendingFollows.contains(artist.id)
@@ -251,7 +256,7 @@ class _DetailPageState extends State<DetailPage> {
             const SizedBox(height: 24),
             UnderlineTabs(
               keyPrefix: 'detail-tab-',
-              items: const [('note', '감상 노트'), ('info', '작품 정보 · 출처')],
+              items: [('note', tr.bDetailTabNote), ('info', tr.bDetailTabInfo)],
               selected: info ? 'info' : 'note',
               onSelected: (v) => setState(() => info = v == 'info'),
             ),
@@ -265,21 +270,27 @@ class _DetailPageState extends State<DetailPage> {
                 children: [
                   if (!info) ...[
                     Text(
-                      '잠시 멈추어, 그림을 바라보세요.',
+                      tr.bDetailPause,
                       style: sans(13, weight: FontWeight.w600),
                     ),
                     const SizedBox(height: 14),
                     Text(
                       keepWords(
                         art.description.isEmpty
-                            ? '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.'
+                            ? tr.bDetailShareImpression
                             : art.description,
                       ),
                       style: sans(14, color: muted, height: 2),
                     ),
+                    if (isEnglish &&
+                        art.descriptionLang == 'ko' &&
+                        art.description.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(tr.textInKorean, style: sans(11, color: muted)),
+                    ],
                     const SizedBox(height: 17),
                     Text(
-                      '작품에서 느껴지는 첫인상을 도슨트와 나눠보세요.',
+                      tr.bDetailShareImpression,
                       style: sans(11, color: muted),
                     ),
                   ] else
@@ -287,14 +298,14 @@ class _DetailPageState extends State<DetailPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         for (final entry in [
-                          ('작가', s.artistName(art)),
-                          ('제작 시기', art.year),
-                          ('재료', art.medium),
-                          ('크기', art.dimensions),
-                          ('소장처', art.collection),
+                          (tr.bDetailArtist, s.artistName(art)),
+                          (tr.bDetailDate, art.year),
+                          (tr.bDetailMedium, art.medium),
+                          (tr.bDetailDimensions, art.dimensions),
+                          (tr.bDetailCollection, art.collection),
                           if (art.imageSource.isNotEmpty)
-                            ('이미지 출처', art.imageSource),
-                          ('이미지 이용', art.imageLicense),
+                            (tr.bDetailImageSource, art.imageSource),
+                          (tr.bDetailImageLicense, art.imageLicense),
                         ])
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12),
@@ -310,7 +321,9 @@ class _DetailPageState extends State<DetailPage> {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    entry.$2.isEmpty ? '정보 확인 중' : entry.$2,
+                                    entry.$2.isEmpty
+                                        ? tr.bDetailPendingInfo
+                                        : entry.$2,
                                     style: sans(12),
                                   ),
                                 ),
@@ -321,7 +334,7 @@ class _DetailPageState extends State<DetailPage> {
                           TextButton.icon(
                             onPressed: () => openSource(context, art.sourceUrl),
                             icon: const Icon(Icons.open_in_new, size: 14),
-                            label: const Text('원본 작품 정보와 이용 조건'),
+                            label: Text(tr.bDetailSourceLink),
                           ),
                       ],
                     ),
@@ -337,7 +350,7 @@ class _DetailPageState extends State<DetailPage> {
               onPressed: () => context.go('/artworks'),
               icon: const Icon(Icons.arrow_back, size: 15),
               label: Text(
-                '작품 리스트  ›  ${s.artistName(art)}',
+                tr.bDetailBreadcrumb(s.artistName(art)),
                 style: sans(11, color: muted),
               ),
             ),
@@ -349,7 +362,7 @@ class _DetailPageState extends State<DetailPage> {
                 OutlinedButton.icon(
                   onPressed: () => pickCollectionForArtwork(context, s, art),
                   icon: const Icon(Icons.bookmark_border, size: 18),
-                  label: const Text('내 전시에 담기'),
+                  label: Text(tr.bDetailAddToExhibition),
                 ),
                 if (compact(context))
                   TextButton(
@@ -364,7 +377,7 @@ class _DetailPageState extends State<DetailPage> {
                         );
                       }
                     },
-                    child: const Text('도슨트와 대화 ↓'),
+                    child: Text(tr.bDetailTalk),
                   ),
               ],
             ),
@@ -405,10 +418,10 @@ class _DetailPageState extends State<DetailPage> {
             const SizedBox(height: 25),
             SectionTitle(
               eyebrow: 'CONTINUE YOUR JOURNEY',
-              title: '함께 보면 좋은 작품',
+              title: tr.bDetailRelatedTitle,
               subtitle: s.config.demo
-                  ? '작가와 사조를 따라 골라본 미리보기 작품이에요.'
-                  : '이 작품과 함께 살펴볼 만한 그림이에요.',
+                  ? tr.bDetailRelatedDemo
+                  : tr.bDetailRelated,
             ),
             const SizedBox(height: 25),
             FutureBuilder<List<Artwork>>(
@@ -416,10 +429,10 @@ class _DetailPageState extends State<DetailPage> {
               builder: (context, r) {
                 if (r.hasError) {
                   return EmptyView(
-                    '추천 작품을 불러오지 못했어요.',
+                    tr.bDetailRelatedFailed,
                     description: ArtlogState.message(r.error!),
                     action: ArtButton(
-                      '추천 다시 보기',
+                      tr.bDetailRelatedRetry,
                       outline: true,
                       onTap: () => setState(() {
                         related = s.similar(art);
@@ -436,7 +449,7 @@ class _DetailPageState extends State<DetailPage> {
                   );
                 }
                 if (r.data!.isEmpty) {
-                  return const EmptyView('다음 그림을 준비하고 있어요.');
+                  return EmptyView(tr.bDetailRelatedEmpty);
                 }
                 return ArtworkGrid(r.data!, maxColumns: 3);
               },

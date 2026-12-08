@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../api/artlog_api.dart';
 import '../exhibition.dart';
+import '../l10n/strings.dart';
 import '../ui/design.dart';
 import '../ui/docent_chat.dart';
 import 'exhibition_page.dart';
@@ -46,12 +47,12 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
           };
           return EmptyView(
             switch (status) {
-              403 => '전시장에서 열리는 작품이에요.',
-              404 => '이 전시의 작품을 찾을 수 없어요.',
-              _ => '작품을 불러오지 못했어요.',
+              403 => tr.dArtworkVenueOnly,
+              404 => tr.dArtworkNotFound,
+              _ => tr.dArtworkLoadFailed,
             },
-            description: status == 403 ? '전시장 위치를 확인하면 해설과 도슨트 대화가 열려요.' : '',
-            action: ArtButton('전시 안내로 가기', onTap: _toExhibition),
+            description: status == 403 ? tr.dArtworkVenueOnlyDetail : '',
+            action: ArtButton(tr.dArtworkToGuide, onTap: _toExhibition),
           );
         }
         final item = snap.data;
@@ -63,11 +64,11 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
         }
         final art = item.art;
         final facts = [
-          ('재료', art.medium),
-          ('크기', art.dimensions),
-          ('소장처', art.collection),
-          ('이미지 출처', art.imageSource),
-          ('이미지 이용', art.imageLicense),
+          (tr.dArtworkMedium, art.medium),
+          (tr.dArtworkSize, art.dimensions),
+          (tr.dArtworkHeldBy, art.collection),
+          (tr.dArtworkImageSource, art.imageSource),
+          (tr.dArtworkImageLicense, art.imageLicense),
         ].where((f) => f.$2.isNotEmpty);
         final left = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,7 +85,10 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              [art.artistName, if (art.year.isNotEmpty) art.year].join(' · '),
+              [
+                art.artistName,
+                art.year,
+              ].where((v) => v.isNotEmpty).join(' · '),
               style: sans(14, color: muted),
             ),
             const SizedBox(height: 20),
@@ -109,7 +113,7 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
             if (art.sourceUrl.isNotEmpty)
               TextButton(
                 onPressed: () => openSource(context, art.sourceUrl),
-                child: const Text('원본 작품 정보와 이용 조건'),
+                child: Text(tr.dArtworkOriginal),
               ),
           ],
         );
@@ -124,12 +128,13 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '해설 전문과 도슨트 대화는 전시장에서 열려요.',
-                      style: serif(17, height: 1.5),
-                    ),
+                    Text(tr.dArtworkLockedBody, style: serif(17, height: 1.5)),
                     const SizedBox(height: 16),
-                    ArtButton('전시 안내로 가기', outline: true, onTap: _toExhibition),
+                    ArtButton(
+                      tr.dArtworkToGuide,
+                      outline: true,
+                      onTap: _toExhibition,
+                    ),
                   ],
                 ),
               );
@@ -139,7 +144,7 @@ class _ExhibitionArtworkPageState extends State<ExhibitionArtworkPage> {
           children: [
             TextButton(
               onPressed: _toExhibition,
-              child: Text('‹ 전시 안내', style: sans(12, color: muted)),
+              child: Text(tr.dArtworkBackToGuide, style: sans(12, color: muted)),
             ),
             const SizedBox(height: 16),
             LayoutBuilder(

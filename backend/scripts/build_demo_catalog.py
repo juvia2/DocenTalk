@@ -24,7 +24,9 @@ def build() -> dict:
         return movements.get(slug or "", {}).get("name", "")
 
     return {
-        "movements": [{"id": m["slug"], "name": m["name"]} for m in movements.values()],
+        "movements": [
+            {"id": m["slug"], "name": m["name"], "name_en": m.get("name_en") or ""} for m in movements.values()
+        ],
         "artists": [
             {
                 "id": a["slug"],
