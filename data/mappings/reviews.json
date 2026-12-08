@@ -41,6 +41,11 @@
       "reviewed_on": "2026-12-06",
       "content_sha256": "987f63bb56fe8327962af18bdf99f374481a3194fd2f31ebb2c673683df5ab8e"
     },
+    "_art-history/fauvism-and-cubism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "a6aa1dcca045a562c98f4e39f30a0ca0ad9f71844d6da8cfcd1942735f8ac9ec"
+    },
     "_art-history/genre-painting": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
@@ -81,6 +86,11 @@
       "reviewed_on": "2026-12-06",
       "content_sha256": "fe314bfde9b55e1d0bc8b264425f5040423cda38a268af2f9bd6e285ae3532f4"
     },
+    "_art-history/neo-impressionism-symbolism-nabis": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "d68fc2f3c679806900a6669dafbe6ca135cd8e6090de56d32892aa9345a535b7"
+    },
     "_art-history/painters-around-jeong-seon-and-kim-hong-do": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-08",
@@ -101,6 +111,16 @@
       "reviewed_on": "2026-12-07",
       "content_sha256": "0862e86161db166b55f0907a78b2985dbfd7beb00f1115a24ceb8f8eeb31043c"
     },
+    "_art-history/realism-and-barbizon-school": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "19d9f0037ebebb37c0532bab9a8c3cc3972a35c29ed39ca6ebc6e737adf203e5"
+    },
+    "_art-history/renaissance-to-baroque": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "2eeef1c48e56e9007b08d1b089d2fc874dbdcaa1c32828c938f38a8869a67696"
+    },
     "_art-history/salons-and-independent-exhibitions": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-08",
@@ -116,6 +136,11 @@
       "reviewed_on": "2026-12-07",
       "content_sha256": "f0b678e3cbe3084eb96143e1e7461255f4f35570da39978e07e148ebc93107d5"
     },
+    "_art-history/spread-of-caravaggism": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "8dcc4da1c5d0f99706aca4f9db70b0a9c20c69362c2dd39fff962c2bb9c12eee"
+    },
     "_art-history/synthetism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
@@ -125,6 +150,11 @@
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-06",
       "content_sha256": "f7c2a60d3609235b6bb62289c5b3ee1a19e21958d8d4786e953bad3bdea19d9f"
+    },
+    "_art-history/vienna-around-1900": {
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "ac737e7cdaec7bbdcf3eb9b222b3f8d85e7aa58ad39d23369afd99c12c549ab3"
     },
     "_art-history/vienna-secession": {
       "reviewer": "ju (승인)",

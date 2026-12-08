@@ -13,7 +13,7 @@
       "rows": 278
     },
     "documents.jsonl": {
-      "sha256": "0c3cea708285db02f42b50ffd515aeeb2c12c6c3892169a01a583986ebb4227e",
+      "sha256": "ef29517aff36b1d4e4446d14ebede46456ab8da1211e6ba68da7f480a8e2e7ab",
       "rows": 383
     },
     "artist_aliases.jsonl": {
@@ -21,5 +21,5 @@
       "rows": 10
     }
   },
-  "needs_review_documents": 32
+  "needs_review_documents": 26
 }

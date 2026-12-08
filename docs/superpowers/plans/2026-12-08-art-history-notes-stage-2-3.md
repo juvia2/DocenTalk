@@ -8,12 +8,12 @@
 
 | # | 노트 | 잇는 곳 | 연결 작가 | 상태 |
 | --- | --- | --- | --- | --- |
-| 1 | 르네상스에서 바로크로 (매너리즘, 반종교개혁 미술) | 바로크의 앞 | 카라바조, 렘브란트 | 작성 (`renaissance-to-baroque.md`) |
-| 2 | 카라바조 화풍의 확산 | 카라바조 → 렘브란트 | 카라바조, 렘브란트 | 작성 (`spread-of-caravaggism.md`) |
-| 3 | 사실주의와 바르비종파 | 인상주의의 앞 | 모네, 세잔, 반 고흐 | 작성 (`realism-and-barbizon-school.md`) |
-| 4 | 신인상주의·상징주의·나비파 | 후기 인상주의의 옆 | 반 고흐, 고갱, 클림트 | 작성 (`neo-impressionism-symbolism-nabis.md`) |
-| 5 | 야수주의와 입체주의 | 후기 인상주의의 뒤 | 세잔, 고갱, 반 고흐 | 작성 (`fauvism-and-cubism.md`) |
-| 6 | 1900년 무렵의 빈 | 분리파·표현주의의 앞뒤 | 클림트, 실레 | 작성 (`vienna-around-1900.md`) |
+| 1 | 르네상스에서 바로크로 (매너리즘, 반종교개혁 미술) | 바로크의 앞 | 카라바조, 렘브란트 | 적재 (`renaissance-to-baroque.md`) |
+| 2 | 카라바조 화풍의 확산 | 카라바조 → 렘브란트 | 카라바조, 렘브란트 | 적재 (`spread-of-caravaggism.md`) |
+| 3 | 사실주의와 바르비종파 | 인상주의의 앞 | 모네, 세잔, 반 고흐 | 적재 (`realism-and-barbizon-school.md`) |
+| 4 | 신인상주의·상징주의·나비파 | 후기 인상주의의 옆 | 반 고흐, 고갱, 클림트 | 적재 (`neo-impressionism-symbolism-nabis.md`) |
+| 5 | 야수주의와 입체주의 | 후기 인상주의의 뒤 | 세잔, 고갱, 반 고흐 | 적재 (`fauvism-and-cubism.md`) |
+| 6 | 1900년 무렵의 빈 | 분리파·표현주의의 앞뒤 | 클림트, 실레 | 적재 (`vienna-around-1900.md`) |
 | 7 | 조선 초기·중기 회화 | 조선 후기의 앞 | 정선, 김홍도 | 작성 (`joseon-early-and-middle-painting.md`) |
 | 8 | 정선·김홍도 주변의 화가들 | 조선 후기의 옆 | 정선, 김홍도 | 작성 (`painters-around-jeong-seon-and-kim-hong-do.md`) |
 | 9 | 조선 말기 회화 | 조선 후기의 뒤 | 정선, 김홍도 | 작성 (`joseon-final-period-painting.md`) |
