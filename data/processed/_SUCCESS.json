@@ -9,11 +9,11 @@
       "rows": 10
     },
     "artworks.jsonl": {
-      "sha256": "bf330d901d3768e2538edd498f80447ea00bf824ca2315b7082dfae0a2fd4a0e",
+      "sha256": "e77c91d18bb99b306a37d47f4eafabbd71dffab156052694a7da01de59d36e68",
       "rows": 278
     },
     "documents.jsonl": {
-      "sha256": "43de3c6fadb3b2b573af400843352fd021a631ae113562baf28f0ca92697501b",
+      "sha256": "89648274fb9ccd424c803447d8e629ec3dd18ca0077a308be2fa54a552cab18c",
       "rows": 371
     },
     "artist_aliases.jsonl": {

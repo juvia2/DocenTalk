@@ -617,9 +617,9 @@
       "content_sha256": "d96c8e2b597a0705fbe6736de8dc92ecbbb0dbb6684c0bb821b196039cd734a8"
     },
     "gustav-klimt/the-kiss": {
-      "reviewer": "ju (승인; Claude 지시문 수정)",
-      "reviewed_on": "2026-12-07",
-      "content_sha256": "73c4b57e650d36665a628be8c14820e7db6c5216685f84601248b4385d053882"
+      "reviewer": "ju (승인; 사용자 지시 수정)",
+      "reviewed_on": "2026-12-08",
+      "content_sha256": "627909f8220da80d7c40adbcda7756af44373973c90223bdc13bec81c2d94323"
     },
     "gustav-klimt/the-large-poplar-ii": {
       "reviewer": "ju (승인; Claude 지시문 수정)",
