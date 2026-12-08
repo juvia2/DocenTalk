@@ -11,6 +11,8 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, Query
 
+from app.core.collection_limits import MAX_COLLECTION_ARTWORKS, MAX_SAVED_COLLECTIONS
+
 Lang = Literal["ko", "en"]
 
 
@@ -84,6 +86,11 @@ EN_MESSAGES: dict[str, str] = {
         "Only visitors whose location was confirmed at the venue can leave a review"
     ),
     "관람 후 30일이 지나 남길 수 없어요": "It has been more than 30 days since your visit, so a review can't be left",
+    # 숫자가 들어간 한도 안내. 화면이 영어 앞부분으로 알아보므로 문두를 바꾸지 않는다.
+    f"컬렉션은 {MAX_SAVED_COLLECTIONS}개까지 만들 수 있어요.": f"Collections are limited to {MAX_SAVED_COLLECTIONS}.",
+    f"컬렉션에는 작품을 {MAX_COLLECTION_ARTWORKS}점까지 담을 수 있어요.": (
+        f"A collection can hold up to {MAX_COLLECTION_ARTWORKS} artworks."
+    ),
 }
 
 # 오류가 아닌 안내 문구. 키마다 {"ko": ..., "en": ...}. 영어가 없으면 한국어로 대체한다.
