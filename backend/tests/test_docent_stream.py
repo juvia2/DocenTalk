@@ -191,6 +191,20 @@ def test_stream_malformed_final_output_is_no_evidence_like_the_json_path(monkeyp
     assert events[-1][1].refused and events[-1][1].sources == []
 
 
+def test_malformed_final_after_streamed_sentences_keeps_them(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    s2 = {"text": "둘째 문장.", "document_ids": [4]}
+    events, error, saved, _ = _rag_events(monkeypatch, [
+        {"refused": False, "sentences": [s1, {"text": "둘", "document_ids": [4]}]},
+        {"refused": False, "sentences": [s1, s2], "extra": 1},
+    ])
+    assert error is None
+    assert _sentences(events) == ["첫 문장."]  # nothing appended after the verified sentence
+    final = events[-1][1]
+    assert not final.refused and final.answer == "첫 문장."
+    assert saved[0]["response"] == final
+
+
 def test_stream_partial_with_extra_keys_emits_nothing_midstream(monkeypatch):
     s1 = {"text": "첫 문장.", "document_ids": [4]}
     events, _, _, _ = _rag_events(monkeypatch, [

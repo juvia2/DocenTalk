@@ -186,8 +186,11 @@ async def answer_events(
                     "answer validation failed: %s: %s | docs=%d latest=%r",
                     type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
                 )
-                answer = no_evidence(lang)
-                response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
+                if passed:  # verified sentences already went out; never follow them with "no evidence"
+                    response = assemble(passed, docs, lang)
+                else:
+                    answer = no_evidence(lang)
+                    response = ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
             if response.refused:  # nothing the model wrote went out; only the server copy is said
                 for sentence in response.speech:
                     yield "sentence", sentence
