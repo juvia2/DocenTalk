@@ -12,18 +12,29 @@ import 'package:http/testing.dart';
 class FakeSpeaker implements Speaker {
   FakeSpeaker(this.log);
   final List<String> log;
-  bool failMp3 = false;
+  bool failMp3 = false, failDevice = false;
+  // While set, a clip keeps playing until stop() (like WebSpeaker).
+  Completer<void>? hold;
   @override
   Future<void> playMp3(Uint8List bytes) async {
     if (failMp3) throw StateError('autoplay blocked');
     log.add('play ${utf8.decode(bytes)}');
+    await hold?.future;
   }
 
   @override
-  Future<void> speakDevice(String text, String lang) async =>
-      log.add('device $text $lang');
+  Future<void> speakDevice(String text, String lang) async {
+    if (failDevice) throw StateError('no speechSynthesis');
+    log.add('device $text $lang');
+  }
+
   @override
-  void stop() => log.add('stop');
+  void stop() {
+    log.add('stop');
+    hold?.complete();
+    hold = null;
+  }
+
   @override
   void unlock() {}
 }
@@ -68,6 +79,67 @@ void main() {
       log.where((l) => l.startsWith('play') || l.startsWith('device')),
       isEmpty,
     );
+  });
+
+  test(
+    'stop during playback ends the run and the reader still works',
+    () async {
+      final reader = ReadAloud(speaker, okFetch);
+      final run = reader.playTurn(
+        const ChatTurn('assistant', 'x', speech: [s1]),
+      );
+      // After playTurn's own initial stop(), which would release it.
+      speaker.hold = Completer();
+      await pumpEventQueue();
+      expect(log.last, 'play one');
+      reader.stop();
+      await run;
+      expect(reader.playing, isNull);
+      log.clear();
+      await reader.playTurn(const ChatTurn('assistant', 'x', speech: [s2]));
+      expect(log.where((l) => l.startsWith('play')), ['play two']);
+    },
+  );
+
+  test('prefetched next sentence never plays after stop', () async {
+    final reader = ReadAloud(speaker, okFetch);
+    unawaited(
+      reader.playTurn(const ChatTurn('assistant', 'x', speech: [s1, s2])),
+    );
+    speaker.hold = Completer();
+    await pumpEventQueue();
+    expect(log, containsAll(['fetch two', 'play one']));
+    reader.stop();
+    await pumpEventQueue();
+    expect(log.where((l) => l.startsWith('play')), ['play one']);
+    expect(log.where((l) => l.startsWith('device')), isEmpty);
+  });
+
+  test('a new turn right after stop plays only the new turn', () async {
+    final reader = ReadAloud(speaker, okFetch);
+    unawaited(
+      reader.playTurn(const ChatTurn('assistant', 'x', speech: [s1, s2])),
+    );
+    speaker.hold = Completer();
+    await pumpEventQueue();
+    await reader.playTurn(const ChatTurn('assistant', 'y', speech: [s3]));
+    await pumpEventQueue();
+    expect(log.where((l) => !l.startsWith('fetch')), [
+      'stop',
+      'play one',
+      'stop',
+      'play three',
+    ]);
+  });
+
+  test('device voice failure skips the sentence instead of hanging', () async {
+    speaker.failDevice = true;
+    final reader = ReadAloud(speaker, okFetch);
+    await reader.playTurn(const ChatTurn('assistant', '하나. 둘.'));
+    expect(reader.playing, isNull);
+    speaker.failDevice = false;
+    await reader.playTurn(const ChatTurn('assistant', 'x', speech: [s1]));
+    expect(log.last, 'play one');
   });
 
   test('falls back to device voice when fetch fails', () async {

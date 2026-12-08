@@ -96,6 +96,13 @@ class ReadAloud extends ChangeNotifier {
     }
   }
 
+  // A browser without speech synthesis skips the sentence, not the reader.
+  Future<void> _speakDevice(SpokenSentence s) async {
+    try {
+      await speaker.speakDevice(s.text, s.lang);
+    } catch (_) {}
+  }
+
   Future<void> _play(int generation) async {
     bool current() => generation == _generation;
     while (current() && _queue.isNotEmpty) {
@@ -108,10 +115,10 @@ class ReadAloud extends ChangeNotifier {
         try {
           await speaker.playMp3(bytes);
         } catch (_) {
-          if (current()) await speaker.speakDevice(s.text, s.lang);
+          if (current()) await _speakDevice(s);
         }
       } else {
-        await speaker.speakDevice(s.text, s.lang);
+        await _speakDevice(s);
       }
       if (!current()) return;
       _queue.removeAt(0);

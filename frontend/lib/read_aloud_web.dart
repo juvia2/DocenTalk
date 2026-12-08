@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
@@ -15,68 +16,93 @@ class WebSpeaker implements Speaker {
   // One element reused for every clip: iOS only lets an element that was
   // unlocked by a tap keep playing later without another tap.
   final _audio = web.HTMLAudioElement();
-  // Completes the clip or utterance in progress, also when stopped midway.
+  // The clip or utterance in progress, so stop() can release its caller.
+  // Each handler completes only its own completer: late events from an
+  // earlier clip or a cancelled utterance must not end the current one.
   Completer<void>? _done;
 
-  Future<void> _wait() {
-    final done = Completer<void>();
-    _done = done;
-    return done.future;
+  Completer<void> _begin() {
+    _release();
+    return _done = Completer<void>();
   }
 
-  void _finish([Object? error]) {
+  void _release() {
     final done = _done;
     _done = null;
-    if (done == null || done.isCompleted) return;
-    error == null ? done.complete() : done.completeError(error);
+    if (done != null && !done.isCompleted) done.complete();
   }
 
   @override
   Future<void> playMp3(Uint8List bytes) async {
-    _finish();
+    final done = _begin();
+    void finish([Object? error]) {
+      if (done.isCompleted) return;
+      error == null ? done.complete() : done.completeError(error);
+    }
+
     final url = web.URL.createObjectURL(
       web.Blob([bytes.toJS].toJS, web.BlobPropertyBag(type: 'audio/mpeg')),
     );
-    // Also awaited below; ignore() only keeps an early error from going unhandled.
-    final done = _wait()..ignore();
     _audio
-      ..onended = ((web.Event _) => _finish()).toJS
-      ..onerror = ((JSAny? _) => _finish(StateError('audio error'))).toJS
+      // `ended` is false again once a new src loads, so an `ended` event still
+      // queued from the previous clip is ignored.
+      ..onended = ((web.Event _) {
+        if (_audio.ended) finish();
+      }).toJS
+      ..onerror = ((JSAny? _) => finish(StateError('audio error'))).toJS
       ..src = url;
+    _audio.play().toDart.then((_) {}, onError: finish);
     try {
-      await _audio.play().toDart;
-      await done;
-    } catch (_) {
-      _finish();
-      rethrow;
+      await done.future;
     } finally {
+      if (identical(_done, done)) _done = null;
       web.URL.revokeObjectURL(url);
     }
   }
 
   @override
-  Future<void> speakDevice(String text, String lang) {
-    _finish();
-    final done = _wait();
+  Future<void> speakDevice(String text, String lang) async {
+    final done = _begin();
+    void finish([Object? _]) {
+      if (!done.isCompleted) done.complete();
+    }
+
+    // Chrome sometimes never fires `end`, and iOS may stay silent without a
+    // tap; a generous per-character limit keeps the queue moving.
+    final watchdog = Timer(
+      Duration(milliseconds: max(8000, text.length * 250)),
+      finish,
+    );
     final utterance = web.SpeechSynthesisUtterance(text)
       ..lang = lang == 'en' ? 'en-US' : 'ko-KR'
-      ..onend = ((web.Event _) => _finish()).toJS
+      ..onend = ((web.Event _) => finish()).toJS
       // A missing voice must not stall the queue; skip the sentence instead.
-      ..onerror = ((web.Event _) => _finish()).toJS;
+      ..onerror = ((web.Event _) => finish()).toJS;
     web.window.speechSynthesis.speak(utterance);
-    return done;
+    try {
+      await done.future;
+    } finally {
+      watchdog.cancel();
+      if (identical(_done, done)) _done = null;
+    }
   }
 
   @override
   void stop() {
-    _audio.pause();
+    _audio
+      ..onended = null
+      ..onerror = null
+      ..pause();
     web.window.speechSynthesis.cancel();
-    _finish();
+    _release();
   }
 
   @override
   void unlock() {
-    _audio.src = _silence;
+    _audio
+      ..onended = null
+      ..onerror = null
+      ..src = _silence;
     _audio.play().toDart.ignore();
     web.window.speechSynthesis.speak(web.SpeechSynthesisUtterance(''));
   }
