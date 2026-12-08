@@ -12,6 +12,7 @@
 | | `GET /api/artists/{artist_id}` | 작가 상세 | |
 | `artworks.py` | `GET /api/artworks` | 작품 목록 (`artist_id`, `movement_id` 필터) | |
 | | `GET /api/artworks/{artwork_id}` | 작품 상세 | |
+| `tts.py` | `POST /api/tts` | 서명된 답변 문장을 mp3로 합성. 하루 글자 상한(`tts_usage`) 안에서만 | 불필요 |
 | `chat.py` | `POST /api/artworks/{artwork_id}/chat` | 작품 도슨트 질문. 답변과 출처 반환. 로그인 상태면 기록 저장 | 선택 |
 | | `POST /api/artworks/{artwork_id}/chat/stream` | 같은 질문의 실시간 SSE 답변. `done`에 최종 답변과 출처 포함 | 선택 |
 | | `GET /api/artworks/{artwork_id}/chat/messages` | 이 작품과 나눈 내 대화 기록 | 필요 |

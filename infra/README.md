@@ -36,6 +36,9 @@ Railway 환경변수:
 | `ANTHROPIC_API_KEY` | Claude API 키 (도슨트 답변·범위 판단·컬렉션 도우미). 없으면 생성 요청은 503 안내 |
 | `ASSISTANT_MODEL` | `claude-haiku-5-5`(기본) 또는 `claude-sonnet-5-5` |
 | `VOYAGE_API_KEY` | 임베딩 전용 (Voyage AI `voyage-4`, 1024차원, 질문 임베딩·청크 적재) |
+| `TTS_SECRET` | 답변 문장 서명 키 (`openssl rand -hex 32`). 없으면 읽어주기 비활성(503). 서비스 계정에 Cloud Text-to-Speech API 사용 권한 필요 |
+| `TTS_VOICE_KO`, `TTS_VOICE_EN` | 읽어주기 목소리 이름 (예: `ko-KR-Chirp3-HD-<이름>`). 비우면 해당 언어는 503 |
+| `TTS_FREE_CHARS_PER_MONTH` | 월 무료 글자 수(기본 1000000, WaveNet은 4000000). 서버가 90%에서 멈춘다 |
 | `EXHIBITION_DIRS` | 공개할 전시 폴더 (예: `proposals/yi-in-sang-2026`). 스테이징 때 쓴 값과 같아야 함. 이때 TiDB는 `TIDB_DATABASE_URL`이 아닌 위 5개 값으로 넣는다 |
 | `EXHIBITION_PASS_SECRET` | 전시장 통행증 서명 키 (`openssl rand -hex 32`) |
 | `MCP_ALLOWED_HOSTS` | 백엔드 호스트 이름 (스킴·경로 없이) |

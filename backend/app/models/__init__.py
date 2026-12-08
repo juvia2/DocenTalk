@@ -22,6 +22,7 @@ from app.models.exhibition_community import (
     ExhibitionVisit,
 )
 from app.models.theme_collection import ThemeCollectionCache
+from app.models.tts_usage import TtsUsage
 from app.models.user import User
 from app.models.user_profile import SocialAccount, UserPreference
 
@@ -54,6 +55,7 @@ __all__ = [
     "ExhibitionVisit",
     "SocialAccount",
     "ThemeCollectionCache",
+    "TtsUsage",
     "User",
     "UserFollow",
     "UserPreference",

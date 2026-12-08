@@ -24,8 +24,11 @@ def sign(text: str, lang: str) -> str:
 
 
 def verify(text: str, lang: str, sig: str) -> bool:
-    expected = sign(text, lang)
-    return bool(expected) and bool(sig) and hmac.compare_digest(expected.encode(), sig.encode())
+    try:
+        expected = sign(text, lang)
+        return bool(expected) and bool(sig) and hmac.compare_digest(expected.encode(), sig.encode())
+    except UnicodeEncodeError:  # client-supplied text/sig can hold lone surrogates
+        return False
 
 
 def spoken(text: str, lang: str) -> SpokenSentence:
