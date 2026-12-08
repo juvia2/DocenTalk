@@ -399,6 +399,63 @@
         "source_required": true,
         "forbidden_claims": []
       }
+    },
+    {
+      "id": "context-022",
+      "category": "art_history_context",
+      "artwork_slug": "impression-sunrise",
+      "question": "이 그림은 왜 살롱이 아니라 따로 연 전시에 나왔어? 살롱이 뭐야?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "살롱",
+          "아카데미"
+        ],
+        "target_doc_keys": [
+          "_art-history/salons-and-independent-exhibitions"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-023",
+      "category": "art_history_context",
+      "artwork_slug": "gyujanggakdo",
+      "question": "김홍도 시대에 서양 원근법이나 명암법이 조선 그림에 들어왔어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "명암법",
+          "책가도"
+        ],
+        "target_doc_keys": [
+          "_art-history/western-methods-in-late-joseon"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
+    },
+    {
+      "id": "context-024",
+      "category": "art_history_context",
+      "artwork_slug": "the-night-watch",
+      "question": "렘브란트가 이 그림을 그릴 무렵 조선에서는 어떤 그림이 그려지고 있었어?",
+      "history": [],
+      "expected": {
+        "refused": false,
+        "required_keywords": [
+          "조선 중기",
+          "1676"
+        ],
+        "target_doc_keys": [
+          "_art-history/east-and-west-in-the-same-years"
+        ],
+        "source_required": true,
+        "forbidden_claims": []
+      }
     }
   ]
 }

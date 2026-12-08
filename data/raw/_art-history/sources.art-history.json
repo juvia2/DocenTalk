@@ -844,5 +844,182 @@
       "jeong-seon/gyeonggyo-myeongseung-album",
       "jeong-seon/haeak-eight-views-album"
     ]
+  },
+  "salons-and-independent-exhibitions.md": {
+    "doc_type": "art_history",
+    "topic": "교류·제도",
+    "title": "살롱과 독립 전시, 화상",
+    "artist_slugs": [
+      "claude-monet",
+      "paul-cezanne",
+      "paul-gauguin",
+      "vincent-van-gogh"
+    ],
+    "source_name": "런던 내셔널 갤러리 용어집",
+    "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/salon",
+    "license": "직접 작성한 한국어 글. 기관 원문의 복제·재배포 권한을 뜻하지 않음.",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: The Salon",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/salon"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Art academies",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/academy"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Impressionist",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/impressionism"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Edouard Manet",
+        "source_url": "https://www.nationalgallery.org.uk/artists/edouard-manet"
+      },
+      {
+        "source_name": "테이트 미술 용어: Salon",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/salon"
+      },
+      {
+        "source_name": "테이트 미술 용어: Academy",
+        "source_url": "https://www.tate.org.uk/art/art-terms/a/academy"
+      }
+    ],
+    "basis_doc_keys": [
+      "claude-monet/impression-sunrise",
+      "claude-monet/bathers-at-la-grenouillere",
+      "claude-monet/rouen-cathedral-sunlight-effect-end-of-day",
+      "claude-monet/london-parliament-reflections-on-the-thames",
+      "paul-cezanne/bio",
+      "paul-gauguin/gauguin-bio-stockbroker-artist",
+      "vincent-van-gogh/context",
+      "vincent-van-gogh/bio"
+    ]
+  },
+  "western-methods-in-late-joseon.md": {
+    "doc_type": "art_history",
+    "topic": "교류·제도",
+    "title": "조선 후기의 서양화법 수용",
+    "artist_slugs": [
+      "kim-hong-do",
+      "jeong-seon"
+    ],
+    "source_name": "한국학중앙연구원 한국민족문화대백과사전",
+    "source_url": "https://encykorea.aks.ac.kr/Article/E0040621",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (공공저작물 자유이용, 출처표시).",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "한국민족문화대백과사전: 원근법",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0040621"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 명암법",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0018322"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 요철법",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0069621"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 책가도",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0055679"
+      }
+    ],
+    "basis_doc_keys": [
+      "kim-hong-do/bio-aks",
+      "jeong-seon/technique"
+    ]
+  },
+  "east-and-west-in-the-same-years.md": {
+    "doc_type": "art_history",
+    "topic": "흐름·연표",
+    "title": "같은 시대의 동서양",
+    "artist_slugs": [
+      "caravaggio",
+      "rembrandt",
+      "jeong-seon",
+      "kim-hong-do",
+      "claude-monet",
+      "paul-cezanne",
+      "paul-gauguin",
+      "vincent-van-gogh",
+      "gustav-klimt",
+      "egon-schiele"
+    ],
+    "source_name": "런던 내셔널 갤러리",
+    "source_url": "https://www.nationalgallery.org.uk/artists",
+    "license": "직접 작성한 한국어 글. 근거: 『한국민족문화대백과사전』 (자유이용, 출처표시), 게티 AAT (ODC Attribution License).",
+    "collected_at": "2026-12-08",
+    "lang": "ko",
+    "needs_review": true,
+    "basis_external_sources": [
+      {
+        "source_name": "런던 내셔널 갤러리: Michelangelo Merisi da Caravaggio",
+        "source_url": "https://www.nationalgallery.org.uk/artists/michelangelo-merisi-da-caravaggio"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Rembrandt",
+        "source_url": "https://www.nationalgallery.org.uk/artists/rembrandt"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Paul Cezanne",
+        "source_url": "https://www.nationalgallery.org.uk/artists/paul-cezanne"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Claude Monet",
+        "source_url": "https://www.nationalgallery.org.uk/artists/claude-monet"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Paul Gauguin",
+        "source_url": "https://www.nationalgallery.org.uk/artists/paul-gauguin"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Vincent van Gogh",
+        "source_url": "https://www.nationalgallery.org.uk/artists/vincent-van-gogh"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리: Gustav Klimt",
+        "source_url": "https://www.nationalgallery.org.uk/artists/gustav-klimt"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: The Salon",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/salon"
+      },
+      {
+        "source_name": "런던 내셔널 갤러리 용어집: Art academies",
+        "source_url": "https://www.nationalgallery.org.uk/paintings/glossary/academy"
+      },
+      {
+        "source_name": "테이트 미술 용어: Salon",
+        "source_url": "https://www.tate.org.uk/art/art-terms/s/salon"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 원근법",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0040621"
+      },
+      {
+        "source_name": "한국민족문화대백과사전: 책가도",
+        "source_url": "https://encykorea.aks.ac.kr/Article/E0055679"
+      }
+    ],
+    "basis_doc_keys": [
+      "_art-history/baroque",
+      "_art-history/dutch-golden-age",
+      "_art-history/joseon-late-painting",
+      "_art-history/impressionism",
+      "_art-history/vienna-secession",
+      "_art-history/japonisme",
+      "jeong-seon/bio",
+      "kim-hong-do/bio-aks",
+      "egon-schiele/bio",
+      "gustav-klimt/bio",
+      "rembrandt/bio",
+      "caravaggio/bio"
+    ]
   }
 }

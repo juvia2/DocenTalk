@@ -53,6 +53,7 @@ def test_note_needs_an_artist_and_a_known_topic():
     assert any("_art-history/impressionism" in e and "작가" in e for e in errors)
     assert any("_art-history/y" in e and "topic" in e for e in errors)
     assert not [e for e in validate(_cat(_note())) if "_art-history" in e]
+    assert not [e for e in validate(_cat(_note(topic="흐름·연표"), _note(doc_key="_art-history/y", topic="교류·제도"))) if "topic" in e]
 
 
 def test_warnings_name_what_the_notes_do_not_cover_yet():

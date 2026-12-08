@@ -59,7 +59,7 @@ MIN_ARTWORKS = 3  # 기획서 기준: 작가당 대표작 5점, 최소 3점
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DOC_TYPES = {"artist_bio", "artwork_commentary", "artist_comparison", "art_history"}
 NOTES = "_art-history"  # 미술사 노트 폴더. 사조 노트의 파일 이름은 사조 slug 와 같다
-NOTE_TOPICS = {"사조", "시대·지역", "개념·기법"}
+NOTE_TOPICS = {"사조", "시대·지역", "개념·기법", "흐름·연표", "교류·제도"}
 # dataset.json 의 review_status 가 이 값일 때만 검수 완료로 본다. 그 밖의 값은 모두 needs_review=true
 REVIEWED = {"검수 완료", "reviewed", "approved"}
 
