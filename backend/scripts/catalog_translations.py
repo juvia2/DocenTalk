@@ -140,9 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("sheet", help="한국어·영어 검수표(마크다운)를 출력")
     s.add_argument("--artist", help="작가 slug (생략하면 전체)")
     a = sub.add_parser("approve", help="번역을 승인 (사람이 직접 실행)")
-    a.add_argument("patterns", nargs="+", help='예: "artworks/*" 또는 "artworks/the-kiss/description"')
+    a.add_argument("patterns", nargs="*", help='예: "artworks/*" 또는 "artworks/the-kiss/description"')
+    a.add_argument("--artist", help="작가 slug: 그 작가의 소개와 작품 설명을 한 번에 승인")
     a.add_argument("--reviewer", required=True, help="검수한 사람 (기본값 없음)")
     args = parser.parse_args(argv)
+    if args.command == "approve" and bool(args.patterns) == bool(args.artist):
+        parser.error("패턴이나 --artist 중 하나만 지정하세요")
 
     translations = read_translations(TRANSLATIONS)
     ko = ko_texts()
@@ -150,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
         keys = _artist_keys(args.artist, translations) if args.artist else None
         print(sheet(translations, ko, keys))
         return 0
-    approved, skipped = approve(translations, args.patterns, args.reviewer, datetime.now().astimezone(), ko)
+    patterns = _artist_keys(args.artist, translations) if args.artist else args.patterns
+    approved, skipped = approve(translations, patterns, args.reviewer, datetime.now().astimezone(), ko)
     save_translations(TRANSLATIONS, translations)
     print(f"승인 {len(approved)}건, 한국어가 바뀌어 건너뜀 {len(skipped)}건")
     for key in skipped:

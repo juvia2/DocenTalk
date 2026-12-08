@@ -36,7 +36,23 @@ SYSTEM_PROMPT = """당신은 미술관 카탈로그 글을 한국어에서 영�
 - 작품 제목과 작가 이름은 사용자가 준 영어 표기를 그대로 씁니다. 목록에 없는 고유명사는 미술관·학계에서 통용되는 영어 표기를 씁니다.
 - 문단 구분(빈 줄)을 그대로 유지합니다. 연도와 숫자는 바꾸지 않습니다.
 - 어조는 미술관 해설처럼 차분하고 정확하게 합니다. 번역문만 출력하고 설명이나 머리말을 붙이지 않습니다.
+- 마크다운(별표·밑줄·제목 줄) 없이 일반 글로 씁니다. 본문 속 작품 제목은 “ ”로 감쌉니다.
 - 출력에 한글이 남으면 안 됩니다."""
+
+# 작품 설명에서 문장마다 반복되면 읽기 어려운 성명. 작가 소개에서는 그대로 둔다.
+SHORT_NAMES = {"Michelangelo Merisi da Caravaggio": "Caravaggio", "Rembrandt van Rijn": "Rembrandt"}
+
+
+def tidy(text: str, names: dict[str, str]) -> str:
+    """화면은 글자를 그대로 그리므로 표시 문자와 덧붙은 제목 줄을 걷어낸다."""
+    text = re.sub(r"\*+([^*\n]+)\*+", r"“\1”", text).strip()
+    title = names.get("title_en")
+    if title and text.startswith(f"{title}\n"):
+        text = text[len(title):].strip()
+    full = names.get("artist_name_en")
+    if full in SHORT_NAMES:
+        text = text.replace(full, SHORT_NAMES[full])
+    return text
 
 
 def pending(translations: dict, ko: dict[str, str], only: list[str] | None = None) -> list[str]:
@@ -57,7 +73,7 @@ def draft_one(ko_text: str, names: dict[str, str], call: Callable[[str, str], st
     """한 항목을 번역한다. 결과가 비었거나 한글이 남았으면 ValueError."""
     listed = "\n".join(f"- {name}: {value}" for name, value in names.items() if value) or "- (없음)"
     user = f"영어 표기(그대로 사용):\n{listed}\n\n번역할 한국어 원문:\n{ko_text}"
-    text = (call(SYSTEM_PROMPT, user) or "").strip()
+    text = tidy(call(SYSTEM_PROMPT, user) or "", names)
     if not text:
         raise ValueError("번역 결과가 비어 있음")
     if HANGUL.search(text):
@@ -88,10 +104,22 @@ def _names() -> dict[str, dict[str, str]]:
     """키마다 번역에 그대로 쓸 영어 표기: 작품은 영어 제목과 작가 영어 이름, 작가는 영어 이름."""
     artist_en = {a["slug"]: a.get("name_en") for a in load_processed("artists.jsonl")}
     names: dict[str, dict[str, str]] = {f"artists/{slug}/summary": {"name_en": en} for slug, en in artist_en.items()}
-    for work in load_processed("artworks.jsonl"):
+    works = load_processed("artworks.jsonl")
+    # 본문의 《작품》은 앱에서 찾을 수 있게 카탈로그의 영어 제목(괄호 속 원제는 뺀다)을 쓰게 한다.
+    titles: dict[str, dict[str, str]] = {}
+    for work in works:
+        english = re.sub(r"\s*\([^)]*\)$", "", work.get("title_en") or "")
+        if english:
+            titles.setdefault(work["title"], {})[work["artist_slug"]] = english
+    for work in works:
+        referenced = []
+        for ref in dict.fromkeys(re.findall(r"《([^》]+)》", work.get("description") or "")):
+            if by_artist := titles.get(ref):
+                referenced.append(f"《{ref}》 → {by_artist.get(work['artist_slug']) or next(iter(by_artist.values()))}")
         names[f"artworks/{work['slug']}/description"] = {
             "title_en": work.get("title_en"),
             "artist_name_en": artist_en.get(work["artist_slug"]),
+            "referenced_titles": "; ".join(referenced),
         }
     return names
 

@@ -74,3 +74,22 @@ def test_ko_texts_reads_final_korean_values_from_processed_data():
     assert any(k.startswith("artworks/") and k.endswith("/description") for k in ko)
     assert any(k.startswith("artists/") and k.endswith("/summary") for k in ko)
     assert all(v for v in ko.values())  # 빈 값은 제외
+
+
+def test_approve_by_artist_approves_only_that_artists_texts(tmp_path, monkeypatch):
+    data = {"artworks": {"a": {"description": draft("가")}, "b": {"description": draft("나")}},
+            "artists": {"x": {"summary": draft("다")}}, "movements": {}}
+    path = tmp_path / "t.json"
+    ct.save_translations(path, data)
+    works = [{"slug": "a", "artist_slug": "x"}, {"slug": "b", "artist_slug": "y"}]
+    monkeypatch.setattr("scripts.preprocess.TRANSLATIONS", path)
+    monkeypatch.setattr("scripts.preprocess.load_processed", lambda name: works)
+    monkeypatch.setattr(ct, "ko_texts", lambda: {
+        "artworks/a/description": "가", "artworks/b/description": "나", "artists/x/summary": "다"})
+    assert ct.main(["approve", "--artist", "x", "--reviewer", "ju"]) == 0
+    saved = json.loads(path.read_text())
+    assert saved["artworks"]["a"]["description"]["review"]["by"] == "ju"
+    assert saved["artists"]["x"]["summary"]["review"]["by"] == "ju"
+    assert saved["artworks"]["b"]["description"]["review"] is None
+    with pytest.raises(SystemExit):
+        ct.main(["approve", "--reviewer", "ju"])  # 대상을 정하지 않으면 아무것도 승인하지 않는다

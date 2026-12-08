@@ -974,3 +974,10 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - `context-025`(정선 이전의 산수화): 이제 안견·강희안, 들어온 화풍들(곽희파·마하파·절파 등), 중기의 남종화 상황까지 답한다. 수정 전에는 실경 산수의 전통만 답했다.
 - 확인하지 못한 것: 수정 전후의 검색 결과를 청크 단위로 비교하는 스크립트는 결과 파일 구조를 잘못 짚어 실패했고 다시 돌리지 않았다. 코드가 더하기만 하므로 빠지는 청크는 없다고 보지만 직접 대조한 것은 아니다. 모델 입력이 질문당 청크 하나만큼 늘어난 비용·지연은 재지 않았다. 실행 중인 서버는 재시작해야 반영된다.
 - 다음 작업: 서양 흐름 묶음(1~6). 게티 SPARQL 복구 여부부터 확인. 푸시 안 함.
+
+## 2026-12-08 영어 번역 초안 294건 (Claude Code, 사용자 지시, 검수 대기)
+- `data/mappings/translations.en.json` 새로 생성: 작품 설명 278 · 작가 소개 10 · 사조 소개 6(모델 `claude-sonnet-5-5`). **승인 0건이라 화면에는 나오지 않는다.** `preprocess`·`load_catalog`는 돌리지 않았다.
+- 초안에서 고친 것: 별표(기울임) 표시 → “ ”, 덧붙은 제목 줄 제거, 작품 설명의 성명 반복 → "Caravaggio"·"Rembrandt", 본문에 언급한 작품 제목을 카탈로그 영어 제목으로(27건 재번역). 같은 처리를 `translate_catalog.py`에 넣었다. `catalog_translations approve --artist <slug>` 추가.
+- 점검: 294건 전수 — 한글 잔존·연도·치수 누락·문단 수·잘림 없음, 언급 작품 제목 불일치 0. 무작위 3건과 샘플 3건을 원문과 대조해 읽었다. 나머지 문장의 번역 품질은 사람이 보지 않았다. `pytest` 430 통과.
+- 검수표(깃 밖): `docs/eval-runs/translation-review-2026-12-08/<작가>.md`, 사조는 `_movements.md`.
+- 다음 작업: 사용자 검수 → `cd backend && uv run python -m scripts.catalog_translations approve --artist <slug> --reviewer <이름>`(사조는 `approve "movements/*"`) → `preprocess` → `load_catalog` → `build_demo_catalog`. 한국어 설명이 바뀌면 그 항목은 자동으로 비공개가 되므로 `translate_catalog`를 다시 돌린다.

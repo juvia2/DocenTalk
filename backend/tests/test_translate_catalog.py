@@ -99,3 +99,31 @@ def test_main_drafts_pending_items_and_saves(tmp_path, monkeypatch):
     saved = json.loads(path.read_text(encoding="utf-8"))
     drafted = [e for s in saved.values() for f in s.values() for e in f.values()]
     assert len(drafted) == 2 and all(e["review"] is None and e["text"] == "English text" for e in drafted)
+
+
+def test_draft_is_plain_text_without_title_line_or_repeated_full_names():
+    reply = (
+        "The Raising of Lazarus\n\nRembrandt van Rijn painted this. Compare *Self-Seers II*.\n\n"
+        "Rembrandt van Rijn's light is strong."
+    )
+    names = {"title_en": "The Raising of Lazarus", "artist_name_en": "Rembrandt van Rijn"}
+    assert tc.draft_one("원문", names, lambda s, u: reply) == (
+        "Rembrandt painted this. Compare “Self-Seers II”.\n\nRembrandt's light is strong."
+    )
+    # 작가 소개는 처음 소개하는 글이라 성명을 그대로 둔다
+    assert tc.draft_one("원문", {"name_en": "Rembrandt van Rijn"}, lambda s, u: "Rembrandt van Rijn (1606–1669).") == (
+        "Rembrandt van Rijn (1606–1669)."
+    )
+
+
+def test_names_include_catalog_titles_of_referenced_works(monkeypatch):
+    works = [
+        {"slug": "a", "artist_slug": "x", "title": "구두", "title_en": "Shoes", "description": "《고갱의 의자》와 본다."},
+        {"slug": "b", "artist_slug": "x", "title": "고갱의 의자", "title_en": "Gauguin's Chair (Chaise)",
+         "description": "《없는 그림》"},
+    ]
+    artists = [{"slug": "x", "name_en": "Vincent van Gogh"}]
+    monkeypatch.setattr(tc, "load_processed", lambda name: artists if name == "artists.jsonl" else works)
+    names = tc._names()
+    assert names["artworks/a/description"]["referenced_titles"] == "《고갱의 의자》 → Gauguin's Chair"
+    assert "referenced_titles" not in names["artworks/b/description"] or not names["artworks/b/description"]["referenced_titles"]
