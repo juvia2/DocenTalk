@@ -1,16 +1,17 @@
 """답변을 문장으로 나누고 서명하는 도우미 (DB 없이)."""
 
+from types import SimpleNamespace
+
 import pytest
+from pydantic import SecretStr, ValidationError
 
-from app.core.config import get_settings
-from app.docent.speech import sign, speech_for, split_sentences, verify
+from app.docent import speech
+from app.docent.speech import sign, speech_for, split_sentences, spoken, verify
 
 
-@pytest.fixture(autouse=True)
-def _fresh_settings():
-    get_settings.cache_clear()
-    yield
-    get_settings.cache_clear()
+def _secret(monkeypatch, value):
+    # .env 의 TTS_SECRET 과 무관하게 한다.
+    monkeypatch.setattr(speech, "get_settings", lambda: SimpleNamespace(tts_secret=value))
 
 
 def test_split_keeps_decimals_and_splits_on_sentence_ends():
@@ -18,18 +19,25 @@ def test_split_keeps_decimals_and_splits_on_sentence_ends():
 
 
 def test_sign_round_trip_and_lang_binding(monkeypatch):
-    monkeypatch.setenv("TTS_SECRET", "k")
+    _secret(monkeypatch, SecretStr("k"))
     s = sign("문장.", "ko")
     assert verify("문장.", "ko", s) and not verify("문장.", "en", s) and not verify("문장!", "ko", s)
 
 
-def test_no_secret_means_unsigned(monkeypatch):
-    monkeypatch.delenv("TTS_SECRET", raising=False)
+@pytest.mark.parametrize("value", [None, SecretStr("")])
+def test_no_secret_means_unsigned(monkeypatch, value):
+    _secret(monkeypatch, value)
     assert sign("문장.", "ko") == "" and not verify("문장.", "ko", "")
 
 
 def test_speech_for_signs_each_sentence(monkeypatch):
-    monkeypatch.setenv("TTS_SECRET", "k")
+    _secret(monkeypatch, SecretStr("k"))
     out = speech_for("하나. 둘!", "ko")
     assert [s.text for s in out] == ["하나.", "둘!"]
     assert all(verify(s.text, s.lang, s.sig) for s in out)
+
+
+def test_spoken_rejects_unknown_lang(monkeypatch):
+    _secret(monkeypatch, SecretStr("k"))
+    with pytest.raises(ValidationError):
+        spoken("x.", "fr")

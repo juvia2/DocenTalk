@@ -18,7 +18,7 @@ def split_sentences(text: str) -> list[str]:
 
 def sign(text: str, lang: str) -> str:
     secret = get_settings().tts_secret
-    if secret is None:
+    if not secret:  # None or empty string (SecretStr has len)
         return ""
     return hmac.new(secret.get_secret_value().encode(), f"{lang}\n{text}".encode(), hashlib.sha256).hexdigest()
 
