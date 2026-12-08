@@ -38,6 +38,7 @@ class ReadAloud extends ChangeNotifier {
   // Bumped by stop() so audio arriving for an earlier run is dropped.
   int _generation = 0;
   Future<void>? _run;
+  bool get active => _run != null;
 
   void enqueue(SpokenSentence s) {
     _queue.add(_Item(s));

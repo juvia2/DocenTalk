@@ -2,11 +2,14 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'l10n/strings.dart';
 import 'models.dart';
+import 'read_aloud.dart';
+import 'read_aloud_web.dart';
 import 'state.dart';
 
 /// One artwork conversation, scoped to the current authentication session.
 class DocentConversation extends ChangeNotifier {
-  DocentConversation(this.state, this.art, {this.exhibition}) {
+  DocentConversation(this.state, this.art, {this.exhibition, Speaker? speaker})
+    : reader = ReadAloud(speaker ?? WebSpeaker(), state.api.synthesize) {
     state.addListener(_identityChanged);
     _identityChanged();
   }
@@ -16,6 +19,8 @@ class DocentConversation extends ChangeNotifier {
   // there is no history to restore and nothing to reset on the server.
   final String? exhibition;
   final List<ChatTurn> messages = [];
+  // One reader for the whole visit so the device-voice switch-over sticks.
+  final ReadAloud reader;
   // easy / standard / deep, chosen with the tabs above the chat.
   String style = 'standard';
   void setStyle(String value) {
@@ -30,6 +35,8 @@ class DocentConversation extends ChangeNotifier {
   // it never brings it back on the next answer.
   bool offered = false;
   int _revision = 0;
+  // Read this answer's sentences as they arrive; cleared by a manual play/stop.
+  bool _speakAnswer = false;
   String identity = '';
   bool get canSend => !busy && !loading && !resetting && historyError == null;
   bool _current(int revision) => !_disposed && revision == _revision;
@@ -39,6 +46,7 @@ class DocentConversation extends ChangeNotifier {
     if (identity == next) return;
     identity = next;
     ++_revision;
+    reader.stop();
     messages.clear();
     error = historyError = failedQuestion = null;
     busy = resetting = loading = offered = false;
@@ -84,6 +92,8 @@ class DocentConversation extends ChangeNotifier {
       return;
     }
     final revision = _revision;
+    reader.stop();
+    _speakAnswer = state.autoplayAnswers == true;
     // An unanswered failed question must not become successful conversation
     // context or be duplicated when it is retried.
     if (failedQuestion != null &&
@@ -110,6 +120,7 @@ class DocentConversation extends ChangeNotifier {
         ),
       );
       hasPendingAnswer = true;
+      if (_speakAnswer) reader.enqueue(sentence);
       notifyListeners();
     }
 
@@ -128,19 +139,29 @@ class DocentConversation extends ChangeNotifier {
       if (hasPendingAnswer) messages.removeLast();
       final offer = offered ? null : reply.suggestion;
       if (offer != null) offered = true;
-      messages.add(
-        ChatTurn(
-          'assistant',
-          reply.answer,
-          sources: reply.sources,
-          refused: reply.refused,
-          suggestion: offer,
-          speech: reply.speech,
-        ),
+      final turn = ChatTurn(
+        'assistant',
+        reply.answer,
+        sources: reply.sources,
+        refused: reply.refused,
+        suggestion: offer,
+        speech: reply.speech,
       );
+      messages.add(turn);
+      if (_speakAnswer) {
+        // Nothing streamed (preview answers): read the whole answer now.
+        if (!hasPendingAnswer) {
+          unawaited(reader.playTurn(turn));
+        } else if (reader.active) {
+          // The streamed sentences are still being read; show ■ on this turn.
+          reader.playing = turn;
+        }
+      }
     } catch (e) {
       if (_current(revision)) {
         if (hasPendingAnswer) messages.removeLast();
+        // Do not keep reading sentences that are no longer on screen.
+        if (_speakAnswer) reader.stop();
         error = ArtlogState.message(e);
         failedQuestion = question;
       }
@@ -150,6 +171,19 @@ class DocentConversation extends ChangeNotifier {
         notifyListeners();
       }
     }
+  }
+
+  /// Read [turn] from the start, replacing whatever is being read.
+  /// Call inside the tap: the unlock lets the browser start the audio.
+  void play(ChatTurn turn) {
+    reader.speaker.unlock();
+    _speakAnswer = false;
+    unawaited(reader.playTurn(turn));
+  }
+
+  void stopReading() {
+    _speakAnswer = false;
+    reader.stop();
   }
 
   /// Hide the offer under an answer (after it was accepted or declined).
@@ -163,6 +197,7 @@ class DocentConversation extends ChangeNotifier {
       refused: turn.refused,
       speech: turn.speech,
     );
+    if (identical(reader.playing, turn)) reader.playing = messages[i];
     notifyListeners();
   }
 
@@ -175,6 +210,7 @@ class DocentConversation extends ChangeNotifier {
     if (!canSend) return;
     final revision = _revision;
     resetting = true;
+    stopReading();
     notifyListeners();
     try {
       if (exhibition == null && !state.config.demo && state.authenticated) {
@@ -203,6 +239,9 @@ class DocentConversation extends ChangeNotifier {
     _disposed = true;
     ++_revision;
     state.removeListener(_identityChanged);
+    reader
+      ..stop()
+      ..dispose();
     super.dispose();
   }
 }

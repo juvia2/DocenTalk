@@ -715,6 +715,13 @@ class ArtlogState extends ChangeNotifier {
     ]);
   }
 
+  // Whether docent answers are read aloud as they arrive; null until chosen.
+  bool? get autoplayAnswers => prefs.getBool('docent.autoplay');
+  void setAutoplayAnswers(bool value) {
+    unawaited(prefs.setBool('docent.autoplay', value));
+    notifyListeners();
+  }
+
   String _noteKey(String date) =>
       'flutter.notes.${config.firebaseAuth
           ? 'firebase:$_uid'

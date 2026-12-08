@@ -99,11 +99,15 @@ class WebSpeaker implements Speaker {
 
   @override
   void unlock() {
-    _audio
-      ..onended = null
-      ..onerror = null
-      ..src = _silence;
-    _audio.play().toDart.ignore();
+    // A clip already playing proves the element is unlocked, and swapping its
+    // src would leave that clip's caller waiting forever.
+    if (_audio.paused) {
+      _audio
+        ..onended = null
+        ..onerror = null
+        ..src = _silence;
+      _audio.play().toDart.ignore();
+    }
     web.window.speechSynthesis.speak(web.SpeechSynthesisUtterance(''));
   }
 }
