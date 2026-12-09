@@ -1026,3 +1026,10 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 2회차 "도착 시기를 1595년 무렵으로 보는 연구도 있습니다"는 `caravaggio/bio`에 있는 문장이다(확인함).
 - 다른 노트의 출처 이름: 본문이 인용하는 기관과 `source_name`이 다른 노트가 더 있다(예: `salons-and-independent-exhibitions`·`realism-and-barbizon-school`은 테이트도 인용, `neo-impressionism-symbolism-nabis`·`fauvism-and-cubism`은 갤러리도 인용, `vienna-around-1900`은 테이트도 인용, 게티 이름인 사조 노트 다수가 갤러리를 인용). 이번에는 손대지 않았다.
 - 다음 작업: ① 다른 노트 `source_name` 정리 여부 사용자 결정 ② 나머지 3단계(10·13·15·16). 실행 중인 서버는 재시작해야 새 색인을 쓴다. 푸시 안 함.
+
+## 2026-12-09 미술사 노트 24건 출처 이름 정리 (Claude Code, 사용자 지시)
+- `sources.art-history.json`의 `source_name`만 바꿨다(본문·`source_url` 그대로). 기준: 기존 이름을 맨 앞에 두고, 본문이 설명의 근거로 두 번 이상 인용한 기관을 " · "로 이어 적고, 한 번만 인용한 기관이 더 있으면 끝에 "외"를 붙였다. 이 기준은 Claude가 정한 것이다.
+- 바뀐 노트 24건: 사조·개념 노트 14건(게티 이름 뒤에 갤러리·미술관 추가), 한국 노트 3건(`genre-painting`·`southern-school-literati-painting`·`album-and-scroll-formats`에 "외"), `east-and-west-in-the-same-years`(백과사전 추가), `salons-and-independent-exhibitions`, 서양 흐름 5건. 본문이 백과사전만 인용하는 한국 노트 8건과 `renaissance-to-baroque`는 그대로다.
+- 검수 상태는 유지됐다(검토 필요 26 그대로) → `load_documents`(갱신 24) → `sync_chroma --reset`(청크 939, TiDB 일치).
+- 검증: `pytest` 430 통과, 맥락 검색 33/33(전부 적중 33). 답변 평가는 다시 돌리지 않았다.
+- 다음 작업: 나머지 3단계(10·13·15·16). 실행 중인 서버는 재시작해야 새 색인을 쓴다. 푸시 안 함.
