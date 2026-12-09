@@ -18,8 +18,8 @@
     },
     "_art-history/chiaroscuro-tenebrism": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "988059d79ec23134a13ce3048689c01e074f98a2c1c103e345bb1f6f352371a0"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "6b4f20142b2de24d6ee1e87db25294b75558a25334a8a0d1585c87ddaccce351"
     },
     "_art-history/dohwaseo-court-painters": {
       "reviewer": "ju (승인)",
@@ -38,13 +38,13 @@
     },
     "_art-history/expressionism": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "987f63bb56fe8327962af18bdf99f374481a3194fd2f31ebb2c673683df5ab8e"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "ac1960e16f7f1f21353b5dacd819b785058e21d97e8b378e5392f971787562c6"
     },
     "_art-history/fauvism-and-cubism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-09",
-      "content_sha256": "a6aa1dcca045a562c98f4e39f30a0ca0ad9f71844d6da8cfcd1942735f8ac9ec"
+      "content_sha256": "fa6a9568bbb8bbcdaa41748479fe7b78998dd14f8f386d112e8e0f9ec342dcbf"
     },
     "_art-history/genre-painting": {
       "reviewer": "ju (승인)",
@@ -53,8 +53,8 @@
     },
     "_art-history/impasto": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "0a642e69b9cdba8d405d079f0d947393945bed2d3ad4823e4e3cfa1aec9b2597"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "f76bf212aa054a8fe07b2cf2b13642d405129167d24047d6e74124cffcde34ac"
     },
     "_art-history/impressionism": {
       "reviewer": "ju (승인)",
@@ -68,8 +68,8 @@
     },
     "_art-history/japonisme": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "bf6e1a8fd13c91649493925a64da97a36d242bd89a7832fb7e8d356c13f213b1"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "daed7a8de9c72c43af78985323378c587ccd2018bb46c93cb564c2414f00e72a"
     },
     "_art-history/joseon-early-and-middle-painting": {
       "reviewer": "ju (승인)",
@@ -78,8 +78,8 @@
     },
     "_art-history/joseon-final-period-painting": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-08",
-      "content_sha256": "09500f0fd6c304c6441237904b82a80d284a5d24adc9046fc924c7161893111d"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "d405663621c1a239bac931c44d76d1ed7b48e0ebf66ca9da651cee1a464c7eb2"
     },
     "_art-history/joseon-late-painting": {
       "reviewer": "ju (승인)",
@@ -89,7 +89,7 @@
     "_art-history/neo-impressionism-symbolism-nabis": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-09",
-      "content_sha256": "d68fc2f3c679806900a6669dafbe6ca135cd8e6090de56d32892aa9345a535b7"
+      "content_sha256": "37ed95267d79f34f7ae942db5e42d54f7cc39034f24b5c41db92caaefc49b25b"
     },
     "_art-history/painters-around-jeong-seon-and-kim-hong-do": {
       "reviewer": "ju (승인)",
@@ -98,13 +98,13 @@
     },
     "_art-history/plein-air": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "3544e26cf3a6dc61ca9d37d7978d1dd30f2d5b0bd9463bd2d6f01b94c6d3181f"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "2de0879ccf46977559b424f4bcc11c0051a9f041621c199e9e7e9263930668a1"
     },
     "_art-history/pointillism-color-theory": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "27609b4eae8aa971f73ca2868d6b31aba03c130cde47cdc30ba7a54b31373780"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "4e8d1b402420eaf1405cf8801f77bf0a71303fd0ff012c0fbff376d7cdd6e232"
     },
     "_art-history/post-impressionism": {
       "reviewer": "ju (승인)",
@@ -114,12 +114,12 @@
     "_art-history/realism-and-barbizon-school": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-09",
-      "content_sha256": "19d9f0037ebebb37c0532bab9a8c3cc3972a35c29ed39ca6ebc6e737adf203e5"
+      "content_sha256": "5bc6a1ffdc4cf436092cc7769bf236bd6a9fbe4b8a9902d3485aa8df7831a265"
     },
     "_art-history/renaissance-to-baroque": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-09",
-      "content_sha256": "54dafb823a802539d3c233fc5f27696f8fc6ab0d8f214333c8b7043377ca1e61"
+      "content_sha256": "a4d9c366fa9d1cb9ba0d10b3b2d035aace8a5c3177fb609094bbf2f7eb688a94"
     },
     "_art-history/salons-and-independent-exhibitions": {
       "reviewer": "ju (승인)",
@@ -128,8 +128,8 @@
     },
     "_art-history/series-painting": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "e997b2db8e8a988479c542619dde97cc13c07a95039125a09bf83ac87da14400"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "05fbe5fb31ef3d190efa15eff3d655a12d778021e38f2f4c4f839c0933d24142"
     },
     "_art-history/southern-school-literati-painting": {
       "reviewer": "ju (승인)",
@@ -139,12 +139,12 @@
     "_art-history/spread-of-caravaggism": {
       "reviewer": "ju (승인)",
       "reviewed_on": "2026-12-09",
-      "content_sha256": "8dcc4da1c5d0f99706aca4f9db70b0a9c20c69362c2dd39fff962c2bb9c12eee"
+      "content_sha256": "962ce20a291ce5b4945b47b849e75b5a045922a7645b57276bde66f23ccb4c30"
     },
     "_art-history/synthetism": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "f5076872c0e855b70ea19d5f1027ce7b247fd961e4f8b08f0dcb4608e450875b"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "138515b97d41191d2d7ae6c0ce3017e815e66b7ce3507cb8bad0a8b5c79d2e69"
     },
     "_art-history/true-view-landscape": {
       "reviewer": "ju (승인)",
@@ -158,8 +158,8 @@
     },
     "_art-history/vienna-secession": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-06",
-      "content_sha256": "1c66ff1a4b4548f00501ee79b07ba047ddbaec206981ce926117905efb828de5"
+      "reviewed_on": "2026-12-09",
+      "content_sha256": "258dda04b81fc59a542a07733e107f8c7d051e2a50eef228cee6418b4cd2baea"
     },
     "_art-history/western-methods-in-late-joseon": {
       "reviewer": "ju (승인)",
