@@ -1155,3 +1155,13 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 의미: 이 문항에서는 사용자가 항상 일반 문구만 받고, 모델이 쓴 정확한 설명("번역이 거기서 끊긴다")은 항상 버려진다. 정책 결정(모델 거절 문장을 보일지)의 근거 데이터다. 결정이 나기 전에는 `validate_response`를 바꾸지 않았다.
 - 확인하지 못한 것: 다른 거절 유형(`scope-001`, `evidence-001` 등)의 모델 문장 품질과 빈도. 모델 문장을 보이도록 바꿨을 때 근거 없는 문장이 섞이는 비율.
 - 다음 작업(사용자 결정): 모델 거절 문장 노출 정책. 노출한다면 다른 거절 문항에도 같은 측정을 하고, 거절 문장에 근거 없는 내용이 섞이는지 검증하는 방법을 정해야 한다.
+
+## 2026-12-12 노트 20건 재승인·적재 · 문장 대조 검사 구현 (Claude Code, 사용자 지시)
+- 재승인·적재: 괄호를 넣은 노트 20건을 검수자 `ju (승인)`으로 기록하고 `preprocess` → `load_documents`(갱신 20) → `build_chunks`(96) → `sync_chroma --reset`. Chroma 청크 940(TiDB 940), 작품 278, 검토 필요 26. 커밋 `813fa64`.
+- 평가(프롬프트 1.6.6, 답변 모델 sonnet, `docs/eval-runs/2026-12-12-brackets-1.6.6`): 기존 39문항 자동 검사 통과 35(`scope-001`·`evidence-002`·`prompt-001` 거절 여부, `prompt-008` 맥락 전달), 맥락 33문항 통과 33. 답변에 괄호 표시 "(테이트)"가 그대로 나온 곳 0건. 괄호 덕에 바르게 된 예: `context-031` "테이트는 … 피에르 보나르, 에두아르 뷔야르, 모리스 드니가 속했다고 전합니다"(노트 "…만났다(테이트)."), `context-032` "…전통과 갈라서는 일이었다고 테이트는 봅니다". 남은 것: `context-028` "대표적인 화가로 폰토르모와 브론치노를"(노트는 "예로 드는 화가"), `context-031` "고갱 자신은 나비파 구성원으로 나오지 않고 영향을 준 선배 쪽"(자료에 없음), "…나비파의 특징과 겹치지만"(자료가 하지 않은 연결). `scope-001`은 "피카소 대표작 다섯 개"에 거절 표시 없이 "꼽아 드리기 어렵습니다"로 답했다(이전 실행에서는 거절).
+- 구현: 별도 작업 폴더 `../Docentalk-verify`, 브랜치 `feat/sentence-verification`(main `813fa64`에서 갈라짐, 병합·푸시 안 함). 장부 `.superpowers/sdd/2026-12-12-docent-sentence-verification/progress.md`.
+  - 끝난 것: 선행(문장 목록 답변 형식 — `speech.py`, 답변 JSON `{refused, sentences[{text, document_ids}]}`, SSE `sentence` 이벤트, 프롬프트 `docent-grounded-1.7.0`), 검사 호출(`verify.py`, `VERIFIER_RULES` `docent-verifier-1.0.0`, 프롬프트 `1.7.1`), 두 답변 경로에 검사 넣기, `eval_docent`의 `dropped` 기록, `eval_verifier`·`build_verifier_cases`. pytest 481 통과, ruff 통과.
+  - 멈춘 곳(계획상 사용자 확인): 시험 세트 정답 표 `docs/eval-runs/2026-12-12-checker-spike/labels-proposed.md`(40문장, 틀림 31 제안, 애매 7).
+  - 남은 것: 정답 확정 → `verifier-cases.json` 생성 → `eval_verifier --repeat 3` → 검사를 켠 72문항·영어 문항 평가 → 빠진 문장 표 사용자 확인 → 전체 검토(따로 띄운 Claude 세션) → 병합 여부 결정.
+- 주의: 이 브랜치를 병합하면 스트림이 `token`·`replace` 대신 `sentence` 이벤트를 보낸다. 지금 프론트는 `sentence`를 모르므로 답변이 다 끝난 뒤 `done`에서 한꺼번에 보인다. 프론트 작업('소리로 듣기' 계획 Task 6~7)이 같이 가야 한다. 문단 나눔도 사라진다(문장을 공백으로 잇는다).
+- 푸시 안 함.
