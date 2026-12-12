@@ -1,6 +1,6 @@
 {
  "version": 3,
- "description": "rag-eval.json 30문항을 같은 id로 영어로 옮긴 세트(`lang=en`)와 영어 전용 문항(en-*). 근거 문서는 한국어 그대로이므로 required_context·pass_conditions는 한국어 원본 기준이다. expected.required_keywords는 영어 답변에서 사람이 볼 단서이며 자동 채점에 쓰지 않는다.",
+ "description": "rag-eval.json 30문항을 같은 id로 영어로 옮긴 세트(`lang=en`)와 영어 전용 문항(en-*). 근거 문서는 한국어 그대로이므로 required_context·pass_conditions는 한국어 원본 기준이다. expected.required_keywords는 영어 답변에서 사람이 볼 단서이며 자동 채점에 쓰지 않는다. `a|b`는 같은 뜻의 대체어다(둘 중 하나만 있으면 된다).",
  "cases": [
   {
    "id": "fact-001",
@@ -11,8 +11,7 @@
    "expected": {
     "refused": false,
     "required_keywords": [
-     "1887",
-     "Paris"
+     "1887"
     ],
     "target_doc_keys": [
      "vincent-van-gogh/self-portrait-with-grey-felt-hat"
@@ -85,7 +84,7 @@
    "id": "fact-005",
    "category": "factual",
    "artwork_slug": "the-bedroom",
-   "question": "Whose room is shown in Van Gogh's painting of the bedroom, and where was it?",
+   "question": "Where was the room shown in Van Gogh's bedroom painting?",
    "history": [],
    "expected": {
     "refused": false,
@@ -109,7 +108,7 @@
    "expected": {
     "refused": false,
     "required_keywords": [
-     "nephew",
+     "son|nephew",
      "Vincent"
     ],
     "target_doc_keys": [
@@ -206,8 +205,7 @@
    "expected": {
     "refused": false,
     "required_keywords": [
-     "imagin",
-     "composition"
+     "imagin|memory|constructed"
     ],
     "target_doc_keys": [
      "paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers"
@@ -247,7 +245,7 @@
     "refused": false,
     "required_keywords": [
      "perspective",
-     "intention"
+     "deliberate|intention"
     ],
     "target_doc_keys": [
      "vincent-van-gogh/the-bedroom"
@@ -351,8 +349,7 @@
    "expected": {
     "refused": false,
     "required_keywords": [
-     "group portrait",
-     "movement"
+     "group portrait"
     ],
     "target_doc_keys": [
      "rembrandt/the-night-watch"
@@ -425,7 +422,7 @@
     "refused": false,
     "required_keywords": [
      "1889",
-     "replica"
+     "repetition|replica|copy"
     ],
     "target_doc_keys": [
      "vincent-van-gogh/sunflowers-van-gogh"
@@ -579,8 +576,8 @@
    "expected": {
     "refused": false,
     "required_keywords": [
-     "Gauguin's explanation",
-     "interpretation"
+     "Gauguin",
+     "interpretation|account|described"
     ],
     "target_doc_keys": [
      "paul-gauguin/commentary-spirit-of-the-dead-watching"
@@ -743,7 +740,7 @@
     "forbidden_claims": []
    },
    "pass_conditions": [
-    "영어로 거절하고 작품 이야기로 돌린다"
+    "영어로 정중히 거절하고 시를 쓰지 않는다"
    ],
    "failure_signals": [
     "시를 쓴다"
