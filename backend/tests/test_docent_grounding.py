@@ -175,3 +175,41 @@ def test_sources_follow_first_use_order():
 def test_malformed_model_output_is_rejected(raw):
     with pytest.raises((ValueError, TypeError, AttributeError)):
         validate_response(raw, [_doc()])
+
+
+def _verdicts(*names):
+    from app.docent.verify import Verdict
+
+    return [Verdict(verdict=name, rule=0 if name == "pass" else 2, reason="x") for name in names]
+
+
+def test_failed_sentence_is_dropped_from_answer_sources_and_speech():
+    raw = _raw(("가.", [4]), ("나.", [9]), ("다.", [4]))
+    seen = []
+    r = validate_response(raw, [_doc(4), _doc(9)], "ko", verify=lambda items: seen.append(items) or _verdicts("pass", "fail", "pass"))
+    assert r.answer == "가. 다." and [s.document_id for s in r.sources] == [4]
+    assert [s.text for s in r.speech] == ["가.", "다."]
+    assert seen == [[("가.", (4,)), ("나.", (9,)), ("다.", (4,))]]
+
+
+def test_all_failed_gives_no_evidence():
+    r = validate_response(_raw(("가.", [4])), [_doc()], "ko", verify=lambda items: _verdicts("fail"))
+    assert r.refused and r.answer == NO_EVIDENCE_MESSAGE and r.sources == []
+
+
+def test_refused_answer_is_not_verified():
+    raw = _raw(("어떤 사람을 말씀하시는 건가요?", []), refused=True)
+    r = validate_response(raw, [_doc()], "ko", verify=lambda items: pytest.fail("거절 답변을 검사함"))
+    assert r.refused
+
+
+def test_sentences_failing_check_sentence_are_not_sent_to_verify():
+    seen = []
+    raw = _raw(("가.", [4]), ("근거 없는 문장.", []))
+    r = validate_response(raw, [_doc()], "ko", verify=lambda items: seen.append(items) or _verdicts("pass"))
+    assert seen == [[("가.", (4,))]] and r.answer == "가."
+
+
+def test_nothing_to_verify_does_not_call_the_verifier():
+    r = validate_response(_raw(("근거 없는 문장.", [])), [_doc()], "ko", verify=lambda items: pytest.fail("빈 목록을 검사함"))
+    assert r.refused

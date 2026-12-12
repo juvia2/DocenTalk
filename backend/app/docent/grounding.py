@@ -9,6 +9,7 @@ from langchain_core.documents import Document
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.docent.speech import speech_for, spoken
+from app.docent.verify import Verdict
 from app.i18n import Lang, msg
 from app.rag.prompts import STYLE_RULES, build_system_prompt, parse_grounded_draft
 from app.schemas.chat import ChatRequest, ChatResponse, Source
@@ -271,8 +272,16 @@ def assemble(passed: Sequence[Sentence], docs: Sequence[Document], lang: Lang = 
     )
 
 
-def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
-    """Reject malformed model output, drop unsupported sentences, assemble the public answer."""
+def validate_response(
+    raw: dict,
+    docs: Sequence[Document],
+    lang: Lang = "ko",
+    verify: Callable[[list[Sentence]], list[Verdict]] | None = None,
+) -> ChatResponse:
+    """Reject malformed model output, drop unsupported sentences, assemble the public answer.
+
+    ``verify`` compares each cited sentence with its documents; without it only citations are checked.
+    """
     allowed = {doc.metadata["document_id"] for doc in docs}
     draft = parse_grounded_draft(json.dumps(raw, ensure_ascii=False))
     if len(draft.sentences) > 40:
@@ -297,4 +306,20 @@ def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") ->
             logger.warning("sentence dropped by citation check: %r", str(item)[:120])
         else:
             passed.append(sentence)
+    if verify is not None and passed:
+        passed = keep_verified(passed, verify(passed))
     return assemble(passed, docs, lang)
+
+
+def keep_verified(sentences: Sequence[Sentence], verdicts: Sequence[Verdict]) -> list[Sentence]:
+    """Sentences the verifier passed, in order; the rest are logged and never shown."""
+    kept = []
+    for sentence, verdict in zip(sentences, verdicts, strict=True):
+        if verdict.verdict == "pass":
+            kept.append(sentence)
+        else:
+            logger.warning(
+                "sentence dropped by verifier: rule=%s text=%r reason=%r",
+                verdict.rule, sentence[0][:80], verdict.reason[:200],
+            )
+    return kept

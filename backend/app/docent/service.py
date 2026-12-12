@@ -23,6 +23,7 @@ from app.docent.grounding import (
     validate_response,
 )
 from app.docent.grounding import instructions as grounding_instructions
+from app.docent.verify import verification_enabled, verifier_payload, verify_sentences
 from app.i18n import Lang, msg
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
@@ -164,13 +165,20 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
             refused=True,
             sources=[],
         )
-    draft = generate(
-        GroundedAnswer,
-        instructions(db, user_id, body.explanation_style, lang),
-        context(art, body, docs, lang, artist_name_en(db, art, lang)),
-    )
+    data = context(art, body, docs, lang, artist_name_en(db, art, lang))
+    draft = generate(GroundedAnswer, instructions(db, user_id, body.explanation_style, lang), data)
+
+    def verify(sentences):
+        # 앞 문장은 판정과 상관없이 모두 준다. 대명사가 가리키는 대상을 푸는 데만 쓰인다.
+        return verify_sentences([
+            verifier_payload(text, ids, docs, [earlier for earlier, _ in sentences[:index]], data)
+            for index, (text, ids) in enumerate(sentences)
+        ])
+
     try:
-        response = validate_response(draft.model_dump(), docs, lang)
+        response = validate_response(
+            draft.model_dump(), docs, lang, verify if verification_enabled() else None
+        )
     except (ValueError, AttributeError) as exc:
         logger.warning(
             "answer validation failed: %s: %s | docs=%d draft.refused=%s sentences=%d",
