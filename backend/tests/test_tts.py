@@ -64,15 +64,15 @@ def test_tts_returns_mp3(client):
     assert r.headers["content-type"] == "audio/mpeg"
     assert r.headers["cache-control"] == "no-store"
     assert r.content == b"MP3"
-    assert client.calls == [("안녕하세요.", "ko-KR-Chirp3-HD-Gacrux")]
+    assert client.calls == [("안녕하세요.", "ko-KR-Chirp3-HD-Despina")]
 
 
 @pytest.mark.parametrize(
     ("lang", "voice", "name"),
     [
-        ("ko", "male", "ko-KR-Chirp3-HD-Algieba"),
-        ("en", "female", "en-US-Chirp3-HD-Gacrux"),
-        ("en", "male", "en-US-Chirp3-HD-Algieba"),
+        ("ko", "male", "ko-KR-Chirp3-HD-Alnilam"),
+        ("en", "female", "en-US-Chirp3-HD-Despina"),
+        ("en", "male", "en-US-Chirp3-HD-Algenib"),
     ],
 )
 def test_tts_uses_chosen_voice(client, lang, voice, name):

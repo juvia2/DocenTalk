@@ -1038,7 +1038,7 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 ## 2026-12-12 소리로 듣기 목소리 선택 (Claude Code, 브랜치 `feat/answer-read-aloud`)
 - 바뀐 것
   - Google Cloud Text-to-Speech API를 사용자가 켰다. 기존 Firebase 서비스 계정으로 호출이 된다(별도 권한 불필요).
-  - 목소리: 여성 `*-Chirp3-HD-Gacrux`, 남성 `*-Chirp3-HD-Algieba`(설정 기본값). 설정 이름이 `TTS_VOICE_KO`·`TTS_VOICE_EN`에서 `TTS_VOICE_{KO,EN}_{FEMALE,MALE}`로 바뀌었다.
+  - 목소리(설정 기본값): 여성 한국어·영어 `Chirp3-HD-Despina`, 남성 한국어 `Chirp3-HD-Alnilam`·영어 `Chirp3-HD-Algenib`. 설정 이름이 `TTS_VOICE_KO`·`TTS_VOICE_EN`에서 `TTS_VOICE_{KO,EN}_{FEMALE,MALE}`로 바뀌었다.
   - `/api/tts`가 `voice`(`female`·`male`, 필수)를 받는다.
   - 처음 카드: [글로 보기] [여성 목소리로 듣기] [남성 목소리로 듣기]. 고르지 않았으면 첫 소리 때 무작위로 정해 저장한다. 채팅 위 "목소리" 메뉴로 바꾼다.
 - 검증
@@ -1047,11 +1047,11 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - 그 요청의 서명된 문장으로 서명 확인 → 목소리 선택 → Google 합성까지 남성·여성 둘 다 MP3가 나왔다.
   - 따로 띄운 Claude 세션 검토에서 나와 고친 것: 읽는 도중 목소리를 바꾸면 미리 받아 둔 다음 문장이 옛 목소리로 나오던 문제(`ReadAloud.refetchPending`), 목소리 버튼 터치 영역 48dp, 320px 폭에서 설명 방식 탭 글자가 작아지던 문제(바로 듣기·목소리를 탭 아래 줄로 옮김), 설계·설정 주석 문구.
   - 검토에서 받아들인 사소한 점: 운영자가 한 성별 목소리만 빈 값으로 두면 그 성별 관람객은 503 뒤 그 방문 동안 기기 음성으로 고정된다(일부러 잘못 설정한 경우만 생김).
+  - 0017 적용 뒤 로컬 브라우저(데스크톱 Chrome)에서 여성 목소리를 고르고 질문하자, `/api/tts` 4건이 200이었고 서버 MP3가 차례대로 재생됐다. 운영 `tts_usage`에 그날 글자 수가 기록됐다.
 - 미확인
-  - 로컬 서버도 원격 TiDB를 써서 `tts_usage` 표가 없어 `/api/tts`가 500이었다. 표를 만들기 전에는 화면에서 서버 목소리가 재생되는 것까지 볼 수 없다.
   - iPhone·Android 재생, 품질 평가는 그대로 미확인.
 - 다음 작업(순서대로)
   1. 사용자: `.env`에 `TTS_SECRET`과 `GOOGLE_APPLICATION_CREDENTIALS=/Users/ju/.docentalk-secrets/firebase-service-account.json`을 넣는다. Railway에 `TTS_SECRET`과 서비스 계정 설정이 있는지 확인한다.
-  2. 사용자 승인 후: 운영 DB에 `alembic upgrade head`(0017, `tts_usage`). 그 뒤 화면에서 서버 목소리 재생을 확인한다.
+  2. (2026-12-12 완료, 사용자 승인) 운영 DB에 0017(`tts_usage`) 적용. 0016 → 0017, 표 생성 확인. 다음은 화면에서 서버 목소리 재생 확인.
   3. 사용자 승인 후: `eval_docent` 실행.
   4. 병합 전 `/codex:review`, 이후 병합 → 배포(백엔드 먼저) → 실제 휴대폰 확인.
