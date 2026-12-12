@@ -1034,3 +1034,22 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   5. 사용자 승인 후: 운영 DB에 `alembic upgrade head`(0017, `tts_usage`)를 적용한다. 적용 전에 백엔드를 배포하면, 목소리를 설정한 뒤 `/api/tts`가 500을 낸다(화면은 기기 음성으로 대신 읽는다).
   6. 병합 전 `/codex:review`를 실행한다. 이후 병합 → 배포(백엔드 먼저) → 실제 휴대폰으로 확인.
 - 남겨 둔 사소한 점(검토에서 "미뤄도 됨"으로 분류): 문장 나누기 경계 사례 테스트, 라우트 테스트의 `reserve` 대역, 기기 음성 대기 시간이 다 돼도 `speechSynthesis`를 취소하지 않음, `docent_chat.dart` 위젯 테스트 없음. IP별 `/api/tts` 한도는 DECISIONS의 "알고 받아들인 위험" 참고.
+
+## 2026-12-12 소리로 듣기 목소리 선택 (Claude Code, 브랜치 `feat/answer-read-aloud`)
+- 바뀐 것
+  - Google Cloud Text-to-Speech API를 사용자가 켰다. 기존 Firebase 서비스 계정으로 호출이 된다(별도 권한 불필요).
+  - 목소리: 여성 `*-Chirp3-HD-Gacrux`, 남성 `*-Chirp3-HD-Algieba`(설정 기본값). 설정 이름이 `TTS_VOICE_KO`·`TTS_VOICE_EN`에서 `TTS_VOICE_{KO,EN}_{FEMALE,MALE}`로 바뀌었다.
+  - `/api/tts`가 `voice`(`female`·`male`, 필수)를 받는다.
+  - 처음 카드: [글로 보기] [여성 목소리로 듣기] [남성 목소리로 듣기]. 고르지 않았으면 첫 소리 때 무작위로 정해 저장한다. 채팅 위 "목소리" 메뉴로 바꾼다.
+- 검증
+  - 백엔드 `pytest` 483 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 30 통과.
+  - 브라우저(360px 폭): 카드가 넘치지 않고, 남성 선택 시 `/api/tts` 요청에 `"voice":"male"`이 실렸다. 목소리 메뉴로 여성으로 바꾸면 저장된다.
+  - 그 요청의 서명된 문장으로 서명 확인 → 목소리 선택 → Google 합성까지 남성·여성 둘 다 MP3가 나왔다.
+- 미확인
+  - 로컬 서버도 원격 TiDB를 써서 `tts_usage` 표가 없어 `/api/tts`가 500이었다. 표를 만들기 전에는 화면에서 서버 목소리가 재생되는 것까지 볼 수 없다.
+  - iPhone·Android 재생, 품질 평가는 그대로 미확인.
+- 다음 작업(순서대로)
+  1. 사용자: `.env`에 `TTS_SECRET`과 `GOOGLE_APPLICATION_CREDENTIALS=/Users/ju/.docentalk-secrets/firebase-service-account.json`을 넣는다. Railway에 `TTS_SECRET`과 서비스 계정 설정이 있는지 확인한다.
+  2. 사용자 승인 후: 운영 DB에 `alembic upgrade head`(0017, `tts_usage`). 그 뒤 화면에서 서버 목소리 재생을 확인한다.
+  3. 사용자 승인 후: `eval_docent` 실행.
+  4. 병합 전 `/codex:review`, 이후 병합 → 배포(백엔드 먼저) → 실제 휴대폰 확인.
