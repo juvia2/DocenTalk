@@ -49,11 +49,20 @@ class Source(BaseModel):
     basis_sources: list[BasisSource] = Field(default_factory=list)
 
 
+class SpokenSentence(BaseModel):
+    """One answer sentence the server approved; `sig` lets /api/tts accept only such text."""
+
+    text: str
+    lang: Literal["ko", "en"]
+    sig: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     # True when the question is outside the documents for this artwork.
     refused: bool
     sources: list[Source]
+    speech: list[SpokenSentence] = Field(default_factory=list)
     # Offer to collect the artwork once the member keeps asking about it. Not saved.
     suggestion: CollectionSuggestion | None = None
 
@@ -67,6 +76,7 @@ class ChatMessageOut(BaseModel):
     refused: bool
     # Empty for questions.
     sources: list[Source]
+    speech: list[SpokenSentence] = Field(default_factory=list)
     created_at: datetime
 
 

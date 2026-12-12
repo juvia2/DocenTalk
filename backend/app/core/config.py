@@ -81,6 +81,11 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     # 2026-12-11 평가에서 작은 모델(claude-haiku-5-5)이 출처 기관·대상을 바꿔 말해 올렸다.
     assistant_model: str = Field(default="claude-sonnet-5-5", validation_alias="ASSISTANT_MODEL")
+    # 소리로 듣기: 서버가 확인한 문장에만 서명한다. 키가 없으면 서명하지 않는다.
+    tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
+    tts_voice_ko: str = Field(default="", validation_alias="TTS_VOICE_KO")
+    tts_voice_en: str = Field(default="", validation_alias="TTS_VOICE_EN")
+    tts_free_chars_per_month: int = Field(default=1_000_000, validation_alias="TTS_FREE_CHARS_PER_MONTH")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="voyage-4", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")
