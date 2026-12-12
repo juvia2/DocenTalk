@@ -1,6 +1,7 @@
 """Read a server-signed answer sentence aloud. Open to visitors; the signature and the daily cap bound the cost."""
 
 import logging
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Response, status
 from pydantic import Field
@@ -20,12 +21,13 @@ logger = logging.getLogger(__name__)
 
 class TtsRequest(SpokenSentence):
     text: str = Field(max_length=1000)
+    voice: Literal["female", "male"]
 
 
 @router.post("/tts")
 async def speak(body: TtsRequest, db: DbSession) -> Response:
     settings = get_settings()
-    voice = settings.tts_voice_ko if body.lang == "ko" else settings.tts_voice_en
+    voice = getattr(settings, f"tts_voice_{body.lang}_{body.voice}")
     if not (voice and settings.tts_secret and configured()):
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "tts_unavailable")
     if not verify(body.text, body.lang, body.sig):

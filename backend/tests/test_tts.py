@@ -41,8 +41,6 @@ def test_reserve_never_exceeds_daily_limit(db):
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setenv("TTS_SECRET", "s3cret")
-    monkeypatch.setenv("TTS_VOICE_KO", "ko-KR-Chirp3-HD-Aoede")
-    monkeypatch.setenv("TTS_VOICE_EN", "en-US-Chirp3-HD-Aoede")
     get_settings.cache_clear()
     calls = []
     monkeypatch.setattr(tts_route, "synthesize", lambda text, voice: calls.append((text, voice)) or b"MP3")
@@ -56,8 +54,8 @@ def client(monkeypatch):
     get_settings.cache_clear()
 
 
-def body(text="안녕하세요.", lang="ko", sig=None):
-    return {"text": text, "lang": lang, "sig": speech.sign(text, lang) if sig is None else sig}
+def body(text="안녕하세요.", lang="ko", sig=None, voice="female"):
+    return {"text": text, "lang": lang, "sig": speech.sign(text, lang) if sig is None else sig, "voice": voice}
 
 
 def test_tts_returns_mp3(client):
@@ -66,7 +64,32 @@ def test_tts_returns_mp3(client):
     assert r.headers["content-type"] == "audio/mpeg"
     assert r.headers["cache-control"] == "no-store"
     assert r.content == b"MP3"
-    assert client.calls == [("안녕하세요.", "ko-KR-Chirp3-HD-Aoede")]
+    assert client.calls == [("안녕하세요.", "ko-KR-Chirp3-HD-Gacrux")]
+
+
+@pytest.mark.parametrize(
+    ("lang", "voice", "name"),
+    [
+        ("ko", "male", "ko-KR-Chirp3-HD-Algieba"),
+        ("en", "female", "en-US-Chirp3-HD-Gacrux"),
+        ("en", "male", "en-US-Chirp3-HD-Algieba"),
+    ],
+)
+def test_tts_uses_chosen_voice(client, lang, voice, name):
+    text = "Hello." if lang == "en" else "안녕하세요."
+    assert client.post("/api/tts", json=body(text, lang, voice=voice)).status_code == 200
+    assert client.calls == [(text, name)]
+
+
+@pytest.mark.parametrize("voice", [None, "child", ""])
+def test_tts_requires_a_known_voice(client, voice):
+    payload = body()
+    if voice is None:
+        del payload["voice"]
+    else:
+        payload["voice"] = voice
+    assert client.post("/api/tts", json=payload).status_code == 422
+    assert client.calls == []
 
 
 @pytest.mark.parametrize("sig", ["bad", "\ud800", "한글"])
@@ -86,7 +109,7 @@ def test_tts_returns_429_when_quota_reached(client, monkeypatch):
 
 
 def test_tts_unconfigured_is_503(client, monkeypatch):
-    monkeypatch.setenv("TTS_VOICE_KO", "")
+    monkeypatch.setenv("TTS_VOICE_KO_FEMALE", "")
     get_settings.cache_clear()
     assert client.post("/api/tts", json=body()).status_code == 503
 

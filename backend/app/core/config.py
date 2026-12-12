@@ -76,8 +76,11 @@ class Settings(BaseSettings):
 
     # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어별 목소리, 월 무료 글자 수 상한.
     tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
-    tts_voice_ko: str = Field(default="", validation_alias="TTS_VOICE_KO")
-    tts_voice_en: str = Field(default="", validation_alias="TTS_VOICE_EN")
+    # 2026-12-12 사용자가 고른 목소리. 빈 값으로 덮으면 그 언어·성별은 503
+    tts_voice_ko_female: str = Field(default="ko-KR-Chirp3-HD-Gacrux", validation_alias="TTS_VOICE_KO_FEMALE")
+    tts_voice_ko_male: str = Field(default="ko-KR-Chirp3-HD-Algieba", validation_alias="TTS_VOICE_KO_MALE")
+    tts_voice_en_female: str = Field(default="en-US-Chirp3-HD-Gacrux", validation_alias="TTS_VOICE_EN_FEMALE")
+    tts_voice_en_male: str = Field(default="en-US-Chirp3-HD-Algieba", validation_alias="TTS_VOICE_EN_MALE")
     tts_free_chars_per_month: int = Field(default=1_000_000, validation_alias="TTS_FREE_CHARS_PER_MONTH")
 
     # 임베딩: 차원 수는 DB 컬럼(app.models.base.EMBEDDING_DIMENSION)이 기준이다.
