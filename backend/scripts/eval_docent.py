@@ -22,7 +22,7 @@ from sqlalchemy import select
 from app.core.config import get_settings
 from app.docent import service as docent_service
 from app.models import Artwork
-from app.rag.prompts import PROMPT_VERSION
+from app.rag.prompts import PROMPT_VERSION, VERIFIER_VERSION
 from app.rag.retriever import COMPARISON_K, OWN_K, TOP_K
 from app.schemas.chat import ChatRequest
 
@@ -75,6 +75,9 @@ def evaluate(session, cases: list[dict], lang: str = "ko") -> list[dict]:
             "model_output": None,
             "response": None,
             "automatic": {},
+            # 문장 대조 검사가 떨어뜨린 문장과 이유. 검사를 껐으면 빈 목록이고 버전은 None.
+            "dropped": [],
+            "verifier_version": VERIFIER_VERSION if docent_service.verification_enabled() else None,
             "human_review": None,
         }
         artwork_id = artwork_ids.get(case["artwork_slug"])
@@ -98,8 +101,20 @@ def evaluate(session, cases: list[dict], lang: str = "ko") -> list[dict]:
             _row["model_output"] = draft.model_dump(mode="json")
             return draft
 
+        original_verify = docent_service.verify_sentences
+
+        def capture_verify(payloads, _original=original_verify, _row=row):
+            verdicts = _original(payloads)
+            _row["dropped"] = [
+                {"text": payload["sentence"], "rule": verdict.rule, "reason": verdict.reason}
+                for payload, verdict in zip(payloads, verdicts, strict=True)
+                if verdict.verdict != "pass"
+            ]
+            return verdicts
+
         docent_service.retrieve = capture_retrieve
         docent_service.generate = capture_generate
+        docent_service.verify_sentences = capture_verify
         try:
             response = docent_service.answer(
                 session, artwork_id, ChatRequest.model_validate(case), lang=lang
@@ -144,6 +159,7 @@ def evaluate(session, cases: list[dict], lang: str = "ko") -> list[dict]:
         finally:
             docent_service.retrieve = original_retrieve
             docent_service.generate = original_generate
+            docent_service.verify_sentences = original_verify
         rows.append(row)
     return rows
 
@@ -183,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
         "prompt_version": PROMPT_VERSION,
         "prompt_sha256": hashlib.sha256(instruction.encode()).hexdigest(),
         "model": settings.assistant_model,
+        "verifier_model": settings.verifier_model or None,
+        "verifier_version": VERIFIER_VERSION if settings.verifier_model else None,
         "embedding_model": settings.embedding_model,
         "chroma_chunks_collection": settings.chroma_chunks_collection,
         "retrieval": {"top_k": TOP_K, "own_k": OWN_K, "comparison_k": COMPARISON_K},
