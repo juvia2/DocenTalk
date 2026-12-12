@@ -1262,8 +1262,8 @@
  },
  {
   "id": "context-031:11-sonnet-1.6.5:context-cases:30:3",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -1592,8 +1592,8 @@
  },
  {
   "id": "context-031:11-sonnet-1.6.5:repeat-4x3:2:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -1701,8 +1701,8 @@
  },
  {
   "id": "context-031:11-sonnet-1.6.5:repeat-4x3:2:4",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -2042,8 +2042,8 @@
  },
  {
   "id": "context-031:11-sonnet-1.6.5:repeat-4x3:6:1",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -4119,8 +4119,8 @@
  },
  {
   "id": "context-029:11-sonnet-1.6.5:repeat-4x3:1:5",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "자료가 하지 않은 연결",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -4299,8 +4299,8 @@
  },
  {
   "id": "context-032:11-sonnet-1.6.5:repeat-4x3:3:1",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -4406,8 +4406,8 @@
  },
  {
   "id": "context-032:11-sonnet-1.6.5:repeat-4x3:3:3",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -5862,8 +5862,8 @@
  },
  {
   "id": "context-032:11-sonnet-1.6.5:repeat-4x3:7:3",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -7220,8 +7220,8 @@
  },
  {
   "id": "context-032:11-sonnet-1.6.5:repeat-4x3:11:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "표시 없는 문장을 기관의 말로",
   "lang": "ko",
   "payload": {
    "artwork": {
