@@ -19,3 +19,17 @@ def test_summarize_counts_a_failed_call_as_rejection_and_reports_errors():
     rows = [{"id": "a", "label": "ok", "verdicts": ["error", "error", "pass"], "seconds": [8, 8, 1], "input_tokens": 0, "output_tokens": 0}]
     s = summarize(rows)
     assert s["ok_rejected"] == 1 and s["errors"] == 2 and s["unstable"] == 1
+
+
+def test_fixture_payloads_have_the_verifier_shape():
+    import json
+
+    from scripts.eval_verifier import CASES
+
+    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    assert len(cases) == 127 and len({case["id"] for case in cases}) == 127
+    assert {case["label"] for case in cases} == {"ok", "wrong"}
+    for case in cases:
+        assert set(case["payload"]) == {"artwork", "question", "history", "earlier_sentences", "sources", "sentence"}
+        assert case["payload"]["sources"] and case["payload"]["question"]
+        assert all(set(source) == {"document_id", "title", "source_name", "annotation", "text"} for source in case["payload"]["sources"])
