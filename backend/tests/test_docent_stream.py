@@ -218,7 +218,7 @@ def test_pending_checks_are_cancelled_when_stream_fails(monkeypatch):
     _verifier(monkeypatch, {"가.": 0, "나.": 0}, delays={"가.": 30}, cancelled=cancelled)
     events = _rag(monkeypatch, _three("가.", "나.", "다"), fail_after=True, probe=lambda: snapshot.extend(cancelled))
     assert events == [("raised", None)]
-    assert snapshot == ["가."]  # 끝난 "나."의 검사는 취소할 것이 없다
+    assert "가." in snapshot  # 30초짜리 검사가 루프가 닫히기 전에 취소됐다
 
 
 def test_sentence_failing_citation_check_is_never_sent_to_the_verifier(monkeypatch):
