@@ -9,6 +9,7 @@ def _no_live_sentence_verification(monkeypatch):
 
     Tests that exercise verification turn it back on with their own monkeypatch.
     """
-    from app.docent import service
+    from app.docent import service, stream
 
     monkeypatch.setattr(service, "verification_enabled", lambda: False)
+    monkeypatch.setattr(stream, "verification_enabled", lambda: False, raising=False)

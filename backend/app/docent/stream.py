@@ -1,5 +1,6 @@
 """SSE delivery of the grounded docent answer: only sentences that passed the checks are sent."""
 
+import asyncio
 import json
 import logging
 from collections.abc import AsyncIterator
@@ -21,11 +22,13 @@ from app.docent.grounding import (
     check_sentence,
     context,
     direct_chat_response,
+    keep_verified,
     no_evidence,
     retrieval_question,
     validate_response,
 )
 from app.docent.speech import speech_for, spoken
+from app.docent.verify import verification_enabled, verifier_payload, verify_sentence
 from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
@@ -151,61 +154,86 @@ async def answer_events(
                 max_tokens=8192,
             )
             allowed = {doc.metadata["document_id"] for doc in docs}
+            data = context(art, body, docs, lang, artist_en)
+            verifying = verification_enabled()
             latest: dict | None = None
             passed = []
-            taken = 0  # 완성되어 검사까지 마친 문장 수
+            taken = 0  # 완성되어 자료 번호 검사까지 마친 문장 수
+            earlier: list[str] = []  # 검사 모델이 대명사를 풀 때 보는 앞 문장들
+            # 자료 번호 검사를 통과한 문장과 그 내용 대조 태스크(검사를 껐으면 None), 답변 순서대로.
+            waiting: list[tuple[tuple[str, tuple[int, ...]], asyncio.Task | None]] = []
 
-            def check(item: object):
+            def submit(item: object) -> None:
                 sentence = check_sentence(item, allowed)
                 if sentence is None:
                     logger.warning("sentence dropped by citation check: %r", str(item)[:120])
-                return sentence
+                    return
+                task = None
+                if verifying:
+                    payload = verifier_payload(sentence[0], sentence[1], docs, list(earlier), data)
+                    task = asyncio.create_task(verify_sentence(payload))
+                earlier.append(sentence[0])
+                waiting.append((sentence, task))
 
-            async for partial in (model | parser).astream(
-                [
-                    ("system", instruction),
-                    ("human", json.dumps(context(art, body, docs, lang, artist_en), ensure_ascii=False)),
-                ]
-            ):
-                if not isinstance(partial, dict):
-                    continue
-                latest = partial
-                items = partial.get("sentences")
-                if partial.get("refused") is not False or not isinstance(items, list):
-                    continue
-                # 다음 문장이 시작돼야 앞 문장이 끝난 것이다. 마지막 항목은 아직 쓰는 중일 수 있다.
-                while taken < min(len(items) - 1, 40):
-                    sentence = check(items[taken])
-                    taken += 1
-                    if sentence is not None:
+            def ready() -> list[SpokenSentence]:
+                """맨 앞부터 판정이 끝난 문장만 꺼낸다. 앞 문장이 끝나야 뒤 문장이 나간다."""
+                out = []
+                while waiting and (waiting[0][1] is None or waiting[0][1].done()):
+                    sentence, task = waiting.pop(0)
+                    if task is None or keep_verified([sentence], [task.result()]):
                         passed.append(sentence)
-                        yield "sentence", spoken(sentence[0], lang)
+                        out.append(spoken(sentence[0], lang))
+                return out
 
-            items = latest.get("sentences") if isinstance(latest, dict) else None
-            if isinstance(latest, dict) and latest.get("refused") is False and isinstance(items, list):
-                for item in items[taken:40]:
-                    sentence = check(item)
-                    if sentence is not None:
-                        passed.append(sentence)
-                        yield "sentence", spoken(sentence[0], lang)
-                response = assemble(passed, docs, lang)
-                if response.refused:
-                    logger.warning("no sentence passed: docs=%d sentences=%d", len(docs), len(items))
+            try:
+                async for partial in (model | parser).astream(
+                    [("system", instruction), ("human", json.dumps(data, ensure_ascii=False))]
+                ):
+                    if not isinstance(partial, dict):
+                        continue
+                    latest = partial
+                    items = partial.get("sentences")
+                    if partial.get("refused") is not False or not isinstance(items, list):
+                        continue
+                    # 다음 문장이 시작돼야 앞 문장이 끝난 것이다. 마지막 항목은 아직 쓰는 중일 수 있다.
+                    while taken < min(len(items) - 1, 40):
+                        submit(items[taken])
+                        taken += 1
+                    for sentence in ready():
+                        yield "sentence", sentence
+
+                items = latest.get("sentences") if isinstance(latest, dict) else None
+                if isinstance(latest, dict) and latest.get("refused") is False and isinstance(items, list):
+                    for item in items[taken:40]:
+                        submit(item)
+                    while waiting:
+                        if waiting[0][1] is not None:
+                            await waiting[0][1]
+                        for sentence in ready():
+                            yield "sentence", sentence
+                    response = assemble(passed, docs, lang)
+                    if response.refused:
+                        logger.warning("no sentence passed: docs=%d sentences=%d", len(docs), len(items))
+                        for event in _server_copy(response, lang):
+                            yield event
+                else:
+                    try:
+                        response = validate_response(latest, docs, lang)
+                    except (ValueError, AttributeError, TypeError) as exc:
+                        logger.warning(
+                            "answer validation failed: %s: %s | docs=%d latest=%r",
+                            type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
+                        )
+                        response = assemble([], docs, lang)
+                    else:
+                        logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
                     for event in _server_copy(response, lang):
                         yield event
-            else:
-                try:
-                    response = validate_response(latest, docs, lang)
-                except (ValueError, AttributeError, TypeError) as exc:
-                    logger.warning(
-                        "answer validation failed: %s: %s | docs=%d latest=%r",
-                        type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
-                    )
-                    response = assemble([], docs, lang)
-                else:
-                    logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
-                for event in _server_copy(response, lang):
-                    yield event
+            finally:
+                # 모델 스트림이 끊기거나 관람객이 화면을 떠나면 남은 검사 호출을 멈춘다.
+                for _, task in waiting:
+                    if task is not None and not task.done():
+                        task.cancel()
 
     if user_id is not None:
         await run_in_threadpool(

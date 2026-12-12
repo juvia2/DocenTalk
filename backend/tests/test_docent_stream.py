@@ -23,7 +23,7 @@ DOC = SimpleNamespace(
 )
 
 
-def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None):
+def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None, probe=None):
     """RAG 경로를 가짜 모델로 돌린다. partials 는 파서가 차례로 내놓는 부분 결과다."""
     monkeypatch.setattr(
         docent_stream.catalog_service, "get_artwork",
@@ -62,6 +62,7 @@ def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None):
         async def astream(self, messages):
             for partial in partials:
                 yield partial
+                await asyncio.sleep(0)  # 실제 모델 스트림처럼 조각 사이에 루프를 양보한다
             if fail_after:
                 raise RuntimeError("model stream broke")
 
@@ -78,6 +79,9 @@ def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None):
                 events.append(event)
         except RuntimeError:
             events.append(("raised", None))
+        if probe is not None:
+            await asyncio.sleep(0.01)  # 취소가 전달될 틈을 준 뒤, 루프가 닫히기 전에 상태를 본다
+            probe()
         return events
 
     return asyncio.run(collect())
@@ -151,6 +155,84 @@ def test_malformed_final_output_keeps_sentences_already_sent(monkeypatch):
     events = _rag(monkeypatch, partials)
     assert _texts(events) == ["첫 문장."]
     assert events[-1][1].answer == "첫 문장." and not events[-1][1].refused
+
+
+def _verifier(monkeypatch, verdicts, delays=None, seen=None, cancelled=None):
+    """문장별로 정해 둔 판정을 내는 가짜 검사기. delays 로 판정이 돌아오는 순서를 바꾼다."""
+    from app.docent.verify import Verdict
+
+    async def fake(payload):
+        text = payload["sentence"]
+        if seen is not None:
+            seen.append(payload)
+        try:
+            await asyncio.sleep((delays or {}).get(text, 0))
+        except asyncio.CancelledError:
+            if cancelled is not None:
+                cancelled.append(text)
+            raise
+        rule = verdicts[text]
+        return Verdict(verdict="pass" if rule == 0 else "fail", rule=rule, reason="x")
+
+    monkeypatch.setattr(docent_stream, "verification_enabled", lambda: True)
+    monkeypatch.setattr(docent_stream, "verify_sentence", fake)
+
+
+def _three(*texts):
+    items = [{"text": text, "document_ids": [4]} for text in texts]
+    return [{"refused": False, "sentences": items[: n + 1]} for n in range(len(items))]
+
+
+def test_sentences_are_emitted_in_answer_order_when_later_verdict_returns_first(monkeypatch):
+    _verifier(monkeypatch, {"가.": 0, "나.": 0}, delays={"가.": 0.05})
+    events = _rag(monkeypatch, _three("가.", "나."))
+    assert _texts(events) == ["가.", "나."]
+    assert events[-1][1].answer == "가. 나."
+
+
+def test_failed_middle_sentence_is_skipped_and_done_matches(monkeypatch):
+    seen = []
+    _verifier(monkeypatch, {"가.": 0, "나.": 2, "다.": 0}, seen=seen)
+    events = _rag(monkeypatch, _three("가.", "나.", "다."))
+    assert _texts(events) == ["가.", "다."]
+    assert events[-1][1].answer == "가. 다." and not events[-1][1].refused
+    assert [s.text for s in events[-1][1].speech] == ["가.", "다."]
+    assert [p["earlier_sentences"] for p in seen] == [[], ["가."], ["가.", "나."]]
+    assert seen[0]["question"] == "무엇인가요?" and seen[0]["sources"][0]["text"] == "확인된 작품 자료"
+
+
+def test_verifier_error_drops_only_that_sentence(monkeypatch):
+    _verifier(monkeypatch, {"가.": 0, "나.": -1, "다.": 0})
+    assert _texts(_rag(monkeypatch, _three("가.", "나.", "다."))) == ["가.", "다."]
+
+
+def test_all_failed_stream_sends_no_evidence(monkeypatch):
+    _verifier(monkeypatch, {"가.": 1, "나.": 5})
+    events = _rag(monkeypatch, _three("가.", "나."))
+    assert events[-1][1].refused and events[-1][1].sources == []
+    assert " ".join(_texts(events)) == docent_stream.no_evidence("ko")
+
+
+def test_pending_checks_are_cancelled_when_stream_fails(monkeypatch):
+    cancelled, snapshot = [], []
+    _verifier(monkeypatch, {"가.": 0, "나.": 0}, delays={"가.": 30}, cancelled=cancelled)
+    events = _rag(monkeypatch, _three("가.", "나.", "다"), fail_after=True, probe=lambda: snapshot.extend(cancelled))
+    assert events == [("raised", None)]
+    assert snapshot == ["가."]  # 끝난 "나."의 검사는 취소할 것이 없다
+
+
+def test_sentence_failing_citation_check_is_never_sent_to_the_verifier(monkeypatch):
+    seen = []
+    _verifier(monkeypatch, {"가.": 0}, seen=seen)
+    partials = [{"refused": False, "sentences": [{"text": "가.", "document_ids": [4]}, {"text": "근거 없음.", "document_ids": []}]}]
+    assert _texts(_rag(monkeypatch, partials)) == ["가."]
+    assert [p["sentence"] for p in seen] == ["가."]
+
+
+def test_stream_without_verifier_behaves_as_before(monkeypatch):
+    monkeypatch.setattr(docent_stream, "verification_enabled", lambda: False)
+    monkeypatch.setattr(docent_stream, "verify_sentence", lambda payload: pytest.fail("검사를 껐는데 검사 모델을 부름"))
+    assert _texts(_rag(monkeypatch, _three("가.", "나."))) == ["가.", "나."]
 
 
 @pytest.mark.parametrize("question", [
