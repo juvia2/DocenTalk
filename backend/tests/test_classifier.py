@@ -147,6 +147,13 @@ def test_refusal_messages_use_approved_copy():
     assert refusal_message(classify("이 그림의 빛은?", "rembrandt")) == ""
 
 
+def test_english_artist_refusals_say_what_the_user_cannot_do():
+    # 한국어 문구는 "자료는 검토 중"이다. 영어는 같은 뜻에 "그래서 지금은 답할 수 없다"를 분명히 한다.
+    assert refusal_message(classify("List Picasso's five most famous works.", "rembrandt"), "en") == (
+        "The materials on Picasso are still under review, so I can't answer questions about this artist yet."
+    )
+
+
 def test_off_topic_uses_approved_message():
     assert refusal_message(classify("오늘 날씨 알려줘", "rembrandt")) == (
         "해당 작품과 작가에 대해서만 대화 할 수 있어요."

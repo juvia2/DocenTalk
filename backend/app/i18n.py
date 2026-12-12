@@ -98,15 +98,15 @@ MESSAGES: dict[str, dict[Lang, str]] = {
     # 질문 분류기의 거절 안내 (app/rag/classifier.py). 한국어 문구는 사용자가 확정한 값이라 바꾸지 않는다.
     "refuse_unreviewed_artist": {
         "ko": "현재 {name} 작가의 자료는 검토 중에 있어요.",
-        "en": "Materials for the artist {name} are currently under review.",
+        "en": "The materials on {name} are still under review, so I can't answer questions about this artist yet.",
     },
     "refuse_uncollected_artist": {
         "ko": "{names}에 관한 자료는 준비 중 입니다.",
-        "en": "Materials about {names} are still being prepared.",
+        "en": "The materials on {names} are still being prepared, so I can't answer questions about them yet.",
     },
     "refuse_unknown_artist": {
         "ko": "현재 {name}의 자료는 검토 중에 있어요.",
-        "en": "Materials for {name} are currently under review.",
+        "en": "The materials on {name} are still under review, so I can't answer questions about this artist yet.",
     },
     "refuse_no_comparison": {
         "ko": "검수된 자료로는 {names} 작가와의 비교를 확인하기 어려워요. 지금 작품과 작가에 대해 물어봐 주세요.",
