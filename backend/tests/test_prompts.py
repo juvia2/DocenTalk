@@ -28,7 +28,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.6.5"
+    assert PROMPT_VERSION == "docent-grounded-1.6.6"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
