@@ -34,7 +34,7 @@ Railway 환경변수:
 | `FIREBASE_PROJECT_ID` | `<your-firebase-project-id>` |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | 서비스 계정 JSON 전체를 Railway 비밀 환경변수로 주입. 대안은 `GOOGLE_APPLICATION_CREDENTIALS`로 서버에 마운트한 JSON 파일 지정 |
 | `ANTHROPIC_API_KEY` | Claude API 키 (도슨트 답변·범위 판단·컬렉션 도우미). 없으면 생성 요청은 503 안내 |
-| `ASSISTANT_MODEL` | `claude-haiku-5-5`(기본) 또는 `claude-sonnet-5-5` |
+| `ASSISTANT_MODEL` | `claude-sonnet-5-5`(기본). `claude-haiku-5-5`는 더 싸지만 출처 기관·대상을 바꿔 말한 기록이 있다 |
 | `VOYAGE_API_KEY` | 임베딩 전용 (Voyage AI `voyage-4`, 1024차원, 질문 임베딩·청크 적재) |
 | `EXHIBITION_DIRS` | 공개할 전시 폴더 (예: `proposals/yi-in-sang-2026`). 스테이징 때 쓴 값과 같아야 함. 이때 TiDB는 `TIDB_DATABASE_URL`이 아닌 위 5개 값으로 넣는다 |
 | `EXHIBITION_PASS_SECRET` | 전시장 통행증 서명 키 (`openssl rand -hex 32`) |

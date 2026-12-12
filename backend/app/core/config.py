@@ -79,8 +79,8 @@ class Settings(BaseSettings):
     # 임베딩은 Voyage AI(VOYAGE_API_KEY), 답변 생성은 Claude(ANTHROPIC_API_KEY)를 쓴다.
     voyage_api_key: SecretStr | None = Field(default=None, validation_alias="VOYAGE_API_KEY")
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
-    # 근거·거절 품질이 부족하면 ASSISTANT_MODEL=claude-sonnet-5-5 로 올린다.
-    assistant_model: str = Field(default="claude-haiku-5-5", validation_alias="ASSISTANT_MODEL")
+    # 2026-12-11 평가에서 작은 모델(claude-haiku-5-5)이 출처 기관·대상을 바꿔 말해 올렸다.
+    assistant_model: str = Field(default="claude-sonnet-5-5", validation_alias="ASSISTANT_MODEL")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="voyage-4", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")
