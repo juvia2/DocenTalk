@@ -44,15 +44,22 @@ void main() {
   late FakeSpeaker speaker;
   // Lets the test look at the conversation between the sentences and done.
   late Completer<void> release;
+  // The voice field of each /api/tts request, in order.
+  late List<String?> voices;
 
-  Future<DocentConversation> open({bool? autoplay}) async {
-    SharedPreferences.setMockInitialValues({'docent.autoplay': ?autoplay});
+  Future<DocentConversation> open({bool? autoplay, String? voice}) async {
+    SharedPreferences.setMockInitialValues({
+      'docent.autoplay': ?autoplay,
+      'docent.voice': ?voice,
+    });
+    voices = [];
     final api = ArtlogApi(
       baseUrl: 'http://x',
       client: MockClient.streaming((r, sent) async {
         if (r.url.path.endsWith('/tts')) {
-          final text =
-              (jsonDecode(await sent.bytesToString()) as Map)['text'] as String;
+          final request = jsonDecode(await sent.bytesToString()) as Map;
+          voices.add(request['voice'] as String?);
+          final text = request['text'] as String;
           return http.StreamedResponse(Stream.value(utf8.encode(text)), 200);
         }
         Stream<List<int>> body() async* {
@@ -137,6 +144,28 @@ void main() {
     await asking;
     expect(speaker.log, isNot(contains('play 둘째 문장.')));
     expect(c.reader.playing, isNull);
+  });
+
+  test('the chosen voice is sent with each sentence', () async {
+    final c = await open(autoplay: true, voice: 'male');
+    final asking = c.ask('질문');
+    release.complete();
+    await asking;
+    await pumpEventQueue();
+    expect(voices, ['male', 'male']);
+  });
+
+  test('without a choice one voice is picked once and remembered', () async {
+    final c = await open(autoplay: true);
+    expect(c.state.readVoice, isNull);
+    final asking = c.ask('질문');
+    release.complete();
+    await asking;
+    await pumpEventQueue();
+    expect(voices, hasLength(2));
+    expect(voices.toSet(), hasLength(1));
+    expect(['female', 'male'], contains(voices.first));
+    expect(c.state.prefs.getString('docent.voice'), voices.first);
   });
 
   test('autoplay choice is remembered', () async {

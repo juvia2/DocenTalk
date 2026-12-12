@@ -9,7 +9,10 @@ import 'state.dart';
 /// One artwork conversation, scoped to the current authentication session.
 class DocentConversation extends ChangeNotifier {
   DocentConversation(this.state, this.art, {this.exhibition, Speaker? speaker})
-    : reader = ReadAloud(speaker ?? WebSpeaker(), state.api.synthesize) {
+    : reader = ReadAloud(
+        speaker ?? WebSpeaker(),
+        (s) => state.api.synthesize(s, state.pickReadVoice()),
+      ) {
     state.addListener(_identityChanged);
     _identityChanged();
   }

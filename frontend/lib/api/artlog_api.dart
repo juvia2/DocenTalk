@@ -573,14 +573,14 @@ class ArtlogApi {
   /// Server-voice MP3 for one signed sentence. Any non-200 (403 bad
   /// signature, 429 daily quota, 503 not configured, ...) keeps its status so
   /// the reader can fall back to the device voice.
-  Future<Uint8List> synthesize(SpokenSentence s) async {
+  Future<Uint8List> synthesize(SpokenSentence s, String voice) async {
     final http.Response response;
     try {
       response = await _client
           .post(
             uri('tts'),
             headers: {'Content-Type': 'application/json'},
-            body: jsonEncode(s.toJson()),
+            body: jsonEncode({...s.toJson(), 'voice': voice}),
           )
           .timeout(const Duration(seconds: 45));
     } on TimeoutException {

@@ -180,6 +180,33 @@ class _DocentChatState extends State<DocentChat> {
                       ],
                     ),
                   ),
+                  PopupMenuButton<String>(
+                    key: const ValueKey('docent-voice'),
+                    tooltip: tr.dChatVoiceChoose,
+                    initialValue: s.readVoice,
+                    onSelected: s.setReadVoice,
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: 'female',
+                        child: Text(tr.dChatVoiceFemale),
+                      ),
+                      PopupMenuItem(
+                        value: 'male',
+                        child: Text(tr.dChatVoiceMale),
+                      ),
+                    ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        switch (s.readVoice) {
+                          'female' => tr.dChatVoiceFemale,
+                          'male' => tr.dChatVoiceMale,
+                          _ => tr.dChatVoice,
+                        },
+                        style: sans(11, color: muted),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -391,7 +418,12 @@ class _DocentChatState extends State<DocentChat> {
                   if (s.autoplayAnswers == null &&
                       messages.isEmpty &&
                       !conversation!.loading) ...[
-                    _ListenChoice(onChoose: setAutoplay),
+                    _ListenChoice(
+                      onChoose: (voice) {
+                        if (voice != null) s.setReadVoice(voice);
+                        setAutoplay(voice != null);
+                      },
+                    ),
                     const SizedBox(height: 12),
                   ],
                   Wrap(
@@ -653,7 +685,8 @@ class _PlayButton extends StatelessWidget {
 /// Asked once before the first question; the switch changes it later.
 class _ListenChoice extends StatelessWidget {
   const _ListenChoice({required this.onChoose});
-  final ValueChanged<bool> onChoose;
+  // null = read as text, otherwise the chosen voice ('female' or 'male').
+  final ValueChanged<String?> onChoose;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -674,12 +707,19 @@ class _ListenChoice extends StatelessWidget {
           runSpacing: 6,
           children: [
             OutlinedButton(
-              onPressed: () => onChoose(false),
+              onPressed: () => onChoose(null),
               child: Text(tr.dChatListenText),
             ),
+            // Neither voice is preselected (DECISIONS 2026-12-12).
             FilledButton(
-              onPressed: () => onChoose(true),
-              child: Text(tr.dChatListenNow),
+              key: const ValueKey('docent-listen-female'),
+              onPressed: () => onChoose('female'),
+              child: Text(tr.dChatListenFemale),
+            ),
+            FilledButton(
+              key: const ValueKey('docent-listen-male'),
+              onPressed: () => onChoose('male'),
+              child: Text(tr.dChatListenMale),
             ),
           ],
         ),

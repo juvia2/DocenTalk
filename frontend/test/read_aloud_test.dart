@@ -265,14 +265,14 @@ void main() {
       baseUrl: 'http://x',
       client: MockClient((r) async {
         expect(r.url.path, '/api/tts');
-        expect(jsonDecode(r.body), s1.toJson());
+        expect(jsonDecode(r.body), {...s1.toJson(), 'voice': 'male'});
         return http.Response.bytes([1, 2], status);
       }),
     );
-    expect(await api.synthesize(s1), [1, 2]);
+    expect(await api.synthesize(s1, 'male'), [1, 2]);
     status = 429;
     await expectLater(
-      api.synthesize(s1),
+      api.synthesize(s1, 'male'),
       throwsA(isA<ApiException>().having((e) => e.status, 'status', 429)),
     );
   });
