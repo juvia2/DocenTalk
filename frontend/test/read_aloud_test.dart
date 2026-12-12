@@ -68,6 +68,31 @@ void main() {
     expect(reader.playing, isNull);
   });
 
+  test('a voice change refetches the sentence after the one playing', () async {
+    var voice = 'female';
+    final reader = ReadAloud(speaker, (s) async {
+      log.add('fetch ${s.text} $voice');
+      return Uint8List.fromList(utf8.encode('${s.text} $voice'));
+    });
+    final clip = speaker.hold = Completer<void>();
+    reader
+      ..enqueue(s1)
+      ..enqueue(s2);
+    await pumpEventQueue();
+    voice = 'male';
+    reader.refetchPending();
+    speaker.hold = null;
+    clip.complete();
+    await pumpEventQueue();
+    expect(log, [
+      'fetch one female',
+      'fetch two female',
+      'play one female',
+      'fetch two male',
+      'play two male',
+    ]);
+  });
+
   test('stale audio after stop is never played', () async {
     final pending = Completer<Uint8List>();
     final reader = ReadAloud(speaker, (s) => pending.future);

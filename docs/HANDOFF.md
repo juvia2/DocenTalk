@@ -1042,9 +1042,11 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
   - `/api/tts`가 `voice`(`female`·`male`, 필수)를 받는다.
   - 처음 카드: [글로 보기] [여성 목소리로 듣기] [남성 목소리로 듣기]. 고르지 않았으면 첫 소리 때 무작위로 정해 저장한다. 채팅 위 "목소리" 메뉴로 바꾼다.
 - 검증
-  - 백엔드 `pytest` 483 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 30 통과.
+  - 백엔드 `pytest` 483 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 31 통과.
   - 브라우저(360px 폭): 카드가 넘치지 않고, 남성 선택 시 `/api/tts` 요청에 `"voice":"male"`이 실렸다. 목소리 메뉴로 여성으로 바꾸면 저장된다.
   - 그 요청의 서명된 문장으로 서명 확인 → 목소리 선택 → Google 합성까지 남성·여성 둘 다 MP3가 나왔다.
+  - 따로 띄운 Claude 세션 검토에서 나와 고친 것: 읽는 도중 목소리를 바꾸면 미리 받아 둔 다음 문장이 옛 목소리로 나오던 문제(`ReadAloud.refetchPending`), 목소리 버튼 터치 영역 48dp, 320px 폭에서 설명 방식 탭 글자가 작아지던 문제(바로 듣기·목소리를 탭 아래 줄로 옮김), 설계·설정 주석 문구.
+  - 검토에서 받아들인 사소한 점: 운영자가 한 성별 목소리만 빈 값으로 두면 그 성별 관람객은 503 뒤 그 방문 동안 기기 음성으로 고정된다(일부러 잘못 설정한 경우만 생김).
 - 미확인
   - 로컬 서버도 원격 TiDB를 써서 `tts_usage` 표가 없어 `/api/tts`가 500이었다. 표를 만들기 전에는 화면에서 서버 목소리가 재생되는 것까지 볼 수 없다.
   - iPhone·Android 재생, 품질 평가는 그대로 미확인.

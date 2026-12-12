@@ -158,54 +158,66 @@ class _DocentChatState extends State<DocentChat> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 0, 22, 4),
-              child: Row(
+              // Listening controls get their own line so the style tabs keep
+              // readable text on narrow phones.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: _StyleTabs(
-                      value: conversation!.style,
-                      onChanged: busy ? null : conversation!.setStyle,
-                    ),
+                  _StyleTabs(
+                    value: conversation!.style,
+                    onChanged: busy ? null : conversation!.setStyle,
                   ),
-                  const SizedBox(width: 8),
-                  MergeSemantics(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(tr.dChatAutoplay, style: sans(11, color: muted)),
-                        Switch(
-                          key: const ValueKey('docent-autoplay'),
-                          value: s.autoplayAnswers == true,
-                          onChanged: setAutoplay,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      MergeSemantics(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              tr.dChatAutoplay,
+                              style: sans(11, color: muted),
+                            ),
+                            Switch(
+                              key: const ValueKey('docent-autoplay'),
+                              value: s.autoplayAnswers == true,
+                              onChanged: setAutoplay,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  PopupMenuButton<String>(
-                    key: const ValueKey('docent-voice'),
-                    tooltip: tr.dChatVoiceChoose,
-                    initialValue: s.readVoice,
-                    onSelected: s.setReadVoice,
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        value: 'female',
-                        child: Text(tr.dChatVoiceFemale),
                       ),
-                      PopupMenuItem(
-                        value: 'male',
-                        child: Text(tr.dChatVoiceMale),
+                      PopupMenuButton<String>(
+                        key: const ValueKey('docent-voice'),
+                        tooltip: tr.dChatVoiceChoose,
+                        initialValue: s.readVoice,
+                        onSelected: (voice) {
+                          s.setReadVoice(voice);
+                          conversation!.reader.refetchPending();
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'female',
+                            child: Text(tr.dChatVoiceFemale),
+                          ),
+                          PopupMenuItem(
+                            value: 'male',
+                            child: Text(tr.dChatVoiceMale),
+                          ),
+                        ],
+                        child: ConstrainedBox(
+                          // Keeps the touch target at the 48dp minimum.
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Center(
+                            widthFactor: 1,
+                            child: Text(switch (s.readVoice) {
+                              'female' => tr.dChatVoiceFemale,
+                              'male' => tr.dChatVoiceMale,
+                              _ => tr.dChatVoice,
+                            }, style: sans(11, color: muted)),
+                          ),
+                        ),
                       ),
                     ],
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        switch (s.readVoice) {
-                          'female' => tr.dChatVoiceFemale,
-                          'male' => tr.dChatVoiceMale,
-                          _ => tr.dChatVoice,
-                        },
-                        style: sans(11, color: muted),
-                      ),
-                    ),
                   ),
                 ],
               ),

@@ -83,6 +83,15 @@ class ReadAloud extends ChangeNotifier {
     }
   }
 
+  /// Drops audio fetched ahead of the sentence now playing, so a changed
+  /// voice applies from the next sentence.
+  void refetchPending() {
+    for (final item in _queue.skip(1)) {
+      item.audio = null;
+    }
+    if (_run != null) _prefetch();
+  }
+
   void _prefetch() {
     for (final item in _queue.take(2)) {
       item.audio ??= _load(item.sentence);

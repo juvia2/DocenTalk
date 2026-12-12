@@ -74,7 +74,7 @@ class Settings(BaseSettings):
     # 전시장 위치 확인을 통과한 사람에게 주는 통행증의 서명 키. 없으면 통행증을 발급하지 않는다.
     exhibition_pass_secret: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_PASS_SECRET")
 
-    # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어별 목소리, 월 무료 글자 수 상한.
+    # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어·성별별 목소리, 월 무료 글자 수 상한.
     tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
     # 2026-12-12 사용자가 고른 목소리. 빈 값으로 덮으면 그 언어·성별은 503
     tts_voice_ko_female: str = Field(default="ko-KR-Chirp3-HD-Gacrux", validation_alias="TTS_VOICE_KO_FEMALE")
