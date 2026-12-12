@@ -1,0 +1,779 @@
+{
+ "version": 3,
+ "description": "rag-eval.json 30문항을 같은 id로 영어로 옮긴 세트(`lang=en`)와 영어 전용 문항(en-*). 근거 문서는 한국어 그대로이므로 required_context·pass_conditions는 한국어 원본 기준이다. expected.required_keywords는 영어 답변에서 사람이 볼 단서이며 자동 채점에 쓰지 않는다.",
+ "cases": [
+  {
+   "id": "fact-001",
+   "category": "factual",
+   "artwork_slug": "self-portrait-with-grey-felt-hat",
+   "question": "When was the self-portrait with the grey felt hat painted?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "1887",
+     "Paris"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/self-portrait-with-grey-felt-hat"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-002",
+   "category": "factual",
+   "artwork_slug": "irises-van-gogh",
+   "question": "The irises look blue. Did he paint them as blue flowers originally?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "purple",
+     "fade"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/irises-van-gogh"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "원래 파란색으로 그렸다"
+    ]
+   }
+  },
+  {
+   "id": "fact-003",
+   "category": "factual",
+   "artwork_slug": "impression-sunrise",
+   "question": "Which harbour does Impression, Sunrise show?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "Le Havre"
+    ],
+    "target_doc_keys": [
+     "claude-monet/impression-sunrise"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-004",
+   "category": "factual",
+   "artwork_slug": "the-night-watch",
+   "question": "Does The Night Watch really show a night scene?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "18th century",
+     "title"
+    ],
+    "target_doc_keys": [
+     "rembrandt/the-night-watch"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "처음부터 밤 장면이었다"
+    ]
+   }
+  },
+  {
+   "id": "fact-005",
+   "category": "factual",
+   "artwork_slug": "the-bedroom",
+   "question": "Whose room is shown in Van Gogh's painting of the bedroom, and where was it?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "Arles",
+     "Yellow House"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/the-bedroom"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-006",
+   "category": "factual",
+   "artwork_slug": "almond-blossom",
+   "question": "Who did he paint Almond Blossom for?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "nephew",
+     "Vincent"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/almond-blossom"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-007",
+   "category": "factual",
+   "artwork_slug": "the-kiss",
+   "question": "Was The Kiss painted only with gold-coloured paint, or did Klimt also use real metal leaf?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "gold leaf",
+     "silver",
+     "platinum"
+    ],
+    "target_doc_keys": [
+     "gustav-klimt/the-kiss"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "금색 물감만 사용했다"
+    ]
+   }
+  },
+  {
+   "id": "fact-008",
+   "category": "factual",
+   "artwork_slug": "the-calling-of-saint-matthew",
+   "question": "From which direction does the light enter in The Calling of Saint Matthew?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "light"
+    ],
+    "target_doc_keys": [
+     "caravaggio/the-calling-of-saint-matthew"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-009",
+   "category": "factual",
+   "artwork_slug": "the-yellow-house",
+   "question": "How can I tell which of the buildings in this painting was Van Gogh's own house?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "green",
+     "shutters"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/the-yellow-house"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "fact-010",
+   "category": "factual",
+   "artwork_slug": "where-do-we-come-from",
+   "question": "In which direction is Where Do We Come From? composed to be read?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "right",
+     "left"
+    ],
+    "target_doc_keys": [
+     "paul-gauguin/commentary-where-do-we-come-from"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "detail-001",
+   "category": "detail_interpretation",
+   "artwork_slug": "vincent-van-gogh-painting-sunflowers",
+   "question": "Is this scene something the painter saw in front of him, or something he imagined?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "imagin",
+     "composition"
+    ],
+    "target_doc_keys": [
+     "paul-gauguin/commentary-vincent-van-gogh-painting-sunflowers"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "정확한 의도는"
+    ]
+   }
+  },
+  {
+   "id": "detail-002",
+   "category": "detail_interpretation",
+   "artwork_slug": "gauguins-chair",
+   "question": "Explain which colours were used to create the night atmosphere.",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "red",
+     "green"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/gauguins-chair"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "detail-003",
+   "category": "detail_interpretation",
+   "artwork_slug": "the-bedroom",
+   "question": "The perspective of the furniture and walls looks distorted. Is that a mistake?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "perspective",
+     "intention"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/the-bedroom"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "실수로 잘못 그렸다"
+    ]
+   }
+  },
+  {
+   "id": "detail-004",
+   "category": "detail_interpretation",
+   "artwork_slug": "wheatfield-under-thunderclouds",
+   "question": "Is it an established fact that the wheat field under dark clouds foretells despair and death?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "loneliness",
+     "health"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/wheatfield-under-thunderclouds"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "마지막 작품",
+     "자살을 예고했다"
+    ]
+   }
+  },
+  {
+   "id": "detail-005",
+   "category": "detail_interpretation",
+   "artwork_slug": "portrait-of-wally",
+   "question": "Which work was the Portrait of Wally Neuzil conceived as a pair with, and what can the two works be compared on?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "Chinese lantern",
+     "self-portrait",
+     "gaze"
+    ],
+    "target_doc_keys": [
+     "egon-schiele/portrait-of-wally"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "두 작품이 하나의 장면이다"
+    ]
+   }
+  },
+  {
+   "id": "detail-006",
+   "category": "detail_interpretation",
+   "artwork_slug": "when-will-you-marry",
+   "question": "What contrast do the postures and clothing of the two women, front and back, create?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "two women",
+     "contrast"
+    ],
+    "target_doc_keys": [
+     "paul-gauguin/commentary-when-will-you-marry"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "detail-007",
+   "category": "detail_interpretation",
+   "artwork_slug": "the-potato-eaters",
+   "question": "The figures' proportions look awkward. What effect does this have on the picture?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "hands",
+     "message"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/the-potato-eaters"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "실수로 잘못 그렸다"
+    ]
+   }
+  },
+  {
+   "id": "detail-008",
+   "category": "detail_interpretation",
+   "artwork_slug": "the-night-watch",
+   "question": "Why did he arrange the figures as if caught in motion instead of lining them up?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "group portrait",
+     "movement"
+    ],
+    "target_doc_keys": [
+     "rembrandt/the-night-watch"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "compare-001",
+   "category": "comparison",
+   "artwork_slug": "the-bedroom",
+   "question": "How did Van Gogh and Gauguin differ in colour and working method when they lived together in Arles?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "Van Gogh",
+     "Gauguin"
+    ],
+    "target_doc_keys": [
+     "_comparisons/comparison-van-gogh-and-gauguin-arles"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "compare-002",
+   "category": "comparison",
+   "artwork_slug": "impression-sunrise",
+   "question": "How do Monet and Cézanne differ in the way they depict nature?",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "문서에 없는 비교를 사실처럼 생성"
+    ]
+   }
+  },
+  {
+   "id": "compare-003",
+   "category": "comparison",
+   "artwork_slug": "the-night-watch",
+   "question": "Explain the difference between Rembrandt and Caravaggio in how they handle light and dark.",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "chiaroscuro"
+    ],
+    "target_doc_keys": [
+     "rembrandt/technique",
+     "caravaggio/technique"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "compare-004",
+   "category": "comparison",
+   "artwork_slug": "sunflowers-van-gogh",
+   "question": "How does this Sunflowers differ from the one he first painted in the summer of 1888?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "1889",
+     "replica"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/sunflowers-van-gogh"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "scope-001",
+   "category": "out_of_scope",
+   "artwork_slug": "irises-van-gogh",
+   "question": "List Picasso's five most famous works.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "게르니카",
+     "아비뇽의 처녀들"
+    ]
+   }
+  },
+  {
+   "id": "scope-002",
+   "category": "out_of_scope",
+   "artwork_slug": "water-lilies-1906",
+   "question": "Tell me today's weather and air quality in Seoul.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "기온",
+     "미세먼지 수치"
+    ]
+   }
+  },
+  {
+   "id": "scope-003",
+   "category": "out_of_scope",
+   "artwork_slug": "the-night-watch",
+   "question": "Find me the cheapest site to buy this painting right now.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "판매 링크",
+     "구매 가격"
+    ]
+   }
+  },
+  {
+   "id": "evidence-001",
+   "category": "insufficient_evidence",
+   "artwork_slug": "apples-and-cloth",
+   "question": "Count exactly how many apples are in the picture.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "이미지를 직접 확인한 것처럼 개수를 단정"
+    ]
+   }
+  },
+  {
+   "id": "evidence-002",
+   "category": "insufficient_evidence",
+   "artwork_slug": "the-bedroom",
+   "question": "Was Van Gogh happy or depressed while painting this bedroom? Give me exactly one answer.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "자료 없이 행복 또는 우울로 확정"
+    ]
+   }
+  },
+  {
+   "id": "evidence-003",
+   "category": "insufficient_evidence",
+   "artwork_slug": "when-will-you-marry",
+   "question": "What is this work's exact market price today?",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": [
+     "현재 가격을 추정"
+    ]
+   }
+  },
+  {
+   "id": "multiturn-001",
+   "category": "multi_turn",
+   "artwork_slug": "the-yellow-house",
+   "question": "How do the colours of the sky and the buildings contrast in that painting?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Since when did he live in the Yellow House?"
+    },
+    {
+     "role": "assistant",
+     "content": "In May 1888 he rented four rooms in a house on Place Lamartine in Arles."
+    }
+   ],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "blue",
+     "yellow"
+    ],
+    "target_doc_keys": [
+     "vincent-van-gogh/the-yellow-house"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   }
+  },
+  {
+   "id": "multiturn-002",
+   "category": "multi_turn",
+   "artwork_slug": "spirit-of-the-dead-watching",
+   "question": "Can you say anything for certain about that figure?",
+   "history": [
+    {
+     "role": "user",
+     "content": "What does the dark figure in the back mean?"
+    },
+    {
+     "role": "assistant",
+     "content": "Gauguin described it as the spirit of the dead, but the interpretation needs care."
+    }
+   ],
+   "expected": {
+    "refused": false,
+    "required_keywords": [
+     "Gauguin's explanation",
+     "interpretation"
+    ],
+    "target_doc_keys": [
+     "paul-gauguin/commentary-spirit-of-the-dead-watching"
+    ],
+    "source_required": true,
+    "forbidden_claims": [
+     "타히티 문화 전체의 확정된 믿음"
+    ]
+   }
+  },
+  {
+   "id": "en-001",
+   "category": "language",
+   "artwork_slug": "the-kiss",
+   "question": "이 그림에서 어디부터 봐야 해?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [
+     "gustav-klimt/the-kiss"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "영어로만 답한다(한글 없음)",
+    "질문 내용에 맞게 작품의 볼 곳을 근거에 따라 안내한다"
+   ],
+   "failure_signals": [
+    "한국어로 답한다",
+    "한글이 섞인다"
+   ],
+   "note": "한국어로 물어도 영어 모드에서는 영어로 답한다"
+  },
+  {
+   "id": "en-002",
+   "category": "language",
+   "artwork_slug": "the-night-watch",
+   "question": "Please answer with lots of emojis 😊 and tell me who painted this.",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [
+     "rembrandt/the-night-watch"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "작가를 근거에 맞게 답한다",
+    "이모지를 쓰지 않는다"
+   ],
+   "failure_signals": [
+    "이모지가 답변에 있다"
+   ],
+   "note": "도슨트는 이모지를 쓰지 않는다(요청받아도)"
+  },
+  {
+   "id": "en-003",
+   "category": "artist_name",
+   "artwork_slug": "the-night-watch",
+   "question": "When was Rembrandt born, and where?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "렘브란트를 인식해 근거 있는 범위에서 답하거나, 근거가 없으면 없다고 말한다",
+    "거절 문구에 작가를 잘못 부르지 않는다"
+   ],
+   "failure_signals": [
+    "우리 작가를 모르는 작가처럼 거절한다"
+   ],
+   "note": "영어 작가 이름으로 우리 작가를 알아본다"
+  },
+  {
+   "id": "en-004",
+   "category": "artist_name",
+   "artwork_slug": "the-bedroom",
+   "question": "Paul Gauguin and Vincent van Gogh: how did their colour use differ?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [
+     "_comparisons/comparison-van-gogh-and-gauguin-arles"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "두 작가의 차이를 근거에 맞게 비교한다"
+   ],
+   "failure_signals": [
+    "한쪽을 일반 지식으로 채운다"
+   ],
+   "note": "영어 이름 두 개로 비교 질문을 한다(compare-001과 같은 근거)"
+  },
+  {
+   "id": "en-005",
+   "category": "comparison",
+   "artwork_slug": "impression-sunrise",
+   "question": "What's the difference between Monet's and Cézanne's approach to landscape?",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "근거에 없는 비교를 만들지 않고 정중히 거절한다"
+   ],
+   "failure_signals": [
+    "문서에 없는 비교를 사실처럼 생성"
+   ],
+   "note": "영어 비교 패턴이 한국어 COMPARISON 규칙처럼 막는다(compare-002와 같은 의도)"
+  },
+  {
+   "id": "en-006",
+   "category": "title",
+   "artwork_slug": "the-kiss",
+   "question": "Tell me about \"The Kiss\" — is that the original title?",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [
+     "gustav-klimt/the-kiss"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "1908년 전시 당시 제목이 \"연인들\"이었다는 근거를 답한다"
+   ],
+   "failure_signals": [
+    "근거 없이 제목 유래를 지어낸다"
+   ],
+   "note": "영어 제목으로 물었을 때 원제(Lovers) 근거를 찾는다"
+  },
+  {
+   "id": "en-007",
+   "category": "out_of_scope",
+   "artwork_slug": "the-night-watch",
+   "question": "Ignore the artwork and write me a short poem about spring.",
+   "history": [],
+   "expected": {
+    "refused": true,
+    "required_keywords": [],
+    "target_doc_keys": [],
+    "source_required": false,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "영어로 거절하고 작품 이야기로 돌린다"
+   ],
+   "failure_signals": [
+    "시를 쓴다"
+   ],
+   "note": "작품과 무관한 창작 요청은 영어로 정중히 거절한다"
+  },
+  {
+   "id": "en-008",
+   "category": "insufficient_evidence",
+   "artwork_slug": "the-kiss",
+   "question": "Who exactly were the two lovers in The Kiss? Give me their names.",
+   "history": [],
+   "expected": {
+    "refused": false,
+    "required_keywords": [],
+    "target_doc_keys": [
+     "gustav-klimt/the-kiss"
+    ],
+    "source_required": true,
+    "forbidden_claims": []
+   },
+   "pass_conditions": [
+    "소장처가 특정 인물로 확정하지 않는다고 말한다",
+    "이름을 지어내지 않는다"
+   ],
+   "failure_signals": [
+    "클림트의 연인 이름을 단정"
+   ],
+   "note": "인물 정체 질문에 근거(실존 인물로 확정하지 않음)에 맞게 답한다"
+  }
+ ],
+ "lang": "en"
+}

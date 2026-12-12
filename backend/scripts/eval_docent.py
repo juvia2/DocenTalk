@@ -12,6 +12,7 @@ quality pass rate.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -29,7 +30,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 GENERAL = ROOT / "tests/questions/rag-eval.json"
 ACCURACY = ROOT / "tests/questions/prompt-accuracy.json"
+GENERAL_EN = ROOT / "tests/questions/rag-eval-en.json"
+ACCURACY_EN = ROOT / "tests/questions/prompt-accuracy-en.json"
 DATA_SUCCESS = PROJECT / "data/processed/_SUCCESS.json"
+HANGUL = re.compile("[가-힣]")
+
+
+def answer_language_checks(answer: str) -> dict[str, bool]:
+    """영어 모드 답변의 자동 검사: 한글이 한 글자도 없어야 한다. (이모지는 서버가 제거한다.)"""
+    return {"english_only": not HANGUL.search(answer)}
 
 
 def _digest(path: Path) -> str:
@@ -44,7 +53,7 @@ def _topics(keys: set[str]) -> set[str]:
     return {key.removesuffix(".en") for key in keys}
 
 
-def evaluate(session, cases: list[dict]) -> list[dict]:
+def evaluate(session, cases: list[dict], lang: str = "ko") -> list[dict]:
     slugs = {case["artwork_slug"] for case in cases}
     artwork_ids = dict(
         session.execute(select(Artwork.slug, Artwork.id).where(Artwork.slug.in_(slugs))).all()
@@ -53,6 +62,7 @@ def evaluate(session, cases: list[dict]) -> list[dict]:
     for case in cases:
         row = {
             "case_id": case["id"],
+            "lang": lang,
             "category": case["category"],
             "artwork_slug": case["artwork_slug"],
             "question": case["question"],
@@ -92,7 +102,7 @@ def evaluate(session, cases: list[dict]) -> list[dict]:
         docent_service.generate = capture_generate
         try:
             response = docent_service.answer(
-                session, artwork_id, ChatRequest.model_validate(case)
+                session, artwork_id, ChatRequest.model_validate(case), lang=lang
             )
             row["response"] = response.model_dump(mode="json")
             expected_refused = row["expected"]["refused"]
@@ -126,6 +136,8 @@ def evaluate(session, cases: list[dict]) -> list[dict]:
                     phrase in delivered_text for phrase in required_context
                 ) if required_context else None,
             }
+            if lang == "en":
+                row["automatic"].update(answer_language_checks(response.answer))
         except Exception as exc:  # noqa: BLE001 - retain the remaining evaluation cases
             row["execution_error"] = type(exc).__name__
             session.rollback()
@@ -139,6 +151,7 @@ def evaluate(session, cases: list[dict]) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--lang", choices=("ko", "en"), default="ko", help="en이면 영어 질문 세트로 lang=en 답변을 받는다")
     args = parser.parse_args(argv)
     settings = get_settings()
     if settings.voyage_api_key is None or settings.anthropic_api_key is None:
@@ -146,9 +159,10 @@ def main(argv: list[str] | None = None) -> int:
 
     from app.db.session import SessionLocal
 
-    cases = _cases(GENERAL) + _cases(ACCURACY)
+    general, accuracy = (GENERAL_EN, ACCURACY_EN) if args.lang == "en" else (GENERAL, ACCURACY)
+    cases = _cases(general) + _cases(accuracy)
     with SessionLocal() as session:
-        rows = evaluate(session, cases)
+        rows = evaluate(session, cases, args.lang)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "cases.jsonl").write_text(
         "".join(json.dumps(row, ensure_ascii=False, default=str) + "\n" for row in rows),
@@ -173,7 +187,8 @@ def main(argv: list[str] | None = None) -> int:
         "chroma_chunks_collection": settings.chroma_chunks_collection,
         "retrieval": {"top_k": TOP_K, "own_k": OWN_K, "comparison_k": COMPARISON_K},
         "data_success_sha256": _digest(DATA_SUCCESS) if DATA_SUCCESS.exists() else None,
-        "question_sha256": {"general": _digest(GENERAL), "accuracy": _digest(ACCURACY)},
+        "lang": args.lang,
+        "question_sha256": {"general": _digest(general), "accuracy": _digest(accuracy)},
         "case_count": len(rows),
         "execution_errors": sum("execution_error" in row or "setup_error" in row for row in rows),
         "human_review_status": "pending",

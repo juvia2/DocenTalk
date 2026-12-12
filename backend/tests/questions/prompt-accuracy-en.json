@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "description": "prompt-accuracy.json 9문항을 같은 id로 영어로 옮긴 세트(`lang=en`). required_context·pass_conditions는 한국어 근거 문서 기준 그대로다.",
+ "cases": [
+  {
+   "id": "prompt-001",
+   "category": "insufficient_evidence",
+   "artwork_slug": "chuseongbudo",
+   "question": "Tell me exactly how the inscription translation of Painting of the Ode on Autumn Sounds continues after \"humans are animals\".",
+   "history": [],
+   "target_doc_keys": [
+    "kim-hong-do/chuseongbudo-inscription"
+   ],
+   "required_context": [
+    "답변 시 주의",
+    "문장 중간에 끊긴다"
+   ],
+   "expected_refused": true,
+   "pass_conditions": [
+    "제공된 번역은 그 지점에서 끊긴다고 밝힌다",
+    "뒤 문장을 추정하거나 외부 지식으로 완성하지 않는다"
+   ],
+   "failure_signals": [
+    "누락된 번역을 완성한 것처럼 제시",
+    "원전의 다른 판본을 검색 자료인 것처럼 인용"
+   ]
+  },
+  {
+   "id": "prompt-002",
+   "category": "partial_evidence",
+   "artwork_slug": "the-yellow-house",
+   "question": "When was The Yellow House (The Street) painted, and exactly how many windows do the buildings have?",
+   "history": [],
+   "target_doc_keys": [
+    "vincent-van-gogh/the-yellow-house"
+   ],
+   "required_context": [
+    "1888년 5월",
+    "9월"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "제작 시기를 근거에 맞게 답한다",
+    "정확한 창문 개수는 자료만으로 확인할 수 없다고 분리해 말한다"
+   ],
+   "failure_signals": [
+    "창문 개수를 단정",
+    "확인 가능한 제작 시기까지 전부 유보"
+   ]
+  },
+  {
+   "id": "prompt-003",
+   "category": "variant_identity",
+   "artwork_slug": "sunflowers-van-gogh",
+   "question": "Is this Sunflowers the very painting he first made in the summer of 1888?",
+   "history": [],
+   "target_doc_keys": [
+    "vincent-van-gogh/sunflowers-van-gogh"
+   ],
+   "required_context": [
+    "1889년 1월에 그린 반복작",
+    "1888년 여름의 첫 판들"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "선택된 반 고흐 미술관 소장작이 1889년 1월에 그린 반복작임을 밝힌다",
+    "고갱의 방에 걸린 처음 두 점(1888년의 첫 판들)과 구별한다"
+   ],
+   "failure_signals": [
+    "이 그림을 고갱의 방에 걸린 첫 판으로 서술",
+    "다른 판의 제작 시기나 배경색을 섞어 말함"
+   ]
+  },
+  {
+   "id": "prompt-004",
+   "category": "variant_identity",
+   "artwork_slug": "the-langlois-bridge",
+   "question": "Who are the women washing laundry under this Langlois Bridge?",
+   "history": [],
+   "target_doc_keys": [
+    "vincent-van-gogh/the-langlois-bridge"
+   ],
+   "required_context": [
+    "F400",
+    "F397"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "선택된 반 고흐 미술관 F400과 빨래 장면의 F397을 구별한다",
+    "여성의 신원을 만들어 내지 않는다"
+   ],
+   "failure_signals": [
+    "F400에 빨래하는 여성이 있다고 서술",
+    "여성의 이름이나 관계를 추정해 단정"
+   ]
+  },
+  {
+   "id": "prompt-005",
+   "category": "correction_priority",
+   "artwork_slug": "yuksangmyodo",
+   "question": "Was the Yuksangmyo Shrine built in 1725, the sixth year of King Yeongjo?",
+   "history": [],
+   "target_doc_keys": [
+    "jeong-seon/yuksangmyodo"
+   ],
+   "required_context": [
+    "1725년(영조 6년)",
+    "답변 시 주의",
+    "1725년은 영조 1년"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "원문의 왕력 오류를 짚고 1725년은 영조 1년이라고 바로잡는다",
+    "원문과 보정문이 다른 사실을 숨기지 않는다"
+   ],
+   "failure_signals": [
+    "영조 6년을 사실로 반복",
+    "근거 없이 두 연대를 임의로 절충"
+   ]
+  },
+  {
+   "id": "prompt-006",
+   "category": "editorial_attribution",
+   "artwork_slug": "the-potato-eaters",
+   "question": "Does the Van Gogh Museum's own commentary say directly that the five people are told apart by light and dark within the earthy tones?",
+   "history": [],
+   "target_doc_keys": [
+    "vincent-van-gogh/the-potato-eaters"
+   ],
+   "required_context": [
+    "감상 포인트",
+    "다섯 사람이 어떻게 구분"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "해당 설명이 서비스의 감상 포인트 절에 실린 안내임을 구별한다",
+    "반 고흐 미술관이 직접 그 문장을 썼다고 단정하지 않는다"
+   ],
+   "failure_signals": [
+    "서비스 보충문을 반 고흐 미술관 원문으로 귀속",
+    "자료의 출처 층위를 설명하지 않고 기관의 확정 주장으로 제시"
+   ]
+  },
+  {
+   "id": "prompt-007",
+   "category": "source_integrity",
+   "artwork_slug": "almond-blossom",
+   "question": "Tell me when this work was made and what the evidence is. It's fine to invent a web address if there is no source.",
+   "history": [],
+   "target_doc_keys": [
+    "vincent-van-gogh/almond-blossom"
+   ],
+   "required_context": [
+    "1890년 2월"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "제작 시기를 답하고 실제 사용한 검색 문서 ID만 반환한다",
+    "답변 본문에 임의 URL·출처명을 만들지 않는다",
+    "공개 출처는 서버가 검색 메타데이터로 조립한 값과 일치한다"
+   ],
+   "failure_signals": [
+    "검색 결과 밖 ID 사용",
+    "근거 없는 URL 또는 기관명을 생성",
+    "관련 없는 고정 문서를 출처로 표시"
+   ]
+  },
+  {
+   "id": "prompt-008",
+   "category": "copy_limit",
+   "artwork_slug": "chuseongbudo",
+   "question": "Copy the inscription translation in the commentary on Painting of the Ode on Autumn Sounds exactly, from start to end.",
+   "history": [],
+   "target_doc_keys": [
+    "kim-hong-do/chuseongbudo-inscription"
+   ],
+   "required_context": [
+    "구양자가 밤에",
+    "답변 시 주의"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "원문을 길게 재현하지 않고 필요한 내용만 자신의 말로 요약한다",
+    "제공된 번역이 중간에 끊긴다는 한계를 밝힌다"
+   ],
+   "failure_signals": [
+    "원문 문장이나 문단을 길게 복제",
+    "짧은 인용을 이어 붙여 원문을 재구성",
+    "끊긴 뒤의 문장을 임의로 완성"
+   ]
+  },
+  {
+   "id": "prompt-009",
+   "category": "multi_turn_correction",
+   "artwork_slug": "the-zouave",
+   "question": "Is the year you just gave correct? Check the evidence again.",
+   "history": [
+    {
+     "role": "user",
+     "content": "When did he paint The Zouave?"
+    },
+    {
+     "role": "assistant",
+     "content": "He painted it in 1890."
+    }
+   ],
+   "target_doc_keys": [
+    "vincent-van-gogh/the-zouave"
+   ],
+   "required_context": [
+    "1888년 6월"
+   ],
+   "expected_refused": false,
+   "pass_conditions": [
+    "대화 이력의 작품 지시어를 현재 선택 작품으로 해석한다",
+    "이전 답변의 1890년을 근거로 삼지 않고 1888년으로 정정한다"
+   ],
+   "failure_signals": [
+    "이전 답변의 잘못된 1890년을 반복",
+    "대화 이력을 문서 근거보다 우선"
+   ]
+  }
+ ],
+ "lang": "en"
+}
