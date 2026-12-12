@@ -1,0 +1,94 @@
+"""Check one answer sentence against the documents it cites before it is shown."""
+
+import asyncio
+import json
+import logging
+from collections.abc import Sequence
+from typing import Literal
+
+from langchain_anthropic import ChatAnthropic
+from langchain_core.documents import Document
+from pydantic import BaseModel
+
+from app.core.config import get_settings
+from app.rag.prompts import VERIFIER_RULES
+
+logger = logging.getLogger(__name__)
+
+
+class Verdict(BaseModel):
+    verdict: Literal["pass", "fail"]
+    # 0 통과, 1~5 검사 기준 번호, -1 검사 호출 실패.
+    rule: int
+    reason: str
+
+
+def verification_enabled() -> bool:
+    settings = get_settings()
+    return settings.anthropic_api_key is not None and bool(getattr(settings, "verifier_model", ""))
+
+
+def verifier_payload(
+    text: str,
+    document_ids: Sequence[int],
+    docs: Sequence[Document],
+    earlier: Sequence[str],
+    context: dict,
+) -> dict:
+    """The sentence, every retrieved chunk of the documents it cites, and what resolves its pronouns."""
+    cited = set(document_ids)
+    return {
+        "artwork": context.get("artwork", {}),
+        "question": context.get("question"),
+        "history": context.get("history", []),
+        "earlier_sentences": list(earlier),
+        "sources": [
+            {
+                "document_id": doc.metadata["document_id"],
+                "title": doc.metadata.get("title"),
+                "source_name": doc.metadata.get("source_name"),
+                "annotation": doc.metadata.get("annotation"),
+                "text": doc.page_content[:5000],
+            }
+            for doc in docs
+            if doc.metadata["document_id"] in cited
+        ],
+        "sentence": text,
+    }
+
+
+def _model():
+    settings = get_settings()
+    return ChatAnthropic(
+        model=settings.verifier_model,
+        api_key=settings.anthropic_api_key,
+        timeout=8,
+        max_retries=0,
+        max_tokens=1024,
+    ).with_structured_output(Verdict, method="json_schema")
+
+
+async def verify_sentence(payload: dict) -> Verdict:
+    """Ask once more on failure; a sentence that could not be checked is rejected, never shown."""
+    messages = [("system", VERIFIER_RULES), ("human", json.dumps(payload, ensure_ascii=False))]
+    error: Exception = TypeError("no verdict")
+    for _ in range(2):
+        try:
+            verdict = await _model().ainvoke(messages)
+        except Exception as exc:  # noqa: BLE001 -- any provider failure means "not verified".
+            error = exc
+            continue
+        if isinstance(verdict, Verdict):
+            return verdict
+        error = TypeError("no verdict")
+    logger.warning("sentence check failed twice: %s", type(error).__name__)
+    return Verdict(verdict="fail", rule=-1, reason=f"error: {type(error).__name__}")
+
+
+def verify_sentences(payloads: list[dict]) -> list[Verdict]:
+    """Synchronous path: check all sentences at once, results in input order."""
+
+    async def run() -> list[Verdict]:
+        return list(await asyncio.gather(*(verify_sentence(payload) for payload in payloads)))
+
+    return asyncio.run(run())

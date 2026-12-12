@@ -13,6 +13,8 @@ from app.rag.prompts import (
     PROMPT_VERSION,
     SOURCE_AND_COPY_RULES,
     STYLE_RULES,
+    VERIFIER_RULES,
+    VERIFIER_VERSION,
     build_system_prompt,
     parse_grounded_draft,
     resolve_explanation_style,
@@ -28,7 +30,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.7.0"
+    assert PROMPT_VERSION == "docent-grounded-1.7.1"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -116,3 +118,13 @@ def test_output_rules_ask_for_refusal_first_and_ids_per_sentence():
     assert '{"refused":false,"sentences":[{"text":"...","document_ids":[12]}' in OUTPUT_RULES
     assert "모든 문장에 그 문장의 근거가 된 document_id를 붙입니다" in OUTPUT_RULES
     assert "used_document_ids" not in build_system_prompt("standard")
+
+
+def test_service_label_must_sit_in_the_same_sentence():
+    assert "표시를 다음 문장으로 미루지 않습니다" in build_system_prompt("standard")
+
+
+def test_verifier_rules_cover_brackets_and_every_criterion():
+    assert VERIFIER_VERSION == "docent-verifier-1.0.0"
+    for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "rule에는"):
+        assert marker in VERIFIER_RULES

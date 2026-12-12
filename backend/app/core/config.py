@@ -81,6 +81,9 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     # 2026-12-11 평가에서 작은 모델(claude-haiku-5-5)이 출처 기관·대상을 바꿔 말해 올렸다.
     assistant_model: str = Field(default="claude-sonnet-5-5", validation_alias="ASSISTANT_MODEL")
+    # 문장 대조 검사 모델. 빈 값이면 검사를 끈다(기본). 켤 때는 claude-sonnet-5-5.
+    # 평가 표를 보고 승인하기 전에는 켜지 않는다 (docs/superpowers/specs/2026-12-12-docent-sentence-verification-design.md).
+    verifier_model: str = Field(default="", validation_alias="VERIFIER_MODEL")
     # 소리로 듣기: 서버가 확인한 문장에만 서명한다. 키가 없으면 서명하지 않는다.
     tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
     tts_voice_ko: str = Field(default="", validation_alias="TTS_VOICE_KO")
