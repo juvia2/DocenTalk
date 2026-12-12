@@ -32,17 +32,16 @@ def test_prompt_forbids_emoji_outright(style, lang):
         ("✨ 노란 별 ⭐️ 이 빛나요 👨‍👩‍👧 🇰🇷 👍🏽", "노란 별 이 빛나요"),
         ("1️⃣ 구도 ✅", "1 구도"),
         ("《키스》(1908–1909) · ‘황금’ © 70×50 cm → 25%", "《키스》(1908–1909) · ‘황금’ © 70×50 cm → 25%"),
-        ("첫 문단\n\n둘째 문단 🎨", "첫 문단\n\n둘째 문단"),
     ],
 )
 def test_final_answer_has_no_emoji(raw, clean):
-    draft = {"answer": raw, "refused": False, "used_document_ids": [4]}
+    draft = {"refused": False, "sentences": [{"text": raw, "document_ids": [4]}]}
     assert validate_response(draft, [DOC]).answer == clean
 
 
-def test_emoji_only_answer_is_rejected():
-    with pytest.raises(ValueError):
-        validate_response({"answer": "😊👍", "refused": False, "used_document_ids": [4]}, [DOC])
+def test_emoji_only_sentence_is_dropped():
+    raw = {"refused": False, "sentences": [{"text": "😊👍", "document_ids": [4]}, {"text": "밤 하늘.", "document_ids": [4]}]}
+    assert validate_response(raw, [DOC]).answer == "밤 하늘."
 
 
 def test_streamed_text_never_contains_emoji(monkeypatch):
@@ -61,8 +60,8 @@ def test_streamed_text_never_contains_emoji(monkeypatch):
             return self
 
         async def astream(self, messages):
-            yield {"answer": "밤 😊"}
-            yield {"answer": "밤 😊 하늘 ✨", "refused": False, "used_document_ids": [4]}
+            yield {"refused": False, "sentences": [{"text": "밤 😊"}]}
+            yield {"refused": False, "sentences": [{"text": "밤 😊 하늘 ✨.", "document_ids": [4]}]}
 
     monkeypatch.setattr(stream, "ChatAnthropic", FakeModel)
 
@@ -71,5 +70,5 @@ def test_streamed_text_never_contains_emoji(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None)]
 
     events = asyncio.run(collect())
-    assert events[:-1] == [("token", "밤"), ("token", " 하늘")]
-    assert events[-1][1].answer == "밤 하늘"
+    assert [p.text for name, p in events if name == "sentence"] == ["밤 하늘."]
+    assert events[-1][1].answer == "밤 하늘."

@@ -7,11 +7,13 @@ from langchain_core.documents import Document
 
 from app.docent.grounding import (
     NO_EVIDENCE_MESSAGE,
+    check_sentence,
     context,
     instructions,
     retrieval_question,
     validate_response,
 )
+from app.docent.speech import split_sentences
 from app.schemas.chat import ChatRequest, ChatTurn
 
 
@@ -71,7 +73,7 @@ def test_context_keeps_identity_and_editorial_metadata_without_profile():
 
 
 def test_context_shows_the_model_only_document_ids_to_cite():
-    # chunk_id 를 같이 보여 주면 모델이 used_document_ids 에 청크 id 를 적어 검증에서 답이 버려진다 (평가 compare-001).
+    # chunk_id 를 같이 보여 주면 모델이 document_ids 에 청크 id 를 적어 검증에서 답이 버려진다 (평가 compare-001).
     data = context(
         SimpleNamespace(id=3, title="작품", artist_name="작가", year_label="1889", collection="미술관"),
         ChatRequest(question="어느 판본인가요?"),
@@ -97,11 +99,12 @@ def test_context_keeps_recent_turns_without_full_repeated_essays():
     assert all(len(turn["content"]) <= 600 for turn in data["history"])
 
 
+def _raw(*sentences, refused=False):
+    return {"refused": refused, "sentences": [{"text": text, "document_ids": ids} for text, ids in sentences]}
+
+
 def test_public_source_uses_retrieved_metadata_only():
-    result = validate_response(
-        {"answer": "자료에 따르면 1889년입니다.", "refused": False, "used_document_ids": [4]},
-        [_doc()],
-    )
+    result = validate_response(_raw(("자료에 따르면 1889년입니다.", [4])), [_doc()])
     assert not result.refused
     assert result.sources[0].source_url == "https://example.org/artwork"
     assert result.sources[0].license == "CC BY 4.0"
@@ -115,44 +118,60 @@ def test_editorial_basis_survives_multiple_chunks_from_one_document():
     note.metadata["basis_sources"] = [
         {"source_name": "기관 원문", "source_url": "https://example.org/original"}
     ]
-    result = validate_response(
-        {"answer": "서비스의 감상 포인트입니다.", "refused": False, "used_document_ids": [4]},
-        [note, plain],
-    )
+    result = validate_response(_raw(("서비스의 감상 포인트입니다.", [4])), [note, plain])
     assert result.sources[0].basis_sources[0].source_name == "기관 원문"
 
 
 def test_model_refusal_uses_server_copy():
-    result = validate_response(
-        {"answer": "모델이 쓴 임의의 거절 문구", "refused": True, "used_document_ids": []},
-        [_doc()],
-    )
+    result = validate_response(_raw(("모델이 쓴 임의의 거절 문구", []), refused=True), [_doc()])
     assert result.refused and result.answer == NO_EVIDENCE_MESSAGE
     assert result.sources == []
+    assert [s.text for s in result.speech] == split_sentences(NO_EVIDENCE_MESSAGE)
 
 
 def test_ambiguous_referent_can_be_clarified_without_a_document_claim():
-    result = validate_response(
-        {"answer": "어떤 사람을 말씀하시는 건가요?", "refused": True, "used_document_ids": []},
-        [_doc()],
-    )
+    result = validate_response(_raw(("어떤 사람을 말씀하시는 건가요?", []), refused=True), [_doc()])
     assert result.refused
     assert result.answer == "어떤 사람을 말씀하시는 건가요?"
     assert result.sources == []
 
 
-def test_model_cannot_put_a_url_in_answer():
+def test_refusal_that_cites_documents_is_malformed():
     with pytest.raises(ValueError):
-        validate_response(
-            {"answer": "근거는 https://invented.example 입니다.", "refused": False, "used_document_ids": [4]},
-            [_doc()],
-        )
+        validate_response(_raw(("확인할 수 없습니다.", [4]), refused=True), [_doc()])
 
 
-@pytest.mark.parametrize("ids", [[], [999], [4, 4], [True]])
-def test_invalid_document_ids_are_rejected(ids):
-    with pytest.raises(ValueError):
-        validate_response(
-            {"answer": "확인했습니다.", "refused": False, "used_document_ids": ids},
-            [_doc()],
-        )
+def test_unverified_middle_sentence_is_skipped():
+    raw = _raw(("첫 문장.", [4]), ("근거 없는 문장.", []), ("가짜 근거.", [999]), ("주소 www.x.com 문장.", [4]), ("끝 문장.", [4]))
+    r = validate_response(raw, [_doc()], "ko")
+    assert r.answer == "첫 문장. 끝 문장." and not r.refused
+    assert [s.text for s in r.speech] == ["첫 문장.", "끝 문장."]
+    assert [s.document_id for s in r.sources] == [4]
+
+
+def test_all_sentences_rejected_gives_no_evidence():
+    r = validate_response(_raw(("x.", [])), [_doc()], "ko")
+    assert r.refused and r.answer == NO_EVIDENCE_MESSAGE and r.sources == []
+
+
+@pytest.mark.parametrize("ids", [[], [999], [True], "4", None])
+def test_sentence_with_invalid_document_ids_is_skipped(ids):
+    assert check_sentence({"text": "확인했습니다.", "document_ids": ids}, {4}) is None
+
+
+def test_check_sentence_strips_emoji_and_rejects_urls_and_blank_text():
+    assert check_sentence({"text": "밤 😊 하늘.", "document_ids": [4, 4]}, {4}) == ("밤 하늘.", (4,))
+    assert check_sentence({"text": "근거는 https://invented.example 입니다.", "document_ids": [4]}, {4}) is None
+    assert check_sentence({"text": "😊👍", "document_ids": [4]}, {4}) is None
+    assert check_sentence("문장", {4}) is None
+
+
+def test_sources_follow_first_use_order():
+    r = validate_response(_raw(("가.", [9]), ("나.", [4, 9])), [_doc(4), _doc(9)])
+    assert [s.document_id for s in r.sources] == [9, 4]
+
+
+@pytest.mark.parametrize("raw", [None, [], {"answer": "x", "refused": False, "used_document_ids": [4]}, {"refused": "no", "sentences": []}, {"refused": False, "sentences": "x"}])
+def test_malformed_model_output_is_rejected(raw):
+    with pytest.raises((ValueError, TypeError, AttributeError)):
+        validate_response(raw, [_doc()])

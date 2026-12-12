@@ -54,7 +54,7 @@ def test_style_uses_question_and_citations_without_saved_priority(setup, monkeyp
     def generate(schema, prompt, data):
         observed.update(prompt=prompt, data=data)
         return docent.GroundedAnswer(
-            answer="자료에 근거한 답변", refused=False, used_document_ids=[2]
+            refused=False, sentences=[{"text": "자료에 근거한 답변", "document_ids": [2]}]
         )
 
     monkeypatch.setattr(docent, "generate", generate)
@@ -63,7 +63,7 @@ def test_style_uses_question_and_citations_without_saved_priority(setup, monkeyp
     assert "전문 용어" in observed["prompt"]
     assert "이번 질문에서 요청한 주제와 설명 깊이" in observed["prompt"]
     assert "답변 시 주의" in observed["prompt"]
-    assert "used_document_ids" in observed["prompt"]
+    assert "document_ids" in observed["prompt"]
     assert observed["data"]["sources"][0]["document_id"] == 2
     assert "작가 생애와 작품의 관계 → 회화 기법" not in observed["prompt"]
     assert "artist_life" not in str(observed)
@@ -84,13 +84,13 @@ def test_easy_style_allows_detailed_answers_without_topic_order(setup, monkeypat
     assert "작가 생애" not in instruction
 
 
-@pytest.mark.parametrize("ids", [[], [999], [2, 999]])
+@pytest.mark.parametrize("ids", [[], [999], [2, 999]])  # 한 문장의 자료 번호 가운데 하나라도 가짜면 그 문장은 빠진다
 def test_invented_or_missing_citations_refuse(setup, monkeypatch, ids):
     monkeypatch.setattr(
         docent,
         "generate",
         lambda *a: docent.GroundedAnswer(
-            answer="근거 없는 답변", refused=False, used_document_ids=ids
+            refused=False, sentences=[{"text": "근거 없는 답변", "document_ids": ids}]
         ),
     )
     result = docent.answer(None, 1, ChatRequest(question="설명해 줘"))
@@ -240,7 +240,7 @@ def test_chat_tab_style_overrides_saved_style(setup, monkeypatch, style, expecte
     def generate(schema, prompt, data):
         observed["prompt"] = prompt
         return docent.GroundedAnswer(
-            answer="자료에 근거한 답변", refused=False, used_document_ids=[2]
+            refused=False, sentences=[{"text": "자료에 근거한 답변", "document_ids": [2]}]
         )
 
     monkeypatch.setattr(docent, "generate", generate)

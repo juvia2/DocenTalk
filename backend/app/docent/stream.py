@@ -1,4 +1,4 @@
-"""SSE delivery of the same grounded docent answer contract as the JSON route."""
+"""SSE delivery of the grounded docent answer: only sentences that passed the checks are sent."""
 
 import json
 import logging
@@ -17,29 +17,38 @@ from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent import service as docent_service
 from app.docent.grounding import (
+    assemble,
+    check_sentence,
     context,
     direct_chat_response,
     no_evidence,
     retrieval_question,
-    strip_emoji,
     validate_response,
 )
+from app.docent.speech import speech_for, spoken
 from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
 from app.rag.retriever import retrieve
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.schemas.chat import ChatRequest, ChatResponse, SpokenSentence
 from app.services import catalog_service, chat_service
 
 logger = logging.getLogger(__name__)
 
-EventName = Literal["token", "replace", "done"]
-ChatEvent = tuple[EventName, str | ChatResponse]
+EventName = Literal["sentence", "done"]
+ChatEvent = tuple[EventName, SpokenSentence | ChatResponse]
+
+
+def _server_copy(response: ChatResponse, lang: Lang) -> list[ChatEvent]:
+    """Text the server wrote itself (or already validated) goes out sentence by sentence."""
+    if not response.speech:
+        response.speech = speech_for(response.answer, lang)
+    return [("sentence", sentence) for sentence in response.speech]
 
 
 async def answer_events(
     db: Session, *, artwork_id: int, body: ChatRequest, user_id: int | None, lang: Lang = "ko"
 ) -> AsyncIterator[ChatEvent]:
-    """Stream provisional text, then replace it with a validated final answer."""
+    """Send each sentence once it is complete and checked, then the final answer."""
 
     # Synchronous DB and retrieval calls share one session outside the event loop.
     art = await run_in_threadpool(catalog_service.get_artwork, db, artwork_id, lang)
@@ -55,7 +64,8 @@ async def answer_events(
         ):
             # 직접 답변이 만들어질 때만 작가 영어 이름을 조회해 같은 답을 영어 이름으로 다시 만든다.
             direct = direct_chat_response(art, body, lang, lambda: english) or direct
-        yield "token", direct.answer
+        for event in _server_copy(direct, lang):
+            yield event
         if user_id is not None:
             await run_in_threadpool(
                 chat_service.save_exchange,
@@ -75,7 +85,8 @@ async def answer_events(
             refused=True,
             sources=[],
         )
-        yield "token", response.answer
+        for event in _server_copy(response, lang):
+            yield event
         if user_id is not None:
             await run_in_threadpool(
                 chat_service.save_exchange,
@@ -91,7 +102,8 @@ async def answer_events(
         response = await run_in_threadpool(
             docent_service.answer, db, artwork_id, body, user_id=user_id, lang=lang
         )
-        yield "token", response.answer
+        for event in _server_copy(response, lang):
+            yield event
     else:
         try:
             docs = (
@@ -118,7 +130,8 @@ async def answer_events(
                 refused=True,
                 sources=[],
             )
-            yield "token", response.answer
+            for event in _server_copy(response, lang):
+                yield event
         else:
             settings = get_settings()
             if settings.anthropic_api_key is None:
@@ -137,8 +150,17 @@ async def answer_events(
                 max_retries=0,
                 max_tokens=8192,
             )
+            allowed = {doc.metadata["document_id"] for doc in docs}
             latest: dict | None = None
-            shown = ""
+            passed = []
+            taken = 0  # 완성되어 검사까지 마친 문장 수
+
+            def check(item: object):
+                sentence = check_sentence(item, allowed)
+                if sentence is None:
+                    logger.warning("sentence dropped by citation check: %r", str(item)[:120])
+                return sentence
+
             async for partial in (model | parser).astream(
                 [
                     ("system", instruction),
@@ -148,35 +170,42 @@ async def answer_events(
                 if not isinstance(partial, dict):
                     continue
                 latest = partial
-                text = partial.get("answer")
-                if not isinstance(text, str) or (text := strip_emoji(text)) == shown:
+                items = partial.get("sentences")
+                if partial.get("refused") is not False or not isinstance(items, list):
                     continue
-                if text.startswith(shown):
-                    yield "token", text[len(shown):]
-                else:
-                    yield "replace", text
-                shown = text
+                # 다음 문장이 시작돼야 앞 문장이 끝난 것이다. 마지막 항목은 아직 쓰는 중일 수 있다.
+                while taken < min(len(items) - 1, 40):
+                    sentence = check(items[taken])
+                    taken += 1
+                    if sentence is not None:
+                        passed.append(sentence)
+                        yield "sentence", spoken(sentence[0], lang)
 
-            try:
-                response = validate_response(latest, docs, lang)
-            except (ValueError, AttributeError, TypeError) as exc:
-                logger.warning(
-                    "answer validation failed: %s: %s | docs=%d latest=%r",
-                    type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
-                )
-                response = ChatResponse(
-                    answer=no_evidence(lang),
-                    refused=True,
-                    sources=[],
-                )
-            else:
+            items = latest.get("sentences") if isinstance(latest, dict) else None
+            if isinstance(latest, dict) and latest.get("refused") is False and isinstance(items, list):
+                for item in items[taken:40]:
+                    sentence = check(item)
+                    if sentence is not None:
+                        passed.append(sentence)
+                        yield "sentence", spoken(sentence[0], lang)
+                response = assemble(passed, docs, lang)
                 if response.refused:
+                    logger.warning("no sentence passed: docs=%d sentences=%d", len(docs), len(items))
+                    for event in _server_copy(response, lang):
+                        yield event
+            else:
+                try:
+                    response = validate_response(latest, docs, lang)
+                except (ValueError, AttributeError, TypeError) as exc:
                     logger.warning(
-                        "model refused: docs=%d answer=%r",
-                        len(docs), str((latest or {}).get("answer"))[:80],
+                        "answer validation failed: %s: %s | docs=%d latest=%r",
+                        type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
                     )
-            if response.answer != shown:
-                yield "replace", response.answer
+                    response = assemble([], docs, lang)
+                else:
+                    logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
+                for event in _server_copy(response, lang):
+                    yield event
 
     if user_id is not None:
         await run_in_threadpool(

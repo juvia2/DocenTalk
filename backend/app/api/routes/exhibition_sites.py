@@ -185,7 +185,7 @@ async def ask_stream(
                         del frame["suggestion"]
                     yield _frame(event, frame)
                 else:
-                    yield _frame(event, {"content": payload})
+                    yield _frame(event, payload.model_dump())
         except HTTPException as exc:
             yield _frame("error", {"message": translate(str(exc.detail), lang)})
         except NotFoundError as exc:

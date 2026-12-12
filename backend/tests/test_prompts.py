@@ -28,7 +28,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.6.6"
+    assert PROMPT_VERSION == "docent-grounded-1.7.0"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -75,7 +75,7 @@ def test_prompt_covers_hard_accuracy_cases_and_copy_limit():
         "답변 시 주의",
         "감상 포인트",
         "문단을 길게 복제",
-        "used_document_ids",
+        "document_ids",
         "refused=true",
         "검색 문단의 존재",
         "앱 기능 실행",
@@ -89,35 +89,30 @@ def test_prompt_covers_hard_accuracy_cases_and_copy_limit():
         assert requirement in prompt
 
 
-def test_grounded_draft_accepts_only_retrieved_document_ids():
+def test_grounded_draft_keeps_refusal_first_sentence_list():
     raw = json.dumps({
-        "answer": "자료에는 두 인물이 함께 등장한다고 설명합니다.",
         "refused": False,
-        "used_document_ids": [12, 34],
+        "sentences": [{"text": "자료에는 두 인물이 함께 등장한다고 설명합니다.", "document_ids": [12, 34]}],
     })
-    draft = parse_grounded_draft(raw, {12, 34, 56})
-    assert draft.used_document_ids == (12, 34)
+    draft = parse_grounded_draft(raw)
     assert draft.refused is False
+    assert draft.sentences == ({"text": "자료에는 두 인물이 함께 등장한다고 설명합니다.", "document_ids": [12, 34]},)
 
 
-@pytest.mark.parametrize("raw,allowed", [
-    ('{"answer":"확인했습니다","refused":false,"used_document_ids":[999]}', {12}),
-    ('{"answer":"확인했습니다","refused":false,"used_document_ids":[]}', {12}),
-    ('{"answer":"확인할 수 없습니다","refused":true,"used_document_ids":[12]}', {12}),
-    ('{"answer":"확인했습니다","refused":false,"used_document_ids":[12,12]}', {12}),
-    ('{"answer":"확인했습니다","refused":false,"used_document_ids":[true]}', {1}),
-    ('{"answer":"확인했습니다","refused":false,"used_document_ids":[12],"source_url":"fake"}', {12}),
-    ('답변: 확인했습니다', {12}),
+@pytest.mark.parametrize("raw", [
+    '{"answer":"확인했습니다","refused":false,"used_document_ids":[12]}',
+    '{"refused":false,"sentences":[{"text":"확인했습니다","document_ids":[12]}],"source_url":"fake"}',
+    '{"refused":"false","sentences":[]}',
+    '{"refused":false,"sentences":{"text":"확인했습니다"}}',
+    '{"refused":false,"sentences":[]}',
+    '답변: 확인했습니다',
 ])
-def test_grounded_draft_rejects_bad_format_or_fake_sources(raw, allowed):
+def test_grounded_draft_rejects_bad_format(raw):
     with pytest.raises(ValueError):
-        parse_grounded_draft(raw, allowed)
+        parse_grounded_draft(raw)
 
 
-def test_grounded_draft_allows_refusal_without_sources():
-    draft = parse_grounded_draft(
-        '{"answer":"제공된 자료만으로는 확인하기 어렵습니다.","refused":true,"used_document_ids":[]}',
-        {12},
-    )
-    assert draft.refused is True
-    assert draft.used_document_ids == ()
+def test_output_rules_ask_for_refusal_first_and_ids_per_sentence():
+    assert '{"refused":false,"sentences":[{"text":"...","document_ids":[12]}' in OUTPUT_RULES
+    assert "모든 문장에 그 문장의 근거가 된 document_id를 붙입니다" in OUTPUT_RULES
+    assert "used_document_ids" not in build_system_prompt("standard")

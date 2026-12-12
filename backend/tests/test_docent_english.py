@@ -27,25 +27,25 @@ ART = SimpleNamespace(
 def test_korean_prompt_is_unchanged():
     prompt = build_system_prompt("standard")
     assert prompt == build_system_prompt("standard", "ko")
-    assert "한국어 존댓말" in prompt and "answer(한국어 문자열)" in prompt
+    assert "한국어 존댓말" in prompt and "text(한국어 문자열)" in prompt
 
 
 def test_english_prompt_switches_answer_language():
     prompt = build_system_prompt("standard", "en")
-    assert "answer(영어 문자열)" in prompt
-    assert "answer(한국어 문자열)" not in prompt and "한국어 존댓말" not in prompt
+    assert "text(영어 문자열)" in prompt
+    assert "text(한국어 문자열)" not in prompt and "한국어 존댓말" not in prompt
     assert "title_en" in prompt and "artist_name_en" in prompt
 
 
 def test_prompt_markers_exist_so_edits_fail_loudly():
     assert "한국어 존댓말로" in BASE_DOCENT_PROMPT
-    assert "answer(한국어 문자열)" in OUTPUT_RULES
+    assert "text(한국어 문자열)" in OUTPUT_RULES
 
 
 def test_instructions_follow_lang():
-    assert "answer(영어 문자열)" in grounding.instructions(None, "standard", "en")
+    assert "text(영어 문자열)" in grounding.instructions(None, "standard", "en")
     assert grounding.instructions(None, "standard") == grounding.instructions(None, "standard", "ko")
-    assert "answer(한국어 문자열)" in grounding.instructions(None, "standard")
+    assert "text(한국어 문자열)" in grounding.instructions(None, "standard")
 
 
 def test_context_has_english_names_only_for_en():
@@ -78,9 +78,9 @@ def _doc():
 
 def test_english_clarification_question_is_kept_but_other_refusals_use_english_fallback():
     docs = [_doc()]
-    ask = {"answer": "Which painting do you mean?", "refused": True, "used_document_ids": []}
+    ask = {"refused": True, "sentences": [{"text": "Which painting do you mean?", "document_ids": []}]}
     assert validate_response(ask, docs, "en").answer == "Which painting do you mean?"
-    nope = {"answer": "I cannot say.", "refused": True, "used_document_ids": []}
+    nope = {"refused": True, "sentences": [{"text": "I cannot say.", "document_ids": []}]}
     assert validate_response(nope, docs, "en").answer == no_evidence("en")
     assert validate_response(nope, docs).answer == grounding.NO_EVIDENCE_MESSAGE
 
@@ -150,10 +150,10 @@ def test_stream_gives_the_direct_reply_in_english(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None, lang=lang)]
 
     english = asyncio.run(collect("en"))
-    assert english[0] == ("token", "The artist of this work is Rembrandt van Rijn.")
+    assert english[0][0] == "sentence" and english[0][1].text == "The artist of this work is Rembrandt van Rijn."
     assert english[-1][0] == "done"
     korean = asyncio.run(collect("ko"))
-    assert korean[0] == ("token", "이 작품의 작가는 렘브란트입니다.")
+    assert korean[0][0] == "sentence" and korean[0][1].text == "이 작품의 작가는 렘브란트입니다."
 
 
 def _answer_patches(monkeypatch, route):
@@ -186,7 +186,7 @@ def test_stream_refusal_in_english(monkeypatch):
         return [e async for e in stream.answer_events(None, artwork_id=1, body=body, user_id=None, lang="en")]
 
     events = asyncio.run(collect())
-    assert events[0][0] == "token" and not HANGUL.search(events[0][1])
+    assert events[0][0] == "sentence" and not HANGUL.search(events[0][1].text)
     assert events[-1][0] == "done" and events[-1][1].refused
 
 
