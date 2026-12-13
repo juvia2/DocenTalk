@@ -32,4 +32,4 @@ def test_fixture_payloads_have_the_verifier_shape():
     for case in cases:
         assert set(case["payload"]) == {"artwork", "question", "history", "earlier_sentences", "sources", "sentence"}
         assert case["payload"]["sources"] and case["payload"]["question"]
-        assert all(set(source) == {"document_id", "title", "source_name", "annotation", "text"} for source in case["payload"]["sources"])
+        assert all(set(source) == {"document_id", "title", "source_name", "speaker", "annotation", "text"} for source in case["payload"]["sources"])
