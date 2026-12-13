@@ -1,6 +1,7 @@
 """문장 대조 검사 호출: 입력 구성, 다시 묻기, 실패는 불합격."""
 
 import asyncio
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -32,6 +33,16 @@ def fake_model(monkeypatch):
     state = SimpleNamespace(outcomes=[], calls=[])
 
     class Fake:
+        def invoke(self, messages):  # 동기 경로(verify_sentences)가 쓰는 호출
+            state.calls.append(messages)
+            outcome = state.outcomes.pop(0)
+            if isinstance(outcome, tuple):
+                time.sleep(outcome[0])
+                outcome = outcome[1]
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
         async def ainvoke(self, messages):
             state.calls.append(messages)
             outcome = state.outcomes.pop(0)
@@ -107,3 +118,18 @@ def test_verify_sentences_keeps_input_order(fake_model):
 def test_verification_disabled_without_model_or_key(monkeypatch, settings, enabled):
     monkeypatch.setattr(verify, "get_settings", lambda: settings)
     assert verification_enabled() is enabled
+
+
+def test_sync_batch_runs_without_an_event_loop_of_its_own(fake_model):
+    """asyncio.run 마다 새 루프를 쓰면 공유 연결이 닫힌 루프에 묶여 검사가 실패했다 (평가 fact-003, fact-005)."""
+    fake_model.outcomes = [PASS]
+
+    async def inside_a_running_loop():
+        return verify_sentences([{"sentence": "가."}])
+
+    assert asyncio.run(inside_a_running_loop()) == [PASS]
+
+
+def test_sync_batch_retries_and_rejects_like_the_async_path(fake_model):
+    fake_model.outcomes = [TimeoutError("slow"), ConnectionError("reset"), ValueError("bad json")]
+    assert verify_sentences([{"sentence": "가."}])[0].rule == -1

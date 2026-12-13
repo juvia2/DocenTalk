@@ -3,7 +3,9 @@
 import asyncio
 import json
 import logging
+import time
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
 
 from langchain_anthropic import ChatAnthropic
@@ -69,6 +71,16 @@ def _model():
 
 
 RETRY_WAIT_SECONDS = 0.5
+ATTEMPTS = 3
+
+
+def _messages(payload: dict) -> list[tuple[str, str]]:
+    return [("system", VERIFIER_RULES), ("human", json.dumps(payload, ensure_ascii=False))]
+
+
+def _unchecked(error: Exception) -> Verdict:
+    logger.warning("sentence check failed %d times: %s", ATTEMPTS, type(error).__name__)
+    return Verdict(verdict="fail", rule=-1, reason=f"error: {type(error).__name__}")
 
 
 async def verify_sentence(payload: dict, model=None) -> Verdict:
@@ -77,30 +89,45 @@ async def verify_sentence(payload: dict, model=None) -> Verdict:
     Pass one ``model`` for all sentences of an answer so they share a connection pool.
     """
     model = model or _model()
-    messages = [("system", VERIFIER_RULES), ("human", json.dumps(payload, ensure_ascii=False))]
     error: Exception = TypeError("no verdict")
-    for attempt in range(3):
+    for attempt in range(ATTEMPTS):
         if attempt:
             await asyncio.sleep(RETRY_WAIT_SECONDS * attempt)
         try:
-            verdict = await model.ainvoke(messages)
+            verdict = await model.ainvoke(_messages(payload))
         except Exception as exc:  # noqa: BLE001 -- any provider failure means "not verified".
             error = exc
             continue
         if isinstance(verdict, Verdict):
             return verdict
         error = TypeError("no verdict")
-    logger.warning("sentence check failed three times: %s", type(error).__name__)
-    return Verdict(verdict="fail", rule=-1, reason=f"error: {type(error).__name__}")
+    return _unchecked(error)
+
+
+def _verify_blocking(payload: dict, model) -> Verdict:
+    error: Exception = TypeError("no verdict")
+    for attempt in range(ATTEMPTS):
+        if attempt:
+            time.sleep(RETRY_WAIT_SECONDS * attempt)
+        try:
+            verdict = model.invoke(_messages(payload))
+        except Exception as exc:  # noqa: BLE001 -- any provider failure means "not verified".
+            error = exc
+            continue
+        if isinstance(verdict, Verdict):
+            return verdict
+        error = TypeError("no verdict")
+    return _unchecked(error)
 
 
 def verify_sentences(payloads: list[dict]) -> list[Verdict]:
-    """Synchronous path: check all sentences at once, results in input order."""
+    """Synchronous path: check all sentences at once on threads, results in input order.
+
+    Threads, not asyncio.run: the provider's async connections are shared across calls, and a
+    fresh event loop per answer left them tied to a closed loop (two valid answers were lost).
+    """
     if not payloads:
         return []
-
-    async def run() -> list[Verdict]:
-        model = _model()
-        return list(await asyncio.gather(*(verify_sentence(payload, model) for payload in payloads)))
-
-    return asyncio.run(run())
+    model = _model()
+    with ThreadPoolExecutor(max_workers=min(8, len(payloads))) as pool:
+        return list(pool.map(lambda payload: _verify_blocking(payload, model), payloads))
