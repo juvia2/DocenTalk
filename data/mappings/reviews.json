@@ -838,8 +838,8 @@
     },
     "jeong-seon/pagyoseolhudo": {
       "reviewer": "ju (승인)",
-      "reviewed_on": "2026-12-07",
-      "content_sha256": "98aafb8b6360ba17cd4d7c66d8d369ee1c6ceb9b440a66769a76178649a870e8"
+      "reviewed_on": "2026-12-13",
+      "content_sha256": "62f6002e2a634ea268597b9fcd211f480b6dc241164c01a3936cab9afb8d83b5"
     },
     "jeong-seon/people-kim-chang-heup": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -902,9 +902,9 @@
       "content_sha256": "f4e66db88bda551a768378ca3756f2e28d671f8521f195fb104ea0695890f248"
     },
     "jeong-seon/yuksangmyodo": {
-      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
-      "reviewed_on": "2026-12-05",
-      "content_sha256": "c26c056253f1335a8439c86e0f744aaeabc49cbe2fbcc8a6aa9365a54316f0ff"
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-13",
+      "content_sha256": "a81c9577f9f715d05f366e68bab2babe996f6a3d5fb191158fbddd448d4ac82f"
     },
     "kim-hong-do/artwork-world": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",
@@ -957,9 +957,9 @@
       "content_sha256": "ab2bed924dbf2fc1aca4eb250f46a318bcc86d16df9127ea3b306bd849b5f0c9"
     },
     "kim-hong-do/genre-painting-history": {
-      "reviewer": "ju (승인; Claude 사실 대조 후 보정문 추가)",
-      "reviewed_on": "2026-12-05",
-      "content_sha256": "ccb0630318cae1edeff5400b47859498dbe20f88a59191ebbf6bfe0cde33d7ae"
+      "reviewer": "ju (승인)",
+      "reviewed_on": "2026-12-13",
+      "content_sha256": "05fc2a066e9f2f7b52d641af323506f5a26ec9334ae447a23e3d0125118a33bf"
     },
     "kim-hong-do/geurimgamsang": {
       "reviewer": "A(PM·전처리) 요청 / Claude AI 1차 검토 / Codex AI 보강·재검토",

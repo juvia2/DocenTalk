@@ -1193,3 +1193,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 변경: 육상묘 보정문을 국사편찬위원회 실록 2건(영조 1년 12월 23일, 영조 20년 3월 7일)만 근거로 다시 썼다. 김홍도 풍속화·파교설후도 보정문에서 "자료가 서로 다르다고 밝힌다" 지시를 뺐다. `docs/source-conflicts.md` 신설, `docs/collection-guide.md` 8절에 출처 신뢰 확인 규칙, `docs/DECISIONS.md` 결정 2건. 기록은 `docs/troubleshooting-2026-12-13-yuksangmyo-fact-check.md` 7절.
 - 검사 규칙 6번(`docent-verifier-1.2.0`, 브랜치 `feat/sentence-verification` 커밋 `c065556`, 병합 전): pytest 490·ruff 통과, 문장 5개 실제 호출 확인.
 - 미완료: 보정문 3건 재승인·적재(승인 필요, 아직 안 함), 6번 도입 후 정답 세트 127문장 재평가, 병합, 알림 채널 결정.
+
+## 2026-12-13 보정문 재승인·적재와 재평가 (Claude Code, 사용자 지시)
+- 보정문 3건 재승인(`ju (승인)`) → `preprocess` → `load_documents`(갱신 3) → `build_chunks`(22) → `sync_chroma --reset`(청크 940, TiDB 일치, 검토 필요 26). 커밋·푸시는 아래 확인.
+- 재평가(검사 규칙 1.2.0): 정답 세트 127문장 3회 — 틀린 것 37/41 잡음, 맞는 것 5/86 거절(1.1.0은 38/41, 3/86). 6번 규칙은 이 세트에서 쓰이지 않았다. 답변 평가 한국어 39·영어 47에서 `prompt-005`가 실록을 밝히고 영조 1년으로 답함. `prompt-005` 문항 기대값을 새 규칙에 맞게 고침(`prompt-accuracy*.json`).
+- 주의: `../Docentalk-verify`에서 평가할 때는 `CHROMA_PATH`를 적재한 저장소의 절대 경로로 지정해야 한다(상대 경로면 빈 저장소를 읽어 전부 거절됨). 기록: `docs/troubleshooting-2026-12-13-yuksangmyo-fact-check.md` 7-1.
+- 다음 작업(사용자 결정): 6번 규칙 정답 문장 추가, 검사 브랜치 병합, 알림 채널, 평가 실패 항목(`evidence-002`·`prompt-008`·`en-008`) 확인.
