@@ -27,6 +27,7 @@
         pinned,          # True 면 거리 순위가 아니라 항상 넣는 규칙으로 들어온 청크 (거절 판단에서 제외해야 함)
         annotation,      # None | "감상 포인트" | "답변 시 주의" (프롬프트 규칙 7·8, 출처 표시)
         basis_sources,   # annotation 이 있을 때만 편집 근거 [{"source_name", "source_url"}], 없으면 []
+        speaker,         # 표시 없는 문장의 화자: 출처가 모두 한 기관 사이트인 해설·작가 소개면 그 기관, 아니면 None
     }
 순서: 고른 작품 자신의 해설 청크 → 나머지 거리로 고른 청크 (2번, 각각 거리 오름차순) → 항상 넣는 청크 (3번, 오름차순).
 작품 해설을 앞에 두는 것은 답변 모델이 앞쪽 문서를 출처로 고르기 쉬워서다 (평가 3회차 detail-007·008: 작품 해설이
@@ -34,6 +35,7 @@ Context 에 있었는데도 생애·연표 문서만 출처로 쓰임). 범위�
 """
 
 from collections.abc import Callable
+from urllib.parse import urlparse
 
 import numpy as np
 from chromadb.api.models.Collection import Collection
@@ -176,6 +178,23 @@ def _hits(result: dict) -> list[dict]:
     ]
 
 
+SPEAKER_DOC_TYPES = frozenset({"artwork_commentary", "artist_bio"})
+
+
+def _site(url: str | None) -> str:
+    return urlparse(url or "").netloc.removeprefix("www.")
+
+
+def speaker(source: repo.DocumentSource) -> str | None:
+    """Whose words this document's unmarked sentences are: its institution, when every source is that site.
+
+    Notes and comparisons cite per sentence instead (end-of-sentence brackets), so they never get one.
+    """
+    if source.doc_type not in SPEAKER_DOC_TYPES or not source.source_name or not (site := _site(source.source_url)):
+        return None
+    return source.source_name if all(_site(b.get("source_url")) == site for b in source.basis_sources) else None
+
+
 def _document(hit: dict, source: repo.DocumentSource, pinned: bool) -> Document:
     annotation = annotation_section(hit["content"])
     return Document(
@@ -194,5 +213,6 @@ def _document(hit: dict, source: repo.DocumentSource, pinned: bool) -> Document:
             "pinned": pinned,
             "annotation": annotation,
             "basis_sources": source.basis_sources if annotation else [],
+            "speaker": speaker(source),
         },
     )

@@ -30,7 +30,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.7.3"
+    assert PROMPT_VERSION == "docent-grounded-1.7.4"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -128,16 +128,24 @@ def test_service_label_must_sit_in_the_same_sentence():
 
 
 def test_verifier_rules_cover_brackets_and_every_criterion():
-    assert VERIFIER_VERSION == "docent-verifier-1.1.1"
-    for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "rule에는",
+    assert VERIFIER_VERSION == "docent-verifier-1.2.0"
+    for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "6. ", "rule에는",
                    "미루어 판단하지 않습니다", "원인과 결과로 이었는데"):
         assert marker in VERIFIER_RULES
 
 
-def test_unmarked_sentences_are_never_attributed_in_any_document_type():
+def test_unmarked_sentences_follow_the_speaker():
     prompt = build_system_prompt("standard")
-    assert "어느 문서에서든" in prompt and "기관 이름을 붙이지 않고 그대로 말합니다" in prompt
-    assert "미술사 노트와 비교 문서에서 '○○에 따르면'" not in prompt
+    assert "speaker" in prompt and "기관 이름을 붙이지 않고 그대로 말합니다" in prompt
+    assert "스스로 내린 결론" in prompt and "견해의 주인" in prompt
+    assert "speaker" in VERIFIER_RULES and "견해의 주인" in VERIFIER_RULES
+    assert "source_name은 그 문서가 참고한 기관의 목록일 뿐" not in VERIFIER_RULES
+
+
+def test_vague_source_phrases_are_not_used():
+    prompt = build_system_prompt("standard")
+    assert "'자료에 따르면'처럼 근거의 성격" not in prompt
+    assert "어느 자료인지 밝히지 않는" in prompt and "어느 자료인지 밝히지 않는" in VERIFIER_RULES
 
 
 def test_prompt_forbids_cause_links_the_sources_do_not_make():

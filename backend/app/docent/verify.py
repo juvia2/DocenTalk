@@ -49,6 +49,7 @@ def verifier_payload(
                 "document_id": doc.metadata["document_id"],
                 "title": doc.metadata.get("title"),
                 "source_name": doc.metadata.get("source_name"),
+                "speaker": doc.metadata.get("speaker"),
                 "annotation": doc.metadata.get("annotation"),
                 "text": doc.page_content[:5000],
             }

@@ -211,6 +211,7 @@ def context(
                 "title": doc.metadata.get("title"),
                 "doc_type": doc.metadata.get("doc_type"),
                 "source_name": doc.metadata.get("source_name"),
+                "speaker": doc.metadata.get("speaker"),
                 "annotation": doc.metadata.get("annotation"),
                 "pinned": doc.metadata.get("pinned", False),
                 "basis_sources": doc.metadata.get("basis_sources", []),

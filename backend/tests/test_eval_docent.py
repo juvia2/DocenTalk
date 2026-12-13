@@ -46,7 +46,7 @@ def test_row_records_sentences_dropped_by_the_verifier(monkeypatch):
     assert "execution_error" not in row
     assert row["response"]["answer"] == "가."
     assert row["dropped"] == [{"text": "나.", "rule": 2, "reason": "x"}]
-    assert row["verifier_version"] == "docent-verifier-1.1.1"
+    assert row["verifier_version"] == "docent-verifier-1.2.0"
     assert docent.verify_sentences.__name__ == "<lambda>"  # 평가가 끝나면 감싼 함수를 되돌린다
 
 
