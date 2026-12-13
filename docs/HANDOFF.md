@@ -1199,3 +1199,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 재평가(검사 규칙 1.2.0): 정답 세트 127문장 3회 — 틀린 것 37/41 잡음, 맞는 것 5/86 거절(1.1.0은 38/41, 3/86). 6번 규칙은 이 세트에서 쓰이지 않았다. 답변 평가 한국어 39·영어 47에서 `prompt-005`가 실록을 밝히고 영조 1년으로 답함. `prompt-005` 문항 기대값을 새 규칙에 맞게 고침(`prompt-accuracy*.json`).
 - 주의: `../Docentalk-verify`에서 평가할 때는 `CHROMA_PATH`를 적재한 저장소의 절대 경로로 지정해야 한다(상대 경로면 빈 저장소를 읽어 전부 거절됨). 기록: `docs/troubleshooting-2026-12-13-yuksangmyo-fact-check.md` 7-1.
 - 다음 작업(사용자 결정): 6번 규칙 정답 문장 추가, 검사 브랜치 병합, 알림 채널, 평가 실패 항목(`evidence-002`·`prompt-008`·`en-008`) 확인.
+
+## 2026-12-13 육상묘 보정문 재승인·적재와 문항 재실행 (Claude Code, 사용자 지시)
+- `jeong-seon/yuksangmyodo` 재승인 → 전처리 → `load_documents`(갱신 1) → `build_chunks` → `sync_chroma --reset`(청크 940, TiDB 일치, 검토 필요 26). 보정문은 실록 기준 영조 1년(1725)만 말하고 영조 6년·1730년 설명, 자료 결함 노출을 하지 않는다.
+- `prompt-005` 한국어·영어 각 3회: 6회 모두 "조선왕조실록 기록으로는 영조 1년(1725)에 세워졌습니다" 한 문장, 검사 탈락 0. 기록 `docs/troubleshooting-2026-12-13-yuksangmyo-fact-check.md` 7-1b.
+- 검사 브랜치의 `prompt-accuracy*.json`을 main과 같게 맞췄다(병합 충돌 방지).
+- 미완료: 새 보정문 적재 뒤 전체 답변 평가는 다시 하지 않았다. 6번 규칙 정답 문장 추가, 검사 브랜치 병합, 알림 채널.
