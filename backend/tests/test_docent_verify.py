@@ -43,6 +43,7 @@ def fake_model(monkeypatch):
             return outcome
 
     monkeypatch.setattr(verify, "_model", lambda: Fake())
+    monkeypatch.setattr(verify, "RETRY_WAIT_SECONDS", 0)
     return state
 
 
@@ -64,21 +65,30 @@ def test_pass_and_fail_are_returned_as_is(fake_model):
     assert system == ("system", verify.VERIFIER_RULES) and '"sentence": "가."' in human[1]
 
 
-def test_one_failure_then_pass_is_pass(fake_model):
-    fake_model.outcomes = [TimeoutError("slow"), PASS]
+def test_failures_then_pass_is_pass(fake_model):
+    fake_model.outcomes = [TimeoutError("slow"), ConnectionError("reset"), PASS]
     assert asyncio.run(verify_sentence({"sentence": "가."})) == PASS
-    assert len(fake_model.calls) == 2
+    assert len(fake_model.calls) == 3
 
 
-def test_two_failures_reject_the_sentence(fake_model):
-    fake_model.outcomes = [TimeoutError("slow"), ValueError("bad json")]
+def test_three_failures_reject_the_sentence(fake_model):
+    fake_model.outcomes = [TimeoutError("slow"), ConnectionError("reset"), ValueError("bad json")]
     verdict = asyncio.run(verify_sentence({"sentence": "가."}))
     assert verdict.verdict == "fail" and verdict.rule == -1 and "ValueError" in verdict.reason
-    assert len(fake_model.calls) == 2
+    assert len(fake_model.calls) == 3
+
+
+def test_one_model_is_built_for_a_whole_batch(fake_model, monkeypatch):
+    built = []
+    fake = verify._model()
+    monkeypatch.setattr(verify, "_model", lambda: built.append(1) or fake)
+    fake_model.outcomes = [PASS, PASS, PASS]
+    assert verify_sentences([{"sentence": "가."}, {"sentence": "나."}, {"sentence": "다."}]) == [PASS, PASS, PASS]
+    assert built == [1]
 
 
 def test_answer_that_is_not_a_verdict_counts_as_failure(fake_model):
-    fake_model.outcomes = [None, None]
+    fake_model.outcomes = [None, None, None]
     assert asyncio.run(verify_sentence({"sentence": "가."})).rule == -1
 
 

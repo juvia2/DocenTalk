@@ -161,7 +161,7 @@ def _verifier(monkeypatch, verdicts, delays=None, seen=None, cancelled=None):
     """문장별로 정해 둔 판정을 내는 가짜 검사기. delays 로 판정이 돌아오는 순서를 바꾼다."""
     from app.docent.verify import Verdict
 
-    async def fake(payload):
+    async def fake(payload, model=None):
         text = payload["sentence"]
         if seen is not None:
             seen.append(payload)
@@ -175,6 +175,7 @@ def _verifier(monkeypatch, verdicts, delays=None, seen=None, cancelled=None):
         return Verdict(verdict="pass" if rule == 0 else "fail", rule=rule, reason="x")
 
     monkeypatch.setattr(docent_stream, "verification_enabled", lambda: True)
+    monkeypatch.setattr(docent_stream, "verifier_model", lambda: None)
     monkeypatch.setattr(docent_stream, "verify_sentence", fake)
 
 

@@ -28,6 +28,7 @@ from app.docent.grounding import (
     validate_response,
 )
 from app.docent.speech import speech_for, spoken
+from app.docent.verify import _model as verifier_model
 from app.docent.verify import verification_enabled, verifier_payload, verify_sentence
 from app.i18n import Lang
 from app.rag.classifier import Route, classify_artwork, refusal_message
@@ -156,6 +157,7 @@ async def answer_events(
             allowed = {doc.metadata["document_id"] for doc in docs}
             data = context(art, body, docs, lang, artist_en)
             verifying = verification_enabled()
+            checker = verifier_model() if verifying else None  # 한 답변의 검사 호출이 연결을 함께 쓴다
             latest: dict | None = None
             passed = []
             taken = 0  # 완성되어 자료 번호 검사까지 마친 문장 수
@@ -171,7 +173,7 @@ async def answer_events(
                 task = None
                 if verifying:
                     payload = verifier_payload(sentence[0], sentence[1], docs, list(earlier), data)
-                    task = asyncio.create_task(verify_sentence(payload))
+                    task = asyncio.create_task(verify_sentence(payload, checker))
                 earlier.append(sentence[0])
                 waiting.append((sentence, task))
 

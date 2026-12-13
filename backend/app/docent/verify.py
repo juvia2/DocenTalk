@@ -68,27 +68,39 @@ def _model():
     ).with_structured_output(Verdict, method="json_schema")
 
 
-async def verify_sentence(payload: dict) -> Verdict:
-    """Ask once more on failure; a sentence that could not be checked is rejected, never shown."""
+RETRY_WAIT_SECONDS = 0.5
+
+
+async def verify_sentence(payload: dict, model=None) -> Verdict:
+    """Ask up to three times; a sentence that could not be checked is rejected, never shown.
+
+    Pass one ``model`` for all sentences of an answer so they share a connection pool.
+    """
+    model = model or _model()
     messages = [("system", VERIFIER_RULES), ("human", json.dumps(payload, ensure_ascii=False))]
     error: Exception = TypeError("no verdict")
-    for _ in range(2):
+    for attempt in range(3):
+        if attempt:
+            await asyncio.sleep(RETRY_WAIT_SECONDS * attempt)
         try:
-            verdict = await _model().ainvoke(messages)
+            verdict = await model.ainvoke(messages)
         except Exception as exc:  # noqa: BLE001 -- any provider failure means "not verified".
             error = exc
             continue
         if isinstance(verdict, Verdict):
             return verdict
         error = TypeError("no verdict")
-    logger.warning("sentence check failed twice: %s", type(error).__name__)
+    logger.warning("sentence check failed three times: %s", type(error).__name__)
     return Verdict(verdict="fail", rule=-1, reason=f"error: {type(error).__name__}")
 
 
 def verify_sentences(payloads: list[dict]) -> list[Verdict]:
     """Synchronous path: check all sentences at once, results in input order."""
+    if not payloads:
+        return []
 
     async def run() -> list[Verdict]:
-        return list(await asyncio.gather(*(verify_sentence(payload) for payload in payloads)))
+        model = _model()
+        return list(await asyncio.gather(*(verify_sentence(payload, model) for payload in payloads)))
 
     return asyncio.run(run())
