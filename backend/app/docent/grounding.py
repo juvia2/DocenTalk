@@ -311,6 +311,9 @@ def validate_response(
     return assemble(passed, docs, lang)
 
 
+SOURCE_CONFLICT_RULE = 6  # VERIFIER_RULES의 6번: 자료끼리 어긋나는 내용
+
+
 def keep_verified(sentences: Sequence[Sentence], verdicts: Sequence[Verdict]) -> list[Sentence]:
     """Sentences the verifier passed, in order; the rest are logged and never shown."""
     kept = []
@@ -322,4 +325,10 @@ def keep_verified(sentences: Sequence[Sentence], verdicts: Sequence[Verdict]) ->
                 "sentence dropped by verifier: rule=%s text=%r reason=%r",
                 verdict.rule, sentence[0][:80], verdict.reason[:200],
             )
+            if verdict.rule == SOURCE_CONFLICT_RULE:
+                # 관리자 확인용 표식: 로그에서 이 접두어로 모은다. 사용자 화면에는 나가지 않는다.
+                logger.warning(
+                    "SOURCE_CONFLICT text=%r reason=%r document_ids=%s",
+                    sentence[0][:80], verdict.reason[:200], list(sentence[1]),
+                )
     return kept

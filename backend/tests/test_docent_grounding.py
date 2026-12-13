@@ -213,3 +213,15 @@ def test_sentences_failing_check_sentence_are_not_sent_to_verify():
 def test_nothing_to_verify_does_not_call_the_verifier():
     r = validate_response(_raw(("근거 없는 문장.", [])), [_doc()], "ko", verify=lambda items: pytest.fail("빈 목록을 검사함"))
     assert r.refused
+
+
+def test_dropped_source_conflict_sentence_is_flagged_for_the_admin(caplog):
+    from app.docent.grounding import keep_verified
+    from app.docent.verify import Verdict
+
+    sentences = [("가.", [1]), ("나.", [1])]
+    verdicts = [Verdict(verdict="fail", rule=6, reason="근거 없는 단정"), Verdict(verdict="fail", rule=1, reason="없음")]
+    with caplog.at_level("WARNING"):
+        assert keep_verified(sentences, verdicts) == []
+    conflict = [r.getMessage() for r in caplog.records if r.getMessage().startswith("SOURCE_CONFLICT")]
+    assert len(conflict) == 1 and "가." in conflict[0]

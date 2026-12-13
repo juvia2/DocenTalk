@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 class Verdict(BaseModel):
     verdict: Literal["pass", "fail"]
-    # 0 통과, 1~5 검사 기준 번호, -1 검사 호출 실패.
+    # 0 통과, 1~6 검사 기준 번호, -1 검사 호출 실패.
     rule: int
     reason: str
 

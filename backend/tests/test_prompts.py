@@ -125,8 +125,8 @@ def test_service_label_must_sit_in_the_same_sentence():
 
 
 def test_verifier_rules_cover_brackets_and_every_criterion():
-    assert VERIFIER_VERSION == "docent-verifier-1.1.1"
-    for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "rule에는",
+    assert VERIFIER_VERSION == "docent-verifier-1.2.0"
+    for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "6. ", "rule에는",
                    "미루어 판단하지 않습니다", "원인과 결과로 이었는데"):
         assert marker in VERIFIER_RULES
 
@@ -143,3 +143,8 @@ def test_prompt_forbids_cause_links_the_sources_do_not_make():
 
 def test_verifier_accepts_an_institution_named_in_full():
     assert "그 이름으로 풀어 쓴 것은 괜찮습니다" in VERIFIER_RULES
+
+
+def test_verifier_rule_six_covers_source_conflicts():
+    assert "자료끼리 사실이 어긋난다고 밝힌 내용" in VERIFIER_RULES
+    assert "확정 근거를 같은 문장에" in VERIFIER_RULES
