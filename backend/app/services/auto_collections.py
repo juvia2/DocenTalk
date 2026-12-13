@@ -15,9 +15,10 @@ from sqlalchemy import func, select
 
 from app.core.collection_limits import MAX_COLLECTION_ARTWORKS
 from app.core.timeutil import local_date, month_range, utcnow
+from app.i18n import Lang
 from app.models import Artist, Artwork, ArtworkView
 from app.schemas.mypage import AutoCollectionOut
-from app.services import catalog_service
+from app.services import catalog_i18n, catalog_service
 
 MAX_ITEMS = MAX_COLLECTION_ARTWORKS
 TOP_ARTISTS = 3  # artist collections shown on the collection page
@@ -67,20 +68,20 @@ def artworks(db, user_id: int, basis: Basis, limit: int = MAX_ITEMS):
     return [catalog_service.to_artwork_card(a, name) for a, name in rows]
 
 
-def top_artists(db, user_id: int, n: int = TOP_ARTISTS) -> list[tuple[int, str]]:
+def top_artists(db, user_id: int, n: int = TOP_ARTISTS, lang: Lang = "ko") -> list[tuple[int, str]]:
     """Artists with the most distinct viewed artworks."""
     count = func.count(func.distinct(ArtworkView.artwork_id))
     rows = db.execute(
-        select(Artist.id, Artist.name)
+        select(Artist.id, Artist.name, Artist.name_en)
         .join(Artwork, Artwork.artist_id == Artist.id)
         .join(ArtworkView, ArtworkView.artwork_id == Artwork.id)
         .where(ArtworkView.user_id == user_id)
-        .group_by(Artist.id, Artist.name)
+        .group_by(Artist.id, Artist.name, Artist.name_en)
         .having(count >= MIN_ARTIST_WORKS)
         .order_by(count.desc(), func.max(ArtworkView.last_viewed_at).desc())
         .limit(n)
     ).all()
-    return [(i, name) for i, name in rows]
+    return [(i, (name_en if lang == "en" else None) or name) for i, name, name_en in rows]
 
 
 def resolve(
@@ -118,7 +119,21 @@ def resolve(
     raise ValueError("최근 본 작품, 자주 본 작품, 작가, 월 중에서 골라 주세요.")
 
 
-def name_for(basis: Basis, artist_name: str | None = None) -> str:
+_MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December")
+
+
+def name_for(basis: Basis, artist_name: str | None = None, lang: Lang = "ko") -> str:
+    if lang == "en":
+        if basis.kind == "recent":
+            return "Recently viewed"
+        if basis.kind == "frequent":
+            return "Often viewed"
+        if basis.kind == "artist":
+            return f"{artist_name} collection"
+        year, month = map(int, basis.month.split("-"))
+        label = f"Viewed in {_MONTHS_EN[month - 1]}"
+        return label if year == local_date(utcnow()).year else f"{label} {year}"
     if basis.kind == "recent":
         return "최근 본 작품"
     if basis.kind == "frequent":
@@ -136,6 +151,18 @@ DESCRIPTIONS = {
     "artist": "이 작가의 작품 중 감상한 그림이에요.",
     "month": "이 달에 감상한 작품이에요.",
 }
+
+
+DESCRIPTIONS_EN = {
+    "recent": "Collected in the order you viewed them most recently.",
+    "frequent": "Artworks you've returned to several times.",
+    "artist": "Paintings by this artist that you've viewed.",
+    "month": "Artworks you viewed this month.",
+}
+
+
+def description_for(kind: str, lang: Lang = "ko") -> str:
+    return (DESCRIPTIONS_EN if lang == "en" else DESCRIPTIONS)[kind]
 
 
 def key_for(basis: Basis) -> str:
@@ -159,44 +186,52 @@ def parse_key(key: str) -> Basis:
     return Basis(key)
 
 
-def _summary(db, user_id, basis: Basis, artist_name=None) -> AutoCollectionOut | None:
+def _summary(db, user_id, basis: Basis, artist_name=None, lang: Lang = "ko") -> AutoCollectionOut | None:
     works = artworks(db, user_id, basis)
     if not works:
         return None
     return AutoCollectionOut(
         key=key_for(basis),
-        name=name_for(basis, artist_name),
-        description=DESCRIPTIONS[basis.kind],
+        name=name_for(basis, artist_name, lang),
+        description=description_for(basis.kind, lang),
         artwork_count=len(works),
-        cover=works[0],
+        cover=_year_en(works[0], lang),
     )
 
 
-def collections(db, user_id: int) -> list[AutoCollectionOut]:
+def collections(db, user_id: int, lang: Lang = "ko") -> list[AutoCollectionOut]:
     """Auto collections that currently have artworks, in display order."""
     this_month = local_date(utcnow()).strftime("%Y-%m")
     bases = [
         (Basis("recent"), None),
         (Basis("frequent"), None),
-        *[(Basis("artist", artist_id=i), name) for i, name in top_artists(db, user_id)],
+        *[(Basis("artist", artist_id=i), name) for i, name in top_artists(db, user_id, lang=lang)],
         (Basis("month", month=this_month), None),
     ]
-    return [s for b, name in bases if (s := _summary(db, user_id, b, name))]
+    return [s for b, name in bases if (s := _summary(db, user_id, b, name, lang))]
 
 
-def collection(db, user_id: int, key: str) -> tuple[AutoCollectionOut, list]:
+def collection(db, user_id: int, key: str, lang: Lang = "ko") -> tuple[AutoCollectionOut, list]:
     basis = parse_key(key)
     artist_name = None
     if basis.kind == "artist":
-        artist_name = db.scalar(select(Artist.name).where(Artist.id == basis.artist_id))
-        if artist_name is None:
+        row = db.execute(select(Artist.name, Artist.name_en).where(Artist.id == basis.artist_id)).first()
+        if row is None:
             raise HTTPException(404, "자동 컬렉션을 찾을 수 없어요.")
-    works = artworks(db, user_id, basis)
+        artist_name = (row.name_en if lang == "en" else None) or row.name
+    works = [_year_en(w, lang) for w in artworks(db, user_id, basis)]
     summary = AutoCollectionOut(
         key=key_for(basis),
-        name=name_for(basis, artist_name),
-        description=DESCRIPTIONS[basis.kind],
+        name=name_for(basis, artist_name, lang),
+        description=description_for(basis.kind, lang),
         artwork_count=len(works),
         cover=works[0] if works else None,
     )
     return summary, works
+
+
+def _year_en(card, lang: Lang):
+    """영어 카드는 연도 표기만 영어로 바꾼다 (제목·작가 이름은 화면이 고른다)."""
+    if lang != "en":
+        return card
+    return card.model_copy(update={"year_label": catalog_i18n.year_label_en(card.year_label)})

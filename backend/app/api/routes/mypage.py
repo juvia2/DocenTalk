@@ -6,6 +6,7 @@ from fastapi import APIRouter, Query, Response
 
 from app.core.auth import CurrentUser
 from app.db.session import DbSession
+from app.i18n import LangParam
 from app.schemas.mypage import (
     ActivityOut,
     ArtworkPage,
@@ -58,21 +59,21 @@ def collections(
 
 @router.get("/collections/auto")
 def auto_list(
-    user: CurrentUser, db: DbSession, response: Response
+    user: CurrentUser, db: DbSession, response: Response, lang: LangParam
 ) -> list[AutoCollectionOut]:
     """Collections computed from the caller's view history, like auto playlists."""
     private(response)
-    return auto_collections.collections(db, user.id)
+    return auto_collections.collections(db, user.id, lang)
 
 
 @router.get("/collections/auto/{key}")
 def auto_detail(
-    key: str, user: CurrentUser, db: DbSession, response: Response
+    key: str, user: CurrentUser, db: DbSession, response: Response, lang: LangParam
 ) -> AutoCollectionDetail:
     private(response)
     if key.startswith("theme-"):
         return theme_collections.detail(db, user.id, key)
-    summary, works = auto_collections.collection(db, user.id, key)
+    summary, works = auto_collections.collection(db, user.id, key, lang)
     return AutoCollectionDetail(collection=summary, items=works)
 
 
