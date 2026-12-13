@@ -225,3 +225,29 @@ def test_dropped_source_conflict_sentence_is_flagged_for_the_admin(caplog):
         assert keep_verified(sentences, verdicts) == []
     conflict = [r.getMessage() for r in caplog.records if r.getMessage().startswith("SOURCE_CONFLICT")]
     assert len(conflict) == 1 and "가." in conflict[0]
+
+
+def test_paragraphs_are_kept_and_each_source_lists_its_paragraphs():
+    raw = {"refused": False, "sentences": [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "나.", "document_ids": [4], "paragraph": 1},
+        {"text": "다.", "document_ids": [5], "paragraph": 2},
+        {"text": "라.", "document_ids": [4, 5], "paragraph": 3},
+    ]}
+    r = validate_response(raw, [_doc(4), _doc(5)], "ko")
+    assert r.answer == "가. 나.\n\n다.\n\n라."
+    assert [(s.document_id, s.paragraphs) for s in r.sources] == [(4, [1, 3]), (5, [2, 3])]
+    assert [s.paragraph for s in r.speech] == [1, 1, 2, 3]
+
+
+def test_paragraph_numbers_follow_the_sentences_that_were_kept():
+    # 2문단의 문장이 전부 빠지면 3문단이 화면의 둘째 문단이 된다. 번호가 없으면 한 문단이다.
+    raw = {"refused": False, "sentences": [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "근거 없음.", "document_ids": [], "paragraph": 2},
+        {"text": "다.", "document_ids": [4], "paragraph": 3},
+    ]}
+    r = validate_response(raw, [_doc()], "ko")
+    assert r.answer == "가.\n\n다." and r.sources[0].paragraphs == [1, 2]
+    plain = validate_response(_raw(("가.", [4]), ("나.", [4])), [_doc()], "ko")
+    assert plain.answer == "가. 나." and plain.sources[0].paragraphs == [1]

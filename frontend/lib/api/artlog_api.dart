@@ -530,9 +530,29 @@ class ArtlogApi {
       String event = 'message';
       final data = <String>[];
       ChatReply? reply;
+      int? lastParagraph;
       Future<void> dispatch() async {
         if (data.isEmpty) return;
         final payload = jsonDecode(data.join('\n'));
+        if (event == 'sentence') {
+          // One checked sentence at a time; a new paragraph number starts a new paragraph.
+          final sentence = object(payload);
+          final content = sentence['text'];
+          if (content is! String) {
+            throw const FormatException('Invalid chat text');
+          }
+          final paragraph = sentence['paragraph'] is int
+              ? sentence['paragraph'] as int
+              : 1;
+          final gap = lastParagraph == null
+              ? ''
+              : paragraph == lastParagraph
+              ? ' '
+              : '\n\n';
+          lastParagraph = paragraph;
+          await onToken('$gap$content');
+          return;
+        }
         if (event == 'token' || event == 'replace') {
           final content = object(payload)['content'];
           if (content is! String) {

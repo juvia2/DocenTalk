@@ -28,6 +28,7 @@ class SentenceDraft(BaseModel):
 
     text: str = Field(min_length=1, max_length=1000)
     document_ids: list[int] = Field(max_length=10)
+    paragraph: int = Field(default=1, ge=1, le=10)
 
 
 class GroundedAnswer(BaseModel):
@@ -230,7 +231,23 @@ def strip_emoji(text: str) -> str:
 
 
 _URL = re.compile(r"https?://|www\.", re.IGNORECASE)
-Sentence = tuple[str, tuple[int, ...]]
+
+
+class Sentence(tuple):
+    """(text, document_ids); ``paragraph`` is the paragraph number the model gave the sentence."""
+
+    paragraph: int = 1
+
+
+def paragraph_positions(sentences: Sequence[tuple]) -> list[int]:
+    """1-based paragraph of each kept sentence: a new one starts where the model's number changes."""
+    out: list[int] = []
+    previous = None
+    for sentence in sentences:
+        number = getattr(sentence, "paragraph", 1)
+        out.append(out[-1] + (number != previous) if out else 1)
+        previous = number
+    return out
 
 
 def check_sentence(item: object, allowed: set[int]) -> Sentence | None:
@@ -245,7 +262,10 @@ def check_sentence(item: object, allowed: set[int]) -> Sentence | None:
     text = strip_emoji(text)
     if not text or len(text) > 1000 or _URL.search(text):
         return None
-    return text, tuple(dict.fromkeys(ids))
+    sentence = Sentence((text, tuple(dict.fromkeys(ids))))
+    paragraph = item.get("paragraph")
+    sentence.paragraph = paragraph if type(paragraph) is int and paragraph > 0 else 1
+    return sentence
 
 
 def assemble(passed: Sequence[Sentence], docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
@@ -254,21 +274,30 @@ def assemble(passed: Sequence[Sentence], docs: Sequence[Document], lang: Lang = 
         answer = no_evidence(lang)
         return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
     order = list(dict.fromkeys(doc_id for _, ids in passed for doc_id in ids))
+    positions = paragraph_positions(passed)
+    paragraphs: dict[int, list[str]] = {}
+    cited: dict[int, list[int]] = {}  # document_id -> 그 문서를 근거로 쓴 문단들
+    for (text, ids), position in zip(passed, positions, strict=True):
+        paragraphs.setdefault(position, []).append(text)
+        for document_id in ids:
+            if position not in cited.setdefault(document_id, []):
+                cited[document_id].append(position)
     sources = {}
     for doc in docs:
         document_id = doc.metadata["document_id"]
         if document_id not in order:
             continue
         source = Source.model_validate(doc.metadata)
+        source.paragraphs = cited[document_id]
         if document_id not in sources or (
             source.basis_sources and not sources[document_id].basis_sources
         ):
             sources[document_id] = source
     return ChatResponse(
-        answer=" ".join(text for text, _ in passed),
+        answer="\n\n".join(" ".join(texts) for texts in paragraphs.values()),
         refused=False,
         sources=[sources[document_id] for document_id in order],
-        speech=[spoken(text, lang) for text, _ in passed],
+        speech=[spoken(text, lang, position) for (text, _), position in zip(passed, positions, strict=True)],
     )
 
 

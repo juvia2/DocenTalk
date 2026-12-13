@@ -257,9 +257,12 @@ class Source {
     required this.type,
     this.license = '',
     this.basisSources = const [],
+    this.paragraphs = const [],
   });
   final String id, title, name, url, type, license;
   final List<BasisSource> basisSources;
+  // 1-based paragraphs of the answer this source supports.
+  final List<int> paragraphs;
   String get typeLabel => switch (type) {
     'artist_bio' => tr.aSourceArtistBio,
     'artwork_commentary' => tr.aSourceCommentary,
@@ -280,8 +283,18 @@ class Source {
               .where((s) => s.name.isNotEmpty || s.url.isNotEmpty)
               .toList()
         : const [],
+    paragraphs: j['paragraphs'] is List
+        ? (j['paragraphs'] as List).whereType<int>().toList()
+        : const [],
   );
 }
+
+/// Numbers, as shown on the source chips under an answer, of the sources
+/// that support one paragraph of it.
+List<int> sourceNumbers(List<Source> sources, int paragraph) => [
+  for (var i = 0; i < sources.length; i++)
+    if (sources[i].paragraphs.contains(paragraph)) i + 1,
+];
 
 /// The docent's offer to collect the artwork after repeated questions.
 /// Nothing is saved until the member picks an option.

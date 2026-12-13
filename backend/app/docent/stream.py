@@ -20,6 +20,7 @@ from app.docent import service as docent_service
 from app.docent.grounding import (
     assemble,
     check_sentence,
+    paragraph_positions,
     context,
     direct_chat_response,
     keep_verified,
@@ -184,7 +185,7 @@ async def answer_events(
                     sentence, task = waiting.pop(0)
                     if task is None or keep_verified([sentence], [task.result()]):
                         passed.append(sentence)
-                        out.append(spoken(sentence[0], lang))
+                        out.append(spoken(sentence[0], lang, paragraph_positions(passed)[-1]))
                 return out
 
             try:

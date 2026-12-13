@@ -348,3 +348,13 @@ def test_stream_answers_artist_identity_without_repeating_commentary(monkeypatch
     assert expected in " ".join(_texts(events))
     assert events[-1][0] == "done" and not events[-1][1].refused
     assert saved[0]["response"] == events[-1][1]
+
+
+def test_sentence_events_carry_the_paragraph_they_belong_to(monkeypatch):
+    items = [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "나.", "document_ids": [4], "paragraph": 2},
+    ]
+    events = _rag(monkeypatch, [{"refused": False, "sentences": items}])
+    assert [p.paragraph for name, p in events if name == "sentence"] == [1, 2]
+    assert events[-1][1].answer == "가.\n\n나."

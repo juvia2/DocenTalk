@@ -47,6 +47,8 @@ class Source(BaseModel):
     source_url: str | None
     license: str | None
     basis_sources: list[BasisSource] = Field(default_factory=list)
+    # 1-based paragraphs of the answer this document supports; shown under each paragraph.
+    paragraphs: list[int] = Field(default_factory=list)
 
 
 class SpokenSentence(BaseModel):
@@ -55,6 +57,7 @@ class SpokenSentence(BaseModel):
     text: str
     lang: Literal["ko", "en"]
     sig: str
+    paragraph: int = 1
 
 
 class ChatResponse(BaseModel):
