@@ -32,6 +32,7 @@ GENERAL = ROOT / "tests/questions/rag-eval.json"
 ACCURACY = ROOT / "tests/questions/prompt-accuracy.json"
 GENERAL_EN = ROOT / "tests/questions/rag-eval-en.json"
 ACCURACY_EN = ROOT / "tests/questions/prompt-accuracy-en.json"
+CONTEXT = ROOT / "tests/questions/art-history-context.json"
 DATA_SUCCESS = PROJECT / "data/processed/_SUCCESS.json"
 HANGUL = re.compile("[가-힣]")
 
@@ -168,6 +169,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--lang", choices=("ko", "en"), default="ko", help="en이면 영어 질문 세트로 lang=en 답변을 받는다")
+    parser.add_argument("--style", choices=("easy", "standard", "deep"), help="모든 문항에 이 설명 스타일을 지정한다")
+    parser.add_argument("--context", action="store_true", help="미술사 맥락 문항(art-history-context.json, 한국어)도 함께 돌린다")
     args = parser.parse_args(argv)
     settings = get_settings()
     nvidia = settings.llm_provider == "nvidia"
@@ -182,6 +185,10 @@ def main(argv: list[str] | None = None) -> int:
 
     general, accuracy = (GENERAL_EN, ACCURACY_EN) if args.lang == "en" else (GENERAL, ACCURACY)
     cases = _cases(general) + _cases(accuracy)
+    if args.context and args.lang == "ko":
+        cases += _cases(CONTEXT)
+    if args.style:
+        cases = [{**case, "explanation_style": args.style} for case in cases]
     with SessionLocal() as session:
         rows = evaluate(session, cases, args.lang)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -212,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
         "retrieval": {"top_k": TOP_K, "own_k": OWN_K, "comparison_k": COMPARISON_K},
         "data_success_sha256": _digest(DATA_SUCCESS) if DATA_SUCCESS.exists() else None,
         "lang": args.lang,
+        "style": args.style,
         "question_sha256": {"general": _digest(general), "accuracy": _digest(accuracy)},
         "case_count": len(rows),
         "execution_errors": sum("execution_error" in row or "setup_error" in row for row in rows),
