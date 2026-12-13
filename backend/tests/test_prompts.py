@@ -30,7 +30,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.7.2"
+    assert PROMPT_VERSION == "docent-grounded-1.7.3"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -107,6 +107,9 @@ def test_grounded_draft_keeps_refusal_first_sentence_list():
     '{"refused":"false","sentences":[]}',
     '{"refused":false,"sentences":{"text":"확인했습니다"}}',
     '{"refused":false,"sentences":[]}',
+    '{"refused":false}',
+    '{"refused":false,"sentences":"x"}',
+    '{"refused":false,"sentences":[],"answer":"x"}',
     '답변: 확인했습니다',
 ])
 def test_grounded_draft_rejects_bad_format(raw):
@@ -143,3 +146,19 @@ def test_prompt_forbids_cause_links_the_sources_do_not_make():
 
 def test_verifier_accepts_an_institution_named_in_full():
     assert "그 이름으로 풀어 쓴 것은 괜찮습니다" in VERIFIER_RULES
+
+
+def test_grounded_draft_allows_refusal():
+    draft = parse_grounded_draft(
+        '{"refused":true,"sentences":[{"text":"제공된 자료만으로는 확인하기 어렵습니다.","document_ids":[]}]}'
+    )
+    assert draft.refused is True
+
+
+def test_parse_keeps_only_the_first_40_sentences():
+    raw = json.dumps({"refused": False, "sentences": [{"text": f"{i}.", "document_ids": [1]} for i in range(45)]})
+    assert len(parse_grounded_draft(raw).sentences) == 40
+
+
+def test_output_rules_offer_a_paragraph_flag():
+    assert '"paragraph":true' in OUTPUT_RULES and "새 문단의 첫 문장" in OUTPUT_RULES

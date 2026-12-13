@@ -23,7 +23,7 @@ from app.docent import stream as docent_stream
 from app.exhibitions import gate, registry
 from app.exhibitions.registry import Site
 from app.i18n import LangParam, translate
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.schemas.chat import ChatRequest, ChatResponse, SpokenSentence
 from app.schemas.exhibition import (
     EnterRequest,
     EnterResponse,
@@ -185,6 +185,7 @@ async def ask_stream(
                         del frame["suggestion"]
                     yield _frame(event, frame)
                 else:
+                    assert isinstance(payload, SpokenSentence)
                     yield _frame(event, payload.model_dump())
         except HTTPException as exc:
             yield _frame("error", {"message": translate(str(exc.detail), lang)})

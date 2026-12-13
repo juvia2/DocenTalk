@@ -12,7 +12,7 @@ from app.i18n import Lang
 
 ExplanationStyle = Literal["easy", "standard", "deep"]
 
-PROMPT_VERSION: Final = "docent-grounded-1.7.2"
+PROMPT_VERSION: Final = "docent-grounded-1.7.3"
 VERIFIER_VERSION: Final = "docent-verifier-1.1.1"
 DEFAULT_EXPLANATION_STYLE: Final[ExplanationStyle] = "standard"
 
@@ -67,7 +67,8 @@ SOURCE_AND_COPY_RULES: Final = """자료 우선순위와 출처 사용:
 
 OUTPUT_RULES: Final = """응답 형식:
 - 반드시 JSON 객체 하나만 반환합니다. 마크다운 코드 블록이나 JSON 앞뒤 설명을 붙이지 않습니다.
-- 키는 정확히 refused(불리언), sentences(배열) 두 개이고 이 순서로 씁니다. sentences의 각 항목은 text(한국어 문자열)와 document_ids(정수 배열)를 가진 객체입니다. 예: {"refused":false,"sentences":[{"text":"...","document_ids":[12]},{"text":"...","document_ids":[12,34]}]}
+- 키는 정확히 refused(불리언), sentences(배열) 두 개이고 이 순서로 씁니다. sentences의 각 항목은 text(한국어 문자열)와 document_ids(정수 배열)를 가진 객체이고, 새 문단을 시작하는 문장에는 "paragraph":true를 더할 수 있습니다(기본 false). 예: {"refused":false,"sentences":[{"text":"...","document_ids":[12]},{"text":"...","document_ids":[12,34],"paragraph":true}]}
+- Deep 스타일처럼 문단을 나눌 때는 새 문단의 첫 문장에 "paragraph":true를 씁니다.
 - 답변은 문장 하나를 항목 하나로 나누어 씁니다. 한 항목에 두 문장 이상을 넣지 않습니다. 항목들을 순서대로 이어 읽었을 때 자연스러운 한 편의 답이 되게 씁니다.
 - 모든 문장에 그 문장의 근거가 된 document_id를 붙입니다. 근거 없는 연결 문장이나 인사말은 쓰지 않습니다. 서비스의 해석을 전하는 문장에는 그 해석이 실린 문서의 ID를 붙이고, '제공된 자료만으로는 확인하기 어렵습니다'처럼 일부를 유보하는 문장에는 그 주제를 다룬 문서의 ID를 붙입니다.
 - 질문의 핵심에 답할 직접 근거가 없으면 refused=true이고, sentences에는 확인할 수 없다는 짧은 안내 한 문장을 document_ids=[]로 넣습니다. 근거가 있는 부분을 실제로 설명했다면 refused=false로 두고, 근거가 없는 부분만 문장 안에서 유보합니다.
@@ -184,4 +185,4 @@ def parse_grounded_draft(raw: str) -> GroundedDraft:
     refused, sentences = value["refused"], value["sentences"]
     if type(refused) is not bool or not isinstance(sentences, list) or not sentences:
         raise ValueError("거절 값 또는 문장 목록이 유효하지 않습니다.")
-    return GroundedDraft(refused, tuple(sentences))
+    return GroundedDraft(refused, tuple(sentences[:40]))

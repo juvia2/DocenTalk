@@ -91,10 +91,10 @@ async def ask_stream(
 
 @router.get("/artworks/{artwork_id}/chat/messages")
 def list_messages(
-    artwork_id: int, user: CurrentUser, db: DbSession
+    artwork_id: int, user: CurrentUser, db: DbSession, lang: LangParam
 ) -> list[ChatMessageOut]:
     """이 작품과 나눈 내 대화 기록 (오래된 순). 대화가 없으면 빈 배열."""
-    return chat_service.list_messages(db, user_id=user.id, artwork_id=artwork_id)
+    return chat_service.list_messages(db, user_id=user.id, artwork_id=artwork_id, lang=lang)
 
 
 @router.delete("/artworks/{artwork_id}/chat", status_code=status.HTTP_204_NO_CONTENT)

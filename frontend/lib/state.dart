@@ -715,6 +715,30 @@ class ArtlogState extends ChangeNotifier {
     ]);
   }
 
+  // Whether docent answers are read aloud as they arrive; null until chosen.
+  bool? get autoplayAnswers => prefs.getBool('docent.autoplay');
+  void setAutoplayAnswers(bool value) {
+    unawaited(prefs.setBool('docent.autoplay', value));
+    notifyListeners();
+  }
+
+  // 'female' or 'male' for the server voice; null until chosen or picked.
+  String? get readVoice => prefs.getString('docent.voice');
+  void setReadVoice(String value) {
+    unawaited(prefs.setString('docent.voice', value));
+    notifyListeners();
+  }
+
+  // No default gender (DECISIONS 2026-12-12): an unchosen voice is picked at
+  // random on first playback and kept for later visits.
+  String pickReadVoice() {
+    final chosen = readVoice;
+    if (chosen != null) return chosen;
+    final picked = Random().nextBool() ? 'female' : 'male';
+    setReadVoice(picked);
+    return picked;
+  }
+
   String _noteKey(String date) =>
       'flutter.notes.${config.firebaseAuth
           ? 'firebase:$_uid'

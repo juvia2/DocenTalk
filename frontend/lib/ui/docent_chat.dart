@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models.dart';
+import '../read_aloud.dart';
 import '../docent_conversation.dart';
 import '../l10n/strings.dart';
 import '../state.dart';
@@ -22,6 +23,7 @@ class _DocentChatState extends State<DocentChat> {
   // Message rows that have already played their entrance.
   final entered = <int>{};
   List<ChatTurn> get messages => conversation!.messages;
+  bool streaming(int i) => conversation!.busy && i == messages.length - 1;
   bool get busy => !conversation!.canSend;
   String? get error => conversation!.error;
 
@@ -87,6 +89,16 @@ class _DocentChatState extends State<DocentChat> {
     }
   }
 
+  // Called inside the tap so the browser allows the later, untapped playback.
+  void setAutoplay(bool on) {
+    if (on) {
+      conversation!.reader.speaker.unlock();
+    } else {
+      conversation!.stopReading();
+    }
+    ArtlogScope.of(context).setAutoplayAnswers(on);
+  }
+
   void bottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (scroll.hasClients) {
@@ -146,9 +158,68 @@ class _DocentChatState extends State<DocentChat> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 0, 22, 4),
-              child: _StyleTabs(
-                value: conversation!.style,
-                onChanged: busy ? null : conversation!.setStyle,
+              // Listening controls get their own line so the style tabs keep
+              // readable text on narrow phones.
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _StyleTabs(
+                    value: conversation!.style,
+                    onChanged: busy ? null : conversation!.setStyle,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      MergeSemantics(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              tr.dChatAutoplay,
+                              style: sans(11, color: muted),
+                            ),
+                            Switch(
+                              key: const ValueKey('docent-autoplay'),
+                              value: s.autoplayAnswers == true,
+                              onChanged: setAutoplay,
+                            ),
+                          ],
+                        ),
+                      ),
+                      PopupMenuButton<String>(
+                        key: const ValueKey('docent-voice'),
+                        tooltip: tr.dChatVoiceChoose,
+                        initialValue: s.readVoice,
+                        onSelected: (voice) {
+                          s.setReadVoice(voice);
+                          conversation!.reader.refetchPending();
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'female',
+                            child: Text(tr.dChatVoiceFemale),
+                          ),
+                          PopupMenuItem(
+                            value: 'male',
+                            child: Text(tr.dChatVoiceMale),
+                          ),
+                        ],
+                        child: ConstrainedBox(
+                          // Keeps the touch target at the 48dp minimum.
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Center(
+                            widthFactor: 1,
+                            child: Text(switch (s.readVoice) {
+                              'female' => tr.dChatVoiceFemale,
+                              'male' => tr.dChatVoiceMale,
+                              _ => tr.dChatVoice,
+                            }, style: sans(11, color: muted)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
             if (s.authenticated && !s.config.demo)
@@ -212,8 +283,26 @@ class _DocentChatState extends State<DocentChat> {
                               : CrossAxisAlignment.start,
                           children: [
                             if (m.role != 'user') ...[
-                              Text(tr.dChatDocent, style: sans(11, color: green)),
-                              const SizedBox(height: 7),
+                              Row(
+                                children: [
+                                  Text(
+                                    tr.dChatDocent,
+                                    style: sans(11, color: green),
+                                  ),
+                                  // The answer still streaming offers only ■,
+                                  // and only while it is being read aloud.
+                                  if (!streaming(i) ||
+                                      conversation!.speakingAnswer)
+                                    _PlayButton(
+                                      reader: conversation!.reader,
+                                      turn: m,
+                                      streaming: streaming(i),
+                                      onPlay: () => conversation!.play(m),
+                                      onStop: conversation!.stopReading,
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
                             ],
                             m.role == 'user'
                                 ? ConstrainedBox(
@@ -338,6 +427,17 @@ class _DocentChatState extends State<DocentChat> {
               ),
               child: Column(
                 children: [
+                  if (s.autoplayAnswers == null &&
+                      messages.isEmpty &&
+                      !conversation!.loading) ...[
+                    _ListenChoice(
+                      onChoose: (voice) {
+                        if (voice != null) s.setReadVoice(voice);
+                        setAutoplay(voice != null);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   Wrap(
                     spacing: 7,
                     runSpacing: 6,
@@ -381,6 +481,19 @@ class _DocentChatState extends State<DocentChat> {
                         icon: const Icon(Icons.arrow_upward, size: 20),
                       ),
                     ],
+                  ),
+                  ListenableBuilder(
+                    listenable: conversation!.reader,
+                    builder: (context, _) => conversation!.reader.deviceVoice
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 9),
+                            child: Text(
+                              tr.dChatDeviceVoice,
+                              style: sans(10, color: muted),
+                              textAlign: TextAlign.center,
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                   if (s.config.demo) ...[
                     const SizedBox(height: 9),
@@ -544,6 +657,87 @@ class _StyleTabs extends StatelessWidget {
           ],
         ),
       ),
+    ),
+  );
+}
+
+/// ▶ reads the answer from the start; ■ while this answer is being read.
+class _PlayButton extends StatelessWidget {
+  const _PlayButton({
+    required this.reader,
+    required this.turn,
+    required this.onPlay,
+    required this.onStop,
+    this.streaming = false,
+  });
+  final ReadAloud reader;
+  final ChatTurn turn;
+  final bool streaming;
+  final VoidCallback onPlay, onStop;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: reader,
+    builder: (context, _) {
+      final playing = streaming || identical(reader.playing, turn);
+      return IconButton(
+        tooltip: playing ? tr.dChatStopAnswer : tr.dChatPlayAnswer,
+        onPressed: playing ? onStop : onPlay,
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+        color: green,
+        icon: Icon(
+          playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
+          size: 20,
+        ),
+      );
+    },
+  );
+}
+
+/// Asked once before the first question; the switch changes it later.
+class _ListenChoice extends StatelessWidget {
+  const _ListenChoice({required this.onChoose});
+  // null = read as text, otherwise the chosen voice ('female' or 'male').
+  final ValueChanged<String?> onChoose;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('docent-listen-choice'),
+    width: double.infinity,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: soft,
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(tr.dChatListenQuestion, style: sans(12, weight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 7,
+          runSpacing: 6,
+          children: [
+            OutlinedButton(
+              onPressed: () => onChoose(null),
+              child: Text(tr.dChatListenText),
+            ),
+            // Neither voice is preselected (DECISIONS 2026-12-12).
+            FilledButton(
+              key: const ValueKey('docent-listen-female'),
+              onPressed: () => onChoose('female'),
+              child: Text(tr.dChatListenFemale),
+            ),
+            FilledButton(
+              key: const ValueKey('docent-listen-male'),
+              onPressed: () => onChoose('male'),
+              child: Text(tr.dChatListenMale),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(tr.dChatListenEarphones, style: sans(11, color: muted)),
+      ],
     ),
   );
 }

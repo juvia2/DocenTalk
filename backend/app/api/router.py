@@ -18,6 +18,7 @@ from app.api.routes import (
     mypage,
     recommendations,
     social,
+    tts,
 )
 
 api_router = APIRouter()
@@ -37,5 +38,6 @@ for module in (
     recommendations,
     mypage,
     social,
+    tts,
 ):
     api_router.include_router(module.router)

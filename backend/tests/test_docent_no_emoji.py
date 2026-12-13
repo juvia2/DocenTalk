@@ -44,6 +44,11 @@ def test_emoji_only_sentence_is_dropped():
     assert validate_response(raw, [DOC]).answer == "밤 하늘."
 
 
+def test_emoji_only_answer_is_refused():
+    draft = {"refused": False, "sentences": [{"text": "😊👍", "document_ids": [4]}]}
+    assert validate_response(draft, [DOC]).refused
+
+
 def test_streamed_text_never_contains_emoji(monkeypatch):
     monkeypatch.setattr(stream.catalog_service, "get_artwork", lambda *a: SimpleNamespace(title="작품"))
     monkeypatch.setattr(stream, "classify_artwork", lambda *a: SimpleNamespace(kind="rag"))

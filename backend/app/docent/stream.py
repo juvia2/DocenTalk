@@ -18,8 +18,9 @@ from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent import service as docent_service
 from app.docent.grounding import (
+    Sentence,
     assemble,
-    check_sentence,
+    check_carrying,
     context,
     direct_chat_response,
     keep_verified,
@@ -163,12 +164,15 @@ async def answer_events(
             taken = 0  # 완성되어 자료 번호 검사까지 마친 문장 수
             earlier: list[str] = []  # 검사 모델이 대명사를 풀 때 보는 앞 문장들
             # 자료 번호 검사를 통과한 문장과 그 내용 대조 태스크(검사를 껐으면 None), 답변 순서대로.
-            waiting: list[tuple[tuple[str, tuple[int, ...]], asyncio.Task | None]] = []
+            waiting: list[tuple[Sentence, asyncio.Task | None]] = []
+            # 버린 문장의 문단 나눔을 다음에 나가는 문장으로 넘긴다 (자료 번호 검사 / 내용 대조).
+            check_carry = False
+            verify_carry = False
 
             def submit(item: object) -> None:
-                sentence = check_sentence(item, allowed)
+                nonlocal check_carry
+                sentence, check_carry = check_carrying(item, allowed, check_carry)
                 if sentence is None:
-                    logger.warning("sentence dropped by citation check: %r", str(item)[:120])
                     return
                 task = None
                 if verifying:
@@ -179,12 +183,17 @@ async def answer_events(
 
             def ready() -> list[SpokenSentence]:
                 """맨 앞부터 판정이 끝난 문장만 꺼낸다. 앞 문장이 끝나야 뒤 문장이 나간다."""
+                nonlocal verify_carry
                 out = []
                 while waiting and (waiting[0][1] is None or waiting[0][1].done()):
                     sentence, task = waiting.pop(0)
+                    sentence = (sentence[0], sentence[1], sentence[2] or verify_carry)
                     if task is None or keep_verified([sentence], [task.result()]):
                         passed.append(sentence)
                         out.append(spoken(sentence[0], lang))
+                        verify_carry = False
+                    else:
+                        verify_carry = sentence[2]
                 return out
 
             try:
@@ -195,7 +204,11 @@ async def answer_events(
                         continue
                     latest = partial
                     items = partial.get("sentences")
-                    if partial.get("refused") is not False or not isinstance(items, list):
+                    if (
+                        partial.get("refused") is not False
+                        or not isinstance(items, list)
+                        or not set(partial) <= {"refused", "sentences"}
+                    ):
                         continue
                     # 다음 문장이 시작돼야 앞 문장이 끝난 것이다. 마지막 항목은 아직 쓰는 중일 수 있다.
                     while taken < min(len(items) - 1, 40):
@@ -205,7 +218,12 @@ async def answer_events(
                         yield "sentence", sentence
 
                 items = latest.get("sentences") if isinstance(latest, dict) else None
-                if isinstance(latest, dict) and latest.get("refused") is False and isinstance(items, list):
+                if (
+                    isinstance(latest, dict)
+                    and latest.get("refused") is False
+                    and isinstance(items, list)
+                    and set(latest) <= {"refused", "sentences"}
+                ):
                     for item in items[taken:40]:
                         submit(item)
                     while waiting:
@@ -226,11 +244,13 @@ async def answer_events(
                             "answer validation failed: %s: %s | docs=%d latest=%r",
                             type(exc).__name__, str(exc)[:200], len(docs), str(latest)[:200],
                         )
-                        response = assemble([], docs, lang)
+                        # 이미 내보낸 문장이 있으면 그 문장들로 끝낸다. 그 뒤에 '근거 없음'을 붙이지 않는다.
+                        response = assemble(passed, docs, lang)
                     else:
                         logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
-                    for event in _server_copy(response, lang):
-                        yield event
+                    if response.refused:  # 아니면 passed 의 문장들이고, 이미 내보냈다
+                        for event in _server_copy(response, lang):
+                            yield event
             finally:
                 # 모델 스트림이 끊기거나 관람객이 화면을 떠나면 남은 검사 호출을 멈춘다.
                 for _, task in waiting:

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '../models.dart';
 import '../diary.dart';
@@ -382,14 +383,12 @@ class ArtlogApi {
   }
 
   /// Read the project's POST SSE endpoint without buffering the response body.
-  /// `onToken` receives newly generated text; `onReplace` handles a parser
-  /// correction in a provisional LangChain JSON snapshot.
+  /// `onSentence` receives each verified answer sentence as it completes.
   Future<ChatReply> chatStream(
     String id,
     String question,
     List<ChatTurn> history, {
-    required Future<void> Function(String) onToken,
-    required Future<void> Function(String) onReplace,
+    required Future<void> Function(SpokenSentence) onSentence,
     String style = 'standard',
     // Slug of a partner exhibition: the question goes to that exhibition's
     // docent with the on-site pass, and nothing is saved.
@@ -398,8 +397,7 @@ class ArtlogApi {
     id,
     question,
     history,
-    onToken: onToken,
-    onReplace: onReplace,
+    onSentence: onSentence,
     style: style,
     exhibition: exhibition,
     revision: _sessionRevision,
@@ -409,8 +407,7 @@ class ArtlogApi {
     String id,
     String question,
     List<ChatTurn> history, {
-    required Future<void> Function(String) onToken,
-    required Future<void> Function(String) onReplace,
+    required Future<void> Function(SpokenSentence) onSentence,
     required int revision,
     String style = 'standard',
     String? exhibition,
@@ -472,8 +469,7 @@ class ArtlogApi {
           id,
           question,
           history,
-          onToken: onToken,
-          onReplace: onReplace,
+          onSentence: onSentence,
           style: style,
           exhibition: exhibition,
           revision: revision,
@@ -533,16 +529,8 @@ class ArtlogApi {
       Future<void> dispatch() async {
         if (data.isEmpty) return;
         final payload = jsonDecode(data.join('\n'));
-        if (event == 'token' || event == 'replace') {
-          final content = object(payload)['content'];
-          if (content is! String) {
-            throw const FormatException('Invalid chat text');
-          }
-          if (event == 'token') {
-            await onToken(content);
-          } else {
-            await onReplace(content);
-          }
+        if (event == 'sentence') {
+          await onSentence(SpokenSentence.fromJson(object(payload)));
         } else if (event == 'done') {
           reply = ChatReply.fromJson(object(payload));
         } else if (event == 'error') {
@@ -580,6 +568,30 @@ class ArtlogApi {
     } on FormatException {
       throw ApiException(tr.aApiBadChatResponse);
     }
+  }
+
+  /// Server-voice MP3 for one signed sentence. Any non-200 (403 bad
+  /// signature, 429 daily quota, 503 not configured, ...) keeps its status so
+  /// the reader can fall back to the device voice.
+  Future<Uint8List> synthesize(SpokenSentence s, String voice) async {
+    final http.Response response;
+    try {
+      response = await _client
+          .post(
+            uri('tts'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({...s.toJson(), 'voice': voice}),
+          )
+          .timeout(const Duration(seconds: 45));
+    } on TimeoutException {
+      throw ApiException(tr.aApiTimeout);
+    } on http.ClientException {
+      throw ApiException(tr.aApiNoConnection);
+    }
+    if (response.statusCode != 200) {
+      throw ApiException(tr.aApiLoadFailed, status: response.statusCode);
+    }
+    return response.bodyBytes;
   }
 
   Future<List<ChatTurn>> chatMessages(String id) async => items(

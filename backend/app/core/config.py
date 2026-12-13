@@ -74,6 +74,15 @@ class Settings(BaseSettings):
     # 전시장 위치 확인을 통과한 사람에게 주는 통행증의 서명 키. 없으면 통행증을 발급하지 않는다.
     exhibition_pass_secret: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_PASS_SECRET")
 
+    # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어·성별별 목소리, 월 무료 글자 수 상한.
+    tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
+    # 2026-12-12 사용자가 고른 목소리. 빈 값으로 덮으면 그 언어·성별은 503
+    tts_voice_ko_female: str = Field(default="ko-KR-Chirp3-HD-Despina", validation_alias="TTS_VOICE_KO_FEMALE")
+    tts_voice_ko_male: str = Field(default="ko-KR-Chirp3-HD-Alnilam", validation_alias="TTS_VOICE_KO_MALE")
+    tts_voice_en_female: str = Field(default="en-US-Chirp3-HD-Despina", validation_alias="TTS_VOICE_EN_FEMALE")
+    tts_voice_en_male: str = Field(default="en-US-Chirp3-HD-Algenib", validation_alias="TTS_VOICE_EN_MALE")
+    tts_free_chars_per_month: int = Field(default=1_000_000, validation_alias="TTS_FREE_CHARS_PER_MONTH")
+
     # 임베딩: 차원 수는 DB 컬럼(app.models.base.EMBEDDING_DIMENSION)이 기준이다.
     # 모델을 바꾸면 차원도 맞춰 Alembic 으로 컬럼을 바꾸고 청크·Chroma 를 전부 다시 만들어야 한다.
     # 임베딩은 Voyage AI(VOYAGE_API_KEY), 답변 생성은 Claude(ANTHROPIC_API_KEY)를 쓴다.
@@ -84,11 +93,6 @@ class Settings(BaseSettings):
     # 문장 대조 검사 모델. 빈 값이면 검사를 끈다(기본). 켤 때는 claude-sonnet-5-5.
     # 평가 표를 보고 승인하기 전에는 켜지 않는다 (docs/superpowers/specs/2026-12-12-docent-sentence-verification-design.md).
     verifier_model: str = Field(default="", validation_alias="VERIFIER_MODEL")
-    # 소리로 듣기: 서버가 확인한 문장에만 서명한다. 키가 없으면 서명하지 않는다.
-    tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")
-    tts_voice_ko: str = Field(default="", validation_alias="TTS_VOICE_KO")
-    tts_voice_en: str = Field(default="", validation_alias="TTS_VOICE_EN")
-    tts_free_chars_per_month: int = Field(default=1_000_000, validation_alias="TTS_FREE_CHARS_PER_MONTH")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="voyage-4", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")

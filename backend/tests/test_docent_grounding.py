@@ -134,6 +134,7 @@ def test_ambiguous_referent_can_be_clarified_without_a_document_claim():
     assert result.refused
     assert result.answer == "어떤 사람을 말씀하시는 건가요?"
     assert result.sources == []
+    assert [s.text for s in result.speech] == ["어떤 사람을 말씀하시는 건가요?"]
 
 
 def test_refusal_that_cites_documents_is_malformed():
@@ -160,7 +161,7 @@ def test_sentence_with_invalid_document_ids_is_skipped(ids):
 
 
 def test_check_sentence_strips_emoji_and_rejects_urls_and_blank_text():
-    assert check_sentence({"text": "밤 😊 하늘.", "document_ids": [4, 4]}, {4}) == ("밤 하늘.", (4,))
+    assert check_sentence({"text": "밤 😊 하늘.", "document_ids": [4, 4]}, {4}) == ("밤 하늘.", (4,), False)
     assert check_sentence({"text": "근거는 https://invented.example 입니다.", "document_ids": [4]}, {4}) is None
     assert check_sentence({"text": "😊👍", "document_ids": [4]}, {4}) is None
     assert check_sentence("문장", {4}) is None
@@ -189,7 +190,7 @@ def test_failed_sentence_is_dropped_from_answer_sources_and_speech():
     r = validate_response(raw, [_doc(4), _doc(9)], "ko", verify=lambda items: seen.append(items) or _verdicts("pass", "fail", "pass"))
     assert r.answer == "가. 다." and [s.document_id for s in r.sources] == [4]
     assert [s.text for s in r.speech] == ["가.", "다."]
-    assert seen == [[("가.", (4,)), ("나.", (9,)), ("다.", (4,))]]
+    assert seen == [[("가.", (4,), False), ("나.", (9,), False), ("다.", (4,), False)]]
 
 
 def test_all_failed_gives_no_evidence():
@@ -207,9 +208,68 @@ def test_sentences_failing_check_sentence_are_not_sent_to_verify():
     seen = []
     raw = _raw(("가.", [4]), ("근거 없는 문장.", []))
     r = validate_response(raw, [_doc()], "ko", verify=lambda items: seen.append(items) or _verdicts("pass"))
-    assert seen == [[("가.", (4,))]] and r.answer == "가."
+    assert seen == [[("가.", (4,), False)]] and r.answer == "가."
 
 
 def test_nothing_to_verify_does_not_call_the_verifier():
     r = validate_response(_raw(("근거 없는 문장.", [])), [_doc()], "ko", verify=lambda items: pytest.fail("빈 목록을 검사함"))
     assert r.refused
+
+
+def test_url_in_clarifying_question_falls_back_to_server_copy():
+    r = validate_response(_raw(("어떤 작품인지 www.evil.com 에서 보셨나요?", []), refused=True), [_doc()])
+    assert r.answer == NO_EVIDENCE_MESSAGE
+
+
+def _flagged(*items):
+    return {"refused": False, "sentences": [
+        {"text": t, "document_ids": ids, "paragraph": p} for t, ids, p in items]}
+
+
+def test_paragraph_flag_joins_with_blank_line():
+    r = validate_response(_flagged(("가.", [4], True), ("나.", [4], False), ("다.", [4], True)), [_doc()])
+    assert r.answer == "가. 나.\n\n다."
+    assert [s.text for s in r.speech] == ["가.", "나.", "다."]
+
+
+def test_paragraph_break_carries_over_a_skipped_sentence():
+    r = validate_response(_flagged(("가.", [4], False), ("나.", [], True), ("다.", [4], False)), [_doc()])
+    assert r.answer == "가.\n\n다."
+
+
+def test_paragraph_must_be_a_bool():
+    r = validate_response(_flagged(("가.", [4], False), ("나.", [4], "yes")), [_doc()])
+    assert r.answer == "가."
+
+
+def test_sentence_length_and_id_count_are_enforced_by_skipping():
+    r = validate_response(_raw(("가.", [4]), ("x" * 1001, [4]), ("나.", list(range(11)))), [_doc()])
+    assert r.answer == "가."
+
+
+def test_more_than_40_sentences_keeps_the_first_40():
+    r = validate_response(_raw(*[(f"문장{i}.", [4]) for i in range(45)]), [_doc()])
+    assert len(r.speech) == 40
+
+
+def test_grounded_answer_model_does_not_reject_a_bad_sentence():
+    from app.docent.grounding import GroundedAnswer
+    GroundedAnswer(refused=False, sentences=[{"text": "x" * 2000, "document_ids": list(range(20))}] * 50)
+
+
+def test_non_dict_item_is_skipped_and_duplicate_ids_deduped():
+    r = validate_response(_raw(("가.", [4, 4])) | {"sentences": ["bad", {"text": "가.", "document_ids": [4, 4]}]}, [_doc()])
+    assert r.answer == "가." and [s.document_id for s in r.sources] == [4]
+
+
+def test_bad_metadata_on_uncited_doc_does_not_sink_answer():
+    bad = _doc(9)
+    bad.metadata["source_url"] = 123
+    r = validate_response(_raw(("가.", [4])), [_doc(), bad])
+    assert r.answer == "가."
+
+
+def test_paragraph_break_carries_over_a_sentence_the_verifier_dropped():
+    raw = _flagged(("가.", [4], False), ("나.", [4], True), ("다.", [4], False))
+    r = validate_response(raw, [_doc()], "ko", verify=lambda items: _verdicts("pass", "fail", "pass"))
+    assert r.answer == "가.\n\n다." and [s.text for s in r.speech] == ["가.", "다."]

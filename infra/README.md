@@ -37,6 +37,9 @@ Railway 환경변수:
 | `ASSISTANT_MODEL` | `claude-sonnet-5-5`(기본). `claude-haiku-5-5`는 더 싸지만 출처 기관·대상을 바꿔 말한 기록이 있다 |
 | `VERIFIER_MODEL` | 빈 값(꺼짐, 기본) 또는 `claude-sonnet-5-5`. 답변 문장을 자료와 대조하는 검사 모델. 평가 승인 전에는 비워 둔다 |
 | `VOYAGE_API_KEY` | 임베딩 전용 (Voyage AI `voyage-4`, 1024차원, 질문 임베딩·청크 적재) |
+| `TTS_SECRET` | 답변 문장 서명 키 (`openssl rand -hex 32`). 없으면 읽어주기 비활성(503). 서비스 계정에 Cloud Text-to-Speech API 사용 권한 필요 |
+| `TTS_VOICE_KO_FEMALE`, `TTS_VOICE_KO_MALE`, `TTS_VOICE_EN_FEMALE`, `TTS_VOICE_EN_MALE` | 언어·성별별 읽어주기 목소리. 넣지 않으면 고른 목소리(여성 `ko-KR`·`en-US-Chirp3-HD-Despina`, 남성 `ko-KR-Chirp3-HD-Alnilam`·`en-US-Chirp3-HD-Algenib`)를 쓴다. 빈 값으로 넣으면 그 언어·성별은 503 |
+| `TTS_FREE_CHARS_PER_MONTH` | 월 무료 글자 수(기본 1000000, WaveNet은 4000000). 서버가 90%에서 멈춘다 |
 | `EXHIBITION_DIRS` | 공개할 전시 폴더 (예: `proposals/yi-in-sang-2026`). 스테이징 때 쓴 값과 같아야 함. 이때 TiDB는 `TIDB_DATABASE_URL`이 아닌 위 5개 값으로 넣는다 |
 | `EXHIBITION_PASS_SECRET` | 전시장 통행증 서명 키 (`openssl rand -hex 32`) |
 | `MCP_ALLOWED_HOSTS` | 백엔드 호스트 이름 (스킴·경로 없이) |

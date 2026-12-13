@@ -348,3 +348,81 @@ def test_stream_answers_artist_identity_without_repeating_commentary(monkeypatch
     assert expected in " ".join(_texts(events))
     assert events[-1][0] == "done" and not events[-1][1].refused
     assert saved[0]["response"] == events[-1][1]
+
+
+def _no_evidence_texts():
+    return [s.text for s in docent_stream.speech_for(docent_stream.no_evidence("ko"), "ko")]
+
+
+def test_paragraph_break_on_skipped_sentence_moves_to_next(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    s2 = {"text": "근거 없음.", "document_ids": [], "paragraph": True}
+    s3 = {"text": "셋째 문장.", "document_ids": [4]}
+    events = _rag(monkeypatch, [{"refused": False, "sentences": [s1, s2, s3]}])
+    assert _texts(events) == ["첫 문장.", "셋째 문장."]
+    assert events[-1][1].answer == "첫 문장.\n\n셋째 문장."
+
+
+def test_paragraph_break_on_sentence_the_verifier_dropped_moves_to_next(monkeypatch):
+    _verifier(monkeypatch, {"가.": 0, "나.": 2, "다.": 0})
+    items = [
+        {"text": "가.", "document_ids": [4]},
+        {"text": "나.", "document_ids": [4], "paragraph": True},
+        {"text": "다.", "document_ids": [4]},
+    ]
+    events = _rag(monkeypatch, [{"refused": False, "sentences": items}])
+    assert _texts(events) == ["가.", "다."]
+    assert events[-1][1].answer == "가.\n\n다."
+
+
+def test_stream_checks_and_emits_only_the_first_40_items(monkeypatch):
+    items = [{"text": f"{i}번째 문장.", "document_ids": [4]} for i in range(45)]
+    events = _rag(monkeypatch, [
+        {"refused": False, "sentences": items[:20]},
+        {"refused": False, "sentences": items},
+    ])
+    assert _texts(events) == [i["text"] for i in items[:40]]
+    assert len(events[-1][1].speech) == 40
+
+
+@pytest.mark.parametrize("final", [
+    {"sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": "false", "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": 0, "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}]},
+    {"refused": False, "sentences": [{"text": "근거 있는 답변.", "document_ids": [4]}], "extra": 1},
+])
+def test_stream_malformed_final_output_is_no_evidence_like_the_json_path(monkeypatch, final):
+    events = _rag(monkeypatch, [final])
+    assert _texts(events) == _no_evidence_texts()
+    assert events[-1][1].refused and events[-1][1].sources == []
+
+
+def test_malformed_final_after_streamed_sentences_keeps_them(monkeypatch):
+    saved = []
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    s2 = {"text": "둘째 문장.", "document_ids": [4]}
+    events = _rag(monkeypatch, [
+        {"refused": False, "sentences": [s1, {"text": "둘", "document_ids": [4]}]},
+        {"refused": False, "sentences": [s1, s2], "extra": 1},
+    ], saved=saved)
+    assert _texts(events) == ["첫 문장."]  # 이미 나간 문장 뒤에 '근거 없음'을 붙이지 않는다
+    final = events[-1][1]
+    assert not final.refused and final.answer == "첫 문장."
+    assert saved[0]["response"] == final
+
+
+def test_stream_partial_with_extra_keys_emits_nothing_midstream(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4]}
+    events = _rag(monkeypatch, [
+        {"refused": False, "sentences": [s1, {"text": "둘", "document_ids": [4]}], "extra": 1},
+        {"refused": False, "sentences": [s1, {"text": "둘.", "document_ids": [4]}], "extra": 1},
+    ])
+    assert _texts(events) == _no_evidence_texts()
+
+
+def test_all_sentences_failing_is_logged_apart_from_a_model_refusal(monkeypatch, caplog):
+    _rag(monkeypatch, [{"refused": False, "sentences": [{"text": "근거 없음.", "document_ids": []}]}])
+    assert "no sentence passed" in caplog.text and "model refused" not in caplog.text
+    caplog.clear()
+    _rag(monkeypatch, [{"refused": True, "sentences": [{"text": "자료가 없어요.", "document_ids": []}]}])
+    assert "model refused" in caplog.text

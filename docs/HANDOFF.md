@@ -1068,6 +1068,32 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 읽고 대조한 답은 9개, 나머지 63개는 기관 이름 기계 대조만 했다(기관 인용 문장 63개 중 확인 필요 1개, 읽어 보니 자료와 같음). 1회 실행.
 - 다음 작업: ① 남은 어긋남 대응 여부 사용자 결정 ② 나머지 3단계(10·13·15·16). 서버 재시작 필요. 푸시 안 함.
 
+## 2026-12-09 도슨트 답변 소리로 듣기 구현 (Claude Code, 브랜치 `feat/answer-read-aloud`)
+설계 `docs/superpowers/specs/2026-12-09-docent-answer-tts-design.md`, 계획 `docs/superpowers/plans/2026-12-09-docent-answer-tts.md`. 작업 폴더 `/Users/ju/Documents/work_pieces/Docentalk-tts`(worktree). 단계마다 별도 Claude 세션이 구현하고 다른 세션이 검토했으며, 마지막에 전체 검토를 한 번 더 했다. 커밋만 했고 병합·푸시·배포는 하지 않았다.
+- 바뀐 것
+  - 답변 계약: 모델이 `{"refused", "sentences":[{"text","document_ids","paragraph"?}]}`로 쓴다. 서버가 문장마다 근거를 검사해 통과한 문장만 내보낸다(`backend/app/docent/grounding.py`의 `check_sentence`·`assemble`).
+  - 스트리밍: `token`/`replace` 대신 문장이 완성될 때마다 `sentence`(`text`·`lang`·`sig`)를 보내고, 마지막에 `done`(`speech` 포함)을 보낸다(`stream.py`). 서명은 `TTS_SECRET` HMAC(`backend/app/docent/speech.py`).
+  - 음성: `POST /api/tts`(서명 확인 → 하루 상한 예약 → Google Cloud TTS REST). 하루 상한 = 월 무료량×0.9÷그달 날짜 수. 사용량 표 `tts_usage`(마이그레이션 `20261209_0017`). 저장된 대화(`GET …/chat/messages?lang=`)에도 `speech`가 붙는다. 목소리 샘플 스크립트 `python -m scripts.tts_samples --out <폴더> <voice>...`.
+  - 화면: 처음 선택 카드(글로 보기 / 바로 소리로 듣기), "바로 듣기" 스위치, 답변마다 ▶/■, 서버 목소리를 못 쓸 때 "지금은 기기 기본 음성으로 읽고 있어요" 안내(`frontend/lib/read_aloud.dart`, `read_aloud_web.dart`, `docent_conversation.dart`, `ui/docent_chat.dart`).
+- 검증
+  - 백엔드 `pytest` 477 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 28 통과.
+  - 실제 모델 스트림: 문장이 0.3~0.4초 간격으로 하나씩 도착했다. "깊게" 답변이 세 문단으로 나뉘었고, 나간 문장과 `done.speech`가 일치했다.
+  - 로컬 브라우저(목소리 미설정 → 기기 음성): 선택 카드, 질문 후 차례대로 읽기, ■ 멈춤, ▶ 다시 읽기, 읽는 중 새 질문 시 이전 읽기 멈춤을 확인했다.
+- 미확인
+  - 실제 Google MP3 재생: 프로젝트에서 Cloud Text-to-Speech API가 꺼져 있다(403 `SERVICE_DISABLED`). 서비스 계정에는 API를 켤 권한이 없다.
+  - 서비스 계정에 음성 호출 권한이 따로 필요한지는 API를 켠 뒤 확인한다.
+  - iPhone·Android에서 자동 재생이 막히지 않는지.
+  - 하루 상한 도달 안내는 화면에서 보지 못했다(자동 테스트만).
+  - 프롬프트가 바뀌었는데 품질 평가(`eval_docent`)를 아직 실행하지 않았다.
+- 다음 작업(순서대로)
+  1. 사용자: https://console.developers.google.com/apis/api/texttospeech.googleapis.com/overview?project=663452770161 에서 사용 설정. 결제 계정 연결을 요구하면 연결한다. 연결 전 공식 가격 페이지에서 무료량을 다시 확인한다.
+  2. 사용자: `.env`에 `TTS_SECRET`(임의의 긴 문자열)을 입력한다.
+  3. Claude: 음성 호출을 다시 확인한다. 목소리 샘플(Chirp 3 HD·WaveNet 후보)을 만들어 드리고, 사용자가 고르면 `TTS_VOICE_KO`·`TTS_VOICE_EN`을 넣는다. WaveNet이면 `TTS_FREE_CHARS_PER_MONTH=4000000`.
+  4. 사용자 승인 후: `eval_docent` 실행(몇 센트). 기존 결과와 비교하고, 건너뛴 문장 수도 함께 본다.
+  5. 사용자 승인 후: 운영 DB에 `alembic upgrade head`(0017, `tts_usage`)를 적용한다. 적용 전에 백엔드를 배포하면, 목소리를 설정한 뒤 `/api/tts`가 500을 낸다(화면은 기기 음성으로 대신 읽는다).
+  6. 병합 전 `/codex:review`를 실행한다. 이후 병합 → 배포(백엔드 먼저) → 실제 휴대폰으로 확인.
+- 남겨 둔 사소한 점(검토에서 "미뤄도 됨"으로 분류): 문장 나누기 경계 사례 테스트, 라우트 테스트의 `reserve` 대역, 기기 음성 대기 시간이 다 돼도 `speechSynthesis`를 취소하지 않음, `docent_chat.dart` 위젯 테스트 없음. IP별 `/api/tts` 한도는 DECISIONS의 "알고 받아들인 위험" 참고.
+
 ## 2026-12-11 영어 번역 승인·적용
 - 사용자 요청으로 `catalog_translations approve "*" --reviewer ju` 실행: 294건 승인(검수자 기록 `ju`). 이어 `preprocess` → `load_catalog`(사조 6·작가 10·작품 278 갱신) → `build_demo_catalog` 실행.
 - 확인: 서버 8011에서 `?lang=en`은 영어 설명(`description_lang: en`), 기본은 한국어 그대로. 재시작 불필요.
@@ -1155,3 +1181,46 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 의미: 이 문항에서는 사용자가 항상 일반 문구만 받고, 모델이 쓴 정확한 설명("번역이 거기서 끊긴다")은 항상 버려진다. 정책 결정(모델 거절 문장을 보일지)의 근거 데이터다. 결정이 나기 전에는 `validate_response`를 바꾸지 않았다.
 - 확인하지 못한 것: 다른 거절 유형(`scope-001`, `evidence-001` 등)의 모델 문장 품질과 빈도. 모델 문장을 보이도록 바꿨을 때 근거 없는 문장이 섞이는 비율.
 - 다음 작업(사용자 결정): 모델 거절 문장 노출 정책. 노출한다면 다른 거절 문항에도 같은 측정을 하고, 거절 문장에 근거 없는 내용이 섞이는지 검증하는 방법을 정해야 한다.
+
+## 2026-12-12 소리로 듣기 목소리 선택 (Claude Code, 브랜치 `feat/answer-read-aloud`)
+- 바뀐 것
+  - Google Cloud Text-to-Speech API를 사용자가 켰다. 기존 Firebase 서비스 계정으로 호출이 된다(별도 권한 불필요).
+  - 목소리(설정 기본값): 여성 한국어·영어 `Chirp3-HD-Despina`, 남성 한국어 `Chirp3-HD-Alnilam`·영어 `Chirp3-HD-Algenib`. 설정 이름이 `TTS_VOICE_KO`·`TTS_VOICE_EN`에서 `TTS_VOICE_{KO,EN}_{FEMALE,MALE}`로 바뀌었다.
+  - `/api/tts`가 `voice`(`female`·`male`, 필수)를 받는다.
+  - 처음 카드: [글로 보기] [여성 목소리로 듣기] [남성 목소리로 듣기]. 고르지 않았으면 첫 소리 때 무작위로 정해 저장한다. 채팅 위 "목소리" 메뉴로 바꾼다.
+- 검증
+  - 백엔드 `pytest` 483 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 31 통과.
+  - 브라우저(360px 폭): 카드가 넘치지 않고, 남성 선택 시 `/api/tts` 요청에 `"voice":"male"`이 실렸다. 목소리 메뉴로 여성으로 바꾸면 저장된다.
+  - 그 요청의 서명된 문장으로 서명 확인 → 목소리 선택 → Google 합성까지 남성·여성 둘 다 MP3가 나왔다.
+  - 따로 띄운 Claude 세션 검토에서 나와 고친 것: 읽는 도중 목소리를 바꾸면 미리 받아 둔 다음 문장이 옛 목소리로 나오던 문제(`ReadAloud.refetchPending`), 목소리 버튼 터치 영역 48dp, 320px 폭에서 설명 방식 탭 글자가 작아지던 문제(바로 듣기·목소리를 탭 아래 줄로 옮김), 설계·설정 주석 문구.
+  - 검토에서 받아들인 사소한 점: 운영자가 한 성별 목소리만 빈 값으로 두면 그 성별 관람객은 503 뒤 그 방문 동안 기기 음성으로 고정된다(일부러 잘못 설정한 경우만 생김).
+  - 0017 적용 뒤 로컬 브라우저(데스크톱 Chrome)에서 여성 목소리를 고르고 질문하자, `/api/tts` 4건이 200이었고 서버 MP3가 차례대로 재생됐다. 운영 `tts_usage`에 그날 글자 수가 기록됐다.
+- 미확인
+  - iPhone·Android 재생, 품질 평가는 그대로 미확인.
+- 다음 작업(순서대로)
+  1. 사용자: `.env`에 `TTS_SECRET`과 `GOOGLE_APPLICATION_CREDENTIALS=/Users/ju/.docentalk-secrets/firebase-service-account.json`을 넣는다. Railway에 `TTS_SECRET`과 서비스 계정 설정이 있는지 확인한다.
+  2. (2026-12-12 완료, 사용자 승인) 운영 DB에 0017(`tts_usage`) 적용. 0016 → 0017, 표 생성 확인. 다음은 화면에서 서버 목소리 재생 확인.
+  3. 사용자 승인 후: `eval_docent` 실행.
+  4. 병합 전 `/codex:review`, 이후 병합 → 배포(백엔드 먼저) → 실제 휴대폰 확인.
+
+## 2026-12-13 소리로 듣기 + 문장 대조 검사 합치기 (Claude Code, 브랜치 `feat/read-aloud-verified`)
+`feat/sentence-verification`(161586b) 위에 `feat/answer-read-aloud`(0fc056c)를 병합했다. 작업 폴더 `/Users/ju/Documents/work_pieces/Docentalk-merge`(worktree). 도슨트 동작(문장 대조 검사, 프롬프트 1.7.x 규칙)은 검사 쪽을 기준으로 두고, 소리로 듣기 쪽의 보강만 옮겼다.
+- 옮긴 것
+  - `speech.verify`: 서명을 바이트로 비교하고, 짝 없는 서로게이트 문자(`UnicodeEncodeError`)가 오면 예외 대신 False를 돌려준다. 테스트는 소리로 듣기 쪽 것(설정 파일과 무관하게 서명 키를 바꿈)에 서로게이트 문장 1건을 더했다.
+  - 문단 표시 `paragraph`: 문장 항목에 선택 키로 받고, 그 문장 앞을 빈 줄(`\n\n`)로 잇는다. 버린 문장의 문단 표시는 다음에 나가는 문장으로 넘긴다. 자료 번호 검사로 버린 문장(`check_carrying`)과 대조 검사로 버린 문장(`keep_verified`, 스트리밍은 `ready()`) 둘 다 해당한다. 프롬프트에 문단 지시 2줄을 넣고 `docent-grounded-1.7.3`으로 올렸다.
+  - 문장별 제한: 자료 번호 1~10개, 허용 키(`text`·`document_ids`·`paragraph`)만. 어긋나면 그 문장만 건너뛴다. `SentenceDraft`·`GroundedAnswer`의 Pydantic 길이 제한을 없애(구조화 출력 검증에서 답 전체가 503이 되던 길) 검사를 문장 단위로만 한다. 40문장을 넘으면 오류 대신 앞 40문장만 쓴다(`parse_grounded_draft`).
+  - JSON 경로(`service.answer`)의 서버 안내문(근거 없음, 범위 밖 거절, 추천, 자료 없음)에 문장별 서명(`speech`)을 붙였다(`_reply`). 스트리밍은 검사 쪽에 이미 있었다(`_server_copy`).
+  - 스트리밍: 키가 `refused`·`sentences` 말고 더 있는 출력은 JSON 경로처럼 형식 오류로 본다. 문장이 이미 나간 뒤 마지막 출력이 형식 오류면 나간 문장으로 끝낸다(`assemble(passed)`). 합치는 중 찾은 문제: 이 경우 이미 나간 문장을 `sentence`로 한 번 더 보내고 있어 고쳤다(`response.refused`일 때만 서버 문구를 보냄).
+- 이미 있던 것: 빈 서명 키 = 미설정, 문장 길이 1~1000자·URL·이모지 검사, 되묻기 문장의 URL 검사, `SpokenSentence`·`ChatResponse`에 길이 제한 없음. 저장된 대화의 `speech`(`chat_service.list_messages`)는 충돌 없이 소리로 듣기 쪽 것이 들어왔다.
+- 버린 것
+  - 소리로 듣기 쪽 프롬프트 문구(1.6.3 기반)와 거절 문장 처리(문장이 문자열이 아니면 오류): 검사 쪽 1.7.2와 거절 처리를 그대로 썼다.
+  - 검사 쪽 `config.py`의 옛 TTS 설정(`TTS_VOICE_KO`·`TTS_VOICE_EN`, 중복 `tts_secret`·`tts_free_chars_per_month`): 소리로 듣기 쪽 성별 목소리 설정과 겹쳐 ruff가 잡았다. 코드에서 쓰는 곳이 없다.
+  - 소리로 듣기 쪽 `test_docent_stream.py` 도우미(`_rag_events`): 검사 쪽 도우미(`_rag`)를 두고, 소리로 듣기 쪽 테스트 9건(문단 넘기기, 40문장, 형식 오류 4가지, 나간 문장 보존, 중간 추가 키, 로그 구분)을 그 도우미로 옮겼다. 대조 검사로 버린 문장의 문단 넘기기 테스트를 JSON·스트리밍에 1건씩 더했다.
+- 검증
+  - 백엔드 `pytest` 539 통과, ruff 통과, `alembic heads` 하나(`20261209_0017`). 검사 쪽에는 새 마이그레이션이 없었다. 마이그레이션은 실행하지 않았다.
+  - 프런트는 소리로 듣기 쪽 그대로다. `flutter gen-l10n` 뒤 `flutter analyze` 문제 없음, `flutter test --platform chrome` 31 통과. `chatStream`이 읽는 `sentence`(`text`·`lang`·`sig`)와 `done`(`ChatResponse`+`speech`)은 합친 백엔드가 보내는 것과 같다.
+  - 유료 API(`eval_docent`·`eval_verifier`)는 실행하지 않았다.
+- 미확인: 1.7.3의 문단 지시가 실제 답변과 대조 검사 통과율에 주는 영향(평가 미실행).
+- 다음 작업(순서대로)
+  1. 사용자 승인 후: `eval_docent`(1.7.3, 검사 켬)로 1.7.2 결과와 비교한다.
+  2. 병합 전 `/codex:review`. 이후 `main` 병합 → 배포(백엔드 먼저) → 실제 휴대폰 확인. 푸시 안 함.

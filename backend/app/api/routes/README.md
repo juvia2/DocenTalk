@@ -44,6 +44,7 @@
 | | `GET /api/users/{public_id}/diary` | 해당 회원의 공개 감상평 커서 페이지 | |
 | | `PUT/DELETE /api/users/{public_id}/follow` | 회원 팔로우·취소 | 필요 |
 | | `GET /api/users/{public_id}/followers`, `GET /api/users/{public_id}/following` | 팔로워·팔로잉. 비공개면 본인 외 403 | 선택 |
+| `tts.py` | `POST /api/tts` | 서명된 답변 문장을 고른 목소리(`voice`: female·male)로 mp3 합성. 하루 글자 상한(`tts_usage`) 안에서만 | 불필요 |
 
 ## 규칙
 
