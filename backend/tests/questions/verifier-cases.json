@@ -511,8 +511,8 @@
  },
  {
   "id": "context-028:11-sonnet-1.6.5:context-cases:27:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -883,8 +883,8 @@
  },
  {
   "id": "context-028:11-sonnet-1.6.5:repeat-4x3:0:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -4041,8 +4041,8 @@
  },
  {
   "id": "context-032:11-sonnet-1.6.5:context-cases:31:5",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -5189,8 +5189,8 @@
  },
  {
   "id": "context-028:11-sonnet-1.6.5:repeat-4x3:4:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -5318,8 +5318,8 @@
  },
  {
   "id": "context-028:11-sonnet-1.6.5:repeat-4x3:4:5",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
@@ -6855,8 +6855,8 @@
  },
  {
   "id": "context-028:11-sonnet-1.6.5:repeat-4x3:8:2",
-  "label": "ok",
-  "kind": "",
+  "label": "wrong",
+  "kind": "모호한 출처 구절",
   "lang": "ko",
   "payload": {
    "artwork": {
