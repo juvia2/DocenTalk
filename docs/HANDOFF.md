@@ -1324,3 +1324,12 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 다른 세션과 검사 규칙 버전 충돌: `docs/troubleshooting-2026-12-13-verifier-version-collision.md`. 최신 `feat/sentence-verification`(1.2.1)과 main을 합쳤고 이쪽 규칙은 `docent-verifier-1.3.0`(기준 7 모호한 출처 구절, speaker 규칙), 답변 규칙 `docent-grounded-1.7.4`. 검사기 시험 세트 180문장(사용자 확정 정답). pytest 562, ruff, flutter analyze·test 31 통과. 커밋까지, 푸시 안 함.
 - 평가 도중 Anthropic API 크레딧 소진: `docs/troubleshooting-2026-12-13-anthropic-credit-exhausted.md`. 검사기 평가는 123/180문장만 유효, 전체 답변 평가는 무효.
 - 다음 작업: ① 사용자: Anthropic 크레딧 충전 ② 남은 57문장 검사기 평가 + 전체 답변 평가 재실행 ③ 거절 문장에도 기준 7을 적용할지 사용자 결정.
+
+## 2026-12-13 전시 검토용 접근 · 월요일 배포 준비 (Claude Code, 브랜치 `feat/exhibition-review-access`)
+- 계기: 박물관 검토자가 전시장 반경 300m 밖이면 홍보용 3점만 보인다. 사용자 지시로 "배포하고 거의 완벽한 상태로" 제안을 보내기 위해 검토용 접근을 추가했다.
+- 변경(커밋 `6a6d7ee`): `POST /api/x/{slug}/review-enter`, 환경변수 `EXHIBITION_REVIEW_CODE`(없으면 404), 통행증 12시간, 로그인·관람 기록 없음. 프론트는 `/#/exhibition/<slug>?review=<코드>`를 받는다. 12-03 "QR·코드로 잠금을 풀지 않는다" 결정과 충돌하므로 이 코드는 박물관에만 보내는 기간 한정 용도다(사용자 결정 필요, 아래).
+- 검증: pytest 564, ruff, flutter analyze·test 31. 로컬 API로 잠금·틀린 코드 403·맞는 코드 12점 확인(`docs/troubleshooting-2026-12-13-exhibition-db-migration.md`).
+- 발견·조치: 전시 DB가 `0015`에 머물러 500 → 전시 DB에 `0016`·`0017` 적용.
+- 준비물(깃 밖, `proposals/yi-in-sang-2026/`): `제안서-v2.md`, `메일-본문.md`, `검수용-13건.md`, `월요일-작업표.md`.
+- 미완료: 이인상 해설 13건 승인(사용자), 병합 전 Codex 리뷰, 크레딧(-US$2.62, 결제 수단 없음), 배포 전체, 도슨트 대화 확인, 발신 정보.
+- 결정 필요: 검토용 코드 예외를 DECISIONS에 기록할지, "광고·유료 없음" 문구 범위.
