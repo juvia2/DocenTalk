@@ -27,7 +27,7 @@ def test_fixture_payloads_have_the_verifier_shape():
     from scripts.eval_verifier import CASES
 
     cases = json.loads(CASES.read_text(encoding="utf-8"))
-    assert len(cases) == 127 and len({case["id"] for case in cases}) == 127
+    assert len(cases) == 180 and len({case["id"] for case in cases}) == 180
     assert {case["label"] for case in cases} == {"ok", "wrong"}
     for case in cases:
         assert set(case["payload"]) == {"artwork", "question", "history", "earlier_sentences", "sources", "sentence"}
