@@ -1319,3 +1319,8 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 문단: "깊게"·맥락 문항 13개 답변이 문단으로 나뉘었다(지난번 0).
 - 다음 작업(사용자 결정): ① 답변 규칙에서 "자료에 따르면"·기관 이름 붙이기를 어떻게 다룰지(규칙 2 감소) ② 검사 규칙에 "자료에 따르면"은 기관 표시가 아니라고 적을지 ③ 병합·배포.
 
+
+## 2026-12-13 검사 규칙 1.3.0 통합과 평가 중단 (Claude Code, 브랜치 `feat/read-aloud-verified`)
+- 다른 세션과 검사 규칙 버전 충돌: `docs/troubleshooting-2026-12-13-verifier-version-collision.md`. 최신 `feat/sentence-verification`(1.2.1)과 main을 합쳤고 이쪽 규칙은 `docent-verifier-1.3.0`(기준 7 모호한 출처 구절, speaker 규칙), 답변 규칙 `docent-grounded-1.7.4`. 검사기 시험 세트 180문장(사용자 확정 정답). pytest 562, ruff, flutter analyze·test 31 통과. 커밋까지, 푸시 안 함.
+- 평가 도중 Anthropic API 크레딧 소진: `docs/troubleshooting-2026-12-13-anthropic-credit-exhausted.md`. 검사기 평가는 123/180문장만 유효, 전체 답변 평가는 무효.
+- 다음 작업: ① 사용자: Anthropic 크레딧 충전 ② 남은 57문장 검사기 평가 + 전체 답변 평가 재실행 ③ 거절 문장에도 기준 7을 적용할지 사용자 결정.
