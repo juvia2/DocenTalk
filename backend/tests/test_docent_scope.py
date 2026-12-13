@@ -18,7 +18,9 @@ def test_scope_decision_uses_current_question_and_only_reference_history(monkeyp
     monkeypatch.setattr(
         docent_scope,
         "get_settings",
-        lambda: SimpleNamespace(anthropic_api_key="test", assistant_model="test-model"),
+        lambda: SimpleNamespace(
+            anthropic_api_key="test", assistant_model="test-model", llm_provider="claude"
+        ),
     )
 
     class FakeModel:

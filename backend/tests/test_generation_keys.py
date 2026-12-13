@@ -11,7 +11,10 @@ from app.schemas.chat import ChatRequest
 from app.services import collection_assistant
 
 EMBEDDING_ONLY = SimpleNamespace(
-    voyage_api_key="embeddings", anthropic_api_key=None, assistant_model="claude-haiku-5-5"
+    voyage_api_key="embeddings",
+    anthropic_api_key=None,
+    assistant_model="claude-haiku-5-5",
+    llm_provider="claude",
 )
 
 
