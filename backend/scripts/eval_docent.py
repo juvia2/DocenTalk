@@ -154,8 +154,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lang", choices=("ko", "en"), default="ko", help="en이면 영어 질문 세트로 lang=en 답변을 받는다")
     args = parser.parse_args(argv)
     settings = get_settings()
-    if settings.voyage_api_key is None or settings.anthropic_api_key is None:
-        parser.error("VOYAGE_API_KEY(임베딩)와 ANTHROPIC_API_KEY(답변)가 모두 있어야 실제 도슨트 평가를 실행할 수 있습니다.")
+    nvidia = settings.llm_provider == "nvidia"
+    answer_key = settings.nvidia_api_key if nvidia else settings.anthropic_api_key
+    if settings.voyage_api_key is None or answer_key is None or (nvidia and not settings.nvidia_model):
+        parser.error(
+            "VOYAGE_API_KEY(임베딩)와 답변 키가 모두 있어야 실제 도슨트 평가를 실행할 수 있습니다. "
+            "LLM_PROVIDER=nvidia 이면 NVIDIA_API_KEY와 NVIDIA_MODEL, 아니면 ANTHROPIC_API_KEY가 필요합니다."
+        )
 
     from app.db.session import SessionLocal
 
@@ -182,7 +187,8 @@ def main(argv: list[str] | None = None) -> int:
         "working_tree_dirty": bool(status.stdout.strip()) if status.returncode == 0 else None,
         "prompt_version": PROMPT_VERSION,
         "prompt_sha256": hashlib.sha256(instruction.encode()).hexdigest(),
-        "model": settings.assistant_model,
+        "provider": settings.llm_provider,
+        "model": settings.nvidia_model if settings.llm_provider == "nvidia" else settings.assistant_model,
         "embedding_model": settings.embedding_model,
         "chroma_chunks_collection": settings.chroma_chunks_collection,
         "retrieval": {"top_k": TOP_K, "own_k": OWN_K, "comparison_k": COMPARISON_K},
