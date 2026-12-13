@@ -73,6 +73,8 @@ class Settings(BaseSettings):
     exhibition_dirs: str = Field(default="", validation_alias="EXHIBITION_DIRS")
     # 전시장 위치 확인을 통과한 사람에게 주는 통행증의 서명 키. 없으면 통행증을 발급하지 않는다.
     exhibition_pass_secret: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_PASS_SECRET")
+    # 주최 측 검토자용 접속 코드. 있으면 전시장 밖에서도 이 코드로 통행증(12시간)을 받는다. 없으면 이 경로는 없는 것과 같다.
+    exhibition_review_code: SecretStr | None = Field(default=None, validation_alias="EXHIBITION_REVIEW_CODE")
 
     # 답변 읽어주기: 문장 서명 키(없으면 서명·음성 합성이 꺼진다), 언어·성별별 목소리, 월 무료 글자 수 상한.
     tts_secret: SecretStr | None = Field(default=None, validation_alias="TTS_SECRET")

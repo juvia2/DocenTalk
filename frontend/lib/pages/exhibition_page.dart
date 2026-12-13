@@ -32,8 +32,11 @@ String exhibitionArtworkPath(String slug, String id) =>
 /// Outside the exhibition period the API answers 404; if the main DB still
 /// keeps an exhibition that has ended, the page shows it with its reviews.
 class ExhibitionPage extends StatefulWidget {
-  const ExhibitionPage({super.key, required this.slug});
+  const ExhibitionPage({super.key, required this.slug, this.reviewCode});
   final String slug;
+
+  /// From a private reviewer link (?review=...). Null for everyone else.
+  final String? reviewCode;
   @override
   State<ExhibitionPage> createState() => _ExhibitionPageState();
 }
@@ -53,6 +56,17 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
   Future<(Exhibition?, ExhibitionRecord?)> _load() async {
     final hadPass = ExhibitionAccess.passFor(widget.slug) != null;
     final api = ArtlogScope.of(context).api;
+    final code = widget.reviewCode;
+    if (!hadPass && code != null && code.isNotEmpty) {
+      try {
+        ExhibitionAccess.save(
+          widget.slug,
+          await api.reviewEnterExhibition(widget.slug, code),
+        );
+      } on ApiException catch (_) {
+        // A wrong code leaves the page locked like any visitor's.
+      }
+    }
     final Exhibition e;
     try {
       e = await api.exhibition(widget.slug);

@@ -79,6 +79,7 @@ EN_MESSAGES: dict[str, str] = {
         "You've already left a review for this artwork. Please edit your existing review."
     ),
     "전시장 안에서만 전체 가이드를 열 수 있어요.": "The full guide can only be opened inside the exhibition venue.",
+    "검토용 코드가 올바르지 않아요.": "The review code is not valid.",
     "지금은 기록을 옮길 수 없어요. 잠시 후 다시 시도해 주세요.": (
         "Records can't be transferred right now. Please try again shortly."
     ),

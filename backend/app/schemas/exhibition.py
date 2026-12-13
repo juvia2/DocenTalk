@@ -77,6 +77,10 @@ class EnterRequest(BaseModel):
         )
 
 
+class ReviewEnterRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=200)
+
+
 class EnterResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 

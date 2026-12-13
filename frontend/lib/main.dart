@@ -150,6 +150,7 @@ class _ArtlogAppState extends State<ArtlogApp> {
                 ExhibitionPage(
                   key: ValueKey(state.pathParameters['slug']),
                   slug: state.pathParameters['slug']!,
+                  reviewCode: state.uri.queryParameters['review'],
                 ),
               ),
             ),

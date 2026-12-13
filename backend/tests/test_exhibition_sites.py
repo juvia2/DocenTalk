@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from app.api.routes import exhibition_sites
 from app.core.auth import get_visitor
@@ -229,3 +230,26 @@ def test_enter_records_visit_without_coordinates(site_client):
 def test_enter_outside_records_nothing(site_client):
     site_client.post("/api/x/s/enter", json={"lat": 37.5663, "lng": 126.9779, "accuracy": 20})
     assert site_client.writes == []
+
+
+def _review_code(monkeypatch, code):
+    monkeypatch.setattr(
+        exhibition_sites, "get_settings",
+        lambda: SimpleNamespace(exhibition_review_code=None if code is None else SecretStr(code)),
+    )
+
+
+def test_review_code_unlocks_without_location_or_visit_record(monkeypatch, site_client):
+    _review_code(monkeypatch, "r" * 24)
+    r = site_client.post("/api/x/s/review-enter", json={"code": "r" * 24})
+    assert r.status_code == 200
+    headers = {"X-Exhibition-Pass": r.json()["pass"]}
+    assert site_client.get("/api/x/s", headers=headers).json()["unlocked"] is True
+    assert site_client.writes == []  # 관람 기록을 남기지 않는다
+
+
+def test_review_code_wrong_is_403_and_unset_is_404(monkeypatch, site_client):
+    _review_code(monkeypatch, "r" * 24)
+    assert site_client.post("/api/x/s/review-enter", json={"code": "x"}).status_code == 403
+    _review_code(monkeypatch, None)
+    assert site_client.post("/api/x/s/review-enter", json={"code": "r" * 24}).status_code == 404

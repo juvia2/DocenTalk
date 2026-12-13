@@ -270,6 +270,20 @@ class ArtlogApi {
     )['pass'],
   );
 
+  /// For the host's reviewers away from the venue: the private code from their
+  /// link buys a pass without a location check. 403 means a wrong code, 404
+  /// that the server has no review code set.
+  Future<String> reviewEnterExhibition(String slug, String code) async => text(
+    object(
+      await _exhibitionRequest(
+        'POST',
+        slug,
+        '/review-enter',
+        body: {'code': code},
+      ),
+    )['pass'],
+  );
+
   Future<ExhibitionArtwork> exhibitionArtwork(String slug, String id) async =>
       ExhibitionArtwork.fromJson(
         _exhibitionImages(

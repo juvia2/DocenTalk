@@ -4,6 +4,7 @@
 도슨트 대화는 전시장 위치 확인(enter)을 통과해야 열린다. 전시 작품은 기록(대화·좋아요 등)을 남기지 않는다.
 """
 
+import hmac
 import logging
 from collections.abc import Iterator
 from datetime import UTC, datetime
@@ -29,6 +30,7 @@ from app.schemas.exhibition import (
     EnterResponse,
     ExhibitionArtworkDetail,
     ExhibitionDetail,
+    ReviewEnterRequest,
     SiteArtwork,
 )
 from app.services import (
@@ -119,6 +121,23 @@ def enter(body: EnterRequest, view: SiteView, user: Visitor, main_db: DbSession)
     exhibition_record_service.ensure(main_db, view.card)  # 관람평이 이어질 전시 기록을 먼저 둔다
     exhibition_review_service.record_visit(main_db, user.id, view.site.slug, local_date(utcnow()))
     token, expires_at = gate.issue(view.site.slug, secret, datetime.now(UTC))
+    return EnterResponse(token=token, expires_at=expires_at)
+
+
+@router.post("/review-enter", response_model=EnterResponse)
+def review_enter(body: ReviewEnterRequest, view: SiteView) -> EnterResponse:
+    """주최 측 검토자용: 전용 코드를 맞게 보내면 전시장 밖에서도 12시간짜리 통행증을 준다.
+
+    코드를 정하지 않은 서버에서는 경로가 없는 것처럼 404다. 로그인·관람 기록 없이 통행증만 준다.
+    shortcut: 시도 횟수 제한이 없다, 코드는 24자 이상 무작위로 정하고 검토가 끝나면 지운다.
+    """
+    secret = _secret()
+    configured = get_settings().exhibition_review_code
+    if not secret or configured is None:
+        raise HTTPException(404, "Not Found")
+    if not hmac.compare_digest(body.code.encode(), configured.get_secret_value().encode()):
+        raise HTTPException(403, "검토용 코드가 올바르지 않아요.")
+    token, expires_at = gate.issue(view.site.slug, secret, datetime.now(UTC), gate.REVIEW_PASS_LIFETIME)
     return EnterResponse(token=token, expires_at=expires_at)
 
 

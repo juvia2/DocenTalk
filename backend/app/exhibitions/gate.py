@@ -9,6 +9,7 @@ import math
 from datetime import datetime, timedelta
 
 PASS_LIFETIME = timedelta(hours=2)
+REVIEW_PASS_LIFETIME = timedelta(hours=12)
 MAX_ACCURACY_M = 500
 EARTH_RADIUS_M = 6_371_000
 
@@ -36,8 +37,8 @@ def _sign(slug: str, expires: int, secret: str) -> str:
     return hmac.new(secret.encode(), f"{slug}.{expires}".encode(), hashlib.sha256).hexdigest()
 
 
-def issue(slug: str, secret: str, now: datetime) -> tuple[str, datetime]:
-    expires_at = now + PASS_LIFETIME
+def issue(slug: str, secret: str, now: datetime, lifetime: timedelta = PASS_LIFETIME) -> tuple[str, datetime]:
+    expires_at = now + lifetime
     expires = int(expires_at.timestamp())
     return f"{slug}.{expires}.{_sign(slug, expires, secret)}", expires_at
 
