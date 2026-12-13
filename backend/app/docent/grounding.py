@@ -17,6 +17,7 @@ from app.schemas.chat import ChatRequest, ChatResponse, Source
 logger = logging.getLogger(__name__)
 
 NO_EVIDENCE_MESSAGE = msg("no_evidence", "ko")
+HANGUL = re.compile(r"[가-힣]")
 
 
 def no_evidence(lang: Lang = "ko") -> str:
@@ -307,14 +308,13 @@ def validate_response(
         if any(not isinstance(item, dict) or item.get("document_ids") for item in draft.sentences):
             raise ValueError("거절 답변에 문서 ID가 붙었습니다.")
         answer = strip_emoji(" ".join(str(item.get("text", "")) for item in draft.sentences))
-        asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
-        clarification = (
-            0 < len(answer) <= 120
-            and answer.endswith("?")
-            and not _URL.search(answer)
-            and bool(re.search(asks, answer, re.IGNORECASE))
+        # 모델의 유보·되묻기 문장을 그대로 보인다(main abe91c0). 비었거나, URL이 있거나, 너무 길거나,
+        # 영어 답변에 한글이 섞였을 때만 고정 문구를 쓴다.
+        usable = (
+            bool(answer) and len(answer) <= 4000 and not _URL.search(answer)
+            and (lang == "ko" or not HANGUL.search(answer))
         )
-        answer = answer if clarification else no_evidence(lang)
+        answer = answer.strip() if usable else no_evidence(lang)
         return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
     passed, carry = [], False
     for item in draft.sentences:

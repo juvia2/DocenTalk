@@ -137,14 +137,14 @@ def test_partial_last_sentence_is_not_emitted_on_error(monkeypatch):
     assert events[-1] == ("raised", None)
 
 
-def test_refused_stream_sends_server_copy_only(monkeypatch):
+def test_refused_stream_sends_the_model_refusal_sentence(monkeypatch):
     partials = [
         {"refused": True},
-        {"refused": True, "sentences": [{"text": "모델이 쓴 임의의 거절 문구", "document_ids": []}]},
+        {"refused": True, "sentences": [{"text": "이 부분은 제공된 자료만으로는 확인하기 어렵습니다.", "document_ids": []}]},
     ]
     events = _rag(monkeypatch, partials)
     assert events[-1][1].refused
-    assert " ".join(_texts(events)) == docent_stream.no_evidence("ko")
+    assert " ".join(_texts(events)) == "이 부분은 제공된 자료만으로는 확인하기 어렵습니다."
 
 
 def test_malformed_final_output_keeps_sentences_already_sent(monkeypatch):
@@ -421,6 +421,7 @@ def test_stream_partial_with_extra_keys_emits_nothing_midstream(monkeypatch):
 
 
 def test_all_sentences_failing_is_logged_apart_from_a_model_refusal(monkeypatch, caplog):
+    caplog.set_level("INFO")  # 모델 거절은 정상 출력이라 info로 남긴다 (main abe91c0)
     _rag(monkeypatch, [{"refused": False, "sentences": [{"text": "근거 없음.", "document_ids": []}]}])
     assert "no sentence passed" in caplog.text and "model refused" not in caplog.text
     caplog.clear()

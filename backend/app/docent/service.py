@@ -181,7 +181,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         )
         return _reply(no_evidence(lang), lang, refused=True)
     if response.refused:
-        logger.warning(
+        logger.info(
             "model refused: docs=%d draft.refused=%s sentences=%d answer=%r",
             len(docs), draft.refused, len(draft.sentences), response.answer[:80],
         )

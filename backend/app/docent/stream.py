@@ -247,7 +247,7 @@ async def answer_events(
                         # 이미 내보낸 문장이 있으면 그 문장들로 끝낸다. 그 뒤에 '근거 없음'을 붙이지 않는다.
                         response = assemble(passed, docs, lang)
                     else:
-                        logger.warning("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
+                        logger.info("model refused: docs=%d answer=%r", len(docs), response.answer[:80])
                     if response.refused:  # 아니면 passed 의 문장들이고, 이미 내보냈다
                         for event in _server_copy(response, lang):
                             yield event

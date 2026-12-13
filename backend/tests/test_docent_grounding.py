@@ -122,11 +122,27 @@ def test_editorial_basis_survives_multiple_chunks_from_one_document():
     assert result.sources[0].basis_sources[0].source_name == "기관 원문"
 
 
-def test_model_refusal_uses_server_copy():
-    result = validate_response(_raw(("모델이 쓴 임의의 거절 문구", []), refused=True), [_doc()])
+def test_model_refusal_sentence_is_shown_without_sources():
+    # 모델의 유보 문장은 무엇을 확인할 수 없는지 구체적으로 알려 주므로 일반 문구로 바꾸지 않는다 (main abe91c0, 평가 반복 측정 60/60).
+    text = "사과가 정확히 몇 개인지는 제공된 자료만으로는 확인하기 어렵습니다."
+    result = validate_response(_raw((text, []), refused=True), [_doc()])
+    assert result.refused and result.answer == text and result.sources == []
+    assert [s.text for s in result.speech] == [text]
+
+
+def test_empty_model_refusal_uses_server_copy():
+    result = validate_response(_raw(("", []), refused=True), [_doc()])
     assert result.refused and result.answer == NO_EVIDENCE_MESSAGE
     assert result.sources == []
     assert [s.text for s in result.speech] == split_sentences(NO_EVIDENCE_MESSAGE)
+
+
+def test_model_refusal_with_a_url_is_still_rejected():
+    with pytest.raises(ValueError):
+        validate_response(
+            {"answer": "https://example.org 에서 확인하세요.", "refused": True, "used_document_ids": []},
+            [_doc()],
+        )
 
 
 def test_ambiguous_referent_can_be_clarified_without_a_document_claim():
