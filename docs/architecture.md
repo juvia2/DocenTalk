@@ -33,7 +33,7 @@ flowchart LR
     subgraph EXT["외부 서비스"]
         CH[(Chroma Cloud<br/>chunks · artworks)]
         DB[(TiDB Cloud Starter<br/>카탈로그·문서·청크 원본·사용자 기록)]
-        OAI[OpenAI<br/>임베딩 · LLM]
+        OAI[Claude · Voyage AI<br/>답변·범위 판정 · 임베딩]
         FB[Firebase Auth]
     end
     subgraph LOCAL["로컬 적재 스크립트"]
@@ -55,7 +55,7 @@ flowchart LR
     S3 -- TiDB 벡터 복사 --> CH
 ```
 
-적재·임베딩 스크립트는 배포 서버가 아니라 로컬에서 한 번 실행합니다. 배포 서버는 도슨트의 범위 판정·질문 임베딩·답변 생성과 사용자 요청에 따른 취향 소개·컬렉션 채팅·AI 테마 생성에 OpenAI를 사용합니다. 분류·직접 답변·거절 분기는 검색이나 답변 생성 호출을 생략할 수 있습니다.
+적재·임베딩 스크립트는 배포 서버가 아니라 로컬에서 한 번 실행합니다. 배포 서버는 도슨트의 범위 판정·답변 생성과 사용자 요청에 따른 취향 소개·컬렉션 채팅·AI 테마 생성에 Claude를, 질문 임베딩에 Voyage AI를 사용합니다. 분류·직접 답변·거절 분기는 검색이나 답변 생성 호출을 생략할 수 있습니다. (답변·범위 판정은 Claude, 임베딩은 Voyage AI를 사용합니다.)
 
 ## 3. 배포 구성
 
@@ -67,7 +67,7 @@ flowchart LR
 | 백엔드 | Railway `<your-api-domain>` (`/api/health`로 확인) | `TIDB_*`, `OPENAI_API_KEY`, `CHROMA_*`, Firebase, `CORS_ORIGINS` |
 | 벡터 검색 | Chroma Cloud (`CHROMA_DATABASE`에 지정한 DB) | `CHROMA_API_KEY`(비밀값) · `CHROMA_TENANT` · `CHROMA_DATABASE` |
 | DB | TiDB Cloud Starter `docentalk` | TLS 필수, `pool_recycle=300`, `pool_pre_ping`. 새 DB는 `alembic upgrade head`로 생성 |
-| 임베딩 | OpenAI `text-embedding-3-small` (1536차원) | `OPENAI_API_KEY`, `EMBEDDING_MODEL` |
+| 임베딩 | Voyage AI `voyage-4` (1024차원) | `VOYAGE_API_KEY`, `EMBEDDING_MODEL` |
 
 Chroma는 Railway에 직접 띄우는 대신 **Chroma Cloud**를 씁니다. 직접 띄운 Chroma 1.x에는 자체 인증이 없어 공개 주소를 열면 누구나 데이터를 지울 수 있지만, Cloud는 API 키로 보호되고 서버를 관리할 필요가 없습니다. TiDB에 원본이 있으므로 Cloud가 비거나 다른 곳으로 옮겨도 `sync_chroma`로 복원됩니다. 코드는 Cloud, 직접 띄운 서버(`CHROMA_HOST`), 로컬 폴더(`CHROMA_PATH`)를 모두 지원합니다.
 
@@ -80,13 +80,13 @@ sequenceDiagram
     participant R as retriever (B)
     participant DB as TiDB
     participant CH as Chroma
-    participant O as OpenAI
+    participant O as Voyage AI
     participant C as 답변 체인 (C)
 
     F->>API: POST /api/artworks/{id}/chat {question, history}
     API->>R: retrieve(artwork_id, question)
     R->>DB: 범위 문서 id (작품 해설 + 작가 생애·연표·비교)
-    R->>O: 질문 임베딩 (1536차원)
+    R->>O: 질문 임베딩 (1024차원)
     R->>CH: 범위 안 가까운 청크 (where document_id $in)
     R->>DB: 항상 넣을 청크 id (연표 사건, 답변 시 주의)
     R->>CH: 그 청크들의 거리
@@ -108,7 +108,7 @@ artworks  ─(build_artwork_embeddings)────→ TiDB artwork_embeddings �
 
 | | TiDB (원본) | Chroma (검색용 사본) |
 | --- | --- | --- |
-| 청크 | `document_chunks` 1,622행: `content`(머리말 포함), `embedding VECTOR(1536)`, `embedding_model` | `chunks` 컬렉션, id = `document_chunks.id` |
+| 청크 | `document_chunks` 940행(2026-12 적재 기준): `content`(머리말 포함), `embedding VECTOR(1024)`, `embedding_model` | `chunks` 컬렉션, id = `document_chunks.id` |
 | 작품 벡터 | `artwork_embeddings` 219행 | `artworks` 컬렉션, id = `artwork_id` |
 | 메타데이터 | 문서·작가·작품 관계 전부 | 범위 필터에 필요한 값만: `document_id`, `doc_key`, `doc_type`, `artwork_id`(없으면 0), `chunk_index` / 작품은 `artist_id`, `movement_id` |
 | 거리 함수 | `VEC_COSINE_DISTANCE` | `hnsw:space = cosine` (Chroma 기본값 l2를 바꿈) |
@@ -134,7 +134,7 @@ artworks  ─(build_artwork_embeddings)────→ TiDB artwork_embeddings �
 
 ### 6-2. 임베딩과 TiDB 적재 (`scripts/build_chunks.py`, `app/clients/embedding_client.py`)
 
-- 모델 `text-embedding-3-small`, 1536차원. 차원은 DB 컬럼 정의(`EMBEDDING_DIMENSION`)가 기준이고, 결과 차원이 다르면 DB에 넣기 전에 멈춥니다.
+- 모델 `voyage-4`, 1024차원. 차원은 DB 컬럼 정의(`EMBEDDING_DIMENSION`)가 기준이고, 결과 차원이 다르면 DB에 넣기 전에 멈춥니다.
 - 분량은 약 69만 토큰(청크당 최대 1,284토큰, 모델 한도 8,191)이고, 100건씩 묶어 API를 17번 호출합니다.
 - `embedding_model` 컬럼에 모델 이름을 기록합니다. 모델이 섞이면 거리 값이 의미가 없어지기 때문입니다.
 - **다시 실행해도 안전합니다.** 문서마다 지금 규칙으로 자른 청크와 DB 청크를 비교해 `최신 / 새로 / 다시 만들기`로 나누고, 바뀐 문서만 다시 임베딩합니다. 본문이 바뀐 경우, 청킹 규칙이 바뀐 경우, 다른 모델로 만든 경우가 모두 자동으로 잡힙니다.
@@ -145,7 +145,7 @@ artworks  ─(build_artwork_embeddings)────→ TiDB artwork_embeddings �
 
 - **청크**: Chroma id와 TiDB id 집합만 비교해, 새 청크는 넣고 TiDB에서 사라진 청크는 지웁니다. `build_chunks`가 바뀐 문서를 새 id로 다시 넣으므로 id 비교만으로 본문 변경까지 따라갑니다.
 - **작품**: 219건을 매번 upsert합니다. 벡터가 같은 id로 덮어써지기 때문입니다.
-- 임베딩을 다시 만들지 않습니다(OpenAI 비용 0원, 약 10초).
+- 임베딩을 다시 만들지 않습니다(임베딩 비용 0원, 약 10초).
 - 컬렉션이 다른 모델이나 다른 거리 함수로 만들어졌으면 섞어 넣지 않고 멈춥니다. 그때는 `--reset`으로 다시 만듭니다.
 - 접속 우선순위: Cloud 세 값(`CHROMA_API_KEY`·`CHROMA_TENANT`·`CHROMA_DATABASE`) → `CHROMA_HOST`(서버) → `CHROMA_PATH`(로컬 폴더). 일부만 넣으면 멈추고, 실행 로그에 API 키는 찍지 않습니다. 개발용과 시연용은 컬렉션 이름으로 나눕니다(`CHROMA_CHUNKS_COLLECTION` 등).
 - **Chroma Cloud의 제한 (실제로 겪고 고친 것)**
@@ -195,7 +195,7 @@ artworks  ─(build_artwork_embeddings)────→ TiDB artwork_embeddings �
 | --- | --- | --- |
 | `rag` (기본) | 고른 작가가 나오거나, "이 그림"처럼 고른 작품을 가리키거나, 관계·영향·비교를 묻거나, 범위 밖 작가라도 고른 작품의 범위 문서에 그 이름이 나옴 | 검색 → 답변 |
 | `other_artist` | 데이터에 있는 다른 작가만 물음 | 그 작가의 작품을 골라 물어보라고 안내 |
-| `refuse` | 검수 대기 작가(클림트·실레), 미수집 작가, 다루지 않는 작가(피카소·마네 등), 날씨·오늘 시세·구매 사이트 | LLM 없이 거절 |
+| `refuse` | 검수 대기 작가, 미수집 작가, 다루지 않는 작가(피카소·마네 등), 날씨·오늘 시세·구매 사이트 | LLM 없이 거절 |
 | `recommend_similar` | "이 작품과 비슷한 작품 추천해 줘" | 고른 작품 기준 추천 |
 | `recommend_personal` | "내 취향에 맞는 작품 추천해 줘" | 로그인 사용자 맞춤 추천 (비로그인은 작품 기준으로 대신) |
 
@@ -247,7 +247,7 @@ uv run python -m scripts.eval_retrieval
 | 파일 | 역할 |
 | --- | --- |
 | `backend/app/rag/chunking.py` | 청킹 규칙, `annotation_section()` |
-| `backend/app/clients/embedding_client.py` | OpenAI 임베딩 (`embed_texts`, `embed_query`), 차원 검사 |
+| `backend/app/clients/embedding_client.py` | Voyage AI 임베딩 (`embed_texts`, `embed_query`), 차원 검사 |
 | `backend/app/clients/chroma_client.py` | Chroma 접속, 컬렉션 열기와 모델·거리 함수 검사 |
 | `backend/app/repositories/document_repository.py` | 범위 문서 id, 항상 넣을 청크, 출처·편집 근거 (TiDB) |
 | `backend/app/rag/classifier.py` | 질문 분류 `classify()`, 기본 안내 문구 `refusal_message()` |
@@ -270,7 +270,7 @@ uv run python -m scripts.sync_chroma               # TiDB → Chroma (비용 0�
 
 | 상황 | 할 일 |
 | --- | --- |
-| 문서 추가·수정 (예: 클림트·실레 수집) | A가 적재한 뒤 위 세 명령을 실행. 새로 바뀐 것만 처리됨 |
+| 문서 추가·수정 (예: 새 작가 수집) | A가 적재한 뒤 위 세 명령을 실행. 새로 바뀐 것만 처리됨 |
 | 청킹 규칙 변경 | `build_chunks`가 바뀐 청크를 자동으로 다시 만듦 → `sync_chroma` |
 | 임베딩 모델 변경 | Alembic으로 벡터 차원 변경 → `build_chunks` 전체 재생성 → `sync_chroma --reset` |
 | Chroma 유실·재배포 | `sync_chroma`만 다시 실행 (임베딩 재호출 없음) |
