@@ -35,8 +35,8 @@ def verify(text: str, lang: str, sig: str) -> bool:
         return False
 
 
-def spoken(text: str, lang: str) -> SpokenSentence:
-    return SpokenSentence(text=text, lang=lang, sig=sign(text, lang))
+def spoken(text: str, lang: str, paragraph: int = 1) -> SpokenSentence:
+    return SpokenSentence(text=text, lang=lang, sig=sign(text, lang), paragraph=paragraph)
 
 
 def speech_for(answer: str, lang: str) -> list[SpokenSentence]:

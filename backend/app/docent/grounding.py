@@ -30,7 +30,7 @@ class SentenceDraft(BaseModel):
     # No size limits here: check_sentence skips a bad sentence instead of failing the whole answer.
     text: str
     document_ids: list[int]
-    paragraph: bool = False
+    paragraph: int = 1
 
 
 class GroundedAnswer(BaseModel):
@@ -235,34 +235,47 @@ def strip_emoji(text: str) -> str:
 
 
 _URL = re.compile(r"https?://|www\.", re.IGNORECASE)
-# (text, document ids, starts a new paragraph)
-Sentence = tuple[str, tuple[int, ...], bool]
+
+
+class Sentence(tuple):
+    """(text, document_ids); ``paragraph`` is the paragraph number the model gave the sentence."""
+
+    paragraph: int = 1
+
+
+def paragraph_positions(sentences: Sequence[tuple]) -> list[int]:
+    """1-based paragraph of each kept sentence: a new one starts where the model's number changes."""
+    out: list[int] = []
+    previous = None
+    for sentence in sentences:
+        number = getattr(sentence, "paragraph", 1)
+        out.append(out[-1] + (number != previous) if out else 1)
+        previous = number
+    return out
 
 
 def check_sentence(item: object, allowed: set[int]) -> Sentence | None:
     """One sentence passes only with 1..10 retrieved documents, known keys and no URL."""
     if not isinstance(item, dict) or not {"text", "document_ids"} <= set(item) <= {"text", "document_ids", "paragraph"}:
         return None
-    text, ids, paragraph = item["text"], item["document_ids"], item.get("paragraph", False)
-    if not isinstance(text, str) or not isinstance(ids, list) or type(paragraph) is not bool:
+    text, ids, paragraph = item["text"], item["document_ids"], item.get("paragraph", 1)
+    if not isinstance(text, str) or not isinstance(ids, list):
         return None
     if not 1 <= len(ids) <= 10 or any(type(doc_id) is not int or doc_id not in allowed for doc_id in ids):
         return None
     text = strip_emoji(text)
     if not text or len(text) > 1000 or _URL.search(text):
         return None
-    return text, tuple(dict.fromkeys(ids)), paragraph
+    sentence = Sentence((text, tuple(dict.fromkeys(ids))))
+    sentence.paragraph = paragraph if type(paragraph) is int and paragraph > 0 else 1
+    return sentence
 
 
-def check_carrying(item: object, allowed: set[int], carry: bool) -> tuple[Sentence | None, bool]:
-    """check_sentence plus logging; a paragraph break on a dropped sentence moves to the next passed one.
-
-    Returns the passed sentence (or None) and the carry to pass with the next item.
-    """
+def check_logged(item: object, allowed: set[int]) -> Sentence | None:
+    """check_sentence plus a warning for each dropped sentence."""
     if (sentence := check_sentence(item, allowed)) is None:
         logger.warning("sentence dropped by citation check: %r", str(item)[:120])
-        return None, carry or (isinstance(item, dict) and item.get("paragraph") is True)
-    return (sentence[0], sentence[1], sentence[2] or carry), False
+    return sentence
 
 
 def assemble(passed: Sequence[Sentence], docs: Sequence[Document], lang: Lang = "ko") -> ChatResponse:
@@ -270,25 +283,31 @@ def assemble(passed: Sequence[Sentence], docs: Sequence[Document], lang: Lang = 
     if not passed:
         answer = no_evidence(lang)
         return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
-    order = list(dict.fromkeys(doc_id for _, ids, _ in passed for doc_id in ids))
+    order = list(dict.fromkeys(doc_id for _, ids in passed for doc_id in ids))
+    positions = paragraph_positions(passed)
+    paragraphs: dict[int, list[str]] = {}
+    cited: dict[int, list[int]] = {}  # document_id -> 그 문서를 근거로 쓴 문단들
+    for (text, ids), position in zip(passed, positions, strict=True):
+        paragraphs.setdefault(position, []).append(text)
+        for document_id in ids:
+            if position not in cited.setdefault(document_id, []):
+                cited[document_id].append(position)
     sources = {}
     for doc in docs:
         document_id = doc.metadata["document_id"]
         if document_id not in order:
             continue
         source = Source.model_validate(doc.metadata)
+        source.paragraphs = cited[document_id]
         if document_id not in sources or (
             source.basis_sources and not sources[document_id].basis_sources
         ):
             sources[document_id] = source
-    answer = passed[0][0]
-    for text, _, paragraph in passed[1:]:
-        answer += ("\n\n" if paragraph else " ") + text
     return ChatResponse(
-        answer=answer,
+        answer="\n\n".join(" ".join(texts) for texts in paragraphs.values()),
         refused=False,
         sources=[sources[document_id] for document_id in order],
-        speech=[spoken(text, lang) for text, _, _ in passed],
+        speech=[spoken(text, lang, position) for (text, _), position in zip(passed, positions, strict=True)],
     )
 
 
@@ -316,11 +335,7 @@ def validate_response(
         )
         answer = answer.strip() if usable else no_evidence(lang)
         return ChatResponse(answer=answer, refused=True, sources=[], speech=speech_for(answer, lang))
-    passed, carry = [], False
-    for item in draft.sentences:
-        sentence, carry = check_carrying(item, allowed, carry)
-        if sentence is not None:
-            passed.append(sentence)
+    passed = [s for item in draft.sentences if (s := check_logged(item, allowed)) is not None]
     if verify is not None and passed:
         passed = keep_verified(passed, verify(passed))
     return assemble(passed, docs, lang)
@@ -330,17 +345,12 @@ SOURCE_CONFLICT_RULE = 6  # VERIFIER_RULES의 6번: 자료끼리 어긋나는 �
 
 
 def keep_verified(sentences: Sequence[Sentence], verdicts: Sequence[Verdict]) -> list[Sentence]:
-    """Sentences the verifier passed, in order; the rest are logged and never shown.
-
-    A paragraph break on a dropped sentence moves to the next kept one.
-    """
-    kept, carry = [], False
+    """Sentences the verifier passed, in order; the rest are logged and never shown."""
+    kept = []
     for sentence, verdict in zip(sentences, verdicts, strict=True):
         if verdict.verdict == "pass":
-            kept.append((sentence[0], sentence[1], sentence[2] or carry))
-            carry = False
+            kept.append(sentence)
         else:
-            carry = carry or sentence[2]
             logger.warning(
                 "sentence dropped by verifier: rule=%s text=%r reason=%r",
                 verdict.rule, sentence[0][:80], verdict.reason[:200],

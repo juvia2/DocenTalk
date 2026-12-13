@@ -338,14 +338,7 @@ class _DocentChatState extends State<DocentChat> {
                                         left: BorderSide(color: green),
                                       ),
                                     ),
-                                    child: Text(
-                                      keepWords(m.content),
-                                      style: sans(
-                                        13,
-                                        color: m.refused ? muted : ink,
-                                        height: 1.9,
-                                      ),
-                                    ),
+                                    child: _answerText(m),
                                   ),
                             if (m.suggestion case final offer?) ...[
                               const SizedBox(height: 10),
@@ -869,4 +862,35 @@ class _CollectOfferState extends State<_CollectOffer> {
       ),
     );
   }
+}
+
+/// The answer; when it has several paragraphs, each is followed by the numbers
+/// of the source chips (shown under the answer) that support it.
+Widget _answerText(ChatTurn m) {
+  final style = sans(13, color: m.refused ? muted : ink, height: 1.9);
+  final parts = m.content.split('\n\n');
+  if (parts.length < 2) return Text(keepWords(m.content), style: style);
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (var p = 0; p < parts.length; p++) ...[
+        if (p > 0) const SizedBox(height: 10),
+        Text(keepWords(parts[p]), style: style),
+        if (sourceNumbers(m.sources, p + 1) case final numbers
+            when numbers.isNotEmpty)
+          Semantics(
+            label: '${tr.dChatSourcesTitle} ${numbers.join(', ')}',
+            excludeSemantics: true,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.article_outlined, size: 12, color: muted),
+                const SizedBox(width: 4),
+                Text(numbers.join(' · '), style: sans(11, color: muted)),
+              ],
+            ),
+          ),
+      ],
+    ],
+  );
 }

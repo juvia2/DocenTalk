@@ -30,7 +30,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.7.4"
+    assert PROMPT_VERSION == "docent-grounded-1.9.0"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -118,7 +118,7 @@ def test_grounded_draft_rejects_bad_format(raw):
 
 
 def test_output_rules_ask_for_refusal_first_and_ids_per_sentence():
-    assert '{"refused":false,"sentences":[{"text":"...","document_ids":[12]}' in OUTPUT_RULES
+    assert '{"refused":false,"sentences":[{"text":"...","document_ids":[12],"paragraph":1}' in OUTPUT_RULES
     assert "모든 문장에 그 문장의 근거가 된 document_id를 붙입니다" in OUTPUT_RULES
     assert "used_document_ids" not in build_system_prompt("standard")
 
@@ -128,24 +128,36 @@ def test_service_label_must_sit_in_the_same_sentence():
 
 
 def test_verifier_rules_cover_brackets_and_every_criterion():
-    assert VERIFIER_VERSION == "docent-verifier-1.3.0"
+    assert VERIFIER_VERSION == "docent-verifier-1.5.0"
     for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "6. ", "7. ", "rule에는",
                    "미루어 판단하지 않습니다", "원인과 결과로 이었는데"):
         assert marker in VERIFIER_RULES
 
 
-def test_unmarked_sentences_follow_the_speaker():
+def test_only_views_and_disputed_content_name_their_source_in_the_sentence():
     prompt = build_system_prompt("standard")
-    assert "speaker" in prompt and "기관 이름을 붙이지 않고 그대로 말합니다" in prompt
-    assert "스스로 내린 결론" in prompt and "견해의 주인" in prompt
-    assert "speaker" in VERIFIER_RULES and "견해의 주인" in VERIFIER_RULES
-    assert "source_name은 그 문서가 참고한 기관의 목록일 뿐" not in VERIFIER_RULES
+    # 사실은 기관 이름 없이 말하고(출처는 문단 아래에 표시), 해석·엇갈리는 내용만 주체를 밝힌다.
+    assert "기관 이름 없이 그대로 말합니다" in prompt
+    assert "기관이나 사람의 이름을 문장에 밝히는 경우는 두 가지뿐입니다" in prompt
+    assert "그 표시가 붙은 절에만 해당합니다" in prompt
+    assert "'테이트는 보나르, 뷔야르, 드니가 속했다고 설명합니다'처럼 그 기관의 말로 전할 수 있습니다" not in prompt
 
 
-def test_vague_source_phrases_are_not_used():
+def test_verifier_rejects_views_stated_as_fact_and_the_two_borderline_sentences():
+    assert "누구의 것인지 밝히지 않고 확정된 사실처럼 말했다" in VERIFIER_RULES
+    assert "갤러리에 따르면 렘브란트는 1624년" in VERIFIER_RULES  # context-029
+    assert "특징으로 꼽힌 요소들입니다" in VERIFIER_RULES  # context-004
+
+
+def test_output_rules_ask_for_paragraph_numbers():
+    assert "paragraph(정수)" in OUTPUT_RULES
+
+
+def test_view_owners_and_vague_source_phrases():
     prompt = build_system_prompt("standard")
-    assert "'자료에 따르면'처럼 근거의 성격" not in prompt
+    assert "견해의 주인" in prompt and "견해의 주인" in VERIFIER_RULES
     assert "어느 자료인지 밝히지 않는" in prompt and "어느 자료인지 밝히지 않는" in VERIFIER_RULES
+    assert "source_name은 그 문서가 참고한 기관의 목록일 뿐" in VERIFIER_RULES
 
 
 def test_prompt_forbids_cause_links_the_sources_do_not_make():
@@ -167,9 +179,6 @@ def test_parse_keeps_only_the_first_40_sentences():
     raw = json.dumps({"refused": False, "sentences": [{"text": f"{i}.", "document_ids": [1]} for i in range(45)]})
     assert len(parse_grounded_draft(raw).sentences) == 40
 
-
-def test_output_rules_offer_a_paragraph_flag():
-    assert '"paragraph":true' in OUTPUT_RULES and "새 문단의 첫 문장" in OUTPUT_RULES
 
 
 def test_verifier_rule_six_covers_source_conflicts():

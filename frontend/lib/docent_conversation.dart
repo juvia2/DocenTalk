@@ -113,18 +113,22 @@ class DocentConversation extends ChangeNotifier {
     final history = List<ChatTurn>.from(messages);
     messages.add(ChatTurn('user', question));
     var hasPendingAnswer = false;
+    var lastParagraph = 1;
     busy = true;
     error = failedQuestion = null;
     notifyListeners();
 
     Future<void> reveal(SpokenSentence sentence) async {
       if (!_current(revision)) return;
-      // The final answer is the verified sentences joined with one space.
+      // The final answer is the verified sentences: a space within a
+      // paragraph, a blank line where the paragraph number changes.
       final current = hasPendingAnswer ? messages.removeLast().content : '';
+      final gap = sentence.paragraph == lastParagraph ? ' ' : '\n\n';
+      lastParagraph = sentence.paragraph;
       messages.add(
         ChatTurn(
           'assistant',
-          current.isEmpty ? sentence.text : '$current ${sentence.text}',
+          current.isEmpty ? sentence.text : '$current$gap${sentence.text}',
         ),
       );
       hasPendingAnswer = true;

@@ -167,7 +167,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
         # 앞 문장은 판정과 상관없이 모두 준다. 대명사가 가리키는 대상을 푸는 데만 쓰인다.
         return verify_sentences([
             verifier_payload(text, ids, docs, [earlier for earlier, *_ in sentences[:index]], data)
-            for index, (text, ids, _) in enumerate(sentences)
+            for index, (text, ids) in enumerate(sentences)
         ])
 
     try:

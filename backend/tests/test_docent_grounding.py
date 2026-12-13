@@ -177,7 +177,7 @@ def test_sentence_with_invalid_document_ids_is_skipped(ids):
 
 
 def test_check_sentence_strips_emoji_and_rejects_urls_and_blank_text():
-    assert check_sentence({"text": "밤 😊 하늘.", "document_ids": [4, 4]}, {4}) == ("밤 하늘.", (4,), False)
+    assert check_sentence({"text": "밤 😊 하늘.", "document_ids": [4, 4]}, {4}) == ("밤 하늘.", (4,))
     assert check_sentence({"text": "근거는 https://invented.example 입니다.", "document_ids": [4]}, {4}) is None
     assert check_sentence({"text": "😊👍", "document_ids": [4]}, {4}) is None
     assert check_sentence("문장", {4}) is None
@@ -206,7 +206,7 @@ def test_failed_sentence_is_dropped_from_answer_sources_and_speech():
     r = validate_response(raw, [_doc(4), _doc(9)], "ko", verify=lambda items: seen.append(items) or _verdicts("pass", "fail", "pass"))
     assert r.answer == "가. 다." and [s.document_id for s in r.sources] == [4]
     assert [s.text for s in r.speech] == ["가.", "다."]
-    assert seen == [[("가.", (4,), False), ("나.", (9,), False), ("다.", (4,), False)]]
+    assert seen == [[("가.", (4,)), ("나.", (9,)), ("다.", (4,))]]
 
 
 def test_all_failed_gives_no_evidence():
@@ -224,7 +224,7 @@ def test_sentences_failing_check_sentence_are_not_sent_to_verify():
     seen = []
     raw = _raw(("가.", [4]), ("근거 없는 문장.", []))
     r = validate_response(raw, [_doc()], "ko", verify=lambda items: seen.append(items) or _verdicts("pass"))
-    assert seen == [[("가.", (4,), False)]] and r.answer == "가."
+    assert seen == [[("가.", (4,))]] and r.answer == "가."
 
 
 def test_nothing_to_verify_does_not_call_the_verifier():
@@ -242,20 +242,9 @@ def _flagged(*items):
         {"text": t, "document_ids": ids, "paragraph": p} for t, ids, p in items]}
 
 
-def test_paragraph_flag_joins_with_blank_line():
-    r = validate_response(_flagged(("가.", [4], True), ("나.", [4], False), ("다.", [4], True)), [_doc()])
-    assert r.answer == "가. 나.\n\n다."
-    assert [s.text for s in r.speech] == ["가.", "나.", "다."]
-
-
-def test_paragraph_break_carries_over_a_skipped_sentence():
-    r = validate_response(_flagged(("가.", [4], False), ("나.", [], True), ("다.", [4], False)), [_doc()])
-    assert r.answer == "가.\n\n다."
-
-
-def test_paragraph_must_be_a_bool():
-    r = validate_response(_flagged(("가.", [4], False), ("나.", [4], "yes")), [_doc()])
-    assert r.answer == "가."
+def test_a_paragraph_that_is_not_a_positive_int_counts_as_paragraph_one():
+    r = validate_response(_flagged(("가.", [4], 1), ("나.", [4], "yes"), ("다.", [4], True)), [_doc()])
+    assert r.answer == "가. 나. 다."
 
 
 def test_sentence_length_and_id_count_are_enforced_by_skipping():
@@ -285,8 +274,8 @@ def test_bad_metadata_on_uncited_doc_does_not_sink_answer():
     assert r.answer == "가."
 
 
-def test_paragraph_break_carries_over_a_sentence_the_verifier_dropped():
-    raw = _flagged(("가.", [4], False), ("나.", [4], True), ("다.", [4], False))
+def test_paragraph_numbers_survive_a_sentence_the_verifier_dropped():
+    raw = _flagged(("가.", [4], 1), ("나.", [4], 2), ("다.", [4], 3))
     r = validate_response(raw, [_doc()], "ko", verify=lambda items: _verdicts("pass", "fail", "pass"))
     assert r.answer == "가.\n\n다." and [s.text for s in r.speech] == ["가.", "다."]
 
@@ -295,9 +284,35 @@ def test_dropped_source_conflict_sentence_is_flagged_for_the_admin(caplog):
     from app.docent.grounding import keep_verified
     from app.docent.verify import Verdict
 
-    sentences = [("가.", [1], False), ("나.", [1], False)]
+    sentences = [("가.", [1]), ("나.", [1])]
     verdicts = [Verdict(verdict="fail", rule=6, reason="근거 없는 단정"), Verdict(verdict="fail", rule=1, reason="없음")]
     with caplog.at_level("WARNING"):
         assert keep_verified(sentences, verdicts) == []
     conflict = [r.getMessage() for r in caplog.records if r.getMessage().startswith("SOURCE_CONFLICT")]
     assert len(conflict) == 1 and "가." in conflict[0]
+
+
+def test_paragraphs_are_kept_and_each_source_lists_its_paragraphs():
+    raw = {"refused": False, "sentences": [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "나.", "document_ids": [4], "paragraph": 1},
+        {"text": "다.", "document_ids": [5], "paragraph": 2},
+        {"text": "라.", "document_ids": [4, 5], "paragraph": 3},
+    ]}
+    r = validate_response(raw, [_doc(4), _doc(5)], "ko")
+    assert r.answer == "가. 나.\n\n다.\n\n라."
+    assert [(s.document_id, s.paragraphs) for s in r.sources] == [(4, [1, 3]), (5, [2, 3])]
+    assert [s.paragraph for s in r.speech] == [1, 1, 2, 3]
+
+
+def test_paragraph_numbers_follow_the_sentences_that_were_kept():
+    # 2문단의 문장이 전부 빠지면 3문단이 화면의 둘째 문단이 된다. 번호가 없으면 한 문단이다.
+    raw = {"refused": False, "sentences": [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "근거 없음.", "document_ids": [], "paragraph": 2},
+        {"text": "다.", "document_ids": [4], "paragraph": 3},
+    ]}
+    r = validate_response(raw, [_doc()], "ko")
+    assert r.answer == "가.\n\n다." and r.sources[0].paragraphs == [1, 2]
+    plain = validate_response(_raw(("가.", [4]), ("나.", [4])), [_doc()], "ko")
+    assert plain.answer == "가. 나." and plain.sources[0].paragraphs == [1]

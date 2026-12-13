@@ -20,11 +20,12 @@ from app.docent import service as docent_service
 from app.docent.grounding import (
     Sentence,
     assemble,
-    check_carrying,
+    check_logged,
     context,
     direct_chat_response,
     keep_verified,
     no_evidence,
+    paragraph_positions,
     retrieval_question,
     validate_response,
 )
@@ -165,13 +166,9 @@ async def answer_events(
             earlier: list[str] = []  # 검사 모델이 대명사를 풀 때 보는 앞 문장들
             # 자료 번호 검사를 통과한 문장과 그 내용 대조 태스크(검사를 껐으면 None), 답변 순서대로.
             waiting: list[tuple[Sentence, asyncio.Task | None]] = []
-            # 버린 문장의 문단 나눔을 다음에 나가는 문장으로 넘긴다 (자료 번호 검사 / 내용 대조).
-            check_carry = False
-            verify_carry = False
 
             def submit(item: object) -> None:
-                nonlocal check_carry
-                sentence, check_carry = check_carrying(item, allowed, check_carry)
+                sentence = check_logged(item, allowed)
                 if sentence is None:
                     return
                 task = None
@@ -183,17 +180,12 @@ async def answer_events(
 
             def ready() -> list[SpokenSentence]:
                 """맨 앞부터 판정이 끝난 문장만 꺼낸다. 앞 문장이 끝나야 뒤 문장이 나간다."""
-                nonlocal verify_carry
                 out = []
                 while waiting and (waiting[0][1] is None or waiting[0][1].done()):
                     sentence, task = waiting.pop(0)
-                    sentence = (sentence[0], sentence[1], sentence[2] or verify_carry)
                     if task is None or keep_verified([sentence], [task.result()]):
                         passed.append(sentence)
-                        out.append(spoken(sentence[0], lang))
-                        verify_carry = False
-                    else:
-                        verify_carry = sentence[2]
+                        out.append(spoken(sentence[0], lang, paragraph_positions(passed)[-1]))
                 return out
 
             try:

@@ -354,21 +354,21 @@ def _no_evidence_texts():
     return [s.text for s in docent_stream.speech_for(docent_stream.no_evidence("ko"), "ko")]
 
 
-def test_paragraph_break_on_skipped_sentence_moves_to_next(monkeypatch):
-    s1 = {"text": "첫 문장.", "document_ids": [4]}
-    s2 = {"text": "근거 없음.", "document_ids": [], "paragraph": True}
-    s3 = {"text": "셋째 문장.", "document_ids": [4]}
+def test_paragraph_numbers_survive_a_skipped_sentence(monkeypatch):
+    s1 = {"text": "첫 문장.", "document_ids": [4], "paragraph": 1}
+    s2 = {"text": "근거 없음.", "document_ids": [], "paragraph": 2}
+    s3 = {"text": "셋째 문장.", "document_ids": [4], "paragraph": 3}
     events = _rag(monkeypatch, [{"refused": False, "sentences": [s1, s2, s3]}])
     assert _texts(events) == ["첫 문장.", "셋째 문장."]
     assert events[-1][1].answer == "첫 문장.\n\n셋째 문장."
 
 
-def test_paragraph_break_on_sentence_the_verifier_dropped_moves_to_next(monkeypatch):
+def test_paragraph_numbers_survive_a_sentence_the_verifier_dropped(monkeypatch):
     _verifier(monkeypatch, {"가.": 0, "나.": 2, "다.": 0})
     items = [
-        {"text": "가.", "document_ids": [4]},
-        {"text": "나.", "document_ids": [4], "paragraph": True},
-        {"text": "다.", "document_ids": [4]},
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "나.", "document_ids": [4], "paragraph": 2},
+        {"text": "다.", "document_ids": [4], "paragraph": 3},
     ]
     events = _rag(monkeypatch, [{"refused": False, "sentences": items}])
     assert _texts(events) == ["가.", "다."]
@@ -449,5 +449,15 @@ def test_chat_route_frames_sentence_events(monkeypatch):
     finally:
         app.dependency_overrides.clear()
     assert response.status_code == 200
-    assert 'event: sentence\ndata: {"text": "첫 문장.", "lang": "ko", "sig": "abc"}\n\n' in response.text
-    assert '"speech": [{"text": "첫 문장.", "lang": "ko", "sig": "abc"}]' in response.text
+    assert 'event: sentence\ndata: {"text": "첫 문장.", "lang": "ko", "sig": "abc", "paragraph": 1}\n\n' in response.text
+    assert '"speech": [{"text": "첫 문장.", "lang": "ko", "sig": "abc", "paragraph": 1}]' in response.text
+
+
+def test_sentence_events_carry_the_paragraph_they_belong_to(monkeypatch):
+    items = [
+        {"text": "가.", "document_ids": [4], "paragraph": 1},
+        {"text": "나.", "document_ids": [4], "paragraph": 2},
+    ]
+    events = _rag(monkeypatch, [{"refused": False, "sentences": items}])
+    assert [p.paragraph for name, p in events if name == "sentence"] == [1, 2]
+    assert events[-1][1].answer == "가.\n\n나."

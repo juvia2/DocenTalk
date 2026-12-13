@@ -30,5 +30,5 @@ def test_unlocked_chat_passes_lang_to_the_docent(site_client, monkeypatch):  # n
     for query, expected in (("?lang=en", "en"), ("", "ko")):
         response = site_client.post(f"/api/x/s/artworks/1/chat/stream{query}", json=BODY, headers=headers)
         assert response.status_code == 200 and "event: done" in response.text
-        assert f'event: sentence\ndata: {{"text": "ok", "lang": "{expected}", "sig": ""}}' in response.text
+        assert f'event: sentence\ndata: {{"text": "ok", "lang": "{expected}", "sig": "", "paragraph": 1}}' in response.text
         assert seen[-1] == expected
