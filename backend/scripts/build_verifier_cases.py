@@ -47,6 +47,7 @@ def cases(runs: Path = RUNS) -> list[dict]:
                         "document_id": chunk["metadata"]["document_id"],
                         "title": chunk["metadata"].get("title"),
                         "source_name": chunk["metadata"].get("source_name"),
+                        "speaker": chunk["metadata"].get("speaker"),
                         "annotation": chunk["metadata"].get("annotation"),
                         "text": chunk["text"],
                     }
