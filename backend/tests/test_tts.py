@@ -15,7 +15,7 @@ from app.db.session import get_db
 from app.docent import speech
 from app.main import app
 from app.models.tts_usage import TtsUsage
-from app.services.tts_service import daily_limit, reserve
+from app.services.tts_service import daily_limit, release, reserve
 
 D = date(2026, 12, 9)
 
@@ -36,6 +36,14 @@ def test_daily_limit_uses_90_percent_of_month():
 def test_reserve_never_exceeds_daily_limit(db):
     assert reserve(db, D, 60, 100) and not reserve(db, D, 50, 100) and reserve(db, D, 40, 100)
     assert db.get(TtsUsage, D).chars == 100
+
+
+def test_release_gives_back_a_reservation_but_never_goes_below_zero(db):
+    assert reserve(db, D, 60, 100)
+    release(db, D, 60)
+    assert db.get(TtsUsage, D).chars == 0
+    release(db, D, 10)
+    assert db.get(TtsUsage, D).chars == 0
 
 
 @pytest.fixture
@@ -118,8 +126,11 @@ def test_tts_google_failure_is_502(client, monkeypatch):
     def boom(text, voice):
         raise RuntimeError("google down")
 
+    released = []
     monkeypatch.setattr(tts_route, "synthesize", boom)
+    monkeypatch.setattr(tts_route, "release", lambda db, day, n: released.append(n))
     assert client.post("/api/tts", json=body()).status_code == 502
+    assert released == [len(body()["text"])]
 
 
 def test_tts_accepts_any_sentence_the_grounding_check_lets_through(client):

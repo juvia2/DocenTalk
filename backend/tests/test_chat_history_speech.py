@@ -25,6 +25,17 @@ def test_assistant_messages_carry_signed_speech(monkeypatch):
     assert all(speech.verify(s.text, "ko", s.sig) for s in answer.speech)
 
 
+def test_saved_answers_keep_the_language_they_were_written_in(monkeypatch):
+    monkeypatch.setattr(speech, "get_settings", lambda: SimpleNamespace(tts_secret=SecretStr("k")))
+    rows = [
+        SimpleNamespace(id=1, role="assistant", content="한국어 답변입니다.", refused=False, sources=None, created_at=datetime(2026, 1, 1, tzinfo=UTC)),
+        SimpleNamespace(id=2, role="assistant", content="An English answer.", refused=False, sources=None, created_at=datetime(2026, 1, 1, tzinfo=UTC)),
+    ]
+    monkeypatch.setattr(chat_service, "chat_repository", SimpleNamespace(get_session_id=lambda db, **kw: 1, list_messages=lambda db, **kw: rows))
+    korean, english = chat_service.list_messages(None, user_id=1, artwork_id=1, lang="en")  # screen is English
+    assert [s.lang for s in korean.speech] == ["ko"] and [s.lang for s in english.speech] == ["en"]
+
+
 def test_voice_sample_text_follows_voice_language():
     from scripts.tts_samples import sample_for
 

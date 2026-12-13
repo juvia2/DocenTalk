@@ -13,7 +13,7 @@ from app.core.config import get_settings
 from app.db.session import DbSession
 from app.docent.speech import verify
 from app.schemas.chat import SpokenSentence
-from app.services.tts_service import daily_limit, reserve
+from app.services.tts_service import daily_limit, release, reserve
 
 router = APIRouter(tags=["tts"])
 logger = logging.getLogger(__name__)
@@ -39,5 +39,6 @@ async def speak(body: TtsRequest, db: DbSession) -> Response:
         audio = await run_in_threadpool(synthesize, body.text, voice)
     except Exception:
         logger.exception("Google TTS failed")
+        await run_in_threadpool(release, db, day, len(body.text))
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, "tts_failed") from None
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})

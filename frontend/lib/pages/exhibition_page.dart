@@ -57,17 +57,20 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
     final hadPass = ExhibitionAccess.passFor(widget.slug) != null;
     final api = ArtlogScope.of(context).api;
     final code = widget.reviewCode;
-    if (!hadPass && code != null && code.isNotEmpty) {
+    final hasCode = code != null && code.isNotEmpty;
+    Future<void> enterWithCode() async {
       try {
         ExhibitionAccess.save(
           widget.slug,
-          await api.reviewEnterExhibition(widget.slug, code),
+          await api.reviewEnterExhibition(widget.slug, code!),
         );
       } on ApiException catch (_) {
         // A wrong code leaves the page locked like any visitor's.
       }
     }
-    final Exhibition e;
+
+    if (!hadPass && hasCode) await enterWithCode();
+    Exhibition e;
     try {
       e = await api.exhibition(widget.slug);
     } on ApiException catch (error) {
@@ -78,7 +81,13 @@ class _ExhibitionPageState extends State<ExhibitionPage> {
       if (record.endDate.compareTo(seoulDate()) >= 0) rethrow;
       return (null, record);
     }
-    // A stored pass the server no longer accepts (it lasts two hours).
+    // A stored pass the server no longer accepts (it expires): a reviewer's
+    // link still holds the code, so trade it for a fresh pass once.
+    if (hadPass && !e.unlocked && hasCode) {
+      ExhibitionAccess.clear(widget.slug);
+      await enterWithCode();
+      e = await api.exhibition(widget.slug);
+    }
     if (hadPass && !e.unlocked) {
       ExhibitionAccess.clear(widget.slug);
       if (mounted) setState(() => notice = tr.dExhibitionRecheck);

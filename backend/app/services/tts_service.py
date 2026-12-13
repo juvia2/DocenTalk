@@ -29,3 +29,9 @@ def reserve(db: Session, day: date, n: int, limit: int) -> bool:
     )
     db.commit()
     return result.rowcount == 1
+
+
+def release(db: Session, day: date, n: int) -> None:
+    """Give back a reservation when synthesis failed, so provider errors cannot use up the day's budget."""
+    db.execute(update(TtsUsage).where(TtsUsage.day == day, TtsUsage.chars >= n).values(chars=TtsUsage.chars - n))
+    db.commit()

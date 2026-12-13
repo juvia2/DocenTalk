@@ -12,6 +12,7 @@ Answering is the RAG side's job. Once ``POST /artworks/{id}/chat`` produces a
 Timestamps are stored as naive UTC and returned with an explicit UTC offset.
 """
 
+import re
 from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
@@ -81,11 +82,16 @@ def list_messages(
             content=m.content,
             refused=m.refused,
             sources=m.sources or [],
-            speech=speech_for(m.content, lang) if m.role == ChatRole.ASSISTANT.value else [],
+            speech=speech_for(m.content, _written_lang(m.content)) if m.role == ChatRole.ASSISTANT.value else [],
             created_at=m.created_at.replace(tzinfo=UTC),
         )
         for m in chat_repository.list_messages(db, session_id=session_id)
     ]
+
+
+def _written_lang(text: str) -> str:
+    """Saved answers keep the language they were written in, not the screen language of the visit that reopens them."""
+    return "ko" if re.search(r"[가-힣]", text) else "en"
 
 
 def reset(db: Session, *, user_id: int, artwork_id: int) -> None:
