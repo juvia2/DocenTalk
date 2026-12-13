@@ -150,7 +150,8 @@ def direct_chat_response(
     do not pay for an artist lookup.
     """
     if is_no_artist_name_instruction(body.question):
-        return ChatResponse(answer=msg("direct_omit_artist", lang), refused=False, sources=[])
+        answer = msg("direct_omit_artist", lang)
+        return ChatResponse(answer=answer, refused=False, sources=[], speech=speech_for(answer, lang))
     name = getattr(artwork, "artist_name", None)
     if not isinstance(name, str) or not name.strip():
         return None
@@ -163,7 +164,7 @@ def direct_chat_response(
     if lang == "en" and artist_name_en and (english := artist_name_en()):
         name = english
     answer = msg(key, lang, name=name)
-    return ChatResponse(answer=answer, refused=False, sources=[])
+    return ChatResponse(answer=answer, refused=False, sources=[], speech=speech_for(answer, lang))
 
 
 def retrieval_question(body: ChatRequest) -> str:

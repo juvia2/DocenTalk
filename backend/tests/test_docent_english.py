@@ -129,6 +129,19 @@ def test_direct_replies_follow_lang():
     assert "Rembrandt van Rijn" in repair.answer and not HANGUL.search(repair.answer)
 
 
+def test_direct_replies_carry_speech(monkeypatch):
+    monkeypatch.setenv("TTS_SECRET", "s3cret")
+    from app.core.config import get_settings
+
+    get_settings.cache_clear()
+    try:
+        for body in (ChatRequest(question="이 그림 누가 그렸어?"), ChatRequest(question="작가 이름 넣지마")):
+            reply = grounding.direct_chat_response(ART, body)
+            assert reply.speech and all(s.sig for s in reply.speech)
+    finally:
+        get_settings.cache_clear()
+
+
 def test_answer_gives_the_direct_reply_in_english(monkeypatch):
     _answer_patches(monkeypatch, Route("rag"))
     monkeypatch.setattr(service, "artist_name_en", lambda db, art, lang: "Rembrandt van Rijn")

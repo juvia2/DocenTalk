@@ -426,3 +426,27 @@ def test_all_sentences_failing_is_logged_apart_from_a_model_refusal(monkeypatch,
     caplog.clear()
     _rag(monkeypatch, [{"refused": True, "sentences": [{"text": "자료가 없어요.", "document_ids": []}]}])
     assert "model refused" in caplog.text
+
+
+def test_chat_route_frames_sentence_events(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.db.session import get_db
+    from app.main import app
+    from app.schemas.chat import ChatResponse, SpokenSentence
+
+    sentence = SpokenSentence(text="첫 문장.", lang="ko", sig="abc")
+
+    async def fake_events(db, *, artwork_id, body, user_id, lang="ko"):
+        yield "sentence", sentence
+        yield "done", ChatResponse(answer="첫 문장.", refused=False, sources=[], speech=[sentence])
+
+    monkeypatch.setattr(docent_stream, "answer_events", fake_events)
+    app.dependency_overrides[get_db] = lambda: None
+    try:
+        response = TestClient(app).post("/api/artworks/1/chat/stream", json={"question": "hi"})
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200
+    assert 'event: sentence\ndata: {"text": "첫 문장.", "lang": "ko", "sig": "abc"}\n\n' in response.text
+    assert '"speech": [{"text": "첫 문장.", "lang": "ko", "sig": "abc"}]' in response.text
