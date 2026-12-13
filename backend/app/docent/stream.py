@@ -20,11 +20,11 @@ from app.docent import service as docent_service
 from app.docent.grounding import (
     assemble,
     check_sentence,
-    paragraph_positions,
     context,
     direct_chat_response,
     keep_verified,
     no_evidence,
+    paragraph_positions,
     retrieval_question,
     validate_response,
 )

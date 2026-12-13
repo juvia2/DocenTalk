@@ -13,7 +13,7 @@ from app.i18n import Lang
 ExplanationStyle = Literal["easy", "standard", "deep"]
 
 PROMPT_VERSION: Final = "docent-grounded-1.8.0"
-VERIFIER_VERSION: Final = "docent-verifier-1.3.0"
+VERIFIER_VERSION: Final = "docent-verifier-1.4.0"
 DEFAULT_EXPLANATION_STYLE: Final[ExplanationStyle] = "standard"
 
 BASE_DOCENT_PROMPT: Final = """당신은 미술관에서 관람객과 대화하는 도슨트입니다.
