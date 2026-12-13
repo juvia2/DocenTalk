@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from dotenv import dotenv_values
 from pydantic import Field, SecretStr
@@ -95,6 +96,12 @@ class Settings(BaseSettings):
     # 문장 대조 검사 모델. 빈 값이면 검사를 끈다(기본). 켤 때는 claude-sonnet-5-5.
     # 평가 표를 보고 승인하기 전에는 켜지 않는다 (docs/superpowers/specs/2026-12-12-docent-sentence-verification-design.md).
     verifier_model: str = Field(default="", validation_alias="VERIFIER_MODEL")
+    # 모델 비교 평가용: LLM_PROVIDER=nvidia 이면 구조화 생성(답변·범위 판단·컬렉션)을 NVIDIA 무료 API로 보낸다.
+    # 무료 키는 프로토타이핑·시험용이라 운영 기본값은 claude 다.
+    llm_provider: Literal["claude", "nvidia"] = Field(default="claude", validation_alias="LLM_PROVIDER")
+    nvidia_api_key: SecretStr | None = Field(default=None, validation_alias="NVIDIA_API_KEY")
+    nvidia_model: str = Field(default="", validation_alias="NVIDIA_MODEL")
+    nvidia_timeout: float = Field(default=120, validation_alias="NVIDIA_TIMEOUT")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="voyage-4", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")

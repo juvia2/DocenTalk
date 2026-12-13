@@ -11,6 +11,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.exceptions import OutputParserException
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from app.clients import nvidia_client
 from app.core.config import get_settings
 from app.schemas.chat import ChatRequest
 
@@ -38,7 +39,8 @@ kind만 반환하세요."""
 def is_artwork_request(artwork: object, body: ChatRequest) -> bool:
     """Independent scope decision; retrieved documents never justify an unrelated reply."""
     settings = get_settings()
-    if settings.anthropic_api_key is None:
+    nvidia = settings.llm_provider == "nvidia"
+    if not nvidia and settings.anthropic_api_key is None:
         raise HTTPException(503, "AI 연결 설정이 필요해요.")
     data = {
         "selected_artwork": {
@@ -52,15 +54,18 @@ def is_artwork_request(artwork: object, body: ChatRequest) -> bool:
         ],
     }
     try:
-        decision = ChatAnthropic(
-            model=settings.assistant_model,
-            api_key=settings.anthropic_api_key,
-            timeout=25,
-            max_retries=0,
-            max_tokens=8192,
-        ).with_structured_output(ScopeDecision, method="json_schema").invoke(
-            [("system", SCOPE_INSTRUCTION), ("human", json.dumps(data, ensure_ascii=False))]
-        )
+        if nvidia:
+            decision = nvidia_client.structured(ScopeDecision, SCOPE_INSTRUCTION, data)
+        else:
+            decision = ChatAnthropic(
+                model=settings.assistant_model,
+                api_key=settings.anthropic_api_key,
+                timeout=25,
+                max_retries=0,
+                max_tokens=8192,
+            ).with_structured_output(ScopeDecision, method="json_schema").invoke(
+                [("system", SCOPE_INSTRUCTION), ("human", json.dumps(data, ensure_ascii=False))]
+            )
     except (APIError, HTTPError, OutputParserException, ValidationError, TimeoutError, ValueError) as exc:
         logger.warning("scope check failed: %s: %s", type(exc).__name__, str(exc)[:200])
         raise HTTPException(503, "AI 응답을 완료하지 못했어요. 다시 시도해 주세요.") from None

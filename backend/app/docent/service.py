@@ -3,6 +3,7 @@
 import json
 import logging
 
+import httpx
 from anthropic import APIError as GenerationAPIError
 from chromadb.errors import ChromaError
 from fastapi import HTTPException
@@ -12,6 +13,7 @@ from langchain_core.exceptions import OutputParserException
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from app.clients import nvidia_client
 from app.core.config import get_settings
 from app.docent import scope as docent_scope
 from app.docent.grounding import (
@@ -54,6 +56,12 @@ def artist_name_en(db, art, lang: Lang) -> str | None:
 
 def generate(schema, instruction, data):
     settings = get_settings()
+    if settings.llm_provider == "nvidia":
+        try:
+            return nvidia_client.structured(schema, instruction, data)
+        except (httpx.HTTPError, ValueError, TimeoutError) as exc:
+            logger.warning("generation failed: %s: %s", type(exc).__name__, str(exc)[:200])
+            raise HTTPException(503, "AI 응답을 완료하지 못했어요. 다시 시도해 주세요.") from None
     if settings.anthropic_api_key is None:
         raise HTTPException(503, "AI 연결 설정이 필요해요.")
     try:

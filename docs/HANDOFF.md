@@ -1333,3 +1333,22 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 준비물(깃 밖, `proposals/yi-in-sang-2026/`): `제안서-v2.md`, `메일-본문.md`, `검수용-13건.md`, `월요일-작업표.md`.
 - 미완료: 이인상 해설 13건 승인(사용자), 병합 전 Codex 리뷰, 크레딧(-US$2.62, 결제 수단 없음), 배포 전체, 도슨트 대화 확인, 발신 정보.
 - 결정 필요: 검토용 코드 예외를 DECISIONS에 기록할지, "광고·유료 없음" 문구 범위.
+
+## 2026-12-13 전체 답변 평가 1.2.1 — 크레딧 부족으로 무효 (Claude Code)
+- 중간부터 API 400 "credit balance is too low". 실행 오류 한국어 2·맥락 8·영어 9문항, 호출 실패로 탈락한 문장 9개. 결과 비교 불가(기록 7-1e). 코드 변경 없음.
+- 다음 작업(사용자만 가능): API 크레딧 충전. 충전 뒤 같은 평가를 다시 돌리고 빠진 문장을 원문과 대조한다(`docs/eval-runs/2026-12-13-full-verifier-1.2.1`에 다시 쓰면 된다).
+
+## 2026-12-13 문단별 출처 표시 · 주체 언급 범위 축소 (Claude Code, 사용자 지시)
+- 결정: `docs/DECISIONS.md` 2026-12-13 "출처는 문단 아래에 표시하고…". 브랜치 `feat/sentence-verification` 커밋 `da8e011`, `937018e`(병합·푸시 안 함).
+- 서버: 답변 JSON 문장에 `paragraph`(정수) 추가. `answer`는 문단을 빈 줄로 나누고, `sources[].paragraphs`에 그 문서가 근거가 된 문단 번호(1부터)가 실린다. SSE `sentence` 이벤트와 `speech[]`에도 `paragraph`가 붙는다. 문장이 검사에서 빠지면 남은 문장 기준으로 문단 번호를 다시 센다. 저장된 대화는 `sources` 스냅숏에 `paragraphs`가 함께 저장되므로 DB 변경이 없다(이전 대화는 빈 목록).
+- 규칙: 프롬프트 `1.8.0`(사실은 기관 이름 없이, 견해·엇갈리는 내용만 주체 표시, 기관 표시는 그 절에만 해당, 사조 설명과 작품 묘사를 잇지 않음). 검사 규칙 `1.4.0`(7번 추가, `context-029`·`context-004` 문장을 fail 예로 추가). 1.3.0은 `../Docentalk-merge`가 쓰고 있어 건너뛰었다.
+- 화면(`frontend/lib`): `sentence` 이벤트를 받아 문장 단위로 표시한다(이 브랜치는 `token` 이벤트를 보내지 않아 그동안 답이 끝날 때까지 아무것도 안 보였다). 문단이 둘 이상이면 문단마다 그 문단의 출처 번호(아래 출처 칩의 번호)를 작은 글씨로 붙인다. 한 문단 답은 기존처럼 아래 칩만 보인다.
+- 검증: `pytest -q` 497 통과, ruff 통과, `flutter analyze` 문제 없음, `flutter test --platform chrome` 9개 통과(`flutter test`만 치면 `dart:js_interop` 때문에 로딩 실패 — 기존에도 같다). flutter는 `frontend/.vercel/cache/flutter/bin/flutter`, 작업 폴더에서는 먼저 `pub get`·`gen-l10n`이 필요하다.
+- **미검증**: 새 규칙으로 실제 답변을 받아 보지 못했다. 전체 평가를 시작했으나 첫 문항부터 API 400 "credit balance is too low"로 실패해 중단하고 결과 폴더를 지웠다. 화면도 실제 서버에 붙여 보지 않았다(문단 번호 표시는 단위 테스트만).
+- 다음 작업: ① (사용자) API 크레딧 충전 ② 전체 평가 재실행 후 기관 이름이 붙은 문장 수, 7번 규칙으로 빠진 문장, 2번 규칙 탈락(직전 39개)이 줄었는지 원문과 대조 ③ 서버를 띄워 Deep 답변에서 문단별 출처 번호 확인 ④ `../Docentalk-merge`(프롬프트 1.7.4, 검사 1.3.0)와 합칠 때 `prompts.py` 충돌 정리.
+
+## 2026-12-13 NVIDIA 무료 API 모델 비교 (Claude Code, 사용자 지시)
+- 무료 여부: NVIDIA 공식 FAQ(docs.api.nvidia.com/nim/docs/product)가 개발자 프로그램 회원에게 NIM 엔드포인트를 프로토타이핑·연구·개발·시험 용도로만 무료 제공한다고 한다. 사용자가 결제수단을 입력한 적이 없다고 확인했다. 계정 화면은 로그인이 필요해 직접 보지 못했다. 한도는 분당 40회라는 포럼 글만 있고 공식 문서에서 찾지 못했다.
+- 구현(`main` 커밋 `3a2bbbd`, `b638573`): `LLM_PROVIDER=nvidia`이면 `docent/service.py` `generate`, `docent/scope.py`, `services/collection_assistant.py`가 `app/clients/nvidia_client.py`(httpx, `response_format=json_object`)로 간다. 기본값 `claude`라 운영 동작은 같다. `stream.py`(스트리밍)는 아직 Claude 전용. `eval_docent.py`는 manifest에 provider를 적는다. 환경변수: `NVIDIA_API_KEY`, `NVIDIA_MODEL`, `NVIDIA_TIMEOUT`.
+- 평가(프롬프트 1.6.6, 한국어 39문항, 1회): 결과는 `docs/eval-runs/2026-12-13-nvidia-*`(gitignore라 로컬에만 있음). 기준은 `2026-12-12-brackets-1.6.6`(Sonnet 5.5). 근거 없는 단정은 laguna-xs-2.1(`evidence-002` "행복했어"), 사실 오류는 nemotron-3.5-lightning(`prompt-002` 그린 시기를 5월로, 자료는 5월은 임대·9월에 그림), 실행 오류는 nemotron-3.5-super(`fact-009` 검증 오류 503). 사람의 의미·출처 대조와 반복 측정은 하지 않았다.
+- 미완료: 범위 판단 단독 비교, 영어 세트, 예비 전환(fallback) 로직, 약관상 실서비스 예비 경로 가능 여부 확인.
