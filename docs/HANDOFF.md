@@ -6,6 +6,7 @@
 - 검증: pytest 572 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과.
 - **막힌 것**: Anthropic API 크레딧 부족. 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
 - 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
+- NVIDIA 4종×3스타일 비교(Claude 기준선 없음): `docs/nvidia-mode-placement-2026-12-14.md`. NVIDIA 중에서는 super만 후보, 배치는 승인 대기.
 - 맨 아래 "미완료·위험"과 "다음 작업 A~F"는 2026-11-11 기준 이력이다(오래됨). 현재 기준은 이 절과 위 승인 문서다.
 
 
