@@ -25,6 +25,7 @@ from sqlalchemy import case, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.core.timeutil import utcnow
+from app.i18n import Lang, msg
 from app.models import (
     Artist,
     ArtMovement,
@@ -38,7 +39,7 @@ from app.schemas.mypage import (
     AutoCollectionOut,
     ThemeCollectionsOut,
 )
-from app.services import catalog_service, collection_assistant
+from app.services import catalog_i18n, catalog_service, collection_assistant
 
 MIN_SIGNALS = 3
 NEW_VIEWS_TO_REFRESH = 3
@@ -50,7 +51,7 @@ MAX_THEMES = 4  # the model drafts a few more; invalid ones are dropped
 MIN_THEMES = 2
 RETRY_WITHIN = 15  # seconds
 # Bump when the prompt or pool changes so existing snapshots are remade once.
-GENERATION = 2
+GENERATION = 3  # 3: themes also carry English name/description
 COOLDOWN = timedelta(minutes=30)
 logger = logging.getLogger(__name__)
 
@@ -61,6 +62,9 @@ class ThemeDraft(BaseModel):
     artwork_ids: list[Annotated[int, Field(strict=True, gt=0)]] = Field(
         min_length=3, max_length=8
     )
+    # English counterpart for lang=en: same mood, same rules (no artist/movement names).
+    name_en: str = Field(min_length=1, max_length=80)
+    description_en: str = Field(min_length=1, max_length=300)
     # Self-check only (not trusted): makes the model notice one-artist picks.
     artists: list[str] = Field(default_factory=list, max_length=8)
 
@@ -110,7 +114,7 @@ def candidates(db, evidence):
         else_=3,
     )
     rows = db.execute(
-        select(Artwork, Artist.name, ArtMovement.name)
+        select(Artwork, Artist.name, ArtMovement.name, Artist.name_en, ArtMovement.name_en)
         .join(Artist, Artist.id == Artwork.artist_id)
         .outerjoin(ArtMovement, ArtMovement.id == Artwork.movement_id)
         .where(Artwork.image_url.is_not(None), Artwork.image_url != "")
@@ -131,13 +135,16 @@ def candidates(db, evidence):
         {
             "id": a.id,
             "title": a.title,
+            "title_en": a.title_en,
             "artist": artist,
+            "artist_en": artist_en,
             "movement": movement,
+            "movement_en": movement_en,
             "description": (a.description or "")[:600],
             "medium": a.medium,
             "interest": evidence.get(a.id, {"liked": False, "views": 0}),
         }
-        for a, artist, movement in picked
+        for a, artist, movement, artist_en, movement_en in picked
     ]
 
 
@@ -168,7 +175,11 @@ def generate(pool, feedback=None):
         "근거는 서버가 붙입니다. 분위기는 감상의 해석으로 표현하고, 설명에 없는 사실(기법, "
         "제작 배경, 실제 색상)을 단정하지 마세요. 사용자 신상/성격/정신상태를 추론하지 마세요. "
         "입력에 없는 작품 ID나 작품 정보를 만들지 마세요. previous_attempt가 있으면 kept와 "
-        "겹치지 않는 새 테마만, rejected의 이유를 고쳐서 만드세요.",
+        "겹치지 않는 새 테마만, rejected의 이유를 고쳐서 만드세요. "
+        "각 테마에는 같은 분위기의 영어판 name_en(자연스러운 영어 제목)과 description_en(감상을 "
+        "권하는 영어 1문장)도 함께 쓰세요. 한국어와 같은 규칙을 지키고, 영어 제목과 설명에도 "
+        "작가 이름(성만 쓰는 경우 포함)·사조·시대·국가·연도를 쓰지 마세요. 작품 제목이나 "
+        "작가는 artwork의 title_en, artist_en, movement_en을 참고해 피하세요.",
         data,
     )
 
@@ -184,12 +195,35 @@ def _names(pool):
     return names
 
 
-def _mood_line(text, names):
+def _names_en(pool):
+    """English artist names, their capitalised parts of 4+ letters ('Monet', 'Gogh') and movement names."""
+    names = set()
+    for a in pool:
+        for full in (a.get("artist_en"), a.get("movement_en")):
+            if full:
+                names.add(full)
+        names.update(part for part in (a.get("artist_en") or "").split() if len(part) >= 4)
+    return names
+
+
+def _mentions_en(text, names):
+    return any(re.search(rf"\b{re.escape(n)}\b", text, re.IGNORECASE) for n in names)
+
+
+def _mood_line(text, names, english=False):
     """First sentence of the AI mood text that names no artist or movement."""
     for sentence in re.split(r"(?<=[.!?。])\s+", text.strip()):
-        if sentence and not any(n in sentence for n in names):
+        named = _mentions_en(sentence, names) if english else any(n in sentence for n in names)
+        if sentence and not named:
             return sentence
     return ""
+
+
+def localized(theme, lang: Lang):
+    """(name, description) in the requested language; snapshots made before English existed stay Korean."""
+    if lang == "en" and theme.get("name_en") and theme.get("description_en"):
+        return theme["name_en"], theme["description_en"]
+    return theme["name"], theme["description"]
 
 
 def pick_themes(items, pool, evidence, version, rejected=None):
@@ -202,13 +236,14 @@ def pick_themes(items, pool, evidence, version, rejected=None):
     allowed = {a["id"] for a in pool}
     artists = {a["id"]: a["artist"] for a in pool}
     names = _names(pool)
+    names_en = _names_en(pool)
     themes = []
     for item in items:
         if len(themes) == MAX_THEMES:
             break
         ids = list(dict.fromkeys(i for i in item.artwork_ids if i in allowed))
         # Moods, not artist/movement groupings (those read as auto collections).
-        if any(n in item.name for n in names):
+        if any(n in item.name for n in names) or _mentions_en(item.name_en, names_en):
             reason = "제목에 작가나 사조 이름이 있음"
         elif len(ids) < 3:
             reason = "실제 후보 작품이 3점 미만"
@@ -237,11 +272,19 @@ def pick_themes(items, pool, evidence, version, rejected=None):
         reason = (
             f"{'좋아요한' if liked else '감상한'} ‘{title}’에서 이어지는 모음이에요. "
         )
+        reason_en = (
+            f"A collection that follows from ‘{seed.get('title_en') or title}’, "
+            f"which you {'liked' if liked else 'viewed'}. "
+        )
         themes.append(
             {
                 "key": f"theme-{len(themes) + 1}-{version}",
                 "name": item.name,
                 "description": (reason + _mood_line(item.description, names)).strip(),
+                "name_en": item.name_en,
+                "description_en": (
+                    reason_en + _mood_line(item.description_en, names_en, english=True)
+                ).strip(),
                 "artwork_ids": ids,
             }
         )
@@ -282,26 +325,32 @@ def drafted(pool, evidence, version):
     return themes
 
 
-def _detail(db, theme):
+def _detail(db, theme, lang: Lang = "ko"):
     rows = db.execute(
         select(Artwork, Artist.name)
         .join(Artist, Artist.id == Artwork.artist_id)
         .where(Artwork.id.in_(theme["artwork_ids"]))
     ).all()
     cards = {a.id: catalog_service.to_artwork_card(a, name) for a, name in rows}
+    if lang == "en":  # 카드는 연도 표기만 영어로 (제목·작가 이름은 화면이 고른다)
+        cards = {
+            i: c.model_copy(update={"year_label": catalog_i18n.year_label_en(c.year_label)})
+            for i, c in cards.items()
+        }
     works = [cards[i] for i in theme["artwork_ids"] if i in cards]
+    name, description = localized(theme, lang)
     summary = AutoCollectionOut(
         key=theme["key"],
-        name=theme["name"],
-        description=theme["description"],
+        name=name,
+        description=description,
         artwork_count=len(works),
         cover=works[0] if works else None,
     )
     return AutoCollectionDetail(collection=summary, items=works)
 
 
-def _result(db, cache, message=None):
-    details = [_detail(db, theme) for theme in (cache.themes if cache else [])]
+def _result(db, cache, message=None, lang: Lang = "ko"):
+    details = [_detail(db, theme, lang) for theme in (cache.themes if cache else [])]
     return ThemeCollectionsOut(
         items=[d.collection for d in details if d.items], message=message
     )
@@ -327,16 +376,16 @@ def changed(cache, evidence):
     return len(set(now["seen"]) - set(cache.basis["seen"])) >= NEW_VIEWS_TO_REFRESH
 
 
-def refresh(db, user_id):
+def refresh(db, user_id, lang: Lang = "ko"):
     evidence, fingerprint = signals(db, user_id)
     if len(evidence) < MIN_SIGNALS:
         return ThemeCollectionsOut(
-            message="작품을 3점 정도 감상하거나 좋아요해 보세요. 취향을 따라 AI 모음이 생겨요."
+            message=msg("theme_need_signals", lang)
         )
     cache = db.get(ThemeCollectionCache, user_id)
     now = utcnow()
     if not changed(cache, evidence):
-        return _result(db, cache)
+        return _result(db, cache, lang=lang)
     if cache is None:
         cache = ThemeCollectionCache(user_id=user_id, themes=[])
         db.add(cache)
@@ -362,14 +411,13 @@ def refresh(db, user_id):
         return _result(
             db,
             cache,
-            None
-            if cache.themes
-            else "아직 AI 취향 모음을 준비하지 못했어요. 조금 뒤 다시 확인해 주세요.",
+            None if cache.themes else msg("theme_not_ready", lang),
+            lang,
         )
     try:
         pool = candidates(db, evidence)
         if len(pool) < 3:
-            return _result(db, cache, "테마로 묶을 작품을 더 준비하고 있어요.")
+            return _result(db, cache, msg("theme_few_works", lang), lang)
         themes = drafted(pool, evidence, fingerprint[:8])
     except Exception as exc:  # noqa: BLE001 -- keep saved and auto collections usable.
         logger.warning("Theme generation unavailable: %s", type(exc).__name__)
@@ -377,19 +425,20 @@ def refresh(db, user_id):
         return _result(
             db,
             cache,
-            "AI 취향 모음을 지금 만들지 못했어요. 기존 컬렉션은 계속 볼 수 있어요.",
+            msg("theme_failed", lang),
+            lang,
         )
     cache.themes, cache.fingerprint, cache.generated_at = themes, fingerprint, now
     cache.basis = basis(evidence)
     db.commit()
-    return _result(db, cache)
+    return _result(db, cache, lang=lang)
 
 
-def detail(db, user_id, key):
+def detail(db, user_id, key, lang: Lang = "ko"):
     cache = db.get(ThemeCollectionCache, user_id)
     for theme in cache.themes if cache else []:
         if theme["key"] == key:
-            return _detail(db, theme)
+            return _detail(db, theme, lang)
     raise HTTPException(
         404, "이 취향 모음을 찾을 수 없어요. 컬렉션에서 다시 확인해 주세요."
     )

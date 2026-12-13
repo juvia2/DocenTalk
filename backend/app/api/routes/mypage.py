@@ -72,16 +72,18 @@ def auto_detail(
 ) -> AutoCollectionDetail:
     private(response)
     if key.startswith("theme-"):
-        return theme_collections.detail(db, user.id, key)
+        return theme_collections.detail(db, user.id, key, lang)
     summary, works = auto_collections.collection(db, user.id, key, lang)
     return AutoCollectionDetail(collection=summary, items=works)
 
 
 @router.post("/collections/themes/refresh")
-def refresh_themes(user: CurrentUser, db: DbSession, response: Response) -> ThemeCollectionsOut:
+def refresh_themes(
+    user: CurrentUser, db: DbSession, response: Response, lang: LangParam
+) -> ThemeCollectionsOut:
     """Naturally prepare personal AI playlists; stable cached results on repeats."""
     private(response)
-    return theme_collections.refresh(db, user.id)
+    return theme_collections.refresh(db, user.id, lang)
 
 
 @router.post("/collections", status_code=201)

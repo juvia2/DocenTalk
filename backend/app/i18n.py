@@ -165,6 +165,23 @@ MESSAGES: dict[str, dict[Lang, str]] = {
         "ko": "이 작품의 작가는 {name}입니다.",
         "en": "The artist of this work is {name}.",
     },
+    # 테마(AI 취향) 컬렉션 안내 (app/services/theme_collections.py)
+    "theme_need_signals": {
+        "ko": "작품을 3점 정도 감상하거나 좋아요해 보세요. 취향을 따라 AI 모음이 생겨요.",
+        "en": "View or like about three artworks, and AI collections will follow your taste.",
+    },
+    "theme_not_ready": {
+        "ko": "아직 AI 취향 모음을 준비하지 못했어요. 조금 뒤 다시 확인해 주세요.",
+        "en": "We haven't prepared your AI taste collections yet. Please check again in a moment.",
+    },
+    "theme_few_works": {
+        "ko": "테마로 묶을 작품을 더 준비하고 있어요.",
+        "en": "We're still preparing more artworks to group into themes.",
+    },
+    "theme_failed": {
+        "ko": "AI 취향 모음을 지금 만들지 못했어요. 기존 컬렉션은 계속 볼 수 있어요.",
+        "en": "We couldn't create your AI taste collections right now. You can still view your existing collections.",
+    },
     "login_similar_lead": {
         "ko": "현재 작품과 비슷한 작품을 먼저 만나보세요.",
         "en": "For now, start with works similar to this one.",
