@@ -1,4 +1,13 @@
-# HANDOFF — Docentalk 솔로 포크 (2026-11-11 갱신: A·B 완료)
+# HANDOFF — Docentalk 솔로 포크 (2026-12-14 갱신)
+
+## 지금 상태 (2026-12-14 밤 기준, 맨 위만 읽어도 된다)
+- 목표: 12/14(월) 국립중앙박물관 이인상전 제안 발송(`proposals/yi-in-sang-2026/월요일-작업표.md`). 최우선 원칙은 출처의 정확성(`docs/DECISIONS.md`).
+- 코드: 세 갈래(main / `feat/exhibition-review-access` / `feat/sentence-verification`)를 **`feat/integration`**(작업 폴더 `../Docentalk-integration`)에 합쳤다. `main`에는 병합하지 않았고 푸시도 하지 않았다(승인 대기). 기록 `docs/troubleshooting-2026-12-14-integration.md`.
+- 검증: pytest 572 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과.
+- **막힌 것**: Anthropic API 크레딧 부족. 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
+- 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
+- 맨 아래 "미완료·위험"과 "다음 작업 A~F"는 2026-11-11 기준 이력이다(오래됨). 현재 기준은 이 절과 위 승인 문서다.
+
 
 ## 바로 실행 (Claude Code)
 ```bash
