@@ -148,3 +148,4 @@ def test_verifier_accepts_an_institution_named_in_full():
 def test_verifier_rule_six_covers_source_conflicts():
     assert "자료끼리 사실이 어긋난다고 밝힌 내용" in VERIFIER_RULES
     assert "확정 근거를 같은 문장에" in VERIFIER_RULES
+    assert "자료상 결함은 보여 주지 않는다" in VERIFIER_RULES
