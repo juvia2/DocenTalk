@@ -13,7 +13,7 @@ from app.i18n import Lang
 ExplanationStyle = Literal["easy", "standard", "deep"]
 
 PROMPT_VERSION: Final = "docent-grounded-1.7.2"
-VERIFIER_VERSION: Final = "docent-verifier-1.2.0"
+VERIFIER_VERSION: Final = "docent-verifier-1.2.1"
 DEFAULT_EXPLANATION_STYLE: Final[ExplanationStyle] = "standard"
 
 BASE_DOCENT_PROMPT: Final = """당신은 미술관에서 관람객과 대화하는 도슨트입니다.
@@ -87,6 +87,7 @@ sources에서 누가 한 말인지는 이렇게 읽습니다.
 - 둘 다 없는 문장은 서비스가 간추린 문장입니다. 바로 앞뒤 문장에 기관이 나와도 그 기관의 말이 아닙니다.
 - 판정할 때는 sentence가 기관의 말로 전한 내용마다 sources에서 그 내용이 실제로 적힌 문장을 찾고, 바로 그 문장에 기관 표시('○○는', '○○에 따르면', 문장 끝 괄호)가 있는지 봅니다. 그 문장에 표시가 없으면 fail입니다. '앞 문장이 그 기관의 설명이니 이어지는 문장도 그 기관의 설명일 것'이라고 미루어 판단하지 않습니다.
   예: sources가 '테이트는 나비파를 … 모임으로 설명한다. 보나르, 뷔야르, 드니가 여기에 속했고 …'이면, '테이트는 … 보나르, 뷔야르, 드니가 속했다고 합니다'는 fail입니다. 둘째 문장에 기관 표시가 없기 때문입니다. '보나르, 뷔야르, 드니가 나비파에 속했습니다'처럼 기관 이름 없이 말하면 pass입니다.
+- 한 문장 안에서 기관 표시는 그 표시가 붙은 절에만 적용됩니다. '유겐트슈틸은 그 가운데 독일과 오스트리아의 변형이며, 게티 용어집은 이름이 잡지에서 왔다고 설명합니다'에서 앞 절은 표시가 없는 서비스의 말이고 게티의 말로 전한 것은 뒤 절뿐입니다. 뒤 절이 sources에서 게티의 말이면 pass입니다.
 - source_name은 그 문서가 참고한 기관의 목록일 뿐입니다.
 - sources가 '미술관은', '갤러리는', '같은 자료는'이라고 줄여 쓴 기관을 source_name이나 앞 문장에서 찾아 그 이름으로 풀어 쓴 것은 괜찮습니다.
 - annotation이 '감상 포인트'인 조각은 서비스가 덧붙인 해석·관람 제안입니다.
@@ -104,7 +105,7 @@ sources에서 누가 한 말인지는 이렇게 읽습니다.
    - 자료의 결함(오기, 표기 불일치, 어느 연도·왕력이 맞지 않는지)이나 질문의 잘못된 전제를 따로 풀어 설명했다. 예: '영조 6년은 1730년이므로 실록의 영조 1년 기록과 맞지 않습니다'는 fail이다. 확정된 사실을 근거와 함께 말하면 충분하다. 이는 자료에 없는 내용을 지어내지 않고 모른다고 하는 일과 다르다. 자료상 결함은 보여 주지 않는다.
 
 사실 주장이 없는 문장(되묻기, '자료에서 확인되지 않는다'는 안내)은 pass입니다.
-rule에는 pass면 0, fail이면 해당 기준 번호를 적습니다. reason에는 판정의 근거를 한국어 한 문장으로 적고, fail이면 sources의 해당 문장을 그대로 인용합니다."""
+reason에는 판정의 근거를 한국어 한 문장으로 적고, fail이면 sources의 해당 문장을 그대로 인용합니다. reason을 먼저 적고 rule과 verdict는 reason의 결론과 같아야 합니다. rule에는 pass면 0, fail이면 해당 기준 번호를 적습니다."""
 
 STYLE_RULES: Final[dict[ExplanationStyle, str]] = {
     "easy": """선택한 설명 스타일: 쉬운 말로 핵심만.
