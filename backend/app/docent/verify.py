@@ -19,10 +19,12 @@ logger = logging.getLogger(__name__)
 
 
 class Verdict(BaseModel):
-    verdict: Literal["pass", "fail"]
-    # 0 통과, 1~5 검사 기준 번호, -1 검사 호출 실패.
-    rule: int
+    # The structured output is written in field order, so the reason comes first and the verdict
+    # follows from it (a verdict written first left reasons that said "pass" under a "fail").
     reason: str
+    # 0 통과, 1~6 검사 기준 번호, -1 검사 호출 실패.
+    rule: int
+    verdict: Literal["pass", "fail"]
 
 
 def verification_enabled() -> bool:

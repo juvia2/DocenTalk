@@ -273,3 +273,15 @@ def test_paragraph_break_carries_over_a_sentence_the_verifier_dropped():
     raw = _flagged(("가.", [4], False), ("나.", [4], True), ("다.", [4], False))
     r = validate_response(raw, [_doc()], "ko", verify=lambda items: _verdicts("pass", "fail", "pass"))
     assert r.answer == "가.\n\n다." and [s.text for s in r.speech] == ["가.", "다."]
+
+
+def test_dropped_source_conflict_sentence_is_flagged_for_the_admin(caplog):
+    from app.docent.grounding import keep_verified
+    from app.docent.verify import Verdict
+
+    sentences = [("가.", [1], False), ("나.", [1], False)]
+    verdicts = [Verdict(verdict="fail", rule=6, reason="근거 없는 단정"), Verdict(verdict="fail", rule=1, reason="없음")]
+    with caplog.at_level("WARNING"):
+        assert keep_verified(sentences, verdicts) == []
+    conflict = [r.getMessage() for r in caplog.records if r.getMessage().startswith("SOURCE_CONFLICT")]
+    assert len(conflict) == 1 and "가." in conflict[0]

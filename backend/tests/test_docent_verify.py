@@ -133,3 +133,8 @@ def test_sync_batch_runs_without_an_event_loop_of_its_own(fake_model):
 def test_sync_batch_retries_and_rejects_like_the_async_path(fake_model):
     fake_model.outcomes = [TimeoutError("slow"), ConnectionError("reset"), ValueError("bad json")]
     assert verify_sentences([{"sentence": "가."}])[0].rule == -1
+
+
+def test_verdict_writes_the_reason_before_the_verdict():
+    # The structured output is generated in field order: the verdict must follow the reasoning.
+    assert list(verify.Verdict.model_fields) == ["reason", "rule", "verdict"]
