@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 import subprocess
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -116,10 +117,12 @@ def evaluate(session, cases: list[dict], lang: str = "ko") -> list[dict]:
         docent_service.retrieve = capture_retrieve
         docent_service.generate = capture_generate
         docent_service.verify_sentences = capture_verify
+        started = time.monotonic()
         try:
             response = docent_service.answer(
                 session, artwork_id, ChatRequest.model_validate(case), lang=lang
             )
+            row["elapsed_s"] = round(time.monotonic() - started, 2)
             row["response"] = response.model_dump(mode="json")
             expected_refused = row["expected"]["refused"]
             retrieved_ids = {
