@@ -21,11 +21,12 @@ from typing import Literal
 from sqlalchemy.orm import Session
 
 from app.core import timeutil
+from app.i18n import Lang
 from app.repositories import catalog_repository, recommendation_repository
 from app.repositories.recommendation_repository import Candidate
-from app.schemas.catalog import ArtistCard, ArtworkCard
+from app.schemas.catalog import ArtworkCard
 from app.schemas.recommendation import RecommendedArtist, RecommendedArtwork
-from app.services import catalog_service
+from app.services import catalog_i18n, catalog_service
 
 COUNT = 3
 LIKE_SEEDS = 10
@@ -46,7 +47,7 @@ def similar(db: Session, *, artwork_id: int) -> list[ArtworkCard]:
     return [catalog_service.to_artwork_card(*rows[i]) for i in ids if i in rows]
 
 
-def recommend_artworks(db: Session, *, user_id: int) -> list[RecommendedArtwork]:
+def recommend_artworks(db: Session, *, user_id: int, lang: Lang = "ko") -> list[RecommendedArtwork]:
     liked, seeds, kind = _seeds(db, user_id)
     pool = recommendation_repository.candidates(
         db, seed_ids=seeds, exclude_ids=set(liked), limit=POOL
@@ -62,8 +63,15 @@ def recommend_artworks(db: Session, *, user_id: int) -> list[RecommendedArtwork]
     if len(picked) < COUNT:
         taken = set(liked) | set(seeds)
         followed = recommendation_repository.followed_artist_ids(db, user_id=user_id)
+        followed_artists = catalog_repository.get_artists(db, followed)
         by_followed = [
-            (a.id, a.artist_id, f"팔로우한 {name}의 작품")
+            (
+                a.id,
+                a.artist_id,
+                _followed_reason(
+                    (followed_artists[a.artist_id].name_en or name) if lang == "en" else name, lang
+                ),
+            )
             for a, name in recommendation_repository.artworks_by_artists(
                 db, artist_ids=followed
             )
@@ -83,17 +91,17 @@ def recommend_artworks(db: Session, *, user_id: int) -> list[RecommendedArtwork]
     result = []
     for artwork_id, _, seed_id, reason in picked:
         if seed_id is not None and kind is not None:
-            reason = _seed_reason(rows[seed_id][0].title, kind)
+            seed = rows[seed_id][0]
+            reason = _seed_reason((seed.title_en if lang == "en" else None) or seed.title, kind, lang)
         artwork, name = rows[artwork_id]
-        result.append(
-            catalog_service.to_artwork_card(
-                artwork, name, RecommendedArtwork, reason=reason
-            )
-        )
+        card = catalog_service.to_artwork_card(artwork, name, RecommendedArtwork, reason=reason)
+        if lang == "en":
+            card = card.model_copy(update={"year_label": catalog_i18n.year_label_en(card.year_label)})
+        result.append(card)
     return result
 
 
-def recommend_artists(db: Session, *, user_id: int) -> list[RecommendedArtist]:
+def recommend_artists(db: Session, *, user_id: int, lang: Lang = "ko") -> list[RecommendedArtist]:
     """Artists ranked by summed similarity over the candidate pool, minus followed ones."""
 
     liked, seeds, kind = _seeds(db, user_id)
@@ -125,8 +133,9 @@ def recommend_artists(db: Session, *, user_id: int) -> list[RecommendedArtist]:
     for artist_id in ranked:
         reason = None
         if artist_id in nearest_seed and kind is not None:
-            reason = _seed_reason(seed_rows[nearest_seed[artist_id]][0].title, kind)
-        card = ArtistCard.model_validate(artists[artist_id])
+            seed = seed_rows[nearest_seed[artist_id]][0]
+            reason = _seed_reason((seed.title_en if lang == "en" else None) or seed.title, kind, lang)
+        card = catalog_service.artist_card(artists[artist_id], lang)
         result.append(RecommendedArtist(**card.model_dump(), reason=reason))
     return result
 
@@ -192,7 +201,13 @@ def _fill(
     return extra
 
 
-def _seed_reason(title: str, kind: SeedKind) -> str:
+def _followed_reason(name: str, lang: Lang) -> str:
+    return f"A work by {name}, whom you follow" if lang == "en" else f"팔로우한 {name}의 작품"
+
+
+def _seed_reason(title: str, kind: SeedKind, lang: Lang = "ko") -> str:
+    if lang == "en":
+        return f"Because you liked 『{title}』" if kind == "like" else f"Similar to 『{title}』, which you viewed recently"
     if kind == "like":
         return f"『{title}』{_josa(title, '을', '를')} 좋아해서"
     return f"최근 본 『{title}』{_josa(title, '과', '와')} 비슷해서"
