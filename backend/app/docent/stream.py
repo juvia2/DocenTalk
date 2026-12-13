@@ -171,7 +171,7 @@ async def answer_events(
                 )
             else:
                 if response.refused:
-                    logger.warning(
+                    logger.info(
                         "model refused: docs=%d answer=%r",
                         len(docs), str((latest or {}).get("answer"))[:80],
                     )

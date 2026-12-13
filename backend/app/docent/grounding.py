@@ -12,6 +12,7 @@ from app.rag.prompts import STYLE_RULES, build_system_prompt, parse_grounded_dra
 from app.schemas.chat import ChatRequest, ChatResponse, Source
 
 NO_EVIDENCE_MESSAGE = msg("no_evidence", "ko")
+HANGUL = re.compile(r"[가-힣]")
 
 
 def no_evidence(lang: Lang = "ko") -> str:
@@ -227,17 +228,10 @@ def validate_response(raw: dict, docs: Sequence[Document], lang: Lang = "ko") ->
     if re.search(r"https?://|www\.", draft.answer, re.IGNORECASE):
         raise ValueError("모델 답변에 URL이 포함되었습니다.")
     if draft.refused:
-        asks = r"어떤|어느|누구|무엇" if lang == "ko" else r"\b(?:which|who|what)\b"
-        clarification = (
-            len(draft.answer) <= 120
-            and draft.answer.endswith("?")
-            and bool(re.search(asks, draft.answer, re.IGNORECASE))
-        )
-        return ChatResponse(
-            answer=draft.answer if clarification else no_evidence(lang),
-            refused=True,
-            sources=[],
-        )
+        # 모델의 유보·되묻기 문장을 그대로 보인다. 비었거나 영어 답변에 한글이 섞였을 때만 고정 문구를 쓴다.
+        text = draft.answer.strip()
+        usable = bool(text) and (lang == "ko" or not HANGUL.search(text))
+        return ChatResponse(answer=text if usable else no_evidence(lang), refused=True, sources=[])
     used = set(draft.used_document_ids)
     sources = {}
     for doc in docs:

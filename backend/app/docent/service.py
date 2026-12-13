@@ -182,7 +182,7 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
             sources=[],
         )
     if response.refused:
-        logger.warning(
+        logger.info(
             "model refused: docs=%d draft.refused=%s used_ids=%s answer=%r",
             len(docs), draft.refused, draft.used_document_ids, draft.answer[:80],
         )

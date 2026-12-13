@@ -76,13 +76,15 @@ def _doc():
     return SimpleNamespace(metadata={"document_id": 1}, page_content="자료")
 
 
-def test_english_clarification_question_is_kept_but_other_refusals_use_english_fallback():
+def test_english_refusal_is_shown_but_korean_text_in_an_english_answer_uses_the_fallback():
     docs = [_doc()]
     ask = {"answer": "Which painting do you mean?", "refused": True, "used_document_ids": []}
     assert validate_response(ask, docs, "en").answer == "Which painting do you mean?"
     nope = {"answer": "I cannot say.", "refused": True, "used_document_ids": []}
-    assert validate_response(nope, docs, "en").answer == no_evidence("en")
-    assert validate_response(nope, docs).answer == grounding.NO_EVIDENCE_MESSAGE
+    assert validate_response(nope, docs, "en").answer == "I cannot say."
+    mixed = {"answer": "자료에 없어서 답하기 어렵습니다.", "refused": True, "used_document_ids": []}
+    assert validate_response(mixed, docs, "en").answer == no_evidence("en")
+    assert not HANGUL.search(validate_response(mixed, docs, "en").answer)
 
 
 def test_recommendation_answers_follow_lang():
