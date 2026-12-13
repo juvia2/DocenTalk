@@ -9,6 +9,7 @@ HANDOFF의 "다음 작업"을 위에서부터 순서대로 실행하고, 사용�
 - 팀 레포(SKNETWORKS-FAMILY-AICAMP/SKN35-3rd-1Team)를 원격으로 다시 추가하지 않는다.
 - 모바일(android/ios) 플랫폼은 추가하지 않는다 (앱 출시 보류, DECISIONS 참고).
 - `data/`, `docs/eval/*.json`, 팀 시절 기록 문서는 수정하지 않는다.
+- 테스트·진행 중 문제가 생기면 건마다 `docs/troubleshooting-YYYY-MM-DD-<주제>.md`를 만들어 발견→원인→조치→결과를 적고, 이후 진행도 같은 파일에 갱신한다. HANDOFF에는 한 줄 요약과 경로만 둔다.
 - 작업 종료 시 `docs/HANDOFF.md`에 변경·검증·미완료·다음 작업을 갱신하고, 결정은 `docs/DECISIONS.md`에 추가한다.
 
 ## 명령
