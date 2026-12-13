@@ -1207,3 +1207,8 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 미완료: 새 보정문 적재 뒤 전체 답변 평가는 다시 하지 않았다. 6번 규칙 정답 문장 추가, 검사 브랜치 병합, 알림 채널.
 - 2026-12-13 테마 컬렉션 영어: 모델이 한국어와 함께 영어 `name_en`·`description_en`을 같은 호출에서 만든다(`ThemeDraft` 필수 필드, 스냅샷 JSON에 함께 저장, DB 변경 없음). 영어 제목에도 작가·사조 이름 금지 규칙을 적용(영어 이름은 단어 경계로 검사, 성 4글자 이상)하고, 영어 설명 앞 문장은 "A collection that follows from ‘…’, which you liked/viewed."로 서버가 붙인다. `GET /me/collections/auto/{key}`·`POST /themes/refresh`가 `lang=en`이면 영어 이름·설명·안내 문구(`theme_*` 4개)와 영어 연도 표기를 준다. `GENERATION` 2→3이라 기존 스냅샷은 다음 열람 때 한 번 다시 만든다(영어가 없는 옛 스냅샷은 한국어로 나간다). 테스트 `tests/test_theme_collections_lang.py`, 전체 444개·ruff 통과.
 - 실제 모델로 DB 쓰기 없이 테마 3개를 만들어 봤다: 영어 제목·설명에 한글 없음, 작가 이름 없음. 영어 문구는 모델이 만든 것으로, 사람이 승인한 번역이 아니다(도슨트 영어 답변과 같은 성격). 화면(API 모드)에서 영어 테마가 보이는 것은 확인하지 못했다.
+
+## 2026-12-13 전체 답변 평가 재실행 (Claude Code, 사용자 지시)
+- 검사 1.2.0, 보정문 적재 후: 한국어 39문항 37 통과, 맥락 33 통과, 영어 47문항 44 통과. 빠진 문장 한국어 13/149, 맥락 27/207, 영어 18/159. `prompt-005`는 빠진 문장 0. 대조표 `docs/eval-runs/2026-12-13-full-after-sillok-note/dropped-vs-sources.md`, 정리 `docs/troubleshooting-2026-12-13-yuksangmyo-fact-check.md` 7-1c.
+- 발견: 검사가 이유에는 "pass여야 한다"고 쓰고 fail로 판정한 문장 3개(`context-009`·`030`·`031`). 미수정.
+- 미완료: 위 3건 원인, 기관 표시 없는 자료 문장 처리(자료에 표시를 달지, 검사를 유지할지), 6번 규칙 정답 문장, 병합, 알림 채널.
