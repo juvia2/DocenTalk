@@ -30,7 +30,7 @@ def test_differing_interpretations_must_be_named():
 
 def test_every_style_keeps_the_same_evidence_boundary():
     assert set(STYLE_RULES) == {"easy", "standard", "deep"}
-    assert PROMPT_VERSION == "docent-grounded-1.9.0"
+    assert PROMPT_VERSION == "docent-grounded-1.9.1"
     for style in STYLE_RULES:
         prompt = build_system_prompt(style)
         assert prompt.startswith(BASE_DOCENT_PROMPT)
@@ -128,7 +128,7 @@ def test_service_label_must_sit_in_the_same_sentence():
 
 
 def test_verifier_rules_cover_brackets_and_every_criterion():
-    assert VERIFIER_VERSION == "docent-verifier-1.5.0"
+    assert VERIFIER_VERSION == "docent-verifier-1.5.1"
     for marker in ("문장 끝 괄호", "감상 포인트", "earlier_sentences", "1. ", "2. ", "3. ", "4. ", "5. ", "6. ", "7. ", "rule에는",
                    "미루어 판단하지 않습니다", "원인과 결과로 이었는데"):
         assert marker in VERIFIER_RULES
@@ -190,3 +190,9 @@ def test_verifier_rule_six_covers_source_conflicts():
 def test_verifier_rules_apply_attribution_to_its_own_clause():
     assert "기관 표시는 그 표시가 붙은 절에만 적용" in VERIFIER_RULES
     assert "reason의 결론과 같아야 합니다" in VERIFIER_RULES
+
+
+def test_ownerless_views_may_be_told_as_handed_down_in_the_material():
+    # 답변 규칙이 시키는 표현을 검사 기준 8이 떨어뜨리면 안 된다.
+    assert "'자료에 전하는 해석', '자료에 전하는 이야기'는 여기에 들지 않습니다" in build_system_prompt("standard")
+    assert "'자료에 전하는 해석으로는', '자료에 전하는 이야기로는'은 이 기준에 해당하지 않는다" in VERIFIER_RULES
