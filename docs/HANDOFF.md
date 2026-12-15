@@ -2,9 +2,9 @@
 
 ## 지금 상태 (2026-12-14 밤 기준, 맨 위만 읽어도 된다)
 - 목표: 12/14(월) 국립중앙박물관 이인상전 제안 발송(`proposals/yi-in-sang-2026/월요일-작업표.md`). 최우선 원칙은 출처의 정확성(`docs/DECISIONS.md`).
-- 코드: 세 갈래(main / `feat/exhibition-review-access` / `feat/sentence-verification`)를 **`feat/integration`**(작업 폴더 `../Docentalk-integration`)에 합쳤다. 2026-12-16 확인: `main`에 병합돼 있고 `48727cc`까지 원격과 같다. 기록 `docs/troubleshooting-2026-12-14-integration.md`.
-- 검증: pytest 572 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과.
-- **막힌 것**: Anthropic API 크레딧 부족. 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
+- 코드: 세 갈래(main / `feat/exhibition-review-access` / `feat/sentence-verification`)를 **`feat/integration`**(작업 폴더 `../Docentalk-integration`)에 합쳤다. 2026-12-16 새벽 확인: `main`에 병합돼 있고 `e844fba`까지 원격과 같다. 작업 폴더 6개 모두 미커밋 변경·stash 없음. 기록 `docs/troubleshooting-2026-12-14-integration.md`, 야간 작업 보고 `docs/morning-report-2026-12-16.md`.
+- 검증(2026-12-16 `main`에서 재실행): pytest 573 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과(12-14). 스테이징 스크립트 예행 통과(12-16).
+- **막힌 것**: Anthropic API 크레딧 부족(2026-12-16 재확인, 여전히 400). Railway는 Free 플랜이라 새 프로젝트 생성 불가(`docs/troubleshooting-2026-12-14-deploy.md`). 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
 - 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
 - NVIDIA 4종×3스타일 비교(Claude 기준선 없음): `docs/nvidia-mode-placement-2026-12-14.md`. NVIDIA 중에서는 super만 후보, 배치는 승인 대기.
 - 맨 아래 "미완료·위험"과 "다음 작업 A~F"는 2026-11-11 기준 이력이다(오래됨). 현재 기준은 이 절과 위 승인 문서다.
