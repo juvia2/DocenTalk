@@ -2,7 +2,7 @@
 
 ## 지금 상태 (2026-12-14 밤 기준, 맨 위만 읽어도 된다)
 - 목표: 12/14(월) 국립중앙박물관 이인상전 제안 발송(`proposals/yi-in-sang-2026/월요일-작업표.md`). 최우선 원칙은 출처의 정확성(`docs/DECISIONS.md`).
-- 코드: 세 갈래(main / `feat/exhibition-review-access` / `feat/sentence-verification`)를 **`feat/integration`**(작업 폴더 `../Docentalk-integration`)에 합쳤다. `main`에는 병합하지 않았고 푸시도 하지 않았다(승인 대기). 기록 `docs/troubleshooting-2026-12-14-integration.md`.
+- 코드: 세 갈래(main / `feat/exhibition-review-access` / `feat/sentence-verification`)를 **`feat/integration`**(작업 폴더 `../Docentalk-integration`)에 합쳤다. 2026-12-16 확인: `main`에 병합돼 있고 `48727cc`까지 원격과 같다. 기록 `docs/troubleshooting-2026-12-14-integration.md`.
 - 검증: pytest 572 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과.
 - **막힌 것**: Anthropic API 크레딧 부족. 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
 - 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
@@ -1362,3 +1362,9 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 구현(`main` 커밋 `3a2bbbd`, `b638573`): `LLM_PROVIDER=nvidia`이면 `docent/service.py` `generate`, `docent/scope.py`, `services/collection_assistant.py`가 `app/clients/nvidia_client.py`(httpx, `response_format=json_object`)로 간다. 기본값 `claude`라 운영 동작은 같다. `stream.py`(스트리밍)는 아직 Claude 전용. `eval_docent.py`는 manifest에 provider를 적는다. 환경변수: `NVIDIA_API_KEY`, `NVIDIA_MODEL`, `NVIDIA_TIMEOUT`.
 - 평가(프롬프트 1.6.6, 한국어 39문항, 1회): 결과는 `docs/eval-runs/2026-12-13-nvidia-*`(gitignore라 로컬에만 있음). 기준은 `2026-12-12-brackets-1.6.6`(Sonnet 5.5). 근거 없는 단정은 laguna-xs-2.1(`evidence-002` "행복했어"), 사실 오류는 nemotron-3.5-lightning(`prompt-002` 그린 시기를 5월로, 자료는 5월은 임대·9월에 그림), 실행 오류는 nemotron-3.5-super(`fact-009` 검증 오류 503). 사람의 의미·출처 대조와 반복 측정은 하지 않았다.
 - 미완료: 범위 판단 단독 비교, 영어 세트, 예비 전환(fallback) 로직, 약관상 실서비스 예비 경로 가능 여부 확인.
+
+## 2026-12-16 문단별 출처 화면 확인 · 규칙 모순 수정 (Claude Code)
+- 화면 확인: 실제 서버(TiDB·Chroma 검색)에서 모델 출력만 고정 문장으로 바꾸고 웹 빌드(`ARTLOG_DEMO=false`)를 붙여 《베토벤 프리즈》 Deep 답변을 봤다. 문장이 하나씩 나오고, 근거 없는 문장은 빠지고, 문단 끝에 `1` / `2` / `1 · 2`가 붙으며 아래 칩 "1 · 벨베데레 미술관", "2 · 레오폴트 미술관"과 맞는다. 비로그인·한국어만 봤다.
+- 규칙 수정(`8a4af22`, 프롬프트 1.9.1·검사 1.5.1): 답변 규칙은 주체가 적히지 않은 해석을 "자료에 전하는 해석"이라고 말하라는데 검사 기준 8(어느 자료인지 밝히지 않는 출처 구절)이 그 문장을 떨어뜨릴 수 있었다. 양쪽에 예외로 적었다. pytest 573·ruff 통과.
+- 미검증: Anthropic 크레딧이 여전히 부족해(12-16 호출 400) 새 규칙의 실제 답변 평가는 못 했다.
+- 다음 작업: (사용자) 크레딧 충전 → 전체 평가(한국어·맥락·영어) 후 현재 DB와 대조.
