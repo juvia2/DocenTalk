@@ -14,7 +14,9 @@ class Answer(BaseModel):
     answer: str
 
 
-SETTINGS = SimpleNamespace(nvidia_api_key=SecretStr("nvapi-test"), nvidia_model="m", nvidia_timeout=5)
+SETTINGS = SimpleNamespace(
+    nvidia_api_key=SecretStr("nvapi-test"), nvidia_model="m", nvidia_timeout=5, nvidia_call_log=""
+)
 
 
 def reply(status: int, content: str | None = None) -> httpx.Response:
@@ -58,3 +60,21 @@ def test_retries_after_429(monkeypatch):
     monkeypatch.setattr(httpx, "post", lambda *a, **k: next(replies))
 
     assert nvidia_client.structured(Answer, "지시", {}).answer == "ok"
+
+
+def test_each_call_appends_one_history_line(monkeypatch, tmp_path):
+    """성공·실패 모두 모델·작업·소요 초·상태가 JSONL 한 줄로 남는다."""
+    import json
+
+    log = tmp_path / "nvidia" / "calls.jsonl"
+    monkeypatch.setattr(nvidia_client, "get_settings", lambda: SimpleNamespace(**{**vars(SETTINGS), "nvidia_call_log": str(log)}))
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply(200, '{"answer": "ok"}'))
+    nvidia_client.structured(Answer, "지시", {})
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply(200, None))
+    with pytest.raises(ValueError):
+        nvidia_client.structured(Answer, "지시", {})
+
+    first, second = [json.loads(line) for line in log.read_text().splitlines()]
+    assert first["model"] == "m" and first["task"] == "Answer" and first["status"] == 200
+    assert first["attempts"] == 1 and first["finish_reason"] == "stop" and "seconds" in first and "error" not in first
+    assert second["error"].startswith("ValueError")

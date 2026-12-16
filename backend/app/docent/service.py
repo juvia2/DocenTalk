@@ -168,6 +168,11 @@ def answer(db: Session, artwork_id, body, user_id=None, lang: Lang = "ko"):
     if not docs:
         logger.warning("no documents retrieved: artwork_id=%s question=%r", artwork_id, body.question[:60])
         return _reply(no_evidence(lang), lang, refused=True)
+    return grounded_answer(db, art, body, docs, user_id, lang)
+
+
+def grounded_answer(db: Session, art, body, docs, user_id, lang: Lang):
+    """검색된 자료로 완성된 답 하나를 만든다. 스트리밍이 없는 NVIDIA 경로도 여기를 쓴다."""
     data = context(art, body, docs, lang, artist_name_en(db, art, lang))
     draft = generate(GroundedAnswer, instructions(db, user_id, body.explanation_style, lang), data)
 

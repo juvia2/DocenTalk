@@ -51,6 +51,27 @@ def _server_copy(response: ChatResponse, lang: Lang) -> list[ChatEvent]:
     return [("sentence", sentence) for sentence in response.speech]
 
 
+async def keepalive(events: AsyncIterator[ChatEvent], every: float = 15.0) -> AsyncIterator[ChatEvent | None]:
+    """이벤트가 `every`초 동안 없으면 None을 끼워 넣는다. 스트리밍이 없는 모델(NVIDIA)은 첫 문장까지 30~60초가
+    걸리는데, 화면은 45초 동안 아무 줄도 못 받으면 끊는다. 호출하는 쪽이 None을 SSE 주석으로 내보낸다."""
+    iterator = events.__aiter__()
+    pending = asyncio.ensure_future(iterator.__anext__())
+    try:
+        while True:
+            done, _ = await asyncio.wait({pending}, timeout=every)
+            if not done:
+                yield None
+                continue
+            try:
+                yield pending.result()
+            except StopAsyncIteration:
+                return
+            pending = asyncio.ensure_future(iterator.__anext__())
+    finally:
+        if not pending.done():
+            pending.cancel()
+
+
 async def answer_events(
     db: Session, *, artwork_id: int, body: ChatRequest, user_id: int | None, lang: Lang = "ko"
 ) -> AsyncIterator[ChatEvent]:
@@ -135,6 +156,13 @@ async def answer_events(
                 answer=no_evidence(lang),
                 refused=True,
                 sources=[],
+            )
+            for event in _server_copy(response, lang):
+                yield event
+        elif get_settings().llm_provider == "nvidia":
+            # NVIDIA 경로는 스트리밍이 없다(시험 단계용). 완성된 답을 문장 단위로 내보낸다.
+            response = await run_in_threadpool(
+                docent_service.grounded_answer, db, art, body, docs, user_id, lang
             )
             for event in _server_copy(response, lang):
                 yield event

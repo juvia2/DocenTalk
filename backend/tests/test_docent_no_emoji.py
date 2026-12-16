@@ -54,7 +54,7 @@ def test_streamed_text_never_contains_emoji(monkeypatch):
     monkeypatch.setattr(stream, "classify_artwork", lambda *a: SimpleNamespace(kind="rag"))
     monkeypatch.setattr(stream.docent_scope, "is_artwork_request", lambda *a: True)
     monkeypatch.setattr(stream, "retrieve", lambda *a: [DOC])
-    monkeypatch.setattr(stream, "get_settings", lambda: SimpleNamespace(anthropic_api_key="k", assistant_model="m"))
+    monkeypatch.setattr(stream, "get_settings", lambda: SimpleNamespace(anthropic_api_key="k", assistant_model="m", llm_provider="claude"))
     monkeypatch.setattr(stream.docent_service, "instructions", lambda *a: "")
 
     class FakeModel:

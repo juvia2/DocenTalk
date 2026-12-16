@@ -102,6 +102,8 @@ class Settings(BaseSettings):
     nvidia_api_key: SecretStr | None = Field(default=None, validation_alias="NVIDIA_API_KEY")
     nvidia_model: str = Field(default="", validation_alias="NVIDIA_MODEL")
     nvidia_timeout: float = Field(default=120, validation_alias="NVIDIA_TIMEOUT")
+    # 호출마다 모델·소요 초·토큰·상태를 한 줄 JSON으로 덧붙이는 파일. 빈 값이면 서버 로그에만 남긴다.
+    nvidia_call_log: str = Field(default="", validation_alias="NVIDIA_CALL_LOG")
     mcp_allowed_hosts: str = "localhost,localhost:*,127.0.0.1,127.0.0.1:*"
     embedding_model: str = Field(default="voyage-4", validation_alias="EMBEDDING_MODEL")
     embedding_batch_size: int = Field(default=100, validation_alias="EMBEDDING_BATCH_SIZE")

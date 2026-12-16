@@ -194,9 +194,13 @@ async def ask_stream(
         # 이 요청의 검색·작가 별칭을 전시 폴더의 것으로 바꾼다. 요청마다 컨텍스트가 따로라 되돌릴 필요가 없다.
         registry.current.set(view.site)
         try:
-            async for event, payload in docent_stream.answer_events(
+            async for item in docent_stream.keepalive(docent_stream.answer_events(
                 db, artwork_id=artwork_id, body=body, user_id=None, lang=lang
-            ):
+            )):
+                if item is None:
+                    yield ": keepalive\n\n"
+                    continue
+                event, payload = item
                 if event == "done":
                     assert isinstance(payload, ChatResponse)
                     frame = payload.model_dump(mode="json")

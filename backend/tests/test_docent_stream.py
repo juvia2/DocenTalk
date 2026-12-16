@@ -23,7 +23,7 @@ DOC = SimpleNamespace(
 )
 
 
-def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None, probe=None):
+def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None, probe=None, provider="claude"):
     """RAG 경로를 가짜 모델로 돌린다. partials 는 파서가 차례로 내놓는 부분 결과다."""
     monkeypatch.setattr(
         docent_stream.catalog_service, "get_artwork",
@@ -34,7 +34,7 @@ def _rag(monkeypatch, partials, *, fail_after=False, saved=None, styles=None, pr
     monkeypatch.setattr(docent_stream, "retrieve", lambda *args: [DOC])
     monkeypatch.setattr(
         docent_stream, "get_settings",
-        lambda: SimpleNamespace(anthropic_api_key="test", assistant_model="mock"),
+        lambda: SimpleNamespace(anthropic_api_key="test", assistant_model="mock", llm_provider=provider),
     )
     monkeypatch.setattr(
         docent_stream.docent_service, "instructions",
@@ -461,3 +461,36 @@ def test_sentence_events_carry_the_paragraph_they_belong_to(monkeypatch):
     events = _rag(monkeypatch, [{"refused": False, "sentences": items}])
     assert [p.paragraph for name, p in events if name == "sentence"] == [1, 2]
     assert events[-1][1].answer == "가.\n\n나."
+
+
+def test_nvidia_provider_sends_the_finished_answer_sentence_by_sentence(monkeypatch):
+    """NVIDIA 경로는 스트리밍이 없다. 검색된 자료로 완성된 답을 받아 문장 단위로 보낸다."""
+    from app.schemas.chat import ChatResponse
+
+    calls = []
+    monkeypatch.setattr(
+        docent_stream.docent_service, "grounded_answer",
+        lambda db, art, body, docs, user_id, lang: calls.append((docs, user_id, lang))
+        or ChatResponse(answer="첫 문장입니다. 둘째 문장입니다.", refused=False, sources=[]),
+    )
+    saved = []
+    events = _rag(monkeypatch, [{"refused": False, "sentences": []}], saved=saved, provider="nvidia")
+
+    assert calls == [([DOC], 3, "ko")]  # 모델 스트림 대신 완성 답 한 번
+    assert _texts(events) == ["첫 문장입니다.", "둘째 문장입니다."]
+    assert events[-1][0] == "done" and events[-1][1].answer == "첫 문장입니다. 둘째 문장입니다."
+    assert len(saved) == 1
+
+
+def test_keepalive_fills_long_gaps_with_none_and_passes_events_through():
+    async def slow():
+        yield ("sentence", "하나")
+        await asyncio.sleep(0.05)
+        yield ("done", "둘")
+
+    async def collect():
+        return [item async for item in docent_stream.keepalive(slow(), every=0.01)]
+
+    items = asyncio.run(collect())
+    assert items[0] == ("sentence", "하나") and items[-1] == ("done", "둘")
+    assert items.count(None) >= 1 and set(items[1:-1]) == {None}

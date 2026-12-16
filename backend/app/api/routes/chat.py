@@ -57,9 +57,13 @@ async def ask_stream(
 
     async def events():
         try:
-            async for event, payload in docent_stream.answer_events(
+            async for item in docent_stream.keepalive(docent_stream.answer_events(
                 db, artwork_id=artwork_id, body=body, user_id=user.id if user else None, lang=lang
-            ):
+            )):
+                if item is None:
+                    yield ": keepalive\n\n"
+                    continue
+                event, payload = item
                 if event == "done":
                     assert isinstance(payload, ChatResponse)
                     if user is not None:
