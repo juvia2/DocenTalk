@@ -1,4 +1,4 @@
-# HANDOFF — Docentalk 솔로 포크 (2026-12-14 갱신)
+# HANDOFF — Docentalk 솔로 포크 (2026-12-17 갱신)
 
 ## 지금 상태 (2026-12-14 밤 기준, 맨 위만 읽어도 된다)
 - 목표: 12/14(월) 국립중앙박물관 이인상전 제안 발송(`proposals/yi-in-sang-2026/월요일-작업표.md`). 최우선 원칙은 출처의 정확성(`docs/DECISIONS.md`).
@@ -8,6 +8,7 @@
 - 검수 대기 26건 숫자 대조 정리(2026-12-16, data 미수정, 크레딧은 이날 다시 확인해도 부족): `docs/troubleshooting-2026-12-16-pending-doc-numbers.md`.
 - 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
 - NVIDIA 4종×3스타일 비교(Claude 기준선 없음): `docs/nvidia-mode-placement-2026-12-14.md`. NVIDIA 중에서는 super만 후보, 배치는 승인 대기.
+- **NVIDIA 병행안 C 적용(2026-12-17)**: 로컬·시험은 `LLM_PROVIDER=nvidia`(super)로 기능 확인, 운영은 claude 그대로. 채팅 스트리밍 경로도 NVIDIA로 동작하고(완성 답을 문장 단위로 송출, 15초마다 SSE 주석 keepalive), 호출마다 `NVIDIA_CALL_LOG`(JSONL)에 모델·소요 초·토큰이 쌓인다. 아래 "2026-12-17" 절 참고.
 - 맨 아래 "미완료·위험"과 "다음 작업 A~F"는 2026-11-11 기준 이력이다(오래됨). 현재 기준은 이 절과 위 승인 문서다.
 
 
@@ -1369,3 +1370,14 @@ claude "CLAUDE.md와 docs/HANDOFF.md, docs/DECISIONS.md를 읽고 '다음 작업
 - 규칙 수정(`8a4af22`, 프롬프트 1.9.1·검사 1.5.1): 답변 규칙은 주체가 적히지 않은 해석을 "자료에 전하는 해석"이라고 말하라는데 검사 기준 8(어느 자료인지 밝히지 않는 출처 구절)이 그 문장을 떨어뜨릴 수 있었다. 양쪽에 예외로 적었다. pytest 573·ruff 통과.
 - 미검증: Anthropic 크레딧이 여전히 부족해(12-16 호출 400) 새 규칙의 실제 답변 평가는 못 했다.
 - 다음 작업: (사용자) 크레딧 충전 → 전체 평가(한국어·맥락·영어) 후 현재 DB와 대조.
+
+## 2026-12-17 NVIDIA 병행안 C: 시험 단계는 NVIDIA super로 기능 확인, 호출 이력 기록 (사용자 지시)
+- 병행안 4가지(C 환경 분리 / A 역할 분담 / B 예비 전환 / E 평가 심판 분리)를 비교해 C를 택했다(`docs/DECISIONS.md` 2026-12-17). 근거: 코드 변경이 가장 적고 NVIDIA 무료 약관(프로토타이핑·시험 용도) 안이다. A는 범위 판단 단독 비교 뒤, B는 약관 확인 뒤에만 다시 본다.
+- 구현:
+  - `docent/service.py`: `answer`의 자료 이후 부분을 `grounded_answer(db, art, body, docs, user_id, lang)`로 분리.
+  - `docent/stream.py`: RAG 경로에서 `llm_provider == "nvidia"`이면 Claude 스트림 대신 `grounded_answer`를 불러 완성 답을 문장 단위로 송출. `keepalive(events, every=15)`가 이벤트 공백 15초마다 `None`을 끼우고, 두 스트림 라우트(`routes/chat.py`, `routes/exhibition_sites.py`)가 이를 SSE 주석 `: keepalive`로 내보낸다. 이유: 화면(`frontend/lib/api/artlog_api.dart`)은 응답 헤더 45초, 줄 사이 공백 45초면 끊는데, keepalive 없이는 헤더가 첫 문장과 함께 나가 super의 40~62초 대기에 걸렸다(측정: 헤더 40.7초). keepalive 뒤에는 헤더 15.0초, 문장 28.6초.
+  - `clients/nvidia_client.py`: 호출마다 `{ts, model, task(스키마 이름), attempts, status, finish_reason, usage, seconds, error}` 한 줄 JSON을 서버 로그와 `NVIDIA_CALL_LOG` 파일에 덧붙인다. 설정 `nvidia_call_log`(`core/config.py`), `.env.example`에 `LLM_PROVIDER`·`NVIDIA_MODEL`·`NVIDIA_CALL_LOG` 추가.
+  - 로컬 `.env`에 `LLM_PROVIDER=nvidia`, `NVIDIA_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b`, `NVIDIA_CALL_LOG=<repo>/docs/eval-runs/nvidia-calls.jsonl`(git 제외)을 넣었다. **운영(Railway)에는 넣지 않는다.**
+- 검증: pytest 576(새 테스트 3: NVIDIA 스트림 분기, keepalive, 호출 이력 줄), ruff 통과. 로컬 서버(8010, `SSL_CERT_FILE=$(uv run python -m certifi)` 필요 — HANDOFF 위 "로컬 TLS 주의"와 같은 문제)에서 작품 17(《죽은 어머니 I》)로 4문항 실호출: 답변 3건 모두 문장 송출·done 수신, 규칙 거절 1건(저녁 메뉴)은 2초. 호출 이력 8줄 기록(ScopeDecision 1.8~32.6초, GroundedAnswer 6.7~37.8초; 추론 토큰 141~4020). Flutter 화면으로 직접 돌리지는 않았다(파서가 `:` 주석 줄을 무시하는 것은 코드로 확인).
+- 이력 읽는 법: `python3 -c "import json,sys;[print(r['ts'],r['task'],r['seconds'],r.get('status'),r.get('error','')) for r in map(json.loads,open('docs/eval-runs/nvidia-calls.jsonl'))]"`. 질문 본문은 기록하지 않는다.
+- 미완료: super의 동시 부하(429) 시험, 범위 판단 단독 비교(A의 전제), NVIDIA 약관 원문 확인(B의 전제). 모드별 스타일 배치(C2)는 여전히 Claude 기준선이 없어 미결.
