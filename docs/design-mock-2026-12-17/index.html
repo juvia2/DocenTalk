@@ -77,6 +77,7 @@ section { scroll-margin-top: 64px; }
 .stop h2 { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); font-weight: 500; line-height: 1.3; margin-bottom: 14px; }
 .stop p { color: var(--cream-70); max-width: 34ch; font-size: 15.5px; }
 .stop .src { font-size: 12.5px; color: var(--cream-45); margin-top: 14px; }
+.stop .go { display: inline-block; align-self: flex-start; margin-top: 22px; padding: 10px 18px; background: var(--cream); color: var(--dark); font-size: 14px; }
 /* 첫 상태: 작품 라벨. 처음 켜질 때만 줄줄이 떠오른다 */
 .stop.lead-in > * { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
 .stop.lead-in > :nth-child(1) { animation-delay: .9s } .stop.lead-in > :nth-child(2) { animation-delay: 1.05s } .stop.lead-in > :nth-child(3) { animation-delay: 1.2s } .stop.lead-in > :nth-child(4) { animation-delay: 1.35s } .stop.lead-in > :nth-child(5) { animation-delay: 1.5s }
@@ -93,34 +94,8 @@ section { scroll-margin-top: 64px; }
 .hint { position: absolute; left: 28px; bottom: -34px; font-size: 12px; color: var(--cream-45); opacity: 0; transition: opacity .5s; }
 .hint.on { opacity: 1; }
 
-/* ───── 3. 도슨트에게 묻기: 질문을 고르면 답이 쓰여 내려감 ───── */
-.ask { padding: 24px var(--pad) 96px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(20px, 4vw, 64px); }
-.ask .box { grid-column: 1; border: 1px solid var(--line-d); background: var(--dark-2); padding: clamp(20px, 3vw, 36px); }
-.ask h2 { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; margin-bottom: 4px; }
-.ask .sub { color: var(--cream-70); font-size: 14px; margin-bottom: 20px; }
-.styles { display: flex; gap: 6px; margin-bottom: 18px; }
-.styles button { font-size: 13px; padding: 6px 13px; border: 1px solid var(--line-d); border-radius: 999px; color: var(--cream-70); transition: border-color .3s, color .3s, background .3s; }
-.styles button[aria-pressed="true"] { border-color: var(--seal); color: var(--cream); }
-.qs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.qs button { font-size: 14px; padding: 9px 14px; border: 1px solid var(--line-d); transition: border-color .3s, background .3s, transform .3s var(--ease); }
-.qs button:hover, .qs button:focus-visible { border-color: var(--cream-45); transform: translateY(-1px); }
-.qs button[aria-pressed="true"] { background: var(--cream); color: var(--dark); border-color: var(--cream); }
-.answer { border-top: 1px solid var(--line-d); padding-top: 18px; min-height: 120px; }
-.answer .who { font-size: 12px; color: var(--seal); letter-spacing: .06em; margin-bottom: 8px; }
-.answer .txt { font-family: var(--serif); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.75; min-height: 3.5em; }
-.answer .txt.typing::after { content: ''; display: inline-block; width: .5em; height: 1em; vertical-align: -.15em; margin-left: 2px; background: var(--seal); animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.answer .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; font-size: 12.5px; color: var(--cream-45); }
-.answer .foot span.b { border: 1px solid var(--line-d); padding: 4px 10px; color: var(--cream-70); }
-.input { display: flex; gap: 8px; margin-top: 18px; }
-.input input { flex: 1; min-width: 0; font: inherit; color: var(--cream); background: var(--dark); border: 1px solid var(--line-d); padding: 11px 14px; }
-.input input::placeholder { color: var(--cream-45); }
-.input button { background: var(--cream); color: var(--dark); padding: 0 18px; }
-.ask aside { grid-column: 2; align-self: end; font-size: 14px; color: var(--cream-70); border-left: 1px solid var(--line-d); padding-left: 18px; }
-.ask aside b { display: block; color: var(--cream); font-weight: 500; margin-bottom: 6px; }
-
 /* ───── 3b. 취향이 이어지는 다음 그림 (추천 3점 + 이유) ───── */
-.picks { padding: 0 var(--pad) 88px; }
+.picks { padding: 72px var(--pad) 88px; }
 .picks .sec-h h2, .themes .sec-h h2 { color: var(--cream); }
 .picks .sec-h p, .themes .sec-h p { color: var(--cream-70); }
 .picks .sec-h a, .themes .sec-h a { color: var(--gold, #C3AE85); color: var(--cream-70); border-color: var(--cream-45); }
@@ -130,22 +105,6 @@ section { scroll-margin-top: 64px; }
 .pick b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.35; }
 .pick span { display: block; font-size: 13px; color: var(--cream-45); margin-top: 2px; }
 .pick .why { font-size: 13.5px; color: var(--cream-70); margin-top: 12px; padding-left: 10px; border-left: 2px solid var(--seal); }
-
-/* ───── 3c. 오늘의 테마: 좋아요·감상 기록에서 고른 그림 묶음 ───── */
-.themes { padding: 0 var(--pad) 96px; }
-.theme3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.theme { position: relative; display: block; padding-top: 150px; }
-.theme .stack { position: absolute; left: 0; top: 0; width: 100%; height: 150px; }
-.theme .stack img { position: absolute; top: 0; width: 44%; height: 100%; object-fit: cover; box-shadow: 0 16px 30px -18px rgba(0,0,0,.9); border: 1px solid rgba(255,255,255,.08); transition: transform .7s var(--ease); }
-.theme .stack img:nth-child(1) { left: 0; transform: rotate(-4deg); z-index: 1; }
-.theme .stack img:nth-child(2) { left: 26%; top: 0; height: 100%; z-index: 2; }
-.theme .stack img:nth-child(3) { left: 52%; transform: rotate(4deg); z-index: 1; }
-.theme:hover .stack img:nth-child(1) { transform: rotate(-9deg) translate(-8px, -6px); }
-.theme:hover .stack img:nth-child(2) { transform: translateY(-14px); }
-.theme:hover .stack img:nth-child(3) { transform: rotate(9deg) translate(8px, -6px); }
-.theme b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; margin-top: 22px; }
-.theme p { font-size: 13.5px; color: var(--cream-70); margin-top: 4px; }
-.theme small { display: block; font-size: 12px; color: var(--cream-45); margin-top: 8px; }
 
 /* ───── 3d. 지금 열리는 전시 ───── */
 .now { background: var(--dark-2); border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); padding: 22px var(--pad); display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
@@ -162,24 +121,6 @@ section { scroll-margin-top: 64px; }
 .mv button[aria-pressed="true"] { background: var(--ink); color: var(--hanji); border-color: var(--ink); }
 .mv button[aria-pressed="true"] small { color: var(--hanji); opacity: .6; }
 .masonry figure.hide { display: none; }
-
-/* ───── 4b. 감상 캘린더: 본 날에 그림이 남는다 ───── */
-.cal { background: var(--hanji-2); color: var(--ink); padding: 72px var(--pad) 80px; display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
-.cal .sec-h { flex-direction: column; align-items: flex-start; }
-.cal .sum { font-family: var(--serif); font-size: 26px; font-weight: 500; margin-top: 8px; }
-.cal .notice { font-size: 12.5px; color: var(--ink-45); margin-top: 12px; }
-.cal .nav { display: flex; gap: 14px; align-items: center; margin-top: 22px; font-size: 14px; color: var(--ink-70); }
-.cal .nav button { border: 1px solid var(--line-l); width: 30px; height: 30px; border-radius: 50%; }
-.grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.grid7 .dow { font-size: 11.5px; color: var(--ink-45); text-align: center; padding-bottom: 4px; }
-.day { position: relative; aspect-ratio: 1; background: var(--hanji); border: 1px solid var(--line-l); overflow: hidden; }
-.day.pad { background: transparent; border-color: transparent; }
-.day i { position: absolute; left: 6px; top: 4px; font-size: 11.5px; font-style: normal; color: var(--ink-45); z-index: 1; }
-.day img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .6s var(--ease); }
-.day:hover img { transform: scale(1.06); }
-.day.has i { color: var(--hanji); text-shadow: 0 0 6px rgba(0,0,0,.7); }
-.day.has::after { content: attr(data-n) '점'; position: absolute; right: 5px; bottom: 4px; font-size: 11px; color: var(--hanji); background: rgba(38,36,33,.6); padding: 1px 6px; }
-.day.today { outline: 2px solid var(--seal); outline-offset: -2px; }
 
 /* ───── 4. 보관실: 한지 벽, 그림이 줄마다 차례로 드러남 ───── */
 .archive { background: var(--hanji); color: var(--ink); padding: 88px var(--pad) 96px; }
@@ -200,27 +141,6 @@ section { scroll-margin-top: 64px; }
 .masonry figure:hover .seal, .seal[aria-pressed="true"], .touch .seal { opacity: 1; transform: none; }
 .seal[aria-pressed="true"] { background: var(--seal); color: var(--hanji); animation: stamp .45s var(--ease); }
 @keyframes stamp { 0% { transform: scale(1.7) rotate(-10deg); opacity: .4 } 60% { transform: scale(.94) rotate(-2deg); opacity: 1 } 100% { transform: none } }
-
-/* ───── 5. 다른 시선: 가로로 넘기는 감상 노트 ───── */
-.voices { background: var(--hanji-2); color: var(--ink); padding: 72px 0 80px; }
-.voices .sec-h { padding: 0 var(--pad); }
-.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--pad) 16px; scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.note { flex: 0 0 min(78vw, 360px); scroll-snap-align: start; background: var(--hanji); border: 1px solid var(--line-l); padding: 22px 24px; display: grid; grid-template-columns: 56px 1fr; gap: 16px; }
-.note img { width: 56px; height: 72px; object-fit: cover; }
-.note p { font-family: var(--serif); font-size: 16px; line-height: 1.7; }
-.note small { display: block; margin-top: 10px; font-size: 12.5px; color: var(--ink-45); }
-.rail-hint { padding: 0 var(--pad); font-size: 12.5px; color: var(--ink-45); }
-
-/* ───── 6. 작가 ───── */
-.artists { background: var(--hanji); color: var(--ink); padding: 72px var(--pad) 120px; }
-.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 40px; }
-.roster a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line-l); transition: padding-left .4s var(--ease); }
-.roster a:hover { padding-left: 10px; }
-.roster .nm { font-family: var(--serif); font-size: 24px; font-weight: 500; white-space: nowrap; }
-.roster .nm small { font-family: var(--sans); font-size: 13px; color: var(--ink-45); margin-left: 10px; font-weight: 400; }
-.roster .mvn { font-size: 13px; color: var(--ink-70); white-space: nowrap; }
-.roster .sum { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-70); line-height: 1.6; }
 
 .ftr { background: var(--dark); color: var(--cream-45); font-size: 13px; padding: 36px var(--pad) calc(36px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
 
@@ -278,7 +198,7 @@ section { scroll-margin-top: 64px; }
 <header class="hdr" id="hdr">
   <a class="brand" href="#top">Docentalk</a>
   <nav class="nav" aria-label="주 메뉴">
-    <a class="on" href="#top">발견하기</a><a href="#archive">작품 리스트</a><a href="#voices">감상 피드</a><a href="#artists">내 피드</a>
+    <a class="on" href="#top">발견하기</a><a href="#">작품 리스트</a><a href="#">감상 피드</a><a href="#">내 피드</a>
   </nav>
   <span class="pill">EN</span>
 </header>
@@ -324,35 +244,13 @@ section { scroll-margin-top: 64px; }
       <article class="stop" data-z="1.15" data-ox="50%" data-oy="40%" data-m="">
         <p class="n">네 번째</p>
         <h2>여러 시점을 한 화면에</h2>
-        <p>진경산수는 눈앞의 풍경을 사진처럼 옮긴 것이 아니라, 여러 시점과 이동 경험을 한 화면에 조직한 그림입니다. 이제 궁금한 것을 물어보세요.</p>
+        <p>진경산수는 눈앞의 풍경을 사진처럼 옮긴 것이 아니라, 여러 시점과 이동 경험을 한 화면에 조직한 그림입니다.</p>
         <p class="src">작가 설명</p>
+        <a class="go" href="#">작품 페이지에서 도슨트에게 묻기</a>
       </article>
       <p class="hint" id="hint">계속 내리면 다음 설명으로 넘어갑니다</p>
     </div>
   </div>
-</section>
-
-<!-- 3. 도슨트에게 묻기 -->
-<section class="ask" id="ask" aria-label="도슨트와 대화">
-  <div class="box">
-    <h2>무엇이 궁금한가요?</h2>
-    <p class="sub">설명 방식을 고르고 작품에 관해 물어보세요.</p>
-    <div class="styles" role="group" aria-label="설명 방식">
-      <button aria-pressed="true">쉽게</button><button aria-pressed="false">기본</button><button aria-pressed="false">깊이 있게</button>
-    </div>
-    <div class="qs" id="qs">
-      <button data-q="where" aria-pressed="false">어디부터 보면 좋을까요?</button>
-      <button data-q="when" aria-pressed="false">언제 그린 작품인가요?</button>
-      <button data-q="artist" aria-pressed="false">작가에 대해 알려주세요</button>
-    </div>
-    <div class="answer">
-      <p class="who">도슨트</p>
-      <p class="txt serif" id="atxt">질문을 고르면 이 자리에 답이 쓰입니다.</p>
-      <div class="foot"><span id="basis"></span><span class="b">글로 보기</span><span class="b">여성 목소리로 듣기</span><span class="b">남성 목소리로 듣기</span></div>
-    </div>
-    <form class="input" onsubmit="return false"><input type="text" placeholder="이 그림에 대해 궁금한 점을 물어보세요." aria-label="질문"><button type="submit">보내기</button></form>
-  </div>
-  <aside><b>지금 전시장에 계신가요?</b>위치를 확인하면 이곳에 관람 기록이 남아요. <a href="#" style="color:var(--cream);border-bottom:1px solid var(--cream-45)">다녀온 전시</a></aside>
 </section>
 
 <!-- 3b. 취향이 이어지는 다음 그림 -->
@@ -365,28 +263,11 @@ section { scroll-margin-top: 64px; }
   </div>
 </section>
 
-<!-- 3c. 오늘의 테마 -->
-<section class="themes" id="themes" aria-label="오늘의 테마">
-  <div class="sec-h"><div><h2>오늘의 테마</h2><p>좋아요와 감상 기록에서 분위기를 읽어 묶은 그림입니다. 음악 앱의 믹스처럼 작가와 시대를 가로지릅니다.</p></div><a href="#">내가 만든 전시</a></div>
-  <div class="theme3">
-    <a class="theme" href="#"><span class="stack"><img src="img/klimt-pond.jpg" alt=""><img src="img/cezanne-apples.jpg" alt=""><img src="img/chuseongbudo.jpg" alt=""></span><b>잔잔한 저녁에 어울리는 그림</b><p>물과 과일, 가을밤의 소리. 움직임이 적은 화면 셋.</p><small>3점 · 클림트, 세잔, 김홍도</small></a>
-    <a class="theme" href="#"><span class="stack"><img src="img/byeotajak.jpg" alt=""><img src="img/daejanggan.jpg" alt=""><img src="img/gilssam.jpg" alt=""></span><b>일하는 손</b><p>타작, 대장간, 길쌈. 간결한 선으로 잡은 몸의 움직임.</p><small>3점 · 김홍도</small></a>
-    <a class="theme" href="#"><span class="stack"><img src="img/schiele-tree.jpg" alt=""><img src="img/almond-blossom.jpg" alt=""><img src="img/danballyeong-manggeumgangsan.jpg" alt=""></span><b>바람이 지나간 자리</b><p>흔들리는 가지와 꽃, 고개 너머의 산.</p><small>3점 · 실레, 반 고흐, 정선</small></a>
-  </div>
-</section>
-
-<!-- 3d. 지금 열리는 전시 -->
-<div class="now" id="now">
-  <span class="tag">지금 열리는 전시 · 예시</span>
-  <div><b>정선과 김홍도의 화첩</b><span>국립중앙박물관 서화실 · 전시장에서 위치를 확인하면 전체 가이드가 열리고 관람 기록이 남아요.</span></div>
-  <div class="act"><span>관람평 12</span><a class="b" href="#">전시 보기</a></div>
-</div>
-
 <!-- 4. 보관실 -->
 <section class="archive" id="archive">
   <div class="sec-h">
     <div><h2>둘러볼 수 있는 작품</h2><p>작가와 사조를 따라, 다음 그림을 찾아보세요. 낙관을 눌러 좋아요를 남깁니다.</p></div>
-    <a href="#">그림 더 만나보기</a>
+    <a href="#">작품 리스트에서 더 보기</a>
   </div>
   <div class="mv" id="mv" role="group" aria-label="사조">
     <button data-mv="all" aria-pressed="true">전체<small>275</small></button>
@@ -408,60 +289,24 @@ section { scroll-margin-top: 64px; }
     <figure data-mv="post"><div class="ph"><img src="img/cezanne-apples.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>사과와 천</b><span>세잔, 1893–1894</span></figcaption></figure>
     <figure data-mv="impr"><div class="ph"><img src="img/monet-sunrise.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>인상, 해돋이</b><span>모네, 1872</span></figcaption></figure>
     <figure data-mv="joseon"><div class="ph"><img src="img/danballyeong-manggeumgangsan.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>단발령에서 바라본 금강산</b><span>정선, 1711</span></figcaption></figure>
-    <figure data-mv="joseon"><div class="ph"><img src="img/daejanggan.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>대장간</b><span>김홍도, 18세기</span></figcaption></figure>
-    <figure data-mv="joseon"><div class="ph"><img src="img/chuseongbudo.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>추성부도</b><span>김홍도, 1805</span></figcaption></figure>
-    <figure data-mv="joseon"><div class="ph"><img src="img/gilssam.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>길쌈</b><span>김홍도, 18세기</span></figcaption></figure>
-    <figure data-mv="joseon"><div class="ph"><img src="img/gogijabi.jpg" alt="" loading="lazy"><button class="seal" aria-pressed="false" aria-label="좋아요">좋아요</button></div><figcaption><b>고기잡이</b><span>김홍도, 18세기</span></figcaption></figure>
   </div>
 </section>
 
-<!-- 4b. 감상 캘린더 -->
-<section class="cal" id="cal" aria-label="감상 캘린더">
-  <div>
-    <div class="sec-h"><div><h2>감상 캘린더</h2><p>감상의 순간을 모아보세요.</p></div></div>
-    <p class="sum">2026년 12월 · 9일의 감상 · 총 15회 감상</p>
-    <p class="notice">예시 캘린더를 보고 있어요. 실제 감상 기록과 구분되어 표시됩니다.</p>
-    <div class="nav"><button aria-label="이전 달">‹</button><span>2026년 12월</span><button aria-label="다음 달">›</button><a href="#" style="margin-left:auto;color:var(--seal);border-bottom:1px solid currentColor">작품 둘러보기</a></div>
-  </div>
-  <div class="grid7" role="grid" aria-label="2026년 12월">
-    <span class="dow">일</span><span class="dow">월</span><span class="dow">화</span><span class="dow">수</span><span class="dow">목</span><span class="dow">금</span><span class="dow">토</span>
-    <span class="day pad"></span><span class="day pad"></span><span class="day" data-n="" title="12월 1일"><i>1</i></span><span class="day has" data-n="1" title="12월 2일, 1점 감상"><i>2</i><img src="img/geurimgamsang.jpg" alt=""></span><span class="day has" data-n="2" title="12월 3일, 2점 감상"><i>3</i><img src="img/almond-blossom.jpg" alt=""></span><span class="day" data-n="" title="12월 4일"><i>4</i></span><span class="day has" data-n="1" title="12월 5일, 1점 감상"><i>5</i><img src="img/chongseokjeong.jpg" alt=""></span><span class="day" data-n="" title="12월 6일"><i>6</i></span><span class="day" data-n="" title="12월 7일"><i>7</i></span><span class="day has" data-n="3" title="12월 8일, 3점 감상"><i>8</i><img src="img/klimt-pond.jpg" alt=""></span><span class="day has" data-n="1" title="12월 9일, 1점 감상"><i>9</i><img src="img/schiele-tree.jpg" alt=""></span><span class="day" data-n="" title="12월 10일"><i>10</i></span><span class="day" data-n="" title="12월 11일"><i>11</i></span><span class="day has" data-n="2" title="12월 12일, 2점 감상"><i>12</i><img src="img/byeotajak.jpg" alt=""></span><span class="day" data-n="" title="12월 13일"><i>13</i></span><span class="day has" data-n="1" title="12월 14일, 1점 감상"><i>14</i><img src="img/cezanne-apples.jpg" alt=""></span><span class="day" data-n="" title="12월 15일"><i>15</i></span><span class="day has" data-n="2" title="12월 16일, 2점 감상"><i>16</i><img src="img/daejanggan.jpg" alt=""></span><span class="day has today" data-n="2" title="12월 17일, 2점 감상"><i>17</i><img src="img/geumgang-naesan-chongdo.jpg" alt=""></span><span class="day" data-n="" title="12월 18일"><i>18</i></span><span class="day" data-n="" title="12월 19일"><i>19</i></span><span class="day" data-n="" title="12월 20일"><i>20</i></span><span class="day" data-n="" title="12월 21일"><i>21</i></span><span class="day" data-n="" title="12월 22일"><i>22</i></span><span class="day" data-n="" title="12월 23일"><i>23</i></span><span class="day" data-n="" title="12월 24일"><i>24</i></span><span class="day" data-n="" title="12월 25일"><i>25</i></span><span class="day" data-n="" title="12월 26일"><i>26</i></span><span class="day" data-n="" title="12월 27일"><i>27</i></span><span class="day" data-n="" title="12월 28일"><i>28</i></span><span class="day" data-n="" title="12월 29일"><i>29</i></span><span class="day" data-n="" title="12월 30일"><i>30</i></span><span class="day" data-n="" title="12월 31일"><i>31</i></span>
-  </div>
-</section>
-
-<!-- 5. 다른 시선 -->
-<section class="voices" id="voices">
-  <div class="sec-h"><div><h2>그림을 보는 다른 시선</h2><p>다른 감상가의 이야기를 만나고, 나의 생각도 남겨보세요.</p></div><a href="#">감상 피드 둘러보기</a></div>
-  <div class="rail">
-    <article class="note"><img src="img/geurimgamsang.jpg" alt=""><div><p>부채로 입을 가린 사람 때문에 웃었다. 침 튈까 봐 그림을 지키는 마음, 지금 전시장 사람들과 똑같다.</p><small>그림감상 · 김홍도 — 두루</small></div></article>
-    <article class="note"><img src="img/almond-blossom.jpg" alt=""><div><p>병원에서 그린 그림이라는 걸 알고 봐도 밝다. 조카의 탄생을 축하하려고 그렸다는 동기가 먼저다.</p><small>꽃 피는 아몬드나무 · 반 고흐 — 소운</small></div></article>
-    <article class="note"><img src="img/chongseokjeong.jpg" alt=""><div><p>네 개의 돌기둥이 바다 쪽으로 서 있는 걸 보니, 작년 통천에서 본 바위가 생각났다.</p><small>총석정 · 정선 — 하담</small></div></article>
-    <article class="note"><img src="img/cezanne-apples.jpg" alt=""><div><p>모서리를 칠하지 않고 둔 게 미완성인지 의도인지 모른다는 말이 오히려 그림을 오래 보게 했다.</p><small>사과와 천 · 세잔 — 여울</small></div></article>
-  </div>
-  <p class="rail-hint">옆으로 넘겨 더 보기</p>
-</section>
-
-<!-- 6. 작가 -->
-<section class="artists" id="artists">
-  <div class="sec-h"><div><h2>그림 너머, 작가의 이야기</h2></div><a href="#">작가 모두 보기</a></div>
-  <div class="roster">
-    <a href="#"><span class="nm">정선<small>1676–1759</small></span><span class="mvn">조선 후기 회화</span><span class="sum">금강산과 한양 일대를 오래 관찰하고 여행하며 조선의 산세를 화면의 언어로 바꾼 진경산수의 화가.</span></a>
-    <a href="#"><span class="nm">김홍도<small>1745–?</small></span><span class="mvn">조선 후기 회화</span><span class="sum">궁중 기록화부터 풍속화까지, 간결한 선과 빈 공간으로 장면의 움직임을 읽게 한 도화서 화원.</span></a>
-    <a href="#"><span class="nm">빈센트 반 고흐<small>1853–1890</small></span><span class="mvn">후기 인상주의</span><span class="sum">스물일곱에 화가가 되기로 하고 약 10년 동안 작업한 네덜란드 화가. 보색 대비와 일본 판화의 윤곽선.</span></a>
-    <a href="#"><span class="nm">구스타프 클림트<small>1862–1918</small></span><span class="mvn">빈 분리파</span><span class="sum">1897년 빈 분리파를 창립한 화가. 사실적인 얼굴에 금빛과 평면 무늬를 결합했다.</span></a>
-    <a href="#"><span class="nm">폴 세잔<small>1839–1906</small></span><span class="mvn">후기 인상주의</span><span class="sum">순간의 빛보다 견고한 구조를 추구해, 짧은 붓질을 쌓아 형태를 세운 프랑스 화가.</span></a>
-    <a href="#"><span class="nm">에곤 실레<small>1890–1918</small></span><span class="mvn">표현주의</span><span class="sum">꺾인 자세와 날카로운 윤곽선으로 몸의 취약함을 드러낸 오스트리아 화가.</span></a>
-  </div>
-</section>
+<!-- 3d. 지금 열리는 전시 -->
+<div class="now" id="now">
+  <span class="tag">지금 열리는 전시 · 예시</span>
+  <div><b>정선과 김홍도의 화첩</b><span>국립중앙박물관 서화실 · 전시장에서 위치를 확인하면 전체 가이드가 열리고 관람 기록이 남아요.</span></div>
+  <div class="act"><span>관람평 12</span><a class="b" href="#">전시 보기</a></div>
+</div>
 
 <footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
 
 <nav class="tabs" aria-label="모바일 메뉴">
   <span class="ind" id="ind"></span>
   <a class="on" href="#top"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
-  <a href="#archive"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
-  <a href="#voices"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
-  <a href="#artists"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
 </nav>
 <button class="totop" id="totop" aria-label="맨 위로">위로</button>
 
@@ -475,7 +320,7 @@ section { scroll-margin-top: 64px; }
   const hdr = $('#hdr'), archiveTop = () => $('#archive').getBoundingClientRect().top;
   const onScroll = () => {
     hdr.classList.toggle('scrolled', scrollY > 24);
-    hdr.classList.toggle('light', archiveTop() <= 64 && $('#artists').getBoundingClientRect().bottom > 64);
+    hdr.classList.toggle('light', archiveTop() <= 64 && $('#archive').getBoundingClientRect().bottom > 64);
     $('#totop').classList.toggle('show', scrollY > innerHeight * 1.5);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -502,23 +347,6 @@ section { scroll-margin-top: 64px; }
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
   $('#cue').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: show.offsetTop + (show.offsetHeight - innerHeight) * (1.2 / stops.length), behavior: reduce ? 'auto' : 'smooth' }); });
 
-  // 묻기: 질문을 고르면 답이 한 글자씩 쓰임
-  const A = {
-    where: ['오른쪽 위 봉우리부터 보세요. 날카로운 암봉에 수직으로 내리그은 선이 보입니다. 그다음 왼쪽 아래의 어두운 흙산으로 내려오면, 먹을 겹쳐 쌓은 전혀 다른 붓질을 만납니다. 두 필법을 오가는 것이 이 그림을 읽는 순서입니다.', '작가 설명 중 필법 부분'],
-    when: ['1711년, 정선이 서른여섯 살 때입니다. 연대가 밝혀진 그의 작품 가운데 가장 이른 시기의 그림이고, 《신묘년 풍악도첩》에 들어 있습니다.', '국립중앙박물관 소장품 설명'],
-    artist: ['정선은 금강산과 한양 일대의 실제 경관을 오래 관찰하고 여행하며, 중국 화보의 이상적 산수와 다른 조선의 산세를 화면의 언어로 바꾼 화가입니다. 이 화첩은 그의 예술을 이해하고 지지하던 사천 이병연과의 관계에서 만들어졌습니다.', '작가 설명, 소장품 설명'],
-  };
-  const txt = $('#atxt'), basis = $('#basis'); let timer;
-  $('#qs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('#qs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const [ans, src] = A[b.dataset.q]; clearInterval(timer); basis.textContent = '';
-    if (reduce) { txt.textContent = ans; basis.textContent = '편집 보강 근거: ' + src; return; }
-    txt.textContent = ''; txt.classList.add('typing'); let i = 0;
-    timer = setInterval(() => { txt.textContent = ans.slice(0, ++i); if (i >= ans.length) { clearInterval(timer); txt.classList.remove('typing'); basis.textContent = '편집 보강 근거: ' + src; } }, 22);
-  });
-  $$('.styles button').forEach(b => b.addEventListener('click', () => $$('.styles button').forEach(x => x.setAttribute('aria-pressed', x === b))));
-
   // 보관실: 보이는 줄부터 차례로 드러남, 낙관 좋아요
   const figs = $$('#masonry figure');
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target; f.style.setProperty('--d', `${(figs.indexOf(f) % 4) * 90}ms`); f.classList.add('in'); io.unobserve(f); }), { rootMargin: '0px 0px -8% 0px' });
@@ -533,10 +361,6 @@ section { scroll-margin-top: 64px; }
     requestAnimationFrame(() => figs.filter(f => !f.classList.contains('hide')).forEach((f, i) => { f.style.setProperty('--d', `${(i % 4) * 70}ms`); f.classList.add('in'); }));
   });
 
-  // 모바일 탭: 현재 구간에 따라 표시선 이동
-  const tabs = $$('.tabs a'), ind = $('#ind'), ids = ['top', 'archive', 'voices', 'artists'];
-  const setTab = () => { let k = 0; ids.forEach((id, i) => { if ($('#' + id).getBoundingClientRect().top <= innerHeight * .5) k = i; }); tabs.forEach((t, i) => t.classList.toggle('on', i === k)); ind.style.transform = `translateX(${k * 100}%)`; $$('.nav a').forEach((t, i) => t.classList.toggle('on', i === k)); };
-  addEventListener('scroll', setTab, { passive: true }); setTab();
 })();
 </script>
 </body>
