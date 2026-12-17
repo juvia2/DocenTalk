@@ -137,7 +137,7 @@ class DocentConversation extends ChangeNotifier {
     }
 
     try {
-      final reply = state.config.demo && exhibition == null
+      final reply = state.config.demo
           ? await state.ask(art, question, history, style: style)
           : await state.api.chatStream(
               art.id,

@@ -175,6 +175,38 @@ void main() {
     expect(c.state.autoplayAnswers, isTrue);
     expect(c.state.prefs.getBool('docent.autoplay'), isTrue);
   });
+  test('preview mode answers exhibition questions without the server', () async {
+    SharedPreferences.setMockInitialValues({});
+    var calls = 0;
+    final api = ArtlogApi(
+      baseUrl: 'http://x',
+      client: MockClient((r) async {
+        calls++;
+        return http.Response('', 500);
+      }),
+    );
+    final state = ArtlogState(
+      const AppConfig(demo: true),
+      api,
+      await SharedPreferences.getInstance(),
+    );
+    final c = DocentConversation(
+      state,
+      Artwork.fromJson({
+        'id': '5',
+        'title': '설송도',
+        'artist_name': '이인상',
+        'year_label': '조선 18세기',
+        'description': '눈 덮인 소나무 두 그루를 그렸다.',
+      }),
+      exhibition: 'yi-in-sang-2026',
+      speaker: FakeSpeaker(),
+    );
+    await c.ask('언제 그렸어?');
+    expect(calls, 0);
+    expect(c.error, isNull);
+    expect(c.messages.last.content, contains('조선 18세기'));
+  });
 }
 
 final _art = Artwork.fromJson({'id': '1', 'title': 't'});
