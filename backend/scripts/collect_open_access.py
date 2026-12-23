@@ -140,6 +140,21 @@ AIC_FIELDS = ["id", "title", "date_display", "date_start", "medium_display", "di
               "main_reference_number", "is_public_domain"]
 
 
+AIC_NOT_OWN = re.compile(r"\b(after|style of|workshop|follower|circle of|school of|unknown)\b", re.IGNORECASE)
+
+
+def aic_attribution_ok(first_line: str, names: set[str]) -> bool:
+    """artist_display 첫 줄이 그 작가 본인이어야 한다.
+
+    작가 번호로 찾으면 'Henri Regnault … / after Michelangelo'처럼 그 작가를 본뜬 남의 작품도 나온다.
+    'Giovanni Francesco Barbieri, called Guercino'·'Katsushika Hokusai 葛飾 北斎' 같은 표기는 받는다.
+    """
+    n = norm(first_line.split(" (")[0])
+    if AIC_NOT_OWN.search(first_line) or QUALIFIER.search(first_line):
+        return False
+    return any(n.startswith(x) or f"called {x}" in n or f"called il {x}" in n for x in names)
+
+
 def aic_works(http: Http, names: set[str]) -> tuple[list[dict], int | None, str | None]:
     agent = None
     for n in names:
@@ -158,7 +173,7 @@ def aic_works(http: Http, names: set[str]) -> tuple[list[dict], int | None, str 
         rows = (d or {}).get("data", [])
         for w in rows:
             first = (w.get("artist_display") or "").splitlines()[0] if w.get("artist_display") else ""
-            if not w.get("image_id") or not w.get("is_public_domain") or QUALIFIER.search(first):
+            if not w.get("image_id") or not w.get("is_public_domain") or not aic_attribution_ok(first, names):
                 continue
             out.append({
                 "source": "aic", "id": str(w["id"]), "title": w["title"], "date": w["date_display"],
@@ -253,6 +268,78 @@ def met_image(http: Http, w: dict) -> str | None:
     return o["primaryImageSmall"] if o and o.get("isPublicDomain") and o.get("primaryImageSmall") else None
 
 
+# ---------------------------------------------------------------- 라익스뮤지엄 (Linked Art API, 키 없음)
+RIJKS_EN = "http://vocab.getty.edu/aat/300388277"
+RIJKS_PD = {"https://creativecommons.org/publicdomain/mark/1.0/", "https://creativecommons.org/publicdomain/zero/1.0/"}
+# "painter: Frans Hals" · "draftsman (artist): Rafaël (signed by artist)". 괄호 표시는 서명 외엔 전부 뺀다
+RIJKS_ROLE = re.compile(r"^(painter|draftsman \(artist\)|sculptor|artist|printmaker|maker): (.+?)( \(signed by artist\))?$")
+
+
+def rijks_en(node: dict) -> list[str]:
+    """영어 표기. notation 은 언어별 객체 목록이거나 문자열 하나로 온다."""
+    notes = node.get("notation") or []
+    return [x if isinstance(x, str) else x.get("@value") for x in (notes if isinstance(notes, list) else [notes])
+            if isinstance(x, str) or x.get("@language") == "en"]
+
+
+def rijks_works(http: Http, names: set[str], query: str) -> list[dict]:
+    """작가 본인으로 귀속되고(가능성·추정·'mentioned on object' 제외) 퍼블릭 도메인 이미지가 있는 작품만."""
+    ids, url, params = [], "https://data.rijksmuseum.nl/search/collection", {"creator": query, "imageAvailable": "true"}
+    while url and len(ids) < 1000:
+        d = http.json(url, params=params, headers={"Accept": "application/ld+json"})
+        params = None
+        ids += [x["id"] for x in (d or {}).get("orderedItems", [])]
+        url = ((d or {}).get("next") or {}).get("id")
+    out = []
+    for oid in ids:
+        o = http.json(oid, headers={"Accept": "application/ld+json"})
+        if not o:
+            continue
+        prod = o.get("produced_by") or {}
+        statements = [r["content"] for p in (prod.get("part") or [prod]) for r in p.get("referred_to_by", [])
+                      if ":" in r.get("content", "") and any(x["id"] == RIJKS_EN for x in r.get("language", []))]
+        mine = [m for s in statements if (m := RIJKS_ROLE.match(s)) and norm(m.group(2)) in names]
+        if not mine or QUALIFIER.search(mine[0].group(2)):
+            continue
+        image = lic = page = None
+        for s in o.get("subject_of", []):
+            for dobj in s.get("digitally_carried_by", []):
+                point = (dobj.get("access_point") or [{}])[0].get("id", "")
+                rights = {r.get("content") for r in dobj.get("referred_to_by", [])}
+                if "iiif" in point and rights & RIJKS_PD:
+                    image, lic = point, next(iter(rights & RIJKS_PD))
+                elif "/collectie/object/" in point:
+                    page = point
+        if not image:
+            continue
+        titles = [n for n in o.get("identified_by", []) if n.get("type") == "Name" and n.get("content")]
+        # 영어 제목이 없으면 네덜란드어 원제를 쓴다(한국어 제목은 build 전에 따로 짓는다)
+        names_en = [n["content"] for n in titles if any(x["id"] == RIJKS_EN for x in n.get("language", []))] or \
+            [n["content"] for n in titles]
+        number = next((n["content"] for n in o.get("identified_by", []) if n.get("type") == "Identifier"), None)
+        kind_words = [w for c in o.get("classified_as", []) for w in rijks_en(c)]
+        materials = [w for m in o.get("made_of", []) for w in rijks_en(m)]
+        dims = {w: float(dm["value"]) / (10 if dm.get("unit", {}).get("id", "").endswith("300379097") else 1)
+                for dm in o.get("dimension", []) for c in dm.get("classified_as", [])
+                for w in rijks_en(c)}  # 300379097 = mm, 300379098 = cm
+        span = (prod.get("timespan") or {})
+        year = (span.get("begin_of_the_begin") or "")[:4]
+        date = next((n["content"] for n in span.get("identified_by", []) if n.get("content")), None)
+        out.append({
+            "source": "rijks", "id": oid.rsplit("/", 1)[-1], "title": names_en[0] if names_en else None,
+            "date": date or (year if year.isdigit() else None), "year": int(year) if year.isdigit() else None,
+            "medium": ", ".join(materials) or None,
+            "dimensions": " × ".join(f"{dims[k]:g} cm" for k in ("height", "width") if k in dims) or None,
+            "kind": kind_of(*kind_words, *materials), "classification": ", ".join(kind_words) or None,
+            "credit": None, "accession": number, "highlight": False,
+            "page_url": page or f"https://www.rijksmuseum.nl/en/collection/{number}", "api_url": oid,
+            "image_url": image.replace("/full/max/", "/full/!1280,1280/"),
+            "image_license": ("Public Domain Mark 1.0" if "mark" in lic else "CC0 1.0") + " · Rijksmuseum",
+            "description_en": None, "description_license": None,  # 해설 원문은 이용 조건을 확인하지 않아 쓰지 않는다
+        })
+    return out
+
+
 # ---------------------------------------------------------------- 국립중앙박물관 (소장품 검색 화면)
 NMK = "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do"
 NMK_FIELD = re.compile(r"<li><strong>([^<]+)</strong>\s*<p>(.*?)</p></li>", re.DOTALL)
@@ -340,6 +427,8 @@ def fetch(args: argparse.Namespace) -> int:
         works += w
         w, deaths["met"] = met.works(names)
         works += w
+        if c.get("rijks"):  # 라익스뮤지엄 표기 이름이 있는 작가만(거장 보충용)
+            works += rijks_works(http, names | {norm(c["rijks"])}, c["rijks"])
         if http.failures:
             print(c["slug"], f"요청 {http.failures}건 실패 — 저장하지 않음, 다시 실행", flush=True)
             continue
@@ -352,7 +441,7 @@ def fetch(args: argparse.Namespace) -> int:
 
 # ---------------------------------------------------------------- 선택
 KIND_RANK = {"painting": 0, "drawing": 1, "print": 2, "other": 3}
-SOURCE_RANK = {"nga": 0, "aic": 1, "cma": 2, "met": 3, "nmk": 4}  # CORS 허용 IIIF 먼저
+SOURCE_RANK = {"nga": 0, "aic": 1, "cma": 2, "rijks": 3, "met": 4, "nmk": 5}  # CORS 허용 IIIF 먼저
 
 
 def rank(w: dict) -> tuple:
@@ -370,7 +459,13 @@ def dedupe(works: list[dict]) -> list[dict]:
         key = (norm(re.sub(r"\(.*?\)", "", w["title"])), w.get("year"))
         if key not in best or rank(w) < rank(best[key]):
             best[key] = w
-    return list(best.values())
+    # 한 장의 앞뒷면(recto·verso)이 '1940.465'·'1940.465.a'·'1940.465.b'처럼 따로 등록된 경우 한 점만 남긴다
+    sheets: dict[tuple, dict] = {}
+    for w in best.values():
+        key = (w["source"], re.sub(r"\.[ab]$", "", w.get("accession") or "") or w["id"])
+        if key not in sheets or (rank(w), w.get("accession") or "") < (rank(sheets[key]), sheets[key].get("accession") or ""):
+            sheets[key] = w
+    return list(sheets.values())
 
 
 def pick(works: list[dict], n: int, existing_titles: set[str], http: Http | None = None) -> list[dict]:
@@ -392,13 +487,18 @@ def death_year(d: dict) -> int | None:
     return max(known) if known else None
 
 
+# 다른 사람이 그 작가의 작품을 보고 그린 것('Study after Bernini's Angel')
+COPY_TITLE = re.compile(r"\b(study|copy|studies) after\b", re.IGNORECASE)
+
+
 def usable(w: dict) -> bool:
     """국립중앙박물관 이미지는 상업 이용·변경이 모두 허용되는 공공누리 제1유형만, 傳(전칭)·추정 작품은 빼고 쓴다."""
     if w["source"] != "nmk":
         return True
     author = (w.get("metadata_ko") or {}).get("작가", "")
+    # 작가 칸의 '전 신사임당'은 한글로 쓴 傳이다
     return "제1유형" in (w.get("image_license") or "") and not (w["title"] or "").startswith("傳") and \
-        "傳" not in author and "추정" not in author
+        "傳" not in author and "추정" not in author and not re.match(r"\s*전\s", author)
 
 
 def ulan_id_of(nga: "Nga | None", names: set[str]) -> str | None:
@@ -466,22 +566,27 @@ def select(args: argparse.Namespace) -> int:
     target_new = args.total - len(have)
     out_dir = OA / "works"
     out_dir.mkdir(parents=True, exist_ok=True)
+    only = set(args.only.split(",")) if args.only else None
     for c in json.loads(CANDIDATES.read_text(encoding="utf-8"))["candidates"]:
         path = cache / f"{c['slug']}.json"
-        if not path.exists():
+        if not path.exists() or (only and c["slug"] not in only):
             continue
         d = json.loads(path.read_text(encoding="utf-8"))
-        uniq = dedupe([w for w in d["works"] if usable(w)])
+        uniq = dedupe([w for w in d["works"] if usable(w)
+                       and not (c.get("no_prints") and w["kind"] == "print")
+                       and not COPY_TITLE.search(w.get("title") or "")])
         # 조선 화가(nmk)는 모두 1920년 이전에 죽었다. 정확한 생몰년은 한국민족문화대백과 근거로 따로 넣는다
-        death = death_year(d) or (1920 if c.get("nmk") else None)
+        death = c.get("death_year") or death_year(d) or (1920 if c.get("nmk") else None)
         existing = c.get("existing") and c["slug"] in have
         need = max(0, PER_ARTIST - sum(1 for r in processed if r["artist_slug"] == c["slug"])) if existing else PER_ARTIST
-        ok = death is not None and death <= MAX_DEATH_YEAR and len(uniq) >= need
+        if master := c.get("master") and not existing:
+            need = min(PER_ARTIST, len(uniq))  # 거장은 30점이 안 돼도 공개 작품 전부를 넣는다(사용자 결정 2026-12-23)
+        ok = bool(death is not None and death <= MAX_DEATH_YEAR and len(uniq) >= need and (need > 0 or existing))
         row = {"slug": c["slug"], "death_year": death, "unique_public_domain_works": len(uniq),
                **{k: sum(w["kind"] == k for w in uniq) for k in KIND_RANK},
                "highlights": sum(w["highlight"] for w in uniq), "eligible": ok,
                "status": "existing" if existing else None}
-        if ok and (existing or chosen_new < target_new) and need:
+        if ok and (existing or master or chosen_new < target_new) and need:
             works = pick(uniq, need, have.get(c["slug"], set()), http)
             assign_slugs(works, c["slug"], taken)
             ulan = None if c.get("nmk") else ulan_id_of(nga, {norm(n) for n in c["names"]})
@@ -490,12 +595,16 @@ def select(args: argparse.Namespace) -> int:
                 "slug": c["slug"], "names": d["names"], "existing": bool(existing), "death_year": death,
                 "ulan": facts, "institution_bios": {k: v for k, v in d["bios"].items() if v},
                 "works": works}, ensure_ascii=False, indent=1), encoding="utf-8")
-            row["status"] = "existing-topup" if existing else "selected"
+            row["status"] = "existing-topup" if existing else "master" if master else "selected"
             row["picked"] = len(works)
-            chosen_new += not existing
+            chosen_new += not (existing or master)
         elif not row["status"]:
             row["status"] = "not-eligible" if not ok else "over-limit"
         rows.append(row)
+    if only:  # 지정한 작가만 다시 골랐다: 나머지 작가의 선정 기록은 그대로 둔다
+        new = {r["slug"]: r for r in rows}
+        old = json.loads((OA / "selection.json").read_text(encoding="utf-8"))["artists"]
+        rows = [new.pop(r["slug"], r) for r in old] + list(new.values())
     (OA / "selection.json").write_text(json.dumps({
         "_comment": "작가별 퍼블릭 도메인 작품 수(중복 인쇄본 제거 후)와 선정 결과. scripts.collect_open_access select 가 만든다.",
         "total_target": args.total, "artists": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -504,15 +613,16 @@ def select(args: argparse.Namespace) -> int:
 
 
 COLLECTION = {"nga": "National Gallery of Art, Washington, D.C.", "aic": "시카고 미술관", "cma": "클리블랜드 미술관",
-              "met": "The Metropolitan Museum of Art, New York", "nmk": "국립중앙박물관"}
+              "met": "The Metropolitan Museum of Art, New York", "nmk": "국립중앙박물관", "rijks": "Rijksmuseum, Amsterdam"}
 SOURCE_NAME = {"nga": "워싱턴 내셔널 갤러리", "aic": "시카고 미술관", "cma": "클리블랜드 미술관",
-               "met": "메트로폴리탄 미술관", "nmk": "국립중앙박물관"}
+               "met": "메트로폴리탄 미술관", "nmk": "국립중앙박물관", "rijks": "라익스뮤지엄"}
 USAGE_TERMS = {
     "nga": "https://www.nga.gov/open-access-images.html",
     "aic": "https://www.artic.edu/open-access/open-access-images",
     "cma": "https://www.clevelandart.org/open-access",
     "met": "https://www.metmuseum.org/hubs/open-access",
     "nmk": "https://www.kogl.or.kr/info/licenseType1.do",
+    "rijks": "https://www.rijksmuseum.nl/en/research/conduct-research/data/policy",
 }
 
 
@@ -528,7 +638,13 @@ def short_dimensions(d: str | None) -> str | None:
     return d if len(d) <= 100 else d[:99].rstrip() + "…"
 
 
+# 국립중앙박물관 재질 분류 표기('사직 - 견')를 읽기 쉬운 말로 바꾼다
+NMK_MEDIUM = {"지": "종이", "지 - 기타": "종이", "사직 - 견": "비단", "사직 - 마": "마직", "사직 - 기타": "직물"}
+
+
 def card(w: dict, artist: str, movement: str, ko: dict, featured: bool) -> dict:
+    if w["source"] == "nmk" and w.get("medium") in NMK_MEDIUM:
+        w = {**w, "medium": NMK_MEDIUM[w["medium"]]}
     return {
         "slug": w["slug"], "artist_slug": artist, "movement_slug": movement,
         "title": ko["title"][:255], "title_en": None if w["source"] == "nmk" else (w["title"] or "")[:255],
@@ -634,6 +750,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--cache", required=True)
     s.add_argument("--nga-dir", help="게티 ULAN 번호를 찾는 데 쓴다")
     s.add_argument("--total", type=int, default=100, help="기존 작가를 포함한 전체 작가 수")
+    s.add_argument("--only", help="이 작가들만 다시 고른다(쉼표 구분). 다른 작가의 works/ 와 선정 기록은 두고 합친다")
     b = sub.add_parser("build")
     b.add_argument("--date", required=True, help="수집일 (YYYY-MM-DD)")
     args = p.parse_args(argv)

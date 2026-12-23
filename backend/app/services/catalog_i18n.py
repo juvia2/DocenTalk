@@ -65,6 +65,8 @@ _MEDIUM_EN = {
     "나무판에 유채": "Oil on wood panel",
     "삼베 캔버스에 유채": "Oil on hemp canvas",
     "비단에 담채": "Light color on silk",
+    "마직": "Hemp or ramie cloth",
+    "직물": "Textile",
 }
 
 
@@ -74,6 +76,9 @@ def medium_en(medium: str | None) -> str | None:
 
 # 서버 문구·화면에서 나라 이름으로 쓰는 값이라 형용사가 아니라 국가명으로 둔다.
 _NATIONALITY_EN = {
+    "체코": "Czechia",
+    "러시아": "Russia",
+    "그리스": "Greece",
     "프랑스": "France",
     "오스트리아": "Austria",
     "네덜란드": "Netherlands",

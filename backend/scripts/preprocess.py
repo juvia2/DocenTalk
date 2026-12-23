@@ -483,12 +483,16 @@ def validate(cat: dict) -> list[str]:
             warnings.append(f"문서 {k}: 본문에 다른 언어 문자가 섞임 '…{around}…'")
         if len(d["content"]) < MIN_CONTENT and d["topic"] != "연표":  # 연표 사건은 일부러 짧게 씀
             warnings.append(f"문서 {k}: 본문 {len(d['content'])}자로 짧음")
+    # 거장(공개 소장처 후보의 master)은 공개 작품이 적어도 1점 이상이면 넣는다 (사용자 결정 2026-12-23)
+    oa_candidates = RAW / "_open-access" / "candidates.json"
+    masters = {c["slug"] for c in json.loads(oa_candidates.read_text(encoding="utf-8"))["candidates"]
+               if c.get("master")} if oa_candidates.exists() else set()
     for slug in artists:
         n_works = sum(1 for w in artworks.values() if w["artist_slug"] == slug)
         n_bio = sum(1 for d in cat["documents"] if d["doc_type"] == "artist_bio" and slug in d["artist_slugs"])
         if n_bio == 0:
             errors.append(f"작가 {slug}: 생애 문서 없음")
-        if n_works < MIN_ARTWORKS:
+        if n_works < (1 if slug in masters else MIN_ARTWORKS):
             errors.append(f"작가 {slug}: 작품 {n_works}점 (최소 {MIN_ARTWORKS}점)")
     # 별칭: 수집된 작가는 반드시 있어야 하고, 같은 별칭이 두 작가에 겹치면 안 된다 (챗봇이 작가를 헷갈림)
     owner: dict[str, str] = {}
