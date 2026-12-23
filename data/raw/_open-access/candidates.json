@@ -1,0 +1,1175 @@
+{
+ "_comment": "작가 후보 명단. 순서가 우선순위다(미술사 개설서에서 다루는 비중 기준으로 Claude가 정함). 저작권 기준: 사망 연도 1955년 이하(한국 저작권법 사후 70년, 2026년 기준 만료). scripts.collect_open_access 가 소장처의 퍼블릭 도메인 표시와 사망 연도를 다시 확인한다. names 는 소장처 표기를 맞추는 데 쓰는 영문 이름이다. nmk 는 국립중앙박물관 소장품 검색에 쓰는 한국어 이름이다. existing=true 는 이미 서비스에 있는 작가로, 30점에 모자란 만큼만 보충한다.",
+ "candidates": [
+  {
+   "slug": "albrecht-durer",
+   "names": [
+    "Albrecht Dürer"
+   ]
+  },
+  {
+   "slug": "pieter-bruegel-the-elder",
+   "names": [
+    "Pieter Bruegel the Elder",
+    "Pieter Bruegel I"
+   ]
+  },
+  {
+   "slug": "titian",
+   "names": [
+    "Titian",
+    "Titian (Tiziano Vecellio)",
+    "Tiziano Vecellio"
+   ]
+  },
+  {
+   "slug": "raphael",
+   "names": [
+    "Raphael",
+    "Raphael (Raffaello Sanzio or Santi)",
+    "Raffaello Sanzio"
+   ]
+  },
+  {
+   "slug": "leonardo-da-vinci",
+   "names": [
+    "Leonardo da Vinci"
+   ]
+  },
+  {
+   "slug": "michelangelo",
+   "names": [
+    "Michelangelo Buonarroti",
+    "Michelangelo"
+   ]
+  },
+  {
+   "slug": "sandro-botticelli",
+   "names": [
+    "Sandro Botticelli",
+    "Botticelli (Alessandro Filipepi)"
+   ]
+  },
+  {
+   "slug": "andrea-mantegna",
+   "names": [
+    "Andrea Mantegna"
+   ]
+  },
+  {
+   "slug": "giovanni-bellini",
+   "names": [
+    "Giovanni Bellini"
+   ]
+  },
+  {
+   "slug": "lucas-cranach-the-elder",
+   "names": [
+    "Lucas Cranach the Elder",
+    "Lucas Cranach I"
+   ]
+  },
+  {
+   "slug": "hans-holbein-the-younger",
+   "names": [
+    "Hans Holbein the Younger",
+    "Hans Holbein II"
+   ]
+  },
+  {
+   "slug": "jan-van-eyck",
+   "names": [
+    "Jan van Eyck"
+   ]
+  },
+  {
+   "slug": "hieronymus-bosch",
+   "names": [
+    "Hieronymus Bosch"
+   ]
+  },
+  {
+   "slug": "el-greco",
+   "names": [
+    "El Greco",
+    "El Greco (Domenikos Theotokopoulos)",
+    "Domenikos Theotokopoulos"
+   ]
+  },
+  {
+   "slug": "parmigianino",
+   "names": [
+    "Parmigianino",
+    "Parmigianino (Girolamo Francesco Maria Mazzola)"
+   ]
+  },
+  {
+   "slug": "lucas-van-leyden",
+   "names": [
+    "Lucas van Leyden"
+   ]
+  },
+  {
+   "slug": "martin-schongauer",
+   "names": [
+    "Martin Schongauer"
+   ]
+  },
+  {
+   "slug": "hans-baldung",
+   "names": [
+    "Hans Baldung",
+    "Hans Baldung (called Hans Baldung Grien)",
+    "Hans Baldung Grien"
+   ]
+  },
+  {
+   "slug": "albrecht-altdorfer",
+   "names": [
+    "Albrecht Altdorfer"
+   ]
+  },
+  {
+   "slug": "peter-paul-rubens",
+   "names": [
+    "Peter Paul Rubens",
+    "Sir Peter Paul Rubens"
+   ]
+  },
+  {
+   "slug": "sin-yun-bok",
+   "names": [],
+   "nmk": "신윤복"
+  },
+  {
+   "slug": "kim-jeong-hui",
+   "names": [],
+   "nmk": "김정희"
+  },
+  {
+   "slug": "sim-sa-jeong",
+   "names": [],
+   "nmk": "심사정"
+  },
+  {
+   "slug": "gang-se-hwang",
+   "names": [],
+   "nmk": "강세황"
+  },
+  {
+   "slug": "heo-ryeon",
+   "names": [],
+   "nmk": "허련"
+  },
+  {
+   "slug": "an-jung-sik",
+   "names": [],
+   "nmk": "안중식"
+  },
+  {
+   "slug": "yi-jeong",
+   "names": [],
+   "nmk": "이정"
+  },
+  {
+   "slug": "jang-seung-eop",
+   "names": [],
+   "nmk": "장승업"
+  },
+  {
+   "slug": "min-yeong-ik",
+   "names": [],
+   "nmk": "민영익"
+  },
+  {
+   "slug": "yi-ha-eung",
+   "names": [],
+   "nmk": "이하응"
+  },
+  {
+   "slug": "cho-seok-jin",
+   "names": [],
+   "nmk": "조석진"
+  },
+  {
+   "slug": "yi-in-mun",
+   "names": [],
+   "nmk": "이인문"
+  },
+  {
+   "slug": "anthony-van-dyck",
+   "names": [
+    "Anthony van Dyck",
+    "Sir Anthony van Dyck"
+   ]
+  },
+  {
+   "slug": "diego-velazquez",
+   "names": [
+    "Velázquez (Diego Rodríguez de Silva y Velázquez)",
+    "Diego Velázquez",
+    "Diego Rodríguez de Silva y Velázquez"
+   ]
+  },
+  {
+   "slug": "johannes-vermeer",
+   "names": [
+    "Johannes Vermeer"
+   ]
+  },
+  {
+   "slug": "frans-hals",
+   "names": [
+    "Frans Hals"
+   ]
+  },
+  {
+   "slug": "jan-steen",
+   "names": [
+    "Jan Steen"
+   ]
+  },
+  {
+   "slug": "jacob-van-ruisdael",
+   "names": [
+    "Jacob van Ruisdael",
+    "Jacob Isaacksz. van Ruisdael"
+   ]
+  },
+  {
+   "slug": "nicolas-poussin",
+   "names": [
+    "Nicolas Poussin"
+   ]
+  },
+  {
+   "slug": "claude-lorrain",
+   "names": [
+    "Claude Lorrain",
+    "Claude Lorrain (Claude Gellée)",
+    "Claude Gellée"
+   ]
+  },
+  {
+   "slug": "guercino",
+   "names": [
+    "Guercino",
+    "Guercino (Giovanni Francesco Barbieri)"
+   ]
+  },
+  {
+   "slug": "annibale-carracci",
+   "names": [
+    "Annibale Carracci"
+   ]
+  },
+  {
+   "slug": "guido-reni",
+   "names": [
+    "Guido Reni"
+   ]
+  },
+  {
+   "slug": "artemisia-gentileschi",
+   "names": [
+    "Artemisia Gentileschi"
+   ]
+  },
+  {
+   "slug": "jusepe-de-ribera",
+   "names": [
+    "Jusepe de Ribera",
+    "Jusepe de Ribera (called Lo Spagnoletto)"
+   ]
+  },
+  {
+   "slug": "francisco-de-zurbaran",
+   "names": [
+    "Francisco de Zurbarán"
+   ]
+  },
+  {
+   "slug": "bartolome-esteban-murillo",
+   "names": [
+    "Bartolomé Esteban Murillo"
+   ]
+  },
+  {
+   "slug": "jacques-callot",
+   "names": [
+    "Jacques Callot"
+   ]
+  },
+  {
+   "slug": "adriaen-van-ostade",
+   "names": [
+    "Adriaen van Ostade"
+   ]
+  },
+  {
+   "slug": "aelbert-cuyp",
+   "names": [
+    "Aelbert Cuyp"
+   ]
+  },
+  {
+   "slug": "salvator-rosa",
+   "names": [
+    "Salvator Rosa"
+   ]
+  },
+  {
+   "slug": "wenceslaus-hollar",
+   "names": [
+    "Wenceslaus Hollar"
+   ]
+  },
+  {
+   "slug": "giovanni-battista-tiepolo",
+   "names": [
+    "Giovanni Battista Tiepolo"
+   ]
+  },
+  {
+   "slug": "canaletto",
+   "names": [
+    "Canaletto",
+    "Canaletto (Giovanni Antonio Canal)",
+    "Giovanni Antonio Canal"
+   ]
+  },
+  {
+   "slug": "francesco-guardi",
+   "names": [
+    "Francesco Guardi"
+   ]
+  },
+  {
+   "slug": "giovanni-battista-piranesi",
+   "names": [
+    "Giovanni Battista Piranesi"
+   ]
+  },
+  {
+   "slug": "antoine-watteau",
+   "names": [
+    "Antoine Watteau",
+    "Jean-Antoine Watteau"
+   ]
+  },
+  {
+   "slug": "francois-boucher",
+   "names": [
+    "François Boucher"
+   ]
+  },
+  {
+   "slug": "jean-honore-fragonard",
+   "names": [
+    "Jean-Honoré Fragonard"
+   ]
+  },
+  {
+   "slug": "jean-simeon-chardin",
+   "names": [
+    "Jean Siméon Chardin",
+    "Jean-Baptiste-Siméon Chardin",
+    "Jean-Siméon Chardin"
+   ]
+  },
+  {
+   "slug": "jean-baptiste-greuze",
+   "names": [
+    "Jean-Baptiste Greuze"
+   ]
+  },
+  {
+   "slug": "william-hogarth",
+   "names": [
+    "William Hogarth"
+   ]
+  },
+  {
+   "slug": "thomas-gainsborough",
+   "names": [
+    "Thomas Gainsborough"
+   ]
+  },
+  {
+   "slug": "joshua-reynolds",
+   "names": [
+    "Sir Joshua Reynolds",
+    "Joshua Reynolds"
+   ]
+  },
+  {
+   "slug": "elisabeth-vigee-le-brun",
+   "names": [
+    "Elisabeth Louise Vigée Le Brun",
+    "Élisabeth Louise Vigée Le Brun",
+    "Elisabeth Vigée Le Brun"
+   ]
+  },
+  {
+   "slug": "francisco-goya",
+   "names": [
+    "Goya (Francisco de Goya y Lucientes)",
+    "Francisco de Goya",
+    "Francisco José de Goya y Lucientes",
+    "Francisco de Goya y Lucientes"
+   ]
+  },
+  {
+   "slug": "hubert-robert",
+   "names": [
+    "Hubert Robert"
+   ]
+  },
+  {
+   "slug": "jacques-louis-david",
+   "names": [
+    "Jacques Louis David",
+    "Jacques-Louis David"
+   ]
+  },
+  {
+   "slug": "jean-auguste-dominique-ingres",
+   "names": [
+    "Jean-Auguste-Dominique Ingres",
+    "Jean Auguste Dominique Ingres"
+   ]
+  },
+  {
+   "slug": "eugene-delacroix",
+   "names": [
+    "Eugène Delacroix"
+   ]
+  },
+  {
+   "slug": "theodore-gericault",
+   "names": [
+    "Théodore Gericault",
+    "Théodore Géricault"
+   ]
+  },
+  {
+   "slug": "j-m-w-turner",
+   "names": [
+    "Joseph Mallord William Turner",
+    "J. M. W. Turner"
+   ]
+  },
+  {
+   "slug": "john-constable",
+   "names": [
+    "John Constable"
+   ]
+  },
+  {
+   "slug": "william-blake",
+   "names": [
+    "William Blake"
+   ]
+  },
+  {
+   "slug": "caspar-david-friedrich",
+   "names": [
+    "Caspar David Friedrich"
+   ]
+  },
+  {
+   "slug": "camille-corot",
+   "names": [
+    "Camille Corot",
+    "Jean-Baptiste-Camille Corot",
+    "Jean-Baptiste Camille Corot"
+   ]
+  },
+  {
+   "slug": "jean-francois-millet",
+   "names": [
+    "Jean-François Millet"
+   ]
+  },
+  {
+   "slug": "gustave-courbet",
+   "names": [
+    "Gustave Courbet"
+   ]
+  },
+  {
+   "slug": "honore-daumier",
+   "names": [
+    "Honoré Daumier",
+    "Honoré-Victorin Daumier"
+   ]
+  },
+  {
+   "slug": "theodore-rousseau",
+   "names": [
+    "Théodore Rousseau",
+    "Pierre Étienne Théodore Rousseau"
+   ]
+  },
+  {
+   "slug": "charles-francois-daubigny",
+   "names": [
+    "Charles-François Daubigny"
+   ]
+  },
+  {
+   "slug": "edouard-manet",
+   "names": [
+    "Edouard Manet",
+    "Édouard Manet"
+   ]
+  },
+  {
+   "slug": "edgar-degas",
+   "names": [
+    "Edgar Degas",
+    "Hilaire-Germain-Edgar Degas"
+   ]
+  },
+  {
+   "slug": "pierre-auguste-renoir",
+   "names": [
+    "Auguste Renoir",
+    "Pierre-Auguste Renoir"
+   ]
+  },
+  {
+   "slug": "camille-pissarro",
+   "names": [
+    "Camille Pissarro"
+   ]
+  },
+  {
+   "slug": "alfred-sisley",
+   "names": [
+    "Alfred Sisley"
+   ]
+  },
+  {
+   "slug": "berthe-morisot",
+   "names": [
+    "Berthe Morisot"
+   ]
+  },
+  {
+   "slug": "mary-cassatt",
+   "names": [
+    "Mary Cassatt",
+    "Mary Stevenson Cassatt"
+   ]
+  },
+  {
+   "slug": "gustave-caillebotte",
+   "names": [
+    "Gustave Caillebotte"
+   ]
+  },
+  {
+   "slug": "georges-seurat",
+   "names": [
+    "Georges Seurat",
+    "Georges-Pierre Seurat"
+   ]
+  },
+  {
+   "slug": "paul-signac",
+   "names": [
+    "Paul Signac"
+   ]
+  },
+  {
+   "slug": "henri-de-toulouse-lautrec",
+   "names": [
+    "Henri de Toulouse-Lautrec"
+   ]
+  },
+  {
+   "slug": "odilon-redon",
+   "names": [
+    "Odilon Redon"
+   ]
+  },
+  {
+   "slug": "pierre-puvis-de-chavannes",
+   "names": [
+    "Pierre Puvis de Chavannes",
+    "Pierre-Cécile Puvis de Chavannes"
+   ]
+  },
+  {
+   "slug": "gustave-moreau",
+   "names": [
+    "Gustave Moreau"
+   ]
+  },
+  {
+   "slug": "pierre-bonnard",
+   "names": [
+    "Pierre Bonnard"
+   ]
+  },
+  {
+   "slug": "edouard-vuillard",
+   "names": [
+    "Édouard Vuillard",
+    "Edouard Vuillard"
+   ]
+  },
+  {
+   "slug": "henri-rousseau",
+   "names": [
+    "Henri Rousseau",
+    "Henri Rousseau (le Douanier)"
+   ]
+  },
+  {
+   "slug": "eugene-boudin",
+   "names": [
+    "Eugène Boudin",
+    "Louis Eugène Boudin"
+   ]
+  },
+  {
+   "slug": "johan-barthold-jongkind",
+   "names": [
+    "Johan Barthold Jongkind"
+   ]
+  },
+  {
+   "slug": "james-mcneill-whistler",
+   "names": [
+    "James McNeill Whistler",
+    "James Abbott McNeill Whistler"
+   ]
+  },
+  {
+   "slug": "john-singer-sargent",
+   "names": [
+    "John Singer Sargent"
+   ]
+  },
+  {
+   "slug": "winslow-homer",
+   "names": [
+    "Winslow Homer"
+   ]
+  },
+  {
+   "slug": "thomas-eakins",
+   "names": [
+    "Thomas Eakins"
+   ]
+  },
+  {
+   "slug": "albert-bierstadt",
+   "names": [
+    "Albert Bierstadt"
+   ]
+  },
+  {
+   "slug": "frederic-edwin-church",
+   "names": [
+    "Frederic Edwin Church"
+   ]
+  },
+  {
+   "slug": "thomas-cole",
+   "names": [
+    "Thomas Cole"
+   ]
+  },
+  {
+   "slug": "george-inness",
+   "names": [
+    "George Inness"
+   ]
+  },
+  {
+   "slug": "childe-hassam",
+   "names": [
+    "Childe Hassam"
+   ]
+  },
+  {
+   "slug": "william-merritt-chase",
+   "names": [
+    "William Merritt Chase"
+   ]
+  },
+  {
+   "slug": "dante-gabriel-rossetti",
+   "names": [
+    "Dante Gabriel Rossetti"
+   ]
+  },
+  {
+   "slug": "edward-burne-jones",
+   "names": [
+    "Edward Burne-Jones",
+    "Sir Edward Burne-Jones",
+    "Sir Edward Coley Burne-Jones"
+   ]
+  },
+  {
+   "slug": "alphonse-mucha",
+   "names": [
+    "Alphonse Mucha",
+    "Alphonse Maria Mucha"
+   ]
+  },
+  {
+   "slug": "edvard-munch",
+   "names": [
+    "Edvard Munch"
+   ]
+  },
+  {
+   "slug": "james-ensor",
+   "names": [
+    "James Ensor"
+   ]
+  },
+  {
+   "slug": "felix-vallotton",
+   "names": [
+    "Félix Vallotton",
+    "Félix Edouard Vallotton"
+   ]
+  },
+  {
+   "slug": "vilhelm-hammershoi",
+   "names": [
+    "Vilhelm Hammershøi"
+   ]
+  },
+  {
+   "slug": "arnold-bocklin",
+   "names": [
+    "Arnold Böcklin"
+   ]
+  },
+  {
+   "slug": "adolph-menzel",
+   "names": [
+    "Adolph Menzel",
+    "Adolph von Menzel"
+   ]
+  },
+  {
+   "slug": "max-liebermann",
+   "names": [
+    "Max Liebermann"
+   ]
+  },
+  {
+   "slug": "lovis-corinth",
+   "names": [
+    "Lovis Corinth"
+   ]
+  },
+  {
+   "slug": "anders-zorn",
+   "names": [
+    "Anders Zorn"
+   ]
+  },
+  {
+   "slug": "joaquin-sorolla",
+   "names": [
+    "Joaquín Sorolla y Bastida",
+    "Joaquín Sorolla"
+   ]
+  },
+  {
+   "slug": "giovanni-boldini",
+   "names": [
+    "Giovanni Boldini"
+   ]
+  },
+  {
+   "slug": "jean-leon-gerome",
+   "names": [
+    "Jean-Léon Gérôme"
+   ]
+  },
+  {
+   "slug": "william-adolphe-bouguereau",
+   "names": [
+    "William Bouguereau",
+    "William-Adolphe Bouguereau",
+    "Adolphe-William Bouguereau"
+   ]
+  },
+  {
+   "slug": "rosa-bonheur",
+   "names": [
+    "Rosa Bonheur"
+   ]
+  },
+  {
+   "slug": "jules-breton",
+   "names": [
+    "Jules Breton",
+    "Jules Adolphe Aimé Louis Breton"
+   ]
+  },
+  {
+   "slug": "gustave-dore",
+   "names": [
+    "Gustave Doré"
+   ]
+  },
+  {
+   "slug": "auguste-rodin",
+   "names": [
+    "Auguste Rodin"
+   ]
+  },
+  {
+   "slug": "henri-matisse",
+   "names": [
+    "Henri Matisse"
+   ]
+  },
+  {
+   "slug": "wassily-kandinsky",
+   "names": [
+    "Vasily Kandinsky",
+    "Wassily Kandinsky"
+   ]
+  },
+  {
+   "slug": "paul-klee",
+   "names": [
+    "Paul Klee"
+   ]
+  },
+  {
+   "slug": "piet-mondrian",
+   "names": [
+    "Piet Mondrian"
+   ]
+  },
+  {
+   "slug": "amedeo-modigliani",
+   "names": [
+    "Amedeo Modigliani"
+   ]
+  },
+  {
+   "slug": "franz-marc",
+   "names": [
+    "Franz Marc"
+   ]
+  },
+  {
+   "slug": "ernst-ludwig-kirchner",
+   "names": [
+    "Ernst Ludwig Kirchner"
+   ]
+  },
+  {
+   "slug": "kathe-kollwitz",
+   "names": [
+    "Käthe Kollwitz"
+   ]
+  },
+  {
+   "slug": "max-beckmann",
+   "names": [
+    "Max Beckmann"
+   ]
+  },
+  {
+   "slug": "juan-gris",
+   "names": [
+    "Juan Gris"
+   ]
+  },
+  {
+   "slug": "fernand-leger",
+   "names": [
+    "Fernand Léger"
+   ]
+  },
+  {
+   "slug": "robert-delaunay",
+   "names": [
+    "Robert Delaunay"
+   ]
+  },
+  {
+   "slug": "umberto-boccioni",
+   "names": [
+    "Umberto Boccioni"
+   ]
+  },
+  {
+   "slug": "raoul-dufy",
+   "names": [
+    "Raoul Dufy"
+   ]
+  },
+  {
+   "slug": "maurice-prendergast",
+   "names": [
+    "Maurice Brazil Prendergast",
+    "Maurice Prendergast"
+   ]
+  },
+  {
+   "slug": "george-bellows",
+   "names": [
+    "George Bellows",
+    "George Wesley Bellows"
+   ]
+  },
+  {
+   "slug": "robert-henri",
+   "names": [
+    "Robert Henri"
+   ]
+  },
+  {
+   "slug": "john-sloan",
+   "names": [
+    "John Sloan"
+   ]
+  },
+  {
+   "slug": "paula-modersohn-becker",
+   "names": [
+    "Paula Modersohn-Becker"
+   ]
+  },
+  {
+   "slug": "koloman-moser",
+   "names": [
+    "Koloman Moser"
+   ]
+  },
+  {
+   "slug": "katsushika-hokusai",
+   "names": [
+    "Katsushika Hokusai"
+   ]
+  },
+  {
+   "slug": "utagawa-hiroshige",
+   "names": [
+    "Utagawa Hiroshige",
+    "Utagawa Hiroshige I",
+    "Andō Hiroshige"
+   ]
+  },
+  {
+   "slug": "kitagawa-utamaro",
+   "names": [
+    "Kitagawa Utamaro",
+    "Kitagawa Utamaro I"
+   ]
+  },
+  {
+   "slug": "utagawa-kuniyoshi",
+   "names": [
+    "Utagawa Kuniyoshi"
+   ]
+  },
+  {
+   "slug": "suzuki-harunobu",
+   "names": [
+    "Suzuki Harunobu"
+   ]
+  },
+  {
+   "slug": "torii-kiyonaga",
+   "names": [
+    "Torii Kiyonaga"
+   ]
+  },
+  {
+   "slug": "toshusai-sharaku",
+   "names": [
+    "Tōshūsai Sharaku"
+   ]
+  },
+  {
+   "slug": "utagawa-kunisada",
+   "names": [
+    "Utagawa Kunisada",
+    "Utagawa Kunisada I (Toyokuni III)",
+    "Utagawa Toyokuni III",
+    "Utagawa Kunisada (Toyokuni III)"
+   ]
+  },
+  {
+   "slug": "tsukioka-yoshitoshi",
+   "names": [
+    "Tsukioka Yoshitoshi"
+   ]
+  },
+  {
+   "slug": "katsukawa-shunsho",
+   "names": [
+    "Katsukawa Shunshō"
+   ]
+  },
+  {
+   "slug": "kawanabe-kyosai",
+   "names": [
+    "Kawanabe Kyōsai"
+   ]
+  },
+  {
+   "slug": "ogata-korin",
+   "names": [
+    "Ogata Kōrin"
+   ]
+  },
+  {
+   "slug": "ito-jakuchu",
+   "names": [
+    "Itō Jakuchū"
+   ]
+  },
+  {
+   "slug": "keisai-eisen",
+   "names": [
+    "Keisai Eisen"
+   ]
+  },
+  {
+   "slug": "utagawa-toyokuni",
+   "names": [
+    "Utagawa Toyokuni I",
+    "Utagawa Toyokuni"
+   ]
+  },
+  {
+   "slug": "isoda-koryusai",
+   "names": [
+    "Isoda Koryūsai"
+   ]
+  },
+  {
+   "slug": "chobunsai-eishi",
+   "names": [
+    "Chōbunsai Eishi",
+    "Hosoda Eishi"
+   ]
+  },
+  {
+   "slug": "wen-zhengming",
+   "names": [
+    "Wen Zhengming"
+   ]
+  },
+  {
+   "slug": "shen-zhou",
+   "names": [
+    "Shen Zhou"
+   ]
+  },
+  {
+   "slug": "dong-qichang",
+   "names": [
+    "Dong Qichang"
+   ]
+  },
+  {
+   "slug": "wang-hui",
+   "names": [
+    "Wang Hui"
+   ]
+  },
+  {
+   "slug": "bada-shanren",
+   "names": [
+    "Bada Shanren (Zhu Da)",
+    "Zhu Da",
+    "Bada Shanren"
+   ]
+  },
+  {
+   "slug": "shitao",
+   "names": [
+    "Shitao (Zhu Ruoji)",
+    "Shitao",
+    "Daoji"
+   ]
+  },
+  {
+   "slug": "ren-bonian",
+   "names": [
+    "Ren Yi (Ren Bonian)",
+    "Ren Bonian",
+    "Ren Yi"
+   ]
+  },
+  {
+   "slug": "wu-changshuo",
+   "names": [
+    "Wu Changshuo",
+    "Wu Junqing"
+   ]
+  },
+  {
+   "slug": "rembrandt",
+   "names": [
+    "Rembrandt (Rembrandt van Rijn)",
+    "Rembrandt van Rijn",
+    "Rembrandt"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "caravaggio",
+   "names": [
+    "Caravaggio (Michelangelo Merisi)",
+    "Caravaggio",
+    "Michelangelo Merisi da Caravaggio"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "claude-monet",
+   "names": [
+    "Claude Monet"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "paul-cezanne",
+   "names": [
+    "Paul Cézanne"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "paul-gauguin",
+   "names": [
+    "Paul Gauguin"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "gustav-klimt",
+   "names": [
+    "Gustav Klimt"
+   ],
+   "existing": true
+  },
+  {
+   "slug": "egon-schiele",
+   "names": [
+    "Egon Schiele"
+   ],
+   "existing": true
+  }
+ ]
+}

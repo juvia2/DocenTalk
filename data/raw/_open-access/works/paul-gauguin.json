@@ -1,0 +1,163 @@
+{
+ "slug": "paul-gauguin",
+ "names": [
+  "Paul Gauguin"
+ ],
+ "existing": true,
+ "death_year": 1903,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500011421",
+  "label": "Gauguin, Paul",
+  "birth_year": 1848,
+  "death_year": 1903,
+  "born_at": [
+   "Paris"
+  ],
+  "died_at": [
+   "Atuona"
+  ],
+  "nationality": [
+   "French (culture or style)"
+  ],
+  "roles": [
+   "painters (artists)",
+   "artists (visual artists)",
+   "graphic artists",
+   "printmakers",
+   "illustrators",
+   "authors",
+   "watercolorists",
+   "pastelists",
+   "sculptors",
+   "history artists",
+   "ceramicists"
+  ],
+  "active_places": [],
+  "biography": [
+   "French painter and printmaker, 1848-1903",
+   "artist",
+   "French painter, printmaker, and sculptor, 1848-1903",
+   "artist, 1848-1903",
+   "French watercolorist, 1848-1903",
+   "French, 1848-1903",
+   "artist, active 20th century",
+   "French painter, 1848-1903",
+   "French artist, 1848-1903",
+   "French artist",
+   "French painter, printmaker, 1848-1903"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {
+  "cma": "Gauguin spent the first seven years of his life with his mother and great uncle in Peru. In 1855 his mother took him back to France where he attended boarding school. He joined the merchant marine when he was seventeen and began traveling around South America. When Gauguin's mother died in 1868, Gustave Arosa, an art collector and photographer, became his legal guardian. Arosa's collection included works by Corot (q.v.), Courbet (q.v.), Delacroix (q.v.), and the Barbizon painters, and it was he who would encourage Gauguin to start painting. In 1872 Arosa found a job for Gauguin at a brokerage firm, giving him financial security. The following year he married a Danish woman, Mette Gad. Gauguin had already started painting and sculpting in his spare time and first exhibited at the Salon in 1876 with a landscape.1 He was asked by Pissarro (q.v.) and Degas (q.v.) to participate in the fourth impressionist exhibition in 1879, where from then on he would exhibit regularly. Durand-Ruel began purchasing his paintings, and in turn Gauguin started to collect the works of his colleagues, such as Manet (q.v.) and Renoir (q.v.) and, in particular, Cézanne (q.v.) and Pissarro. He went to Pontoise in 1882, where he painted with Cézanne and Pissarro, who along with Degas continued to influence him at this period. In 1883 Gauguin decided to become a full-time artist. In 1884 he moved with his wife and children to Rouen and then to Copenhagen, but he failed to earn a comfortable living. He returned to Paris in 1886 and met ceramicist Ernest Chaplet (1835-1909), who introduced him to his métier. Gauguin distanced himself from impressionism and in 1888 worked in Pont-Aven with Émile Bernard (1868-1941), who had been experimenting with creating compositions using flat areas of color and dark outlines (cloissonism). Gauguin also studied Japanese prints and Indonesian art. The impact of these influences is evident in Gauguin's Vision after the Sermon: Jacob Wrestling with the Angel (1888, National Gallery of Scotland, Edinburgh), so far removed from his earlier impressionist style. Succumbing to van Gogh's (q.v.) many requests, Gauguin agreed to travel to Arles and paint with the artist; their characters, however, proved incompatible. Theo van Gogh, who worked for Boussod Valadon & Cie, would in the meantime sell Gauguin's work. For the next two years, Gauguin traveled often around Brittany. In search of a more pure and unspoiled culture, he auctioned off his paintings in 1891 in order to finance a journey to Tahiti. Upon his arrival, he was disappointed to find many expatriates and developed areas, yet he was still able to capture in his works an uncultivated spirit. He not only made paintings but also created bold woodcuts and sculptures and was an avid writer. Gauguin returned to France in 1893, where he was given a solo exhibition by Durand-Ruel that was not particularly successful. He decided to leave Europe again in 1895, moving to Tahiti and later to Hivaoa, a more remote island in the Marquesas. Because he abandoned naturalistic colors and used formal distortions in order to achieve expressive compositions, Gauguin's work became an inspiration for many subsequent artists. 1. Possibly Wildenstein 1964, no. 12."
+ },
+ "works": [
+  {
+   "source": "aic",
+   "id": "19339",
+   "title": "Arlésiennes (Mistral)",
+   "date": "1888",
+   "year": 1888,
+   "medium": "Oil on jute canvas",
+   "dimensions": "73 × 92 cm (28 3/4 × 36 3/16 in.); Framed: 97.5 × 116.6 × 8 cm (38 3/8 × 45 7/8 × 3 1/8 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection",
+   "accession": "1934.391",
+   "highlight": true,
+   "page_url": "https://www.artic.edu/artworks/19339",
+   "api_url": "https://api.artic.edu/api/v1/artworks/19339",
+   "image_url": "https://www.artic.edu/iiif/2/ae6ac285-6887-dd76-4570-d379c786dfae/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "During the winter of 1888, Paul Gauguin spent a troubled two months with Vincent van Gogh in the southern French city of Arles. He painted the enigmatic Arlésiennes (Mistral) during this stay. The painters’ time together was intended to be the beginning of an artist’s colony, but their relationship grew increasingly tense, and Van Gogh’s mental health deteriorated. Set directly across the street from the house they shared, the painting depicts four women somberly processing through a public garden. The space is tilted radically upward, and complex, three-dimensional forms are reduced to simple, flat shapes. For example, twin orange-yellow cones—probably protective hay coverings to shield plants from the frost—tower at the right like abstracted human figures. Wrapped in dark shawls, the two closest women cover their mouths against the frigid air. Their gestures are withdrawn and introspective, and their passage is seemingly blocked by a bright red fence and large green bush. Perhaps the composition’s oddest element is the appearance of a face within the bush. This face—an intentional inclusion by the artist—adds an uncanny, watchful presence to the scene. It exemplifies Gauguin’s exploration of what he believed to be the mysteries that suffuse everyday life.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "arlesiennes-mistral"
+  },
+  {
+   "source": "aic",
+   "id": "60812",
+   "title": "Merahi metua no Tehamana (Tehamana Has Many Parents or The Ancestors of Tehamana)",
+   "date": "1893",
+   "year": 1893,
+   "medium": "Oil on jute canvas",
+   "dimensions": "75 × 53 cm (29 1/2 × 20 7/8 in.); Framed: 98.8 × 76.6 × 8.3 cm (38 7/8 × 30 1/8 × 3 1/4 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Gift of Mr. and Mrs. Charles Deering McCormick",
+   "accession": "1980.613",
+   "highlight": true,
+   "page_url": "https://www.artic.edu/artworks/60812",
+   "api_url": "https://api.artic.edu/api/v1/artworks/60812",
+   "image_url": "https://www.artic.edu/iiif/2/48268fc7-2eb4-ded6-1293-e91f27b66478/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "In this portrait, the 13-year-old Tahitian girl named Tehamana appears stoic, shoulders squared and gaze unflinching. She wears a missionary dress and wields a Samoan fan as white flowers tumble from her hair. The ripe mango beside her alludes to fertility. In the background, Gauguin combined various non-European emblems—glyphs derived from an Easter Island tablet and a female deity inspired by Polynesian and Hindu sources—to build a generic sense of foreigness and mystery, transforming Tehamana into the embodiment of his own desire.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "merahi-metua-no-tehamana-tehamana-has-many-parents-or-the-ancestors-of-tehamana"
+  },
+  {
+   "source": "cma",
+   "id": "127115",
+   "title": "Head of a Tahitian Woman",
+   "date": "1891",
+   "year": 1891,
+   "medium": "graphite with stumping and graphite wash on parchment",
+   "dimensions": "Sheet: 30.5 x 24.4 cm (12 x 9 5/8 in.)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Mr. and Mrs. Lewis B. Williams Collection",
+   "accession": "1949.439",
+   "highlight": true,
+   "page_url": "https://clevelandart.org/art/1949.439",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/127115",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1949.439/1949.439_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "This drawing belongs to a group of highly finished portrait drawings of Tahitians made by Paul Gauguin shortly after his arrival in the South Seas. While getting used to this new place, Gauguin initially avoided painting, preferring first to familiarize himself with the landscape and people through observation and drawing. The meticulous quality of this graphite study suggests that it was made from life. The woman’s noble face and enigmatic expression allude to the spirituality and melancholy that Gauguin sought to conjure in his Polynesian work.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "head-of-a-tahitian-woman"
+  },
+  {
+   "source": "met",
+   "id": "337172",
+   "title": "Tahitian Faces (Frontal View and Profiles)",
+   "date": "ca. 1899",
+   "year": 1894,
+   "medium": "Charcoal on laid paper",
+   "dimensions": "Sheet: 16 1/8 x 12 1/4 in. (41 x 31.1 cm)",
+   "kind": "drawing",
+   "classification": "Drawings",
+   "credit": "Purchase, The Annenberg Foundation Gift, 1996",
+   "accession": "1996.418",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/337172",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337172",
+   "image_url": "https://images.metmuseum.org/CRDImages/dp/web-large/DT641.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "tahitian-faces-frontal-view-and-profiles"
+  },
+  {
+   "source": "cma",
+   "id": "166199",
+   "title": "The Devil Speaks (Mahna No Varua Ino) (recto); Women Washing Clothes (verso)",
+   "date": "1893–1894",
+   "year": 1893,
+   "medium": "woodcut",
+   "dimensions": "Sheet: 20.5 x 32.1 cm (8 1/16 x 12 5/8 in.); Image: 20.3 x 31.9 cm (8 x 12 9/16 in.)",
+   "kind": "print",
+   "classification": "Print",
+   "credit": "The Jane B. Tripp Charitable Lead Annuity Trust",
+   "accession": "2008.149",
+   "highlight": true,
+   "page_url": "https://clevelandart.org/art/2008.149",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/166199",
+   "image_url": "https://openaccess-cdn.clevelandart.org/2008.149/2008.149_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "In 1893, Paul Gauguin returned to Paris from time spent in Tahiti. He began to conceive of a book that would describe his life outside Europe and provide context for the avant-garde works he created while away. This print is one of a series of ten intended to illustrate this book, which Gauguin titled Noa Noa. He carved each image roughly into a woodblock and printed them himself, giving the prints a rough quality that he hoped would enhance their subject matter. Because of this process, combined with the artist's practice of varying his inks and papers while working, prints such as this one are virtually unique.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "the-devil-speaks-mahna-no-varua-ino-recto-women-washing-clothes-verso"
+  }
+ ]
+}

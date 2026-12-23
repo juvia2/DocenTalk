@@ -1,0 +1,56 @@
+{
+ "slug": "caravaggio",
+ "names": [
+  "Caravaggio (Michelangelo Merisi)",
+  "Caravaggio",
+  "Michelangelo Merisi da Caravaggio"
+ ],
+ "existing": true,
+ "death_year": 1610,
+ "ulan": null,
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "met",
+   "id": "435844",
+   "title": "The Musicians",
+   "date": "1597",
+   "year": 1597,
+   "medium": "Oil on canvas",
+   "dimensions": "36 1/4 x 46 5/8 in. (92.1 x 118.4 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Rogers Fund, 1952",
+   "accession": "52.81",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/435844",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435844",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-687-001.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-musicians-caravaggio"
+  },
+  {
+   "source": "met",
+   "id": "437986",
+   "title": "The Denial of Saint Peter",
+   "date": "1610",
+   "year": 1610,
+   "medium": "Oil on canvas",
+   "dimensions": "37 x 49 3/8 in. (94 x 125.4 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Gift of Herman and Lila Shickman, and Purchase, Lila Acheson Wallace Gift, 1997",
+   "accession": "1997.167",
+   "highlight": false,
+   "page_url": "http://www.metmuseum.org/art/collection/search/437986",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437986",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-12413-001.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-denial-of-saint-peter"
+  }
+ ]
+}

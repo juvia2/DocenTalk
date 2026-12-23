@@ -1,0 +1,116 @@
+{
+ "slug": "claude-monet",
+ "names": [
+  "Claude Monet"
+ ],
+ "existing": true,
+ "death_year": 1926,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500019484",
+  "label": "Monet, Claude",
+  "birth_year": 1840,
+  "death_year": 1926,
+  "born_at": [
+   "Paris"
+  ],
+  "died_at": [
+   "Giverny"
+  ],
+  "nationality": [
+   "French (culture or style)"
+  ],
+  "roles": [
+   "painters (artists)",
+   "artists (visual artists)",
+   "owners",
+   "caricaturists",
+   "landscapists"
+  ],
+  "active_places": [
+   "Giverny"
+  ],
+  "biography": [
+   "French painter, 1840-1926",
+   "French painter, born 1840",
+   "French, 1840-1926",
+   "French artist, 1840-1926",
+   "French owner, 1840-1926",
+   "artist, active 20th century",
+   "artist",
+   "French artist",
+   "artist, 1840-1926"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {
+  "aic": "Claude Monet was a pioneer of the French artistic movement known as Impressionism. Throughout his long career, Monet portrayed the people closest to him and the places he knew best. He favored family and friends as models, often working and exhibiting alongside fellow artists. In the early years he painted the forests of Fountainbleau, Parisian boulevards, suburban villages along the Seine, seaside towns, and flowering fields, and later, after buying a house at Giverny northwest of Paris, stacks of wheat and water lilies. Monet was a proponent of plein air painting, working directly out-of-doors on compositions he would later revise and sometimes complete in his studio. He painted his beloved water lilies in Giverny, where he tended to a water garden and a small pond spanned by a Japanese footbridge. Another favorite subject, meules (stacks of wheat sometimes referred to as “haystacks”), were for Monet a resonant symbol of sustenance and survival—constructed by humans but created by nature.While Monet’s series paintings appear compositionally simple, the artist adapted his palette and brushwork to each temporal situation, conveying the complexity of color, light, and texture on each canvas. As he described, “One instant, one aspect of nature contains it all.” Only by working in series could Monet truly render, as he put it, “what I experience”—in other words, how he perceived and responded to these subjects, which were defined by light and air as time passed and the seasons changed.The Art Institute has the largest group of Monet’s stacks of wheat in the world. An online scholarly publication delves into the museum’s collection of Monet’s paintings and drawings.",
+  "cma": "Claude Monet spent his youth in Le Havre in Normandy, where his father worked as a wholesale grocer. By the age of sixteen, he had exhibited some of his caricatures in an art supply store, leading to his acquaintance with Boudin (q.v.). It was Boudin who first encouraged him to paint out of doors. In 1859 Monet traveled to Paris, where he saw Boudin's salon debut and met Constant Troyon (1810-1865). A year later he joined the Académie Suisse, where he was introduced to Pissarro (q.v.), but his studies were interrupted in 1861 when he was drafted for a seven-year stint in the military. His family would pay for his release from military duties only if he gave up painting. Finding this unacceptable, Monet served for one year in Algeria before an early return to France to convalesce after a severe illness. In 1862 he met Jongkind (q.v.), another important influence on the young painter's development. Monet's father then allowed him to pursue his art career in Paris, where he entered the studio of the Swiss painter Charles Gleyre (1806-1874). He studied with Gleyre until 1864 and befriended Frédéric Bazille (1841-1870), Renoir (q.v.), and Sisley (q.v.), with whom he painted in the forest of Fontainebleau (Déjeuner sur l'herbe, 1865, two fragments in Musée d'Orsay, Paris). Monet first exhibited at the Salon of 1865 and would do so again in 1866, 1868, and 1880. In 1868 he shared a studio with Bazille and Renoir but was soon forced to leave Paris to escape his creditors. He took his mistress, Camille Doncieux, and their son, Jean, to Fécamp, then Étretat, and finally Saint-Michel. There Renoir provided hospitality, and the two also painted at the boating and bathing center of La Grenouillère on the Seine. In 1870 Monet married Camille and, to escape the Franco-Prussian War, left for London, where he remained for nine months and met Durand-Ruel, his first dealer. In the summer of 1871 he visited the Netherlands and then settled in Argenteuil, to the west of Paris. He converted a boat into a studio, as Daubigny (q.v.) had done before him, allowing him to explore different viewpoints for his landscapes. He assisted in the organization of the First Impressionist Exhibition in 1874, partly because Durand-Ruel's worsened business situation had prevented the dealer from buying his art. The following year he participated in the Hôtel Drouot sale with Morisot (q.v.), Renoir, and Sisley. In 1878 Monet and his wife moved to Vétheuil with the Hoschedés, who had previously commissioned some works. Camille died the following year, and, while Ernest Hoschedé spent most of his time in Paris trying to settle his precarious financial situation, Monet stayed behind with Ernest's wife, Alice. In 1881 he moved with her and her children to Poissy and within two years was living at Giverny, where he would remain for the rest of his life. He painted some of his famous scenes-the haystack and poplar series, for example- in 1890-91. Ernest Hoschedé died in 1891, and Monet married Alice the following year. At Giverny, Monet explored the themes of his garden and water lilies. He continued to travel, going to Norway in 1895, making three trips to London from 1899 through 1901, and taking Alice to Venice in 1908. The final years of his life were mainly spent working on his Great Decorations, large paintings of a water lily pond designed for two oval rooms at the Paris Orangerie. Monet is generally considered the most typical exponent of impressionism."
+ },
+ "works": [
+  {
+   "source": "cma",
+   "id": "136510",
+   "title": "Water Lilies (Agapanthus)",
+   "date": "c. 1915–26",
+   "year": 1915,
+   "medium": "oil on canvas",
+   "dimensions": "Framed: 204.9 x 430.3 x 6 cm (80 11/16 x 169 7/16 x 2 3/8 in.); Unframed: 201.3 x 425.6 cm (79 1/4 x 167 9/16 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "John L. Severance Fund and an anonymous gift",
+   "accession": "1960.81",
+   "highlight": true,
+   "page_url": "https://clevelandart.org/art/1960.81",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/136510",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "A skilled horticulturalist as well as an artist, Claude Monet spent the last 30 years of his life painting the private garden he designed and helped cultivate at his home in Giverny in northern France. The resultant canvases are notable for their varied motifs, formats, and sizes. Monumental in scale, this rendering of his water lily pond focuses on the momentary effects of sunlight as it both penetrates and reflects off its shimmering surface. By zeroing in on the water and omitting its horizon and surrounding banks, Monet infers a limitless expanse—a perception amplified by the painting’s vast horizontal format that fills the viewer’s field of vision.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "water-lilies-agapanthus"
+  },
+  {
+   "source": "cma",
+   "id": "135382",
+   "title": "The Red Kerchief",
+   "date": "c. 1868–73",
+   "year": 1868,
+   "medium": "oil on fabric",
+   "dimensions": "Framed: 128.3 x 105.7 x 14.6 cm (50 1/2 x 41 5/8 x 5 3/4 in.); Unframed: 99 x 79.8 cm (39 x 31 7/16 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Bequest of Leonard C. Hanna Jr.",
+   "accession": "1958.39",
+   "highlight": true,
+   "page_url": "https://clevelandart.org/art/1958.39",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/135382",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1958.39/1958.39_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "This painting depicts Monet's first wife, Camille, outside on a snowy day passing by the French doors of their home at Argenteuil. Her face is rendered in a radically bold Impressionist technique of mere daubs of paint quickly applied, just as the snow and trees are defined by broad, broken strokes of pure white and green.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "the-red-kerchief"
+  },
+  {
+   "source": "aic",
+   "id": "16564",
+   "title": "Branch of the Seine near Giverny (Mist)",
+   "date": "1897",
+   "year": 1897,
+   "medium": "Oil on canvas",
+   "dimensions": "89.9 × 92.7 cm (35 3/8 × 36 1/2 in.); Framed: 112.4 × 115.6 × 11.5 cm (44 1/4 × 45 1/2 × 4 1/2 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Mr. and Mrs. Martin A. Ryerson Collection",
+   "accession": "1933.1156",
+   "highlight": false,
+   "page_url": "https://www.artic.edu/artworks/16564",
+   "api_url": "https://api.artic.edu/api/v1/artworks/16564",
+   "image_url": "https://www.artic.edu/iiif/2/838d8c33-a3b4-68ea-587b-87ceec2011af/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "This placid landscape is the result of an energetic creative process. For months Claude Monet rose before dawn to travel by rowboat to the same location on the river Seine, where he painted 14 canvases simultaneously, reworking them as the light shifted. Although this painting appears hazy and vague, Monet made deliberate technical decisions—for instance, blurring a once-distinct horizon line with vigorously blended brushstrokes that grow looser as they radiate outward. Monet custom-ordered the nearly square canvas, an unusual shape that contributes to the disorienting nature of the scene, half of which represents a reflection on the water. By diffusing the landscape through these techniques, Monet attempted to capture the transience of light and mist, a theme he pursued throughout his career.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "branch-of-the-seine-near-giverny-mist"
+  }
+ ]
+}

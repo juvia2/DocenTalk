@@ -1,0 +1,76 @@
+{
+ "slug": "gustav-klimt",
+ "names": [
+  "Gustav Klimt"
+ ],
+ "existing": true,
+ "death_year": 1918,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500030531",
+  "label": "Klimt, Gustav",
+  "birth_year": 1862,
+  "death_year": 1918,
+  "born_at": [
+   "Wien"
+  ],
+  "died_at": [
+   "Wien"
+  ],
+  "nationality": [
+   "Austrian",
+   "German (culture, style, period)"
+  ],
+  "roles": [
+   "draftsmen (artists)",
+   "artists (visual artists)",
+   "painters (artists)",
+   "designers",
+   "pastelists",
+   "decorative artists"
+  ],
+  "active_places": [
+   "Wien"
+  ],
+  "biography": [
+   "Austrian painter and draftsman, 1862-1918",
+   "Unknown artist",
+   "Austrian artist, 1862-1918",
+   "Austrian painter, born 1862",
+   "artist",
+   "Austrian painter and draughtsman, 1862-1918",
+   "Austrian painter and designer, 1862-1918",
+   "German artist, 1862-1918",
+   "artist, active 20th century",
+   "Austrian painter, 1862-1918",
+   "artist, 1862-1918",
+   "painter, 1862-1918, active Vienna (Vienna state, Austria)"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "met",
+   "id": "436819",
+   "title": "Mäda Primavesi (1903–2000)",
+   "date": "1912–13",
+   "year": 1912,
+   "medium": "Oil on canvas",
+   "dimensions": "59 x 43 1/2 in. (149.9 x 110.5 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Gift of André and Clara Mertens, in memory of her mother, Jenny Pulitzer Steiner, 1964",
+   "accession": "64.148",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/436819",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436819",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP243354.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "mada-primavesi-1903-2000"
+  }
+ ]
+}

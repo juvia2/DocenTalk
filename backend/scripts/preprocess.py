@@ -325,6 +325,22 @@ def add_artwork(
     cat["artworks"][slug] = w
 
 
+def read_open_access_artworks(folder: Path, cat: dict) -> None:
+    """공개 소장처(CC0·공공누리 제1유형)에서 보충한 작품 카드. 해설 문서 없이 카드만 더한다.
+
+    scripts.collect_open_access build 가 쓴다. 같은 slug의 기존 카드는 덮어쓰지 않는다.
+    """
+    path = folder / "open_access_artworks.json"
+    if not path.exists():
+        return
+    for w in json.loads(path.read_text(encoding="utf-8"))["artworks"]:
+        if w["slug"] in cat["artworks"]:
+            continue
+        card = {k: w.get(k) for k in ARTWORK_FIELDS}
+        card.update({"artist_slug": folder.name, "is_featured": bool(w.get("is_featured"))})
+        cat["artworks"][w["slug"]] = card
+
+
 def read_timeline(folder: Path, cat: dict) -> None:
     """연표의 사건 하나를 문서 하나로 만든다. 청크 하나에 이야기 하나가 온전히 들어가게 하려는 것."""
     path = folder / "timeline.json"
@@ -577,6 +593,7 @@ def build() -> dict:
         else:
             warnings.append(f"{folder.name}: 읽을 수 있는 형식이 아님 (건너뜀)")
             continue
+        read_open_access_artworks(folder, cat)
         read_timeline(folder, cat)
     read_comparisons(RAW / "_comparisons", cat)
     read_comparisons(RAW / NOTES, cat)

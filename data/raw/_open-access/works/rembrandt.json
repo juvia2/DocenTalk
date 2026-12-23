@@ -1,0 +1,124 @@
+{
+ "slug": "rembrandt",
+ "names": [
+  "Rembrandt (Rembrandt van Rijn)",
+  "Rembrandt van Rijn",
+  "Rembrandt"
+ ],
+ "existing": true,
+ "death_year": 1669,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500011051",
+  "label": "Rembrandt van Rijn",
+  "birth_year": 1606,
+  "death_year": 1669,
+  "born_at": [
+   "Leiden"
+  ],
+  "died_at": [
+   "Amsterdam"
+  ],
+  "nationality": [
+   "Dutch (culture or style)",
+   "North Netherlandish"
+  ],
+  "roles": [
+   "draftsmen (artists)",
+   "artists (visual artists)",
+   "painters (artists)",
+   "printmakers",
+   "etchers",
+   "engravers (printmakers)",
+   "teachers",
+   "portraitists",
+   "collectors",
+   "art collectors"
+  ],
+  "active_places": [
+   "Amsterdam"
+  ],
+  "biography": [
+   "Dutch painter, printmaker, 1606-1669",
+   "Composite: Dutch artist, 1606-1669",
+   "artist",
+   "Dutch, 1606-1669",
+   "artist, 1606-1669",
+   "Dutch painter and printmaker, 1606-1669",
+   "Dutch painter, 1606-1669",
+   "Dutch artist, 1606-1669",
+   "North Netherlandish etcher, 1606-1669"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {
+  "aic": "A beloved interpreter of the human experience, Rembrandt van Rijn boldly reimagined the language of 17th-century art by combining close observation from life with the artistic theory of the day. The results proclaimed a new level of emotional intensity across all genres. Born in Leiden, Rembrandt attended the Latin School there and registered for two years at the city’s university before undertaking his painting apprenticeships. The second of these, with the Amsterdam master Pieter Lastman, introduced him to the latest trends in Italy, which would shape his approach to narrative painting for years to come. Unlike many of his peers, Rembrandt never traveled abroad but worked solely in the Dutch Republic. He promoted his reputation through an innovative and recognizable handling of paint, the creation of a body of compelling and widely circulated prints, and by cultivating knowledgeable connoisseurs internationally.Rembrandt’s extraordinary talent was evident early in his career. He likely executed Old Man with a Gold Chain, an anchor of the Art Institute’s collection, around the time he moved from Leiden to Amsterdam. The painting reveals the artist’s ability to achieve visual drama through costume, facial expression, and pose, and, as such, it counts among his most elegant character studies. Along with his colleague and competitor Jan Lievens, Rembrandt transformed such studies, which had traditionally been used to refine skills in the workshop, into products for the open market.Rembrandt achieved his lucid gestures and expressive poses by relentlessly studying the world around him. The Art Institute possesses a magnificent and rare late drawing by the artist, Seated Female Nude, that attests to his unwavering pursuit of nature. Using a number of single but confident lines to define the woman’s form, he articulates her plumpness with a minimal application of wash, not idealizing her form but reveling in its soft contours.Rembrandt was also celebrated during his lifetime for his intricate etchings, including his Hundred Guilder Print. It reportedly sold for the princely sum of 100 guilders within five years of its creation. Its complex composition teems with dozens of figures from across the social spectrum. The artist’s masterful command of the etched medium produces a microcosm of humankind, unified by a delicate and symbolic light. The Art Institute celebrated Rembrandt’s skill as a painter of the human experience in the 2019 exhibition Rembrandt Portraits and highlighted his drawings and prints in the larger context of the 17th century in the 2019–20 exhibition Rubens, Rembrandt, and Drawing in the Golden Age.",
+  "cma": "Dutch painter, draftsman, and printmaker, 1606-1669"
+ },
+ "works": [
+  {
+   "source": "aic",
+   "id": "95998",
+   "title": "Old Man with a Gold Chain",
+   "date": "1631",
+   "year": 1631,
+   "medium": "Oil on panel",
+   "dimensions": "83.1 × 75.7 cm (32 3/4 × 29 3/4 in.); Framed: 105.1 × 99.5 cm (41 3/8 × 39 3/16 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Mr. and Mrs. W. W. Kimball Collection",
+   "accession": "1922.4467",
+   "highlight": true,
+   "page_url": "https://www.artic.edu/artworks/95998",
+   "api_url": "https://api.artic.edu/api/v1/artworks/95998",
+   "image_url": "https://www.artic.edu/iiif/2/3eaab3a3-2b47-9fdd-121c-050f6b8d9ccb/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "This compelling figure—fancifully adorned with a steel gorget (armor protecting the throat and upper chest), golden chain, and plumed beret—represents a new commodity on the Northern European art market: a tronie, or character study. While artists had created such studies since the 1500s, Rembrandt and his colleague Jan Lievens made these images into more affordable alternatives to portraits, heightening their appeal by introducing bold visual elements like dramatic lighting, whimsical costumes, and dynamic poses. Rembrandt and his colleagues painted this model frequently; although he has been called “Rembrandt’s father,” recent research suggests that the “Old Man” may have been the keeper of an almshouse in Leiden, the Netherlands. Although tronies were less expensive than commissioned portraits, Rembrandt invested just as much skill in them. The attention given to the folds of flesh beneath the eyes, the prickly, tightly trimmed beard, and the highlights in the gorget and gold chain reveal a talented painter engaged in the joys of painting. The prominent gold chain appears in several works from Rembrandt’s Leiden and Amsterdam periods: He must have had one in his studio. But unlike his acclaimed peers Peter Paul Rubens and Anthony van Dyck, Rembrandt never received one as a gift from a royal patron.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "old-man-with-a-gold-chain"
+  },
+  {
+   "source": "met",
+   "id": "437394",
+   "title": "Aristotle with a Bust of Homer",
+   "date": "1653",
+   "year": 1653,
+   "medium": "Oil on canvas",
+   "dimensions": "56 1/2 x 53 3/4 in. (143.5 x 136.5 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Purchase, special contributions and funds given or bequeathed by friends of the Museum, 1961",
+   "accession": "61.198",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/437394",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437394",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-30758-001.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "aristotle-with-a-bust-of-homer"
+  },
+  {
+   "source": "met",
+   "id": "459082",
+   "title": "Portrait of Gerard de Lairesse",
+   "date": "1665–67",
+   "year": 1663,
+   "medium": "Oil on canvas",
+   "dimensions": "44 3/8 x 34 1/2 in. (112.7 x 87.6 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Robert Lehman Collection, 1975",
+   "accession": "1975.1.140",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/459082",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/459082",
+   "image_url": "https://images.metmuseum.org/CRDImages/rl/web-large/DP121332.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "portrait-of-gerard-de-lairesse"
+  }
+ ]
+}

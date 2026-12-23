@@ -1,0 +1,98 @@
+{
+ "slug": "egon-schiele",
+ "names": [
+  "Egon Schiele"
+ ],
+ "existing": true,
+ "death_year": 1918,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500002633",
+  "label": "Schiele, Egon",
+  "birth_year": 1890,
+  "death_year": 1918,
+  "born_at": [
+   "Wien"
+  ],
+  "died_at": [
+   "Wien"
+  ],
+  "nationality": [
+   "Austrian",
+   "German (culture, style, period)"
+  ],
+  "roles": [
+   "architects",
+   "artists (visual artists)",
+   "draftsmen (artists)",
+   "painters (artists)",
+   "graphic artists",
+   "printmakers",
+   "watercolorists",
+   "photographers",
+   "manufacturers",
+   "sculptors"
+  ],
+  "active_places": [],
+  "biography": [
+   "Austrian painter, 1890-1918",
+   "Austrian architect, 1890-1918",
+   "Austrian artist, 1890-1918",
+   "Austrian draughtsman, 1890-1919",
+   "Austrian painter, born 1890",
+   "Austrian graphic artist, 1890-1918",
+   "artist",
+   "artist, active 20th century",
+   "German artist, 1890-1919",
+   "artist, 1890-1918",
+   "German sculptor, 1890-1918/1919"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "met",
+   "id": "483438",
+   "title": "Self-Portrait",
+   "date": "1911",
+   "year": 1911,
+   "medium": "Watercolor, graphite, and gouache on paper",
+   "dimensions": "20 1/4 x 13 3/4 in. (51.4 x 34.9 cm)\n",
+   "kind": "drawing",
+   "classification": "Drawings",
+   "credit": "Bequest of Scofield Thayer, 1982",
+   "accession": "1984.433.298ab",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/483438",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/483438",
+   "image_url": "https://images.metmuseum.org/CRDImages/ma/web-large/DP279450.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "self-portrait-schiele"
+  },
+  {
+   "source": "cma",
+   "id": "140334",
+   "title": "Portrait of a Child (Anton Peschka Jr.)",
+   "date": "1916",
+   "year": 1916,
+   "medium": "Gouache, watercolor, and graphite",
+   "dimensions": "Sheet: 49.9 x 32.2 cm (19 5/8 x 12 11/16 in.)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Severance and Greta Millikin Collection",
+   "accession": "1964.285",
+   "highlight": false,
+   "page_url": "https://clevelandart.org/art/1964.285",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/140334",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1964.285/1964.285_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "Egon Schiele depicted a small child, the son of a friend, in this drawing devoid of setting. The child teeters at an awkward angle, seemingly unsupported but for a multipatterned fabric wrap that occupies the artist’s primary interest. This contorted pose is typical of Schiele’s many drawings of people in which he explored the expressive capacity of the human form, often using the body to indicate their psychic state (see another drawing by Schiele nearby). He died in the Spanish influenza epidemic in 1918 at age 28, leaving a vast number of drawings.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "portrait-of-a-child-anton-peschka-jr"
+  }
+ ]
+}
