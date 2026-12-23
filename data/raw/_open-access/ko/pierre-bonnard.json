@@ -1,0 +1,137 @@
+{
+ "slug": "pierre-bonnard",
+ "name": "피에르 보나르",
+ "name_en": "Pierre Bonnard",
+ "nationality": "프랑스",
+ "birth_year": 1867,
+ "death_year": 1947,
+ "summary": "피에르 보나르는 파리에서 활동한 화가이자 판화가로, 1890년대 나비파의 창립 회원이다. 고갱과 일본 판화의 영향을 받은 평평한 색면과 장식적인 화면으로 가족의 실내 정경과 파리 거리 풍경을 그렸고, 포스터와 석판화에도 힘을 쏟았다. 1920년 이후 국제적인 명성을 얻었다.",
+ "bio": {
+  "title": "피에르 보나르의 생애와 작품 세계",
+  "content": "피에르 보나르는 법학을 공부하던 1887년 파리의 아카데미 쥘리앙에서 미술 수업을 시작했고, 그곳에서 폴 세뤼지에와 이론가이자 화가인 모리스 드니를 만나 평생 친구가 되었다. 법학 학위를 받은 1889년에는 카페 볼피니 전시에서 고갱의 작품을 보고 깊은 인상을 받았다. 퐁타방에서 고갱에게 배우고 돌아온 세뤼지에가 나비파를 만들자 드니, 폴 랑송, 앙리가브리엘 이벨스와 함께 창립 회원이 되었다. 이 모임은 1891년 첫 전시를 열었다.\n\n클리블랜드 미술관은 나비파가 아카데미의 자연주의에 반대하고, 단순한 소묘와 평평한 색면, 굵은 윤곽선이 특징인 장식적 양식을 지향했다고 설명한다. 1890년대 보나르의 그림은 고갱과 일본 판화의 영향으로 장식적 성격을 띠었고, 그는 스테인드글라스, 가구, 도자기, 병풍에도 손을 댔다. 그와 에두아르 뷔야르의 실내화는 흔히 앵티미슴으로 불렸다. 1891년부터 만든 포스터와 석판화는 친구 툴루즈로트레크에게 영감을 주었다.\n\n1900년 무렵 나비파가 흩어진 뒤 1905~1910년에 뷔야르와 함께 영국, 벨기에, 네덜란드, 스페인, 이탈리아의 미술관을 돌았다. 이후 그림은 인상주의에 가까워졌지만 색은 더 표현적이고, 구도는 문과 창, 가구 같은 실내 요소로 단단히 짜였다. 사진도 많이 활용했다. 1920년 이후 전시를 활발히 열어 국제적 명성을 얻었고 1926년 미국을 여행했다.\n\n여기 실린 26점은 대부분 1890년대 석판화이며, 1899년 파리 거리 풍경을 담은 컬러 석판화 연작이 특히 많다.",
+  "source_url": "https://clevelandart.org/art/2008.31",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "보나르",
+  "피에르 보나르",
+  "피에르 보나아르",
+  "Pierre Bonnard",
+  "Bonnard"
+ ],
+ "confusable": [],
+ "artworks": {
+  "nursemaids-promenade-frieze-of-carriages": {
+   "title": "유모들의 산책, 마차 행렬 프리즈",
+   "description": "유모와 세 아이의 장면이 접이식 병풍으로 세울 네 폭에 이어지는 석판화이다. 보나르는 자신이 모은 일본 다색 목판화의 평평한 색면을 본떴고, 1896년 첫 개인전에 이 병풍을 내놓았다."
+  },
+  "marthe-aan-haar-ontbijt": {
+   "title": "아침 식사를 하는 마르트",
+   "description": null
+  },
+  "family-scene": {
+   "title": "가족 정경",
+   "description": "여동생 앙드레와 그 전해에 태어난 아들 장을 그린 초기 석판화 가운데 하나이다. 오른쪽 아래에는 조카를 바라보는 보나르 자신이 들어 있고, 어색하게 잘린 인물과 평평한 색면에 일본 목판화의 영향이 보인다."
+  },
+  "donkey-ride": {
+   "title": "당나귀 타기",
+   "description": "보나르가 초기에 시도한 석판화이자 첫 삽화 작업으로, 매부 클로드 테라스의 곡마다 곁들인 그림 가운데 하나이다. 단순하고 스케치 같은 선으로 파리 일상을 비꼰 해설의 유머를 살렸다."
+  },
+  "the-costermonger": {
+   "title": "행상인",
+   "description": "보나르가 도시 생활을 관찰해 엮은 컬러 석판화 연작의 한 점이다. 그는 이름난 기념물보다 장을 보는 사람과 산책객, 물건을 파는 행상이 있는 작은 동네 풍경을 즐겨 그렸다."
+  },
+  "boulevard": {
+   "title": "대로",
+   "description": "활기찬 거리 장면부터 몽마르트르 작업실 창문으로 내다본 풍경까지 도시 생활을 담은 컬러 석판화 연작의 한 점이다."
+  },
+  "houses-in-the-courtyard": {
+   "title": "안뜰의 집들",
+   "description": "도시 생활을 관찰해 엮은 컬러 석판화 연작의 한 점이다. 연작에는 몽마르트르 작업실 창문으로 멀리 내다본 풍경도 들어 있다."
+  },
+  "street-corner": {
+   "title": "길모퉁이",
+   "description": "보나르가 파리의 기념물 대신 사람들이 장을 보고 거니는 작은 동네 풍경을 담은 컬러 석판화 연작의 한 점이다."
+  },
+  "street-at-evening-in-the-rain": {
+   "title": "비 오는 저녁의 거리",
+   "description": "도시 생활을 담은 컬러 석판화 연작의 한 점이다. 연작 가운데 두 점은 상점 창의 가스등 불빛이 젖은 길에 비치는 밤 장면이다."
+  },
+  "street-scene-from-above": {
+   "title": "위에서 본 거리 풍경",
+   "description": "활기찬 거리 장면부터 작업실 창문으로 내다본 먼 풍경까지 도시 생활을 관찰해 엮은 컬러 석판화 연작의 한 점이다."
+  },
+  "bridge": {
+   "title": "다리",
+   "description": "보나르가 도시 생활을 관찰해 엮은 컬러 석판화 연작의 한 점으로, 그는 이름난 기념물보다 동네의 작은 풍경을 즐겨 그렸다."
+  },
+  "the-arc-de-triomphe": {
+   "title": "개선문",
+   "description": "파리 사람들의 거리 생활을 관찰해 엮은 컬러 석판화 연작의 한 점이다. 연작은 붐비는 거리와 산책객, 행상의 모습을 주로 담는다."
+  },
+  "avenue-du-bois-de-boulogne": {
+   "title": "불로뉴숲 대로",
+   "description": "도시 생활을 담은 컬러 석판화 연작의 한 점이다. 연작에는 파리에서 두 번째로 큰 공원으로 가족들이 산책하고 호숫가 마차를 타던 불로뉴숲을 배경으로 한 작품이 있다."
+  },
+  "street-corner-seen-from-above": {
+   "title": "위에서 본 길모퉁이",
+   "description": "몽마르트르 작업실 창문으로 멀리 내다본 풍경을 포함해, 보나르가 파리의 도시 생활을 관찰해 엮은 컬러 석판화 연작의 한 점이다."
+  },
+  "the-square-at-evening": {
+   "title": "저녁의 광장",
+   "description": "19세기 중반 주로 상업용으로 쓰이던 석판화는 컬러 인쇄의 성공으로 창작 매체로 되살아났다. 쥘 셰레와 툴루즈로트레크의 포스터 인기, 가볍고 값싼 아연판의 완성이 세기말 컬러 석판화 붐을 거들었다."
+  },
+  "woman-with-an-umbrella": {
+   "title": "우산을 든 여인",
+   "description": "1893년에 만나 연인이 되고 1925년에 아내가 된 마르트가 계단을 오르는 모습을 그린 석판화이다. 배경 없이 자갈길과 우산만으로 도시의 거리를 암시한다."
+  },
+  "france-champagne": {
+   "title": "프랑스 샹파뉴",
+   "description": null
+  },
+  "the-bridge-from-some-aspects-of-paris-life": {
+   "title": "다리, 《파리 생활의 몇 가지 모습》",
+   "description": null
+  },
+  "the-boulevards": {
+   "title": "대로들",
+   "description": null
+  },
+  "la-revue-blanche": {
+   "title": "라 르뷔 블랑슈",
+   "description": null
+  },
+  "illustration-for-daphnis-and-chloe": {
+   "title": "다프니스와 클로에 삽화",
+   "description": null
+  },
+  "at-the-theatre": {
+   "title": "극장에서",
+   "description": null
+  },
+  "portret-van-de-kunstenaar-edouard-vuillard": {
+   "title": "화가 에두아르 뷔야르의 초상",
+   "description": null
+  },
+  "la-coupe-et-le-compotier": {
+   "title": "잔과 과일 그릇",
+   "description": null
+  },
+  "daphnis-et-chloe": {
+   "title": "다프니스와 클로에",
+   "description": null
+  },
+  "le-tub": {
+   "title": "목욕통",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "jan-van-eyck",
+ "name": "얀 반 에이크",
+ "name_en": "Jan van Eyck",
+ "nationality": null,
+ "birth_year": 1390,
+ "death_year": 1441,
+ "summary": "얀 반 에이크는 1430년대 중후반에 그린 종교화 두 점이 이 자료에 실린 화가이다. 메트로폴리탄 미술관의 십자가 처형과 최후의 심판, 미국 국립미술관의 수태고지가 그것이다. 두 점 모두 나무 패널에 그린 유화를 뒤에 캔버스로 옮긴 작품이며, 생몰년과 국적은 이 자료에 근거가 없어 비워 두었다.",
+ "bio": {
+  "title": "얀 반 에이크의 생애와 작품 세계",
+  "content": "얀 반 에이크의 생몰년과 출신지, 국적은 이 자료에 근거가 없어 적지 않는다. 여기서 확인할 수 있는 것은 소장처가 공개한 작품 두 점의 제작 연도와 재료, 주제뿐이다.\n\n두 점은 모두 1430년대 중후반에 그린 유화이다. 메트로폴리탄 미술관이 소장한 십자가 처형과 최후의 심판은 1436~1438년 무렵 작품으로, 제목처럼 그리스도가 십자가에 못 박히는 장면과 세상 끝의 심판 장면을 함께 다룬다. 미국 국립미술관이 소장한 수태고지는 1434~1436년 무렵 작품으로, 천사가 마리아에게 그리스도의 잉태를 알리는 성서 장면을 주제로 한다.\n\n두 소장처는 모두 이 그림들이 처음에는 나무 패널에 그려졌고, 뒤에 화면을 캔버스로 옮겼다고 기록한다. 여기 실린 작품은 두 점 모두 그리스도교 성서 이야기를 그린 종교화이며, 제작 시기는 길어야 다섯 해 안쪽에 몰려 있다.",
+  "source_url": "https://www.nga.gov/collection/art-object-page.46.html",
+  "source_name": "미국 국립미술관"
+ },
+ "aliases": [
+  "반 에이크",
+  "얀 반 에이크",
+  "얀 판 에이크",
+  "얀 반 아이크",
+  "Jan van Eyck",
+  "van Eyck"
+ ],
+ "confusable": [],
+ "artworks": {
+  "the-crucifixion-the-last-judgment": {
+   "title": "십자가 처형과 최후의 심판",
+   "description": null
+  },
+  "the-annunciation": {
+   "title": "수태고지",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

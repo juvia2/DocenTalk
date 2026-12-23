@@ -1,0 +1,155 @@
+{
+ "slug": "sandro-botticelli",
+ "names": [
+  "Sandro Botticelli",
+  "Botticelli (Alessandro Filipepi)"
+ ],
+ "existing": false,
+ "death_year": 1510,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500015254",
+  "label": "Botticelli, Sandro",
+  "birth_year": 1444,
+  "death_year": 1510,
+  "born_at": [
+   "Firenze"
+  ],
+  "died_at": [
+   "Firenze"
+  ],
+  "nationality": [
+   "Italian (culture or style)",
+   "Florentine"
+  ],
+  "roles": [
+   "draftsmen (artists)",
+   "artists (visual artists)",
+   "painters (artists)",
+   "fresco painters",
+   "history artists"
+  ],
+  "active_places": [],
+  "biography": [
+   "Florentine painter, 1444/1445-1510",
+   "artist, 1444 or 5-1510",
+   "artist",
+   "Italian painter, 1444-1510",
+   "Italian artist, ca.1447-1510",
+   "Italian painter, ca.1447-1510",
+   "Italian fresco painter, 1444-1510",
+   "Italian artist, 1444-1510",
+   "Italian painter, 1444/1445-1510"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "aic",
+   "id": "80530",
+   "title": "Virgin and Child with an Angel",
+   "date": "1475–85",
+   "year": 1475,
+   "medium": "Tempera on panel",
+   "dimensions": "85.8 × 59.1 cm (33 3/4 × 23 1/4 in.); Framed: 106.7 × 80.1 × 7.7 cm (42 × 31 1/2 × 3 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Max and Leola Epstein Collection",
+   "accession": "1954.283",
+   "highlight": false,
+   "page_url": "https://www.artic.edu/artworks/80530",
+   "api_url": "https://api.artic.edu/api/v1/artworks/80530",
+   "image_url": "https://www.artic.edu/iiif/2/b59cc3e9-a7c0-5aa1-1a22-bb472bb2e6d4/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "In this humanizing yet idealized depiction of the Virgin Mary embracing the baby Jesus, Sandro Botticelli conveyed the sacred beauty of maternal love. Mary, her expression soft and her skin luminous, nuzzles her son’s chubby cheek as he grasps the nape of her neck. An angel, smaller in scale, looks on adoringly. Highly celebrated in his own lifetime, Botticelli developed a distinctly sentimental and tactile style of painting for both religious and secular subjects.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "virgin-and-child-with-an-angel"
+  },
+  {
+   "source": "aic",
+   "id": "80526",
+   "title": "Virgin and Child with Two Angels",
+   "date": "1485–95",
+   "year": 1485,
+   "medium": "Tempera on panel",
+   "dimensions": "Diam.: 34.4 cm (13 1/2 in.); Framed: 6.4 × 44.5 cm (2 1/2 × 17 1/2 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Max and Leola Epstein Collection",
+   "accession": "1954.282",
+   "highlight": false,
+   "page_url": "https://www.artic.edu/artworks/80526",
+   "api_url": "https://api.artic.edu/api/v1/artworks/80526",
+   "image_url": "https://www.artic.edu/iiif/2/eb49ab17-f2d9-275a-ee71-e8f0016b34aa/full/843,/0/default.jpg",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "description_en": "Sandro Botticelli’s works mark the culmination of a mystical religious tradition in the art of early Renaissance Florence, from the paintings of Lorenzo Monaco and Fra Angelico through those of Fra Filippo Lippi, Botticelli’s teacher. In this lyrical late work by Botticelli, two angels draw back curtains to reveal the Virgin and Child, who are framed by slender trees in a setting suggesting a throne. The intimate presentation of the holy figures and Christ’s gesture of blessing suggest that this small painting served a private devotional function. This supposition is supported by the choice of format, since a Florentine patron would have typically commissioned a circular painting, or tondo, for use in a bedchamber.",
+   "description_license": "CC BY 4.0 · Art Institute of Chicago",
+   "slug": "virgin-and-child-with-two-angels"
+  },
+  {
+   "source": "cma",
+   "id": "144966",
+   "title": "Virgin and Child with the Young Saint John the Baptist",
+   "date": "c. 1490",
+   "year": 1485,
+   "medium": "tempera and oil on wood",
+   "dimensions": "Framed: 115 x 12.5 cm (45 1/4 x 4 15/16 in.); Diameter: 68 cm (26 3/4 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Leonard C. Hanna Jr. Fund",
+   "accession": "1970.160",
+   "highlight": false,
+   "page_url": "https://clevelandart.org/art/1970.160",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/144966",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1970.160/1970.160_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "The perfectly round form, called a tondo, became popular during the 1440s, especially in Florence. Made for domestic settings instead of churches, the circular format challenged the artist to create a harmonious, balanced composition within this more difficult shape. The attribution has been a matter of debate. Botticelli often collaborated with students, including Filippino Lippi, who would himself become a significant painter. Few specialists have doubted that Botticelli executed the central passages: the delicate modeling of the faces, the graceful poses, the figures’ profound interiority, and the diaphanous veil are the artist’s hallmarks. However, someone else in Botticelli’s studio probably painted Mary’s blue garment, also the most heavily restored part of the painting.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "virgin-and-child-with-the-young-saint-john-the-baptist"
+  },
+  {
+   "source": "rijks",
+   "id": "20026722",
+   "title": "Judith with the Head of Holofernes",
+   "date": "c. 1497 - c. 1500",
+   "year": 1497,
+   "medium": "panel, gilding (material), oil paint (paint), tempera",
+   "dimensions": "36.5 cm × 20 cm",
+   "kind": "painting",
+   "classification": "painting",
+   "credit": null,
+   "accession": "SK-A-3381",
+   "highlight": false,
+   "page_url": "https://www.rijksmuseum.nl/nl/collectie/object/SK-A-3381--21cee1ee3db3eb27e33b5fe6f5aec05c",
+   "api_url": "https://id.rijksmuseum.nl/20026722",
+   "image_url": "https://iiif.micr.io/GWDgd/full/!1280,1280/0/default.jpg",
+   "image_license": "Public Domain Mark 1.0 · Rijksmuseum",
+   "description_en": null,
+   "description_license": null,
+   "slug": "judith-with-the-head-of-holofernes-botticelli"
+  },
+  {
+   "source": "nga",
+   "id": "74979",
+   "title": "Head of a Youth Wearing a Cap; a Right Forearm with the Hand Clutching a Stone; and a Left Hand Holding a Drapery",
+   "date": "1480/1485",
+   "year": 1480,
+   "medium": "metalpoint heightened with white gouache on mauve prepared paper",
+   "dimensions": "overall: 28.7 x 20.1 cm (11 5/16 x 7 15/16 in.)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Woodner Collection, Patrons' Permanent Fund",
+   "accession": "1991.190.1.a",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.74979.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/82a06c63-ca60-41e5-8e70-a7ac18fa655b/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "head-of-a-youth-wearing-a-cap-a-right-forearm-with-the-hand-clutching-a-stone-an"
+  }
+ ]
+}

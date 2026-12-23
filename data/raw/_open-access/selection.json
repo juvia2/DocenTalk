@@ -18,14 +18,15 @@
   {
    "slug": "pieter-bruegel-the-elder",
    "death_year": 1569,
-   "unique_public_domain_works": 13,
+   "unique_public_domain_works": 16,
    "painting": 1,
-   "drawing": 3,
+   "drawing": 6,
    "print": 8,
    "other": 1,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 16
   },
   {
    "slug": "titian",
@@ -36,8 +37,9 @@
    "print": 4,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 13
   },
   {
    "slug": "raphael",
@@ -48,44 +50,48 @@
    "print": 0,
    "other": 0,
    "highlights": 3,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 19
   },
   {
    "slug": "leonardo-da-vinci",
    "death_year": 1519,
-   "unique_public_domain_works": 9,
+   "unique_public_domain_works": 7,
    "painting": 0,
-   "drawing": 8,
-   "print": 1,
+   "drawing": 7,
+   "print": 0,
    "other": 0,
    "highlights": 3,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 7
   },
   {
    "slug": "michelangelo",
    "death_year": 1564,
-   "unique_public_domain_works": 11,
+   "unique_public_domain_works": 8,
    "painting": 0,
-   "drawing": 10,
-   "print": 1,
+   "drawing": 8,
+   "print": 0,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 8
   },
   {
    "slug": "sandro-botticelli",
    "death_year": 1510,
-   "unique_public_domain_works": 4,
-   "painting": 3,
+   "unique_public_domain_works": 5,
+   "painting": 4,
    "drawing": 1,
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 5
   },
   {
    "slug": "andrea-mantegna",
@@ -147,8 +153,9 @@
    "print": 0,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 2
   },
   {
    "slug": "hieronymus-bosch",
@@ -159,8 +166,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 2
   },
   {
    "slug": "el-greco",
@@ -171,8 +179,9 @@
    "print": 0,
    "other": 0,
    "highlights": 4,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 10
   },
   {
    "slug": "parmigianino",
@@ -261,8 +270,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 2
   },
   {
    "slug": "kim-jeong-hui",
@@ -273,8 +283,9 @@
    "print": 0,
    "other": 0,
    "highlights": 3,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 24
   },
   {
    "slug": "sim-sa-jeong",
@@ -285,8 +296,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 5
   },
   {
    "slug": "gang-se-hwang",
@@ -297,8 +309,9 @@
    "print": 0,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 14
   },
   {
    "slug": "heo-ryeon",
@@ -345,8 +358,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 7
   },
   {
    "slug": "min-yeong-ik",
@@ -418,32 +432,35 @@
    "print": 0,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 9
   },
   {
    "slug": "johannes-vermeer",
    "death_year": 1675,
-   "unique_public_domain_works": 8,
-   "painting": 8,
+   "unique_public_domain_works": 12,
+   "painting": 12,
    "drawing": 0,
    "print": 0,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 12
   },
   {
    "slug": "frans-hals",
    "death_year": 1666,
-   "unique_public_domain_works": 21,
-   "painting": 21,
+   "unique_public_domain_works": 30,
+   "painting": 30,
    "drawing": 0,
    "print": 0,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 30
   },
   {
    "slug": "jan-steen",
@@ -543,8 +560,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 2
   },
   {
    "slug": "jusepe-de-ribera",
@@ -913,8 +931,9 @@
    "print": 3,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 27
   },
   {
    "slug": "william-blake",
@@ -932,14 +951,15 @@
   {
    "slug": "caspar-david-friedrich",
    "death_year": 1840,
-   "unique_public_domain_works": 12,
+   "unique_public_domain_works": 14,
    "painting": 1,
    "drawing": 3,
-   "print": 8,
+   "print": 10,
    "other": 0,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 14
   },
   {
    "slug": "camille-corot",
@@ -1119,8 +1139,9 @@
    "print": 0,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 11
   },
   {
    "slug": "georges-seurat",
@@ -1202,14 +1223,15 @@
   {
    "slug": "pierre-bonnard",
    "death_year": 1947,
-   "unique_public_domain_works": 21,
+   "unique_public_domain_works": 26,
    "painting": 0,
-   "drawing": 0,
-   "print": 21,
+   "drawing": 1,
+   "print": 25,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 26
   },
   {
    "slug": "edouard-vuillard",
@@ -1233,8 +1255,9 @@
    "print": 5,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 16
   },
   {
    "slug": "eugene-boudin",
@@ -1425,8 +1448,9 @@
    "print": 7,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 7
   },
   {
    "slug": "edvard-munch",
@@ -1587,8 +1611,9 @@
    "print": 0,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 12
   },
   {
    "slug": "rosa-bonheur",
@@ -1643,14 +1668,15 @@
   {
    "slug": "henri-matisse",
    "death_year": 1954,
-   "unique_public_domain_works": 5,
+   "unique_public_domain_works": 8,
    "painting": 4,
    "drawing": 0,
-   "print": 0,
+   "print": 3,
    "other": 1,
    "highlights": 2,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 8
   },
   {
    "slug": "wassily-kandinsky",
@@ -1661,20 +1687,22 @@
    "print": 1,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 7
   },
   {
    "slug": "paul-klee",
    "death_year": 1940,
-   "unique_public_domain_works": 29,
+   "unique_public_domain_works": 31,
    "painting": 2,
    "drawing": 11,
-   "print": 16,
+   "print": 18,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 30
   },
   {
    "slug": "piet-mondrian",
@@ -1685,8 +1713,9 @@
    "print": 2,
    "other": 0,
    "highlights": 1,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 11
   },
   {
    "slug": "amedeo-modigliani",
@@ -1729,14 +1758,15 @@
   {
    "slug": "kathe-kollwitz",
    "death_year": 1945,
-   "unique_public_domain_works": 18,
+   "unique_public_domain_works": 31,
    "painting": 0,
    "drawing": 3,
-   "print": 15,
+   "print": 28,
    "other": 0,
    "highlights": 0,
-   "eligible": false,
-   "status": "not-eligible"
+   "eligible": true,
+   "status": "master",
+   "picked": 30
   },
   {
    "slug": "max-beckmann",
@@ -2282,6 +2312,157 @@
    "eligible": true,
    "status": "existing-topup",
    "picked": 2
+  },
+  {
+   "slug": "john-everett-millais",
+   "death_year": 1896,
+   "unique_public_domain_works": 17,
+   "painting": 1,
+   "drawing": 6,
+   "print": 10,
+   "other": 0,
+   "highlights": 0,
+   "eligible": true,
+   "status": "master",
+   "picked": 17
+  },
+  {
+   "slug": "john-william-waterhouse",
+   "death_year": null,
+   "unique_public_domain_works": 0,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": false,
+   "status": "not-eligible"
+  },
+  {
+   "slug": "camille-claudel",
+   "death_year": 1943,
+   "unique_public_domain_works": 1,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 1,
+   "highlights": 0,
+   "eligible": true,
+   "status": "master",
+   "picked": 1
+  },
+  {
+   "slug": "gian-lorenzo-bernini",
+   "death_year": 1680,
+   "unique_public_domain_works": 9,
+   "painting": 0,
+   "drawing": 7,
+   "print": 0,
+   "other": 2,
+   "highlights": 1,
+   "eligible": true,
+   "status": "master",
+   "picked": 9
+  },
+  {
+   "slug": "antonio-canova",
+   "death_year": 1822,
+   "unique_public_domain_works": 9,
+   "painting": 0,
+   "drawing": 2,
+   "print": 0,
+   "other": 7,
+   "highlights": 3,
+   "eligible": true,
+   "status": "master",
+   "picked": 9
+  },
+  {
+   "slug": "giotto",
+   "death_year": 1337,
+   "unique_public_domain_works": 3,
+   "painting": 2,
+   "drawing": 1,
+   "print": 0,
+   "other": 0,
+   "highlights": 1,
+   "eligible": true,
+   "status": "master",
+   "picked": 3
+  },
+  {
+   "slug": "sin-saimdang",
+   "death_year": 1920,
+   "unique_public_domain_works": 0,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": null,
+   "status": "not-eligible"
+  },
+  {
+   "slug": "kim-deuk-sin",
+   "death_year": 1920,
+   "unique_public_domain_works": 1,
+   "painting": 1,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": true,
+   "status": "master",
+   "picked": 1
+  },
+  {
+   "slug": "an-gyeon",
+   "death_year": 1920,
+   "unique_public_domain_works": 0,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": null,
+   "status": "not-eligible"
+  },
+  {
+   "slug": "yun-du-seo",
+   "death_year": 1920,
+   "unique_public_domain_works": 1,
+   "painting": 1,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": true,
+   "status": "master",
+   "picked": 1
+  },
+  {
+   "slug": "na-hye-seok",
+   "death_year": 1948,
+   "unique_public_domain_works": 0,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": null,
+   "status": "not-eligible"
+  },
+  {
+   "slug": "yi-in-seong",
+   "death_year": 1950,
+   "unique_public_domain_works": 0,
+   "painting": 0,
+   "drawing": 0,
+   "print": 0,
+   "other": 0,
+   "highlights": 0,
+   "eligible": null,
+   "status": "not-eligible"
   }
  ]
 }

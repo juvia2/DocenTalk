@@ -1,0 +1,86 @@
+{
+ "slug": "jan-van-eyck",
+ "names": [
+  "Jan van Eyck"
+ ],
+ "existing": false,
+ "death_year": 1441,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500058381",
+  "label": "Eyck, Jan van",
+  "birth_year": 1927,
+  "death_year": 1988,
+  "born_at": [
+   "Helmond"
+  ],
+  "died_at": [
+   "̔s-Hertogenbosch"
+  ],
+  "nationality": [
+   "Dutch (culture or style)"
+  ],
+  "roles": [
+   "draftsmen (artists)",
+   "artists (visual artists)",
+   "painters (artists)",
+   "pen draftsmen",
+   "graphic artists",
+   "sculptors"
+  ],
+  "active_places": [],
+  "biography": [
+   "Dutch painter and sculptor, 1927-1988",
+   "Dutch artist, 1927-",
+   "Dutch artist, born 1927",
+   "Dutch sculptor, 1927-1988"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "met",
+   "id": "436282",
+   "title": "The Crucifixion; The Last Judgment",
+   "date": "ca. 1436–38",
+   "year": 1436,
+   "medium": "Oil on canvas, transferred from wood",
+   "dimensions": "Each 22 1/4 x 7 2/3 in. (56.5 x 19.7 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Fletcher Fund, 1933",
+   "accession": "33.92ab",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/436282",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436282",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/LC-33_92ab-Primary_Temp.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-crucifixion-the-last-judgment"
+  },
+  {
+   "source": "nga",
+   "id": "46",
+   "title": "The Annunciation",
+   "date": "c. 1434/1436",
+   "year": 1434,
+   "medium": "oil on canvas transferred from panel",
+   "dimensions": "painted surface: 90.2 x 34.1 cm (35 1/2 x 13 7/16 in.)\nsupport: 92.7 x 36.7 cm (36 1/2 x 14 7/16 in.)\nframed: 97.31 × 42.23 × 6.99 cm (38 5/16 × 16 5/8 × 2 3/4 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Andrew W. Mellon Collection",
+   "accession": "1937.1.39",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.46.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/46633bd6-4834-40fb-8ce0-fb975c731dc1/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-annunciation"
+  }
+ ]
+}

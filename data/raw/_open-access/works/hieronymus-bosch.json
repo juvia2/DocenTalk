@@ -1,0 +1,90 @@
+{
+ "slug": "hieronymus-bosch",
+ "names": [
+  "Hieronymus Bosch"
+ ],
+ "existing": false,
+ "death_year": 1516,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500000759",
+  "label": "Bosch, Hieronymus",
+  "birth_year": 1440,
+  "death_year": 1516,
+  "born_at": [],
+  "died_at": [],
+  "nationality": [
+   "Netherlandish",
+   "North Netherlandish",
+   "Dutch (culture or style)",
+   "South Netherlandish"
+  ],
+  "roles": [
+   "draftsmen (artists)",
+   "artists (visual artists)",
+   "painters (artists)",
+   "history artists"
+  ],
+  "active_places": [],
+  "biography": [
+   "Netherlandish painter, draftsman, ca. 1450-1516",
+   "Netherlands artist, op.1474-m.1516",
+   "early Netherlandish painter, ca.1450-1516",
+   "Dutch painter, 1450-1516",
+   "South Netherlandish painter, 1440-1516",
+   "artist",
+   "Netherlandish artist, ca.1450-1516",
+   "Netherlandish painter, died 1516",
+   "Netherlandish painter, 1450-1516",
+   "North Netherlandish painter, ca.1450-d.1516",
+   "Dutch artist, active 1474, died 1516"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "nga",
+   "id": "41645",
+   "title": "Death and the Miser",
+   "date": "c. 1485/1490",
+   "year": 1485,
+   "medium": "oil on panel",
+   "dimensions": "overall: 93 × 31 cm (36 5/8 × 12 3/16 in.)\nframed: 107.95 × 46.04 × 9.53 cm (42 1/2 × 18 1/8 × 3 3/4 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Samuel H. Kress Collection",
+   "accession": "1952.5.33",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.41645.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/03ee67ee-dd0e-443f-84ef-ede5f62ce0cd/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "death-and-the-miser"
+  },
+  {
+   "source": "met",
+   "id": "435724",
+   "title": "The Adoration of the Magi",
+   "date": "ca. 1475",
+   "year": 1470,
+   "medium": "Oil and gold on oak",
+   "dimensions": "28 x 22 1/4in. (71.1 x 56.5cm)\n",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "John Stewart Kennedy Fund, 1913",
+   "accession": "13.26",
+   "highlight": false,
+   "page_url": "http://www.metmuseum.org/art/collection/search/435724",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435724",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP372687.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-adoration-of-the-magi-bosch"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "michelangelo",
+ "name": "미켈란젤로",
+ "name_en": "Michelangelo Buonarroti",
+ "nationality": "이탈리아",
+ "birth_year": 1475,
+ "death_year": 1564,
+ "summary": "미켈란젤로(1475~1564)는 이탈리아의 조각가이자 화가, 건축가, 시인이다. 카프레세에서 태어나 피렌체와 로마에서 활동했고 로마에서 세상을 떠났다. 4년에 걸쳐 시스티나 예배당의 천장 프레스코를 그렸으며, 클리블랜드 미술관은 그를 이탈리아 르네상스의 가장 위대한 예술가 가운데 한 사람으로 소개한다.",
+ "bio": {
+  "title": "미켈란젤로의 생애와 작품 세계",
+  "content": "미켈란젤로 부오나로티(1475~1564)는 이탈리아의 조각가이자 화가, 건축가, 소묘가, 시인이다. 1475년 3월 6일 토스카나 아레초 지방의 카프레세에서 태어나 피렌체와 로마에서 활동했고, 1564년 2월 18일 로마에서 세상을 떠났다. 프레스코 화가와 궁정 화가, 디자이너로도 기록되어 있다.\n\n클리블랜드 미술관은 그를 이탈리아 르네상스의 가장 위대한 예술가 가운데 한 사람으로 소개한다. 그는 4년 동안 시스티나 예배당의 거대한 천장 프레스코를 그렸다. 천장 가운데에는 구약 장면이 이어지고, 그 모서리마다 이그누디라 불리는 근육질 남성 누드 20명이 받쳐 주는 인물로 앉아 있다. 그는 젖은 회반죽 위에 각 부분을 그리기 전에 이그누디의 자세를 붉은 분필 소묘로 먼저 정했다. 미술관은 종이 밖으로 몸이 뻗어 나간 이 습작 속 인물의 힘과 웅장함이 그의 조각에 담긴 영웅적인 육체를 떠올리게 한다고 설명한다.\n\n여기 실린 6점은 모두 소묘이다. 1505~1511년 무렵 작품이 가장 많아, 교황 율리우스 2세의 무덤 구상, 싸우는 두 누드, 시스티나 천장의 이그누디와 리비아 무녀를 위한 붉은 분필 습작이 이 시기에 속한다. 말년인 1559~1564년의 작품으로는 프랑스 왕 앙리 2세의 기마상 구상과 검은 분필로 그린 남성 누드가 있다.",
+  "source_url": "http://vocab.getty.edu/page/ulan/500010654",
+  "source_name": "게티 연구소 ULAN"
+ },
+ "aliases": [
+  "미켈란젤로",
+  "미켈란젤로 부오나로티",
+  "미켈안젤로",
+  "부오나로티",
+  "Michelangelo",
+  "Michelangelo Buonarroti",
+  "Buonarroti"
+ ],
+ "confusable": [],
+ "artworks": {
+  "study-for-the-nude-youth-over-the-prophet-daniel-recto-figure-studies-for-the-si": {
+   "title": "예언자 다니엘 위 청년 누드 습작, 뒷면 시스티나 천장화 인물 습작",
+   "description": "시스티나 예배당 천장화에서 구약 장면 모서리를 받치는 남성 누드 이그누디 가운데 한 명을 위한 붉은 분필 습작이다. 종이 밖으로 뻗어 나간 인물의 힘과 웅장함이 그의 조각을 떠올리게 한다."
+  },
+  "studies-for-the-libyan-sibyl-recto-studies-for-the-libyan-sibyl-and-a-small-sket": {
+   "title": "리비아 무녀 습작, 뒷면 리비아 무녀 습작과 앉은 인물 스케치",
+   "description": null
+  },
+  "two-nudes-fighting": {
+   "title": "싸우는 두 누드",
+   "description": null
+  },
+  "male-nude-recto": {
+   "title": "남성 누드",
+   "description": null
+  },
+  "two-struggling-figures": {
+   "title": "몸싸움하는 두 인물",
+   "description": null
+  },
+  "two-struggling-figures-michelangelo": {
+   "title": "몸싸움하는 두 인물",
+   "description": null
+  },
+  "design-for-an-equestrian-statue-of-henry-ii-of-france": {
+   "title": "프랑스 왕 앙리 2세 기마상 구상",
+   "description": null
+  },
+  "design-for-the-tomb-of-pope-julius-ii-della-rovere": {
+   "title": "교황 율리우스 2세 델라 로베레 무덤 구상",
+   "description": null
+  }
+ }
+}

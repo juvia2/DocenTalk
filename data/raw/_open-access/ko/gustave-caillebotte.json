@@ -1,0 +1,71 @@
+{
+  "slug": "gustave-caillebotte",
+  "name": "귀스타브 카유보트",
+  "name_en": "Gustave Caillebotte",
+  "nationality": "프랑스",
+  "birth_year": 1848,
+  "death_year": 1894,
+  "summary": "귀스타브 카유보트(1848~1894)는 프랑스의 화가이다. 파리 오스만 대로의 아파트와 노르망디 해안, 프티 젠빌리에의 정원을 무대로 도시 풍경과 주변 인물, 꽃을 그렸다. 화가이자 초상화가였고, 미술 후원자이자 미술품 수집가로도 활동했으며, 동시대 화가들의 두꺼운 붓질과 다른 사실적인 화풍으로 알려져 있다.",
+  "bio": {
+    "title": "귀스타브 카유보트의 생애와 작품 세계",
+    "content": "귀스타브 카유보트는 1848년에 태어나 1894년에 세상을 떠난 프랑스의 화가이다. 그림을 그리는 일 외에 초상화가, 미술 후원자, 미술품 수집가로도 활동했다.\n\n그는 파리 오스만 대로 31번지 아파트에서 동생 마르시알과 함께 살았다. 이 아파트의 실내와 발코니는 그의 친구들이 도시를 내려다보는 모습을 담은 여러 그림의 배경이 되었다. 친구 알베르 쿠르티에는 여러 차례 그의 모델이 되었고, 그의 그림 네 점을 소장했으며, 그를 맏딸의 대부로 삼았다. 1880년대 초에는 여러 해 여름을 노르망디 해안에서 보내며 그림을 그리고 요트 경주에 나가고 친구들을 찾았다.\n\n클리블랜드 미술관은 카유보트가 동시대 화가들의 두껍고 눈에 띄는 붓질에서 벗어난 사실적인 화풍으로 알려져 있다고 설명한다. 한편 1893년 친구 외젠 라미를 그린 소묘에서는 비스듬한 빠른 선으로 빛과 그림자를 기록해, 자연의 효과와 일상의 순간을 붙잡으려 한 인상주의자들의 관심과 맞닿는다고 본다.\n\n여기 실린 작품은 1877년부터 1893년까지의 유화 일곱 점과 소묘 네 점이다. 1877년 작 파리의 거리, 비 오는 날과 그 습작, 1880년대 초상과 해안 풍경, 1893년 프티 젠빌리에 정원의 달리아와 국화가 포함되어 있다.",
+    "source_url": "https://clevelandart.org/art/2009.157",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "카유보트",
+    "귀스타브 카유보트",
+    "구스타브 카유보트",
+    "카이유보트",
+    "귀스타브 카이유보트",
+    "Gustave Caillebotte",
+    "Caillebotte"
+  ],
+  "confusable": [],
+  "artworks": {
+    "paris-street-rainy-day": {
+      "title": "파리의 거리, 비 오는 날",
+      "description": null
+    },
+    "calf-s-head-and-ox-tongue": {
+      "title": "송아지 머리와 소 혀",
+      "description": null
+    },
+    "portrait-of-a-man-caillebotte": {
+      "title": "남자의 초상",
+      "description": "카유보트가 동생 마르시알과 함께 살던 파리 오스만 대로 31번지 아파트에서 그린 알베르 쿠르티에의 초상이다. 쿠르티에는 여러 번 모델이 되었고 화가의 그림 네 점을 소장했으며 그를 맏딸의 대부로 삼았다."
+    },
+    "villas-at-trouville": {
+      "title": "트루빌의 별장들",
+      "description": "노르망디 해안의 휴양지 트루빌의 절벽에서 구름 낀 하늘 아래 청록빛 바다를 내려다본 풍경이다. 앞쪽 벽돌 별장들은 도심 바로 바깥에 자리해 집주인에게 한적한 해변을 내주었다."
+    },
+    "skiffs": {
+      "title": "스키프",
+      "description": null
+    },
+    "dahlias-garden-at-petit-gennevilliers": {
+      "title": "달리아, 프티 젠빌리에의 정원",
+      "description": null
+    },
+    "chrysanthemums-in-the-garden-at-petit-gennevilliers": {
+      "title": "프티 젠빌리에 정원의 국화",
+      "description": null
+    },
+    "study-for-paris-street-rainy-day": {
+      "title": "파리의 거리, 비 오는 날을 위한 습작",
+      "description": null
+    },
+    "sketchbook-caillebotte": {
+      "title": "스케치북",
+      "description": null
+    },
+    "self-portrait-with-a-hat": {
+      "title": "모자를 쓴 자화상",
+      "description": null
+    },
+    "study-of-a-man-with-hands-in-his-pockets": {
+      "title": "주머니에 손을 넣은 남자 습작",
+      "description": "1893년 그림 겨울, 프티 젠빌리에의 센강 기슭에서 화가와 대화하는 친구 외젠 라미를 위한 습작이다. 비스듬한 빠른 선으로 재킷에 드리운 빛과 그림자를 기록했다."
+    }
+  }
+}

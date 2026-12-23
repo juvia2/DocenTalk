@@ -97,28 +97,6 @@
    "description_basis": null
   },
   {
-   "slug": "moon-pine-and-maple",
-   "artist_slug": "katsushika-hokusai",
-   "movement_slug": "ukiyo-e",
-   "title": "달과 소나무와 단풍나무",
-   "title_en": "Moon, Pine and Maple",
-   "year_label": "c. 1764–81",
-   "year_start": null,
-   "medium": "Hanging scroll, ink, colors and gold on silk",
-   "dimensions": "92 × 31.2 cm (36 1/4 × 12 5/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/54a24306-2ad5-47f5-32ef-bbc6470f5630/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/24460",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1965.920",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/24460",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Gift of Mr. and Mrs. Harold G. Henderson",
-   "description_basis": null
-  },
-  {
    "slug": "beauty-bijin",
    "artist_slug": "katsushika-hokusai",
    "movement_slug": "ukiyo-e",
@@ -701,6 +679,28 @@
     "source_url": "https://clevelandart.org/art/1930.190",
     "license": "CC0 1.0 · The Cleveland Museum of Art"
    }
+  },
+  {
+   "slug": "tsukasa-and-other-courtesans-of-the-ogiya-watching-the-autumn-moon-rise-over-ric",
+   "artist_slug": "katsushika-hokusai",
+   "movement_slug": "ukiyo-e",
+   "title": "요시와라 발코니에서 논 위로 떠오르는 가을 달을 바라보는 오기야의 쓰카사와 유녀들",
+   "title_en": "Tsukasa and Other Courtesans of the Ogiya Watching the Autumn Moon Rise Over Rice Fields from a Balcony in the Yoshiwara",
+   "year_label": "1799",
+   "year_start": 1799,
+   "medium": "Surimono; color woodblock print",
+   "dimensions": "56.6 x 21 cm (22 5/16 x 8 1/4 in.)",
+   "collection": "클리블랜드 미술관",
+   "description": null,
+   "image_url": "https://openaccess-cdn.clevelandart.org/1943.4/1943.4_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1943.4",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "is_featured": false,
+   "object_number": "1943.4",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/123177",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "Gift of Mrs. Ralph King",
+   "description_basis": null
   }
  ],
  "documents": [

@@ -1,0 +1,29 @@
+{
+  "slug": "el-greco",
+  "name": "엘 그레코",
+  "name_en": "El Greco",
+  "nationality": "그리스",
+  "birth_year": 1541,
+  "death_year": 1614,
+  "summary": "엘 그레코(1541~1614)는 크레타섬에서 태어나 베네치아와 로마를 거쳐 스페인 톨레도에 정착한 화가이다. 본명은 도메니코스 테오토코풀로스이고, 엘 그레코는 스페인어로 그리스 사람이라는 뜻이다. 종교화와 초상화, 풍경화를 그렸고 건축과 조각에도 손을 댔다. 여기에는 1570년 무렵부터 1614년 무렵까지의 유화 열 점이 실렸다.",
+  "bio": {
+    "title": "엘 그레코의 생애와 작품 세계",
+    "content": "엘 그레코는 1541년 크레타섬에서 태어나 1614년 스페인 톨레도에서 세상을 떠난 화가이다. 본명은 도메니코스 테오토코풀로스이며, 엘 그레코는 스페인어로 그리스 사람이라는 뜻이다. 고향 크레타에서 작은 크기의 신앙용 성화인 이콘을 그리는 화가로 훈련받았고, 1560년대 말 베네치아로 옮겼다가 로마를 거쳐 톨레도에 정착했다. 화가이자 소묘가였고 건축가, 조각가, 판화가, 디자이너로도 활동했으며 종교화와 역사화, 초상화, 풍경화를 그렸다.\n\n클리블랜드 미술관은 그가 베네치아에서 틴토레토와 함께 일했을 수 있다고 보며, 십자가에 못 박힌 그리스도의 색채와 길게 늘인 인체 비례에서 틴토레토의 영향을 읽는다. 같은 미술관은 이 그림의 생생한 피 묘사가 그리스도의 고난을 묵상하던 스페인의 관심을 반영했을 수 있다고 설명한다. 또 막달라 마리아와 함께 있는 성가족에 대해서는 무게가 없는 듯한 인물과 놀라운 색 조합, 흐릿한 배경이 인물의 구체적 현실보다 강렬한 영성을 전하려는 관심을 보여 준다고 해석한다.\n\n여기 실린 열 점은 모두 캔버스에 그린 유화이다. 1570년 무렵의 맹인을 고치는 그리스도, 1577~1587년의 십자가를 진 그리스도에서 1608~1614년의 성 요한의 환시까지 종교화가 대부분이다. 1599~1600년 무렵의 톨레도 풍경, 1600년 무렵의 페르난도 니뇨 데 게바라 추기경, 노인의 초상 같은 풍경화와 초상화도 함께 실렸다.",
+    "source_url": "https://clevelandart.org/art/1952.222",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": ["엘 그레코", "엘그레코", "도메니코스 테오토코풀로스", "El Greco", "Domenikos Theotokopoulos"],
+  "confusable": [],
+  "artworks": {
+    "cardinal-fernando-nino-de-guevara-1541-1609": {"title": "페르난도 니뇨 데 게바라 추기경", "description": null},
+    "view-of-toledo": {"title": "톨레도 풍경", "description": null},
+    "christ-carrying-the-cross-greco": {"title": "십자가를 진 그리스도", "description": null},
+    "saint-jerome-as-scholar": {"title": "학자로 그린 성 히에로니무스", "description": null},
+    "the-holy-family-with-mary-magdalen": {"title": "막달라 마리아와 함께 있는 성가족", "description": "무게가 없는 듯한 인물과 낯선 색 조합, 흐릿한 배경으로 인물의 강렬한 영성을 전하는 그림이다. 마리아가 요셉이 든 과일을 예수에게 먹이는데, 사과는 인간의 타락, 체리는 그리스도의 피, 복숭아는 구원, 배는 그리스도의 덕을 뜻한다."},
+    "christ-on-the-cross-greco": {"title": "십자가에 못 박힌 그리스도", "description": "색채와 길게 늘인 인체 비례에 틴토레토의 영향이 보이는 그림이다. 생생한 피의 묘사는 그리스도의 고난을 묵상 주제로 삼던 스페인의 관심을 반영한 것일 수 있다."},
+    "the-adoration-of-the-shepherds-greco": {"title": "목자들의 경배", "description": null},
+    "christ-healing-the-blind": {"title": "맹인을 고치는 그리스도", "description": null},
+    "portrait-of-an-old-man": {"title": "노인의 초상", "description": null},
+    "the-vision-of-saint-john": {"title": "성 요한의 환시", "description": null}
+  }
+}

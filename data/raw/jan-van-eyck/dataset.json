@@ -1,0 +1,92 @@
+{
+ "schema_version": "0.2-draft",
+ "record_status": "draft_requires_human_review",
+ "collected_at": "2026-12-23",
+ "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
+ "default_content_rights": {
+  "applies_to": [
+   "artist.summary",
+   "artworks[].title",
+   "artworks[].description",
+   "documents[].content"
+  ],
+  "license": "직접 작성한 한국어 글. 소장처 원문·이미지 이용 조건은 작품별 image_license·usage_terms_url"
+ },
+ "sources": {
+  "ulan": null,
+  "institution_bios": []
+ },
+ "artist": {
+  "slug": "jan-van-eyck",
+  "name": "얀 반 에이크",
+  "name_en": "Jan van Eyck",
+  "birth_year": 1390,
+  "death_year": 1441,
+  "nationality": null,
+  "movement_slug": "northern-renaissance",
+  "summary": "얀 반 에이크는 1430년대 중후반에 그린 종교화 두 점이 이 자료에 실린 화가이다. 메트로폴리탄 미술관의 십자가 처형과 최후의 심판, 미국 국립미술관의 수태고지가 그것이다. 두 점 모두 나무 패널에 그린 유화를 뒤에 캔버스로 옮긴 작품이며, 생몰년과 국적은 이 자료에 근거가 없어 비워 두었다.",
+  "portrait_url": null
+ },
+ "artworks": [
+  {
+   "slug": "the-crucifixion-the-last-judgment",
+   "artist_slug": "jan-van-eyck",
+   "movement_slug": "northern-renaissance",
+   "title": "십자가 처형과 최후의 심판",
+   "title_en": "The Crucifixion; The Last Judgment",
+   "year_label": "ca. 1436–38",
+   "year_start": 1436,
+   "medium": "Oil on canvas, transferred from wood",
+   "dimensions": "56.5 x 19.7 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/LC-33_92ab-Primary_Temp.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/436282",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": true,
+   "object_number": "33.92ab",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436282",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Fletcher Fund, 1933",
+   "description_basis": null
+  },
+  {
+   "slug": "the-annunciation",
+   "artist_slug": "jan-van-eyck",
+   "movement_slug": "northern-renaissance",
+   "title": "수태고지",
+   "title_en": "The Annunciation",
+   "year_label": "c. 1434/1436",
+   "year_start": 1434,
+   "medium": "oil on canvas transferred from panel",
+   "dimensions": "painted surface: 90.2 x 34.1 cm (35 1/2 x 13 7/16 in.) support: 92.7 x 36.7 cm (36 1/2 x 14 7/16 in…",
+   "collection": "National Gallery of Art, Washington, D.C.",
+   "description": null,
+   "image_url": "https://api.nga.gov/iiif/46633bd6-4834-40fb-8ce0-fb975c731dc1/full/!1280,1280/0/default.jpg",
+   "image_source_url": "https://www.nga.gov/collection/art-object-page.46.html",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "is_featured": false,
+   "object_number": "1937.1.39",
+   "image_api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "usage_terms_url": "https://www.nga.gov/open-access-images.html",
+   "credit_line": "Andrew W. Mellon Collection",
+   "description_basis": null
+  }
+ ],
+ "documents": [
+  {
+   "document_key": "bio",
+   "doc_type": "artist_bio",
+   "title": "얀 반 에이크의 생애와 작품 세계",
+   "content": "얀 반 에이크의 생몰년과 출신지, 국적은 이 자료에 근거가 없어 적지 않는다. 여기서 확인할 수 있는 것은 소장처가 공개한 작품 두 점의 제작 연도와 재료, 주제뿐이다.\n\n두 점은 모두 1430년대 중후반에 그린 유화이다. 메트로폴리탄 미술관이 소장한 십자가 처형과 최후의 심판은 1436~1438년 무렵 작품으로, 제목처럼 그리스도가 십자가에 못 박히는 장면과 세상 끝의 심판 장면을 함께 다룬다. 미국 국립미술관이 소장한 수태고지는 1434~1436년 무렵 작품으로, 천사가 마리아에게 그리스도의 잉태를 알리는 성서 장면을 주제로 한다.\n\n두 소장처는 모두 이 그림들이 처음에는 나무 패널에 그려졌고, 뒤에 화면을 캔버스로 옮겼다고 기록한다. 여기 실린 작품은 두 점 모두 그리스도교 성서 이야기를 그린 종교화이며, 제작 시기는 길어야 다섯 해 안쪽에 몰려 있다.",
+   "artist_slugs": [
+    "jan-van-eyck"
+   ],
+   "artwork_slug": null,
+   "source_url": "https://www.nga.gov/collection/art-object-page.46.html",
+   "source_name": "미국 국립미술관",
+   "license": "직접 작성한 한국어 소개. 기관 원문 복제 아님; 게시 전 사실 검수 필요",
+   "review_status": null
+  }
+ ]
+}

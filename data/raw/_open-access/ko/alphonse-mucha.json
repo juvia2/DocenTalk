@@ -1,0 +1,64 @@
+{
+ "slug": "alphonse-mucha",
+ "name": "알폰스 무하",
+ "name_en": "Alphonse Mucha",
+ "nationality": "체코",
+ "birth_year": 1860,
+ "death_year": 1939,
+ "summary": "알폰스 무하는 1890년대 후반부터 1900년대 초까지 컬러 석판화와 장식 도판을 만든 작가이다. 클리블랜드 미술관이 소장한 일곱 점은 인물 이름을 제목으로 내건 컬러 석판화 두 점, 《장식 자료집》의 석판화 도판 네 점, 금속 부조에 수채를 더한 〈장식〉으로 이루어져 있다.",
+ "bio": {
+  "title": "알폰스 무하의 생애와 작품 세계",
+  "content": "알폰스 무하의 작품은 여기 일곱 점이 실려 있고, 모두 클리블랜드 미술관이 소장한 판화이다. 제작 연도는 1896년부터 1902년 사이에 몰려 있어 19세기 말에서 20세기 초로 넘어가는 몇 해 동안의 작업을 보여 준다. 소장처 기록에는 알폰스 마리아 무하라는 이름도 함께 쓰인다. 생몰년과 국적은 이 자료에 기록되어 있지 않다.\n\n가장 이른 작품은 1896~1900년의 〈로렌차초〉와 1897년의 〈트리폴리의 공주 일세〉로, 둘 다 제목에 인물 이름을 내건 컬러 석판화이다. 나머지 다섯 점은 1901~1902년 작품이다. 그중 네 점은 《장식 자료집》이라는 제목 아래 묶인 석판화 도판으로, 번호만 붙은 38번과 41번 도판, 그리고 오리엔탈 양귀비와 스위트피를 제목으로 삼은 도판이 있어 꽃과 식물이 이 연작의 주제로 들어 있음을 알 수 있다. 같은 시기의 〈장식〉은 금속 부조에 수채를 더한 작품으로, 여기 실린 것 가운데 석판화가 아닌 재료를 쓴 유일한 예이다.\n\n이처럼 여기 실린 무하의 작품은 색을 입힌 석판화와 장식 도판이 중심이고, 회화나 조각은 들어 있지 않다.",
+  "source_url": "https://clevelandart.org/art/1969.236",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "무하",
+  "알폰스 무하",
+  "알폰스 마리아 무하",
+  "알퐁스 무하",
+  "알퐁스 무샤",
+  "Alphonse Mucha",
+  "Alphonse Maria Mucha",
+  "Mucha"
+ ],
+ "confusable": [],
+ "artworks": {
+  "documents-decoratifs-plate-38": {
+   "title": "38번 도판, 《장식 자료집》",
+   "description": null
+  },
+  "documents-decoratifs-oriental-poppies": {
+   "title": "오리엔탈 양귀비, 《장식 자료집》",
+   "description": null
+  },
+  "lorenzaccio": {
+   "title": "로렌차초",
+   "description": null
+  },
+  "documents-decoratifs-sweet-peas": {
+   "title": "스위트피, 《장식 자료집》",
+   "description": null
+  },
+  "documents-decoratifs-plate-41": {
+   "title": "41번 도판, 《장식 자료집》",
+   "description": null
+  },
+  "ornament": {
+   "title": "장식",
+   "description": null
+  },
+  "ilsee-princesse-de-tripoli": {
+   "title": "트리폴리의 공주 일세",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "slug": "kim-deuk-sin",
+ "names": [
+  "김득신"
+ ],
+ "existing": false,
+ "death_year": 1920,
+ "ulan": null,
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "nmk",
+   "id": "36549357",
+   "title": "김득신필 출문간월도(오동폐월도)",
+   "date": null,
+   "year": null,
+   "medium": "지",
+   "dimensions": "가로 38.6cm, 세로 54.0cm, 두께 2.1cm, 가로 22.8cm, 세로 25.3cm, 길이 5.0cm",
+   "kind": "painting",
+   "classification": "문화예술 - 서화 - 회화 - 일반회화",
+   "credit": null,
+   "accession": "증9856",
+   "highlight": false,
+   "page_url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=36549357",
+   "api_url": null,
+   "image_url": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202090112725/jng009856-000-80000.jpg",
+   "image_license": "공공누리 제1유형 · 국립중앙박물관",
+   "description_ko": null,
+   "description_en": null,
+   "description_license": "공공누리 1유형 - 출처표시-공공누리 공공저작물 자유이용허락",
+   "metadata_ko": {
+    "다른명칭": "金得臣筆出門看月圖(梧桐吠月圖)",
+    "국적/시대": "한국 - 조선",
+    "재질": "지",
+    "작가": "김득신金得臣(1754-1822)",
+    "분류": "문화예술 - 서화 - 회화 - 일반회화",
+    "크기": "가로 38.6cm, 세로 54.0cm, 두께 2.1cm, 가로 22.8cm, 세로 25.3cm, 길이 5.0cm",
+    "소장품번호": "증9856"
+   },
+   "slug": "kim-deuk-sin-36549357"
+  }
+ ]
+}

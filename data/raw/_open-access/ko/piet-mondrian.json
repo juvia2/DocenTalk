@@ -1,0 +1,30 @@
+{
+  "slug": "piet-mondrian",
+  "name": "피트 몬드리안",
+  "name_en": "Piet Mondrian",
+  "nationality": "네덜란드",
+  "birth_year": 1872,
+  "death_year": 1944,
+  "summary": "피트 몬드리안(1872~1944)은 네덜란드의 화가이다. 풍경화로 출발해 1917년 테오 판 두스뷔르흐와 함께 데 스테일 운동을 창시했고, 삼원색과 검정·흰색·회색, 수평선과 수직선만으로 구성한 추상화를 그렸다. 1940년 뉴욕으로 건너가 1944년 그곳에서 세상을 떠났다.",
+  "bio": {
+    "title": "피트 몬드리안의 생애와 작품 세계",
+    "content": "피트 몬드리안은 1872년 네덜란드 아메르스포르트에서 태어나 1944년 뉴욕에서 세상을 떠났다. 화가이자 소묘가, 수채화가였고 에칭, 삽화, 실내 장식, 저술과 이론 작업도 했다. 암스테르담, 파리, 런던, 뉴욕에서 활동했다.\n\n처음에는 풍경과 인물을 그렸다. 1897년부터 1907년까지 해마다 50점가량의 풍경을 그렸는데, 이는 전체 작품의 절반에 가깝다. 1905년 무렵부터는 나무와 지평선으로 배경 색을 강조하고 화면 공간을 짰다. 1910년대에 입체주의를 거쳐 격자에 바탕을 둔 추상으로 나아갔고, 1916년부터는 자연의 형상을 완전히 버린 구성을 그렸다.\n\n1917년 테오 판 두스뷔르흐와 함께 데 스테일, 곧 신조형주의 운동을 창시했다. 빨강·파랑·노랑의 삼원색, 검정·흰색·회색, 수평과 수직으로 요소를 제한하고, 색 면의 수를 줄이거나 구획선을 두껍게 하며 조합을 바꿨다. 1921년의 마름모 구성처럼 캔버스를 45도 돌린 실험도 했다. 시카고 미술관은 그가 이것을 아름다움에 이르는 정확한 방법으로 믿었다고 설명하고, 클리블랜드 미술관은 그가 제1차 세계대전 뒤 이런 추상이 보편적 시각 언어로 더 조화로운 사회에 기여할 수 있다고 믿었다고 설명한다.\n\n1940년 뉴욕에 온 뒤 색종이 사각형을 작업실 벽에서 옮겨 보던 오랜 방식을 다시 살렸고, 검은 선에 원색이 섞여 들기 시작했다. 이 새 시기는 1944년 그의 죽음으로 끝났다. 여기 실린 11점은 1899년 무렵의 수채화부터 1940~1941년의 콜라주 습작까지 이른다.",
+    "source_url": "https://www.artic.edu/artworks/109819",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": ["몬드리안", "피트 몬드리안", "피에트 몬드리안", "피트 몬드리언", "Piet Mondrian", "Mondrian"],
+  "confusable": [],
+  "artworks": {
+    "lozenge-composition-with-yellow-black-blue-red-and-gray": {"title": "노랑, 검정, 파랑, 빨강, 회색의 마름모 구성", "description": null},
+    "farm-near-duivendrecht": {"title": "다위펜드레흐트 근처의 농가", "description": null},
+    "composition-no-1-gray-red": {"title": "구성 1번, 회색과 빨강", "description": null},
+    "composition-with-red-yellow-and-blue": {"title": "빨강, 노랑, 파랑의 구성", "description": "몬드리안은 자연의 모습 재현을 버리고 수평·수직 사각형과 빨강·노랑·파랑, 검정과 흰색만을 썼다. 제1차 세계대전 뒤 이런 추상 구성이 보편적 시각 언어로 더 조화로운 사회에 기여할 수 있다고 믿었다."},
+    "field-with-young-trees-in-the-foreground": {"title": "앞쪽에 어린 나무들이 있는 들판", "description": "1907년 여름 몬드리안이 머문 네덜란드 동부 울레 마을 근처 들판을 그렸다. 황혼 하늘에 실루엣으로 선 나무들의 분위기는 완전한 추상 이전에도 그가 영성을 탐구했음을 보여 준다."},
+    "chrysanthemum": {"title": "국화", "description": "국화의 복잡한 구조에 매료된 몬드리안이 평생 되풀이해 그린 꽃으로, 정면의 한 송이는 일본 판화 속 국화를 떠올리게 한다. 1942년 뉴욕에서 전시한 해에 그렸을 가능성도 있다."},
+    "landzicht-farm-compositional-study": {"title": "란트지흐트 농가, 구도 습작", "description": null},
+    "geinrust-farm-close-frontal-view": {"title": "헤인뤼스트 농가, 가까이서 본 정면", "description": null},
+    "landscape-at-loosduinen": {"title": "로스다위넨 풍경", "description": "앙상한 나무와 낮은 지평선, 홀로 선 농부에 1905년 암스테르담 시립미술관에서 열린 반 고흐 대전의 영향이 드러난다. 완성도로 보아 주문작이거나 전시·판매용이었던 것으로 보인다."},
+    "study-for-a-composition": {"title": "구성을 위한 습작", "description": null},
+    "amsterdam-skyline-viewed-from-the-west": {"title": "서쪽에서 본 암스테르담 스카이라인", "description": null}
+  }
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "artemisia-gentileschi",
+ "names": [
+  "Artemisia Gentileschi"
+ ],
+ "existing": false,
+ "death_year": 1655,
+ "ulan": null,
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "nga",
+   "id": "231465",
+   "title": "Mary Magdalene in Ecstasy",
+   "date": "c. 1625",
+   "year": 1625,
+   "medium": "oil on canvas",
+   "dimensions": "overall: 81 × 105 cm (31 7/8 × 41 5/16 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Gift of Funds from Nina J. Cohen in honor of her father Emanuel Cohen and Patrons' Permanent Fund",
+   "accession": "2025.88.1",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.231465.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/bcf98c18-d393-4c8e-8c6f-f21fdaf4dc38/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "mary-magdalene-in-ecstasy"
+  },
+  {
+   "source": "met",
+   "id": "436453",
+   "title": "Esther before Ahasuerus",
+   "date": "1620s",
+   "year": 1620,
+   "medium": "Oil on canvas",
+   "dimensions": "82 in. × 8 ft. 11 3/4 in. (208.3 × 273.7 cm)\n",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "Gift of Elinor Dorrance Ingersoll, 1969",
+   "accession": "69.281",
+   "highlight": false,
+   "page_url": "http://www.metmuseum.org/art/collection/search/436453",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436453",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-20748-001.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "esther-before-ahasuerus"
+  }
+ ]
+}

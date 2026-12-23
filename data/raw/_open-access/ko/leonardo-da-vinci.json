@@ -1,0 +1,26 @@
+{
+  "slug": "leonardo-da-vinci",
+  "name": "레오나르도 다빈치",
+  "name_en": "Leonardo da Vinci",
+  "nationality": "이탈리아",
+  "birth_year": 1452,
+  "death_year": 1519,
+  "summary": "레오나르도 다빈치(1452~1519)는 피렌체 출신의 이탈리아 화가이다. 빈치에서 태어나 앙부아즈에서 세상을 떠났고, 이탈리아와 프랑스에서 활동하며 1470년대부터 1510년대 초까지의 소묘를 남겼다. 화가이자 소묘가였을 뿐 아니라 건축가, 조각가, 기술자, 음악가, 과학자, 수학자로도 일했다.",
+  "bio": {
+    "title": "레오나르도 다빈치의 생애와 작품 세계",
+    "content": "레오나르도 다빈치(1452~1519)는 피렌체 출신의 이탈리아 화가이다. 빈치에서 태어나 1519년 5월 2일 프랑스 앙부아즈에서 세상을 떠났으며, 이탈리아와 프랑스에서 활동했다. 그의 활동 범위는 매우 넓어서 화가와 소묘가, 프레스코 화가, 궁정 화가로 일했고, 조각가와 건축가, 기술자, 디자이너로도 활동했다. 미술 이론가이자 저술가였고, 지도 제작자, 음악가, 과학자, 수학자로도 기록되어 있다.\n\n여기 실린 작품은 7점 모두 종이에 그린 소묘로, 메트로폴리탄 미술관에 5점, 미국 국립미술관에 2점이 있다. 제작 시기는 1470년대부터 1510년대 초까지 이어진다. 1480년대 작품에는 분홍색이나 연한 담황색으로 밑칠한 종이 위에 은필로 그린 것이 두 점 있고, 1490년대 작품은 펜과 갈색 잉크로 그린 것이 많다. 1510~1513년의 성모 머리 습작에는 검은 분필과 목탄, 붉은 분필이 함께 쓰였다.\n\n주제도 다양하다. 아기 그리스도를 경배하는 성모의 구도를 여러 번 시험한 스케치와 원근 투영 도해가 한 장에 함께 있고, 걷는 곰을 그린 동물 습작, 노파의 그로테스크한 머리와 남자의 옆얼굴 같은 인물 습작이 있다. 1496년의 한 장에는 앞면에 도마뱀의 충성을 다룬 알레고리가, 뒷면에 무대 장치 디자인이 그려져 있다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500010879",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": ["다빈치", "레오나르도 다빈치", "레오나르도 다 빈치", "레오나르도", "다 빈치", "Leonardo da Vinci", "Leonardo"],
+  "confusable": [],
+  "artworks": {
+    "compositional-sketches-for-the-virgin-adoring-the-christ-child-with-and-without": {"title": "아기 그리스도를 경배하는 성모 구도 스케치와 원근 투영 도해, 뒷면 낙서", "description": null},
+    "the-head-of-the-virgin-in-three-quarter-view-facing-right": {"title": "오른쪽을 향한 4분의 3 측면의 성모 머리", "description": null},
+    "a-bear-walking": {"title": "걷는 곰", "description": null},
+    "sheet-of-studies-recto": {"title": "습작 모음", "description": null},
+    "grotesque-head-of-an-old-woman": {"title": "노파의 그로테스크한 머리", "description": null},
+    "head-of-a-man-in-profile-facing-to-the-left": {"title": "왼쪽을 향한 남자의 옆얼굴", "description": null},
+    "allegory-on-the-fidelity-of-the-lizard-recto-design-for-a-stage-setting-verso": {"title": "도마뱀의 충성에 관한 알레고리, 뒷면 무대 장치 디자인", "description": null}
+  }
+}

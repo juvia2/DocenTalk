@@ -1,0 +1,24 @@
+{
+  "slug": "sandro-botticelli",
+  "name": "산드로 보티첼리",
+  "name_en": "Sandro Botticelli",
+  "nationality": "이탈리아",
+  "birth_year": 1444,
+  "death_year": 1510,
+  "summary": "산드로 보티첼리(1444~1510)는 피렌체에서 태어나 피렌체에서 세상을 떠난 이탈리아 화가이다. 패널화와 프레스코, 소묘를 두루 다뤘고 역사화가로도 분류된다. 여기 실린 작품은 1470년대 후반부터 1500년 무렵 사이의 성모자 그림과 유디트 그림, 금속첨필 소묘이다.",
+  "bio": {
+    "title": "산드로 보티첼리의 생애와 작품 세계",
+    "content": "산드로 보티첼리는 1444년 피렌체에서 태어나 1510년 같은 도시에서 세상을 떠났다. 기록에 따라 출생 연도를 1444년 또는 1445년으로 적거나 1447년 무렵으로 보기도 한다. 게티 연구소 ULAN은 그를 피렌체 출신의 이탈리아 화가로 기록하고, 화가이자 소묘가, 프레스코 화가, 역사화가로 분류한다.\n\n이 데이터에 실린 다섯 점은 1475년 무렵부터 1500년 무렵 사이의 작품이다. 네 점은 패널에 템페라나 유채로 그린 그림이고, 그 가운데 세 점이 천사나 어린 세례자 요한과 함께 있는 성모자를 다룬다. 나머지 한 점은 홀로페르네스의 머리를 든 유디트를 그린 그림으로 라익스뮤지엄이 소장한다. 소묘 한 점은 1480년대 전반의 것으로, 연보라색 바탕을 칠한 종이에 금속첨필로 그리고 흰 과슈로 밝은 부분을 살려 모자를 쓴 젊은이의 머리와 팔, 손을 연구했다.\n\n클리블랜드 미술관은 둥근 화면에 그린 성모자 그림을 두고, 보티첼리가 필리피노 리피 같은 제자들과 자주 협업했기 때문에 작자 귀속이 논쟁거리였다고 설명한다. 그러면서도 얼굴의 섬세한 입체감, 우아한 자세, 인물의 깊은 내면성, 비치는 베일이 보티첼리의 특징이어서 중심 부분을 그가 그렸다는 데 의문을 품은 전문가는 드물다고 덧붙인다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500015254",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": ["보티첼리", "산드로 보티첼리", "보띠첼리", "Sandro Botticelli", "Botticelli", "Alessandro Filipepi"],
+  "confusable": [],
+  "artworks": {
+    "virgin-and-child-with-an-angel": {"title": "천사와 함께 있는 성모자", "description": null},
+    "virgin-and-child-with-two-angels": {"title": "두 천사와 함께 있는 성모자", "description": null},
+    "virgin-and-child-with-the-young-saint-john-the-baptist": {"title": "어린 세례자 요한과 함께 있는 성모자", "description": "1440년대 피렌체에서 특히 유행한 둥근 화면 톤도에 그린, 성당이 아닌 가정에 두기 위한 그림이다. 작자 귀속에는 논란이 있으나 섬세한 얼굴과 우아한 자세, 비치는 베일은 보티첼리의 특징으로 꼽힌다."},
+    "judith-with-the-head-of-holofernes-botticelli": {"title": "홀로페르네스의 머리를 든 유디트", "description": null},
+    "head-of-a-youth-wearing-a-cap-a-right-forearm-with-the-hand-clutching-a-stone-an": {"title": "모자를 쓴 젊은이의 머리, 돌을 쥔 오른팔, 천을 든 왼손", "description": null}
+  }
+}

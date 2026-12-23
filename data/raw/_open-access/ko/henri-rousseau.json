@@ -1,0 +1,94 @@
+{
+ "slug": "henri-rousseau",
+ "name": "앙리 루소",
+ "name_en": "Henri Rousseau",
+ "nationality": "프랑스",
+ "birth_year": 1844,
+ "death_year": 1910,
+ "summary": "앙리 루소(1844~1910)는 독학으로 그림을 익힌 프랑스의 화가이다. 파리 세관에서 일하다 1885년 은퇴한 뒤 화가의 길을 걸어 세관원이라는 별명을 얻었다. 프랑스를 떠난 적 없이 여행서와 파리 식물원에 기대어 그린 상상 속 정글 그림과 파리 근교 풍경을 남겼고, 피카소 등 전위 미술가들의 지지를 받았다.",
+ "bio": {
+  "title": "앙리 루소의 생애와 작품 세계",
+  "content": "앙리 루소는 1844년 라발에서 태어나 정규 교육 없이 그림을 익혔다. 열여덟 살에 군에 들어가 보병 군악대에서 색소폰을 불었다. 멕시코 원정 중 해외에 다녀왔다는 그의 주장은 대부분의 전기 작가가 믿지 않는다. 1871년 군을 떠나 세관에 들어가 14년 동안 파리 외곽에서 하급 검사원으로 일했고, 1885년 적은 연금을 받고 은퇴한 뒤 화가로 나서 초상화 주문을 구했다. 그는 프랑스를 떠난 적이 없었고, 정글 그림은 여행서와 파리 식물원 방문을 바탕으로 했다.\n\n1886년부터 1910년까지 앵데팡당전에, 1905년 뒤로는 살롱 도톤에 꾸준히 출품했다. 이를 통해 고갱, 피사로, 쇠라, 시냐크, 르동과 가까워졌고 세관원이라는 애칭으로 불렸다. 그의 그림은 오랫동안 언론의 조롱을 받다가 1900년대 초 피카소, 블라맹크, 들로네와 시인 아폴리네르 등의 지지를 얻었고, 1908년에는 피카소의 작업실에서 그를 기리는 연회가 열렸다. 클리블랜드 미술관은 전위 미술가들이 그의 단순하고 직접적인 시선과 명료한 화면 구성을 높이 샀지만, 정작 루소는 제롬과 부그로 같은 아카데미 화풍을 꿈꿨다고 설명한다.\n\n말년에도 그림은 잘 팔리지 않아 그림과 바이올린 개인 교습으로 생계를 보탰다. 1909년 은행 사기 공모로 유죄 판결을 받았으나 나이 등을 이유로 형 집행이 유예되었다. 1910년 파리에서 폐렴으로 세상을 떠났고, 이듬해 화상 빌헬름 우데가 회고전을 열고 첫 전기를 펴냈다.\n\n여기 실린 작품은 1885~1910년의 유화 아홉 점과 소묘·판화 일곱 점이다.",
+  "source_url": "https://clevelandart.org/art/1949.186",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "앙리 루소",
+  "세관원 루소",
+  "두아니에 루소",
+  "앙리 루쏘",
+  "Henri Rousseau",
+  "Le Douanier Rousseau"
+ ],
+ "confusable": [
+  "테오도르 루소 (바르비종파 풍경화가, 다른 작가)",
+  "장자크 루소 (사상가, 다른 인물)",
+  "앙리 루소 (1850년생 프랑스 건축가, 동명이인)"
+ ],
+ "artworks": {
+  "the-repast-of-the-lion": {
+   "title": "사자의 식사",
+   "description": null
+  },
+  "fight-between-a-tiger-and-a-buffalo": {
+   "title": "호랑이와 물소의 싸움",
+   "description": "프랑스를 떠난 적 없는 루소가 여행서와 파리 식물원을 바탕으로 상상한 정글에서 호랑이가 물소를 덮치는 장면이다. 1907년 12월 사기 혐의로 수감 중에 그리다 조기 석방되어 완성했고, 1908년 3월 앵데팡당전에 출품했다."
+  },
+  "outskirts-of-paris": {
+   "title": "파리 근교",
+   "description": "파리 근교의 강 또는 운하를 그린 작은 풍경화이다. 사물을 또렷하게 묘사하면서도 초기 작품의 평평한 색조 대신 부드럽게 섞인 입체 표현과 자유로운 붓질을 썼다."
+  },
+  "boy-on-the-rocks": {
+   "title": "바위 위의 소년",
+   "description": null
+  },
+  "the-equatorial-jungle": {
+   "title": "적도의 정글",
+   "description": null
+  },
+  "rendezvous-in-the-forest": {
+   "title": "숲속의 만남",
+   "description": null
+  },
+  "tropical-forest-with-monkeys": {
+   "title": "원숭이가 있는 열대 숲",
+   "description": null
+  },
+  "sawmill-outskirts-of-paris": {
+   "title": "제재소, 파리 근교",
+   "description": null
+  },
+  "the-banks-of-the-bievre-near-bicetre": {
+   "title": "비세트르 근처 비에브르강 기슭",
+   "description": null
+  },
+  "self-portrait-rousseau": {
+   "title": "자화상",
+   "description": null
+  },
+  "river-and-park-landscape": {
+   "title": "강과 공원 풍경",
+   "description": null
+  },
+  "hikers-climbing-up-to-a-mountain-chalet": {
+   "title": "산장으로 올라가는 등산객들",
+   "description": null
+  },
+  "oak-branch": {
+   "title": "참나무 가지",
+   "description": null
+  },
+  "war": {
+   "title": "전쟁",
+   "description": null
+  },
+  "mess-downstream-the-auteuil-quai": {
+   "title": "하류 통관선, 오퇴유 강변",
+   "description": null
+  },
+  "the-war": {
+   "title": "전쟁",
+   "description": null
+  }
+ }
+}

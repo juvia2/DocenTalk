@@ -1,0 +1,92 @@
+{
+ "schema_version": "0.2-draft",
+ "record_status": "draft_requires_human_review",
+ "collected_at": "2026-12-23",
+ "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
+ "default_content_rights": {
+  "applies_to": [
+   "artist.summary",
+   "artworks[].title",
+   "artworks[].description",
+   "documents[].content"
+  ],
+  "license": "직접 작성한 한국어 글. 소장처 원문·이미지 이용 조건은 작품별 image_license·usage_terms_url"
+ },
+ "sources": {
+  "ulan": "http://vocab.getty.edu/page/ulan/500010766",
+  "institution_bios": []
+ },
+ "artist": {
+  "slug": "giotto",
+  "name": "조토",
+  "name_en": "Giotto di Bondone",
+  "birth_year": 1267,
+  "death_year": 1337,
+  "nationality": "이탈리아",
+  "movement_slug": "gothic-art",
+  "summary": "조토(1267~1337)는 피렌체에서 활동한 이탈리아의 화가이자 건축가이다. 피렌체 근처 콜레 디 베스피냐노에서 태어나 피렌체에서 세상을 떠났다. 회화뿐 아니라 건축, 조각, 벽화, 디자인에 걸쳐 활동한 작가로 기록되어 있으며, 금박 바탕 템페라화로 성모와 그리스도의 이야기를 그렸다.",
+  "portrait_url": null
+ },
+ "artworks": [
+  {
+   "slug": "the-adoration-of-the-magi-giotto",
+   "artist_slug": "giotto",
+   "movement_slug": "gothic-art",
+   "title": "동방박사의 경배",
+   "title_en": "The Adoration of the Magi",
+   "year_label": "possibly ca. 1320",
+   "year_start": 1315,
+   "medium": "Tempera on wood, gold ground",
+   "dimensions": "45.1 x 43.8 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-31416-001.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/436504",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": true,
+   "object_number": "11.126.1",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436504",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "John Stewart Kennedy Fund, 1911",
+   "description_basis": null
+  },
+  {
+   "slug": "madonna-and-child-giotto",
+   "artist_slug": "giotto",
+   "movement_slug": "gothic-art",
+   "title": "성모자",
+   "title_en": "Madonna and Child",
+   "year_label": "c. 1310/1315",
+   "year_start": 1310,
+   "medium": "tempera on poplar panel",
+   "dimensions": "87.7 × 63.2 × 1.3 cm (34 1/2 × 24 7/8 × 1/2 in.) framed: 128.3 x 72.1 x 5.1 cm (50 1/2 x 28 3/8 x 2…",
+   "collection": "National Gallery of Art, Washington, D.C.",
+   "description": null,
+   "image_url": "https://api.nga.gov/iiif/60f57752-0e44-477c-94e7-18cbf3a7d80f/full/!1280,1280/0/default.jpg",
+   "image_source_url": "https://www.nga.gov/collection/art-object-page.397.html",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "is_featured": false,
+   "object_number": "1939.1.256",
+   "image_api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "usage_terms_url": "https://www.nga.gov/open-access-images.html",
+   "credit_line": "Samuel H. Kress Collection",
+   "description_basis": null
+  }
+ ],
+ "documents": [
+  {
+   "document_key": "bio",
+   "doc_type": "artist_bio",
+   "title": "조토의 생애와 작품 세계",
+   "content": "조토는 이탈리아 피렌체 문화권에서 활동한 화가이자 건축가이다. 피렌체 근처의 콜레 디 베스피냐노에서 태어나 1337년 피렌체에서 세상을 떠났다. 출생 연도는 자료마다 1266년, 1267년 등으로 조금씩 다르며, 1267년이라는 기록에도 확실하지 않다는 표시가 붙어 있다.\n\n그의 역할은 화가에 그치지 않는다. 건축가, 조각가, 디자이너, 벽화가, 역사화가로도 기록되어 있어 그림과 건축, 조각을 두루 다룬 작가였음을 알 수 있다.\n\n여기 실린 작품은 두 점이다. 1310~1315년경 포플러 패널에 템페라로 그린 성모자와 1320년경으로 추정되는 금박 바탕 목판 템페라화 동방박사의 경배다. 두 점 모두 성모 마리아와 그리스도를 둘러싼 성경 이야기를 주제로 한다.",
+   "artist_slugs": [
+    "giotto"
+   ],
+   "artwork_slug": null,
+   "source_url": "http://vocab.getty.edu/page/ulan/500010766",
+   "source_name": "게티 연구소 ULAN",
+   "license": "직접 작성한 한국어 소개. 기관 원문 복제 아님; 게시 전 사실 검수 필요",
+   "review_status": null
+  }
+ ]
+}

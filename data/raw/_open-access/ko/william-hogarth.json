@@ -1,146 +1,154 @@
 {
-  "slug": "william-hogarth",
-  "name": "윌리엄 호가스",
-  "name_en": "William Hogarth",
-  "nationality": "영국",
-  "birth_year": 1697,
-  "death_year": 1764,
-  "summary": "윌리엄 호가스(1697~1764)는 런던에서 나고 죽은 영국의 화가이자 판화가이다. 풍자화가, 초상화가, 미술 이론가로도 기록되며, 휴디브라스와 매춘부의 일대기 같은 연작 판화와 연극 장면 그림을 남겼다. 여기 실린 작품은 1725년부터 1764년까지의 판화와 유화, 붉은 분필 그림이다.",
-  "bio": {
-    "title": "윌리엄 호가스의 생애와 작품 세계",
-    "content": "윌리엄 호가스는 1697년 런던에서 태어나 1764년 런던에서 세상을 떠났다. 화가이자 동판 조각과 에칭을 하는 판화가였고, 초상화가, 풍자화가, 연극 장면을 그린 화가, 미술 이론가로 기록된다. 건축가와 문장 도안가로도 이름이 올라 있다.\n\n여기 실린 작품 30점은 1725년부터 1764년까지에 걸쳐 있으며, 유화 두 점을 빼면 대부분 판화이다. 가장 이른 것은 1725~26년 2월에 펴낸 휴디브라스 연작 12점으로, 권두화부터 휴디브라스의 첫 모험, 트룰라에게 진 휴디브라스, 템플 바에서 럼프를 태우는 장면까지 이야기를 차례로 따라간다. 1728~29년에는 거지 오페라의 한 장면을, 1729년에는 스티븐 베킹엄과 메리 콕스의 결혼식을 캔버스에 유화로 그렸다.\n\n1730년대에는 당대 생활을 다룬 판화가 이어진다. 1732년 매춘부의 일대기 연작은 여기에 여러 판이 실려 있고, 1744년에 다시 손보아 찍은 판도 있다. 1732~33년의 한밤의 현대식 대화, 1736년의 잠든 신도들, 1738년의 헛간에서 옷을 갈아입는 유랑 여배우들도 이 시기 작품이다. 1746년에는 로바트 경 사이먼을 에칭으로 새겼고, 1750년에는 잔인함의 보상과 완성된 잔인함을 목판으로 찍었다. 1751년 무렵에는 붉은 분필로 펠릭스 앞의 바오로와 파라오의 딸에게 데려온 모세를 그렸으며, 세상을 떠난 해인 1764년 4월에 끝장식, 또는 용두사미를 펴냈다.",
-    "source_url": "http://vocab.getty.edu/page/ulan/500004242",
-    "source_name": "게티 연구소 ULAN"
+ "slug": "william-hogarth",
+ "name": "윌리엄 호가스",
+ "name_en": "William Hogarth",
+ "nationality": "영국",
+ "birth_year": 1697,
+ "death_year": 1764,
+ "summary": "윌리엄 호가스(1697~1764)는 런던에서 나고 죽은 영국의 화가이자 판화가이다. 풍자화가, 초상화가, 미술 이론가로도 기록되며, 휴디브라스와 매춘부의 일대기 같은 연작 판화와 연극 장면 그림을 남겼다. 여기 실린 작품은 1725년부터 1764년까지의 판화와 유화, 붉은 분필 그림이다.",
+ "bio": {
+  "title": "윌리엄 호가스의 생애와 작품 세계",
+  "content": "윌리엄 호가스는 1697년 런던에서 태어나 1764년 런던에서 세상을 떠났다. 화가이자 동판 조각과 에칭을 하는 판화가였고, 초상화가, 풍자화가, 연극 장면을 그린 화가, 미술 이론가로 기록된다. 건축가와 문장 도안가로도 이름이 올라 있다.\n\n여기 실린 작품 30점은 1725년부터 1764년까지에 걸쳐 있으며, 유화 두 점을 빼면 대부분 판화이다. 가장 이른 것은 1725~26년 2월에 펴낸 휴디브라스 연작 12점으로, 권두화부터 휴디브라스의 첫 모험, 트룰라에게 진 휴디브라스, 템플 바에서 럼프를 태우는 장면까지 이야기를 차례로 따라간다. 1728~29년에는 거지 오페라의 한 장면을, 1729년에는 스티븐 베킹엄과 메리 콕스의 결혼식을 캔버스에 유화로 그렸다.\n\n1730년대에는 당대 생활을 다룬 판화가 이어진다. 1732년 매춘부의 일대기 연작은 여기에 여러 판이 실려 있고, 1744년에 다시 손보아 찍은 판도 있다. 1732~33년의 한밤의 현대식 대화, 1736년의 잠든 신도들, 1738년의 헛간에서 옷을 갈아입는 유랑 여배우들도 이 시기 작품이다. 1746년에는 로바트 경 사이먼을 에칭으로 새겼고, 1751년 무렵에는 붉은 분필로 펠릭스 앞의 바오로와 파라오의 딸에게 데려온 모세를 그렸으며, 세상을 떠난 해인 1764년 4월에 끝장식, 또는 용두사미를 펴냈다.",
+  "source_url": "http://vocab.getty.edu/page/ulan/500004242",
+  "source_name": "게티 연구소 ULAN"
+ },
+ "aliases": [
+  "호가스",
+  "윌리엄 호가스",
+  "윌리엄 호가드",
+  "호가드",
+  "William Hogarth",
+  "Hogarth"
+ ],
+ "confusable": [],
+ "artworks": {
+  "a-scene-from-the-beggar-s-opera": {
+   "title": "거지 오페라의 한 장면",
+   "description": null
   },
-  "aliases": [
-    "호가스",
-    "윌리엄 호가스",
-    "윌리엄 호가드",
-    "호가드",
-    "William Hogarth",
-    "Hogarth"
-  ],
-  "confusable": [],
-  "artworks": {
-    "a-scene-from-the-beggar-s-opera": {
-      "title": "거지 오페라의 한 장면",
-      "description": null
-    },
-    "the-wedding-of-stephen-beckingham-and-mary-cox": {
-      "title": "스티븐 베킹엄과 메리 콕스의 결혼식",
-      "description": null
-    },
-    "strolling-actresses-dressing-in-a-barn": {
-      "title": "헛간에서 옷을 갈아입는 유랑 여배우들",
-      "description": null
-    },
-    "the-sleeping-congregation": {
-      "title": "잠든 신도들",
-      "description": null
-    },
-    "tailpiece-or-the-bathos": {
-      "title": "끝장식, 또는 용두사미",
-      "description": null
-    },
-    "a-midnight-modern-conversation": {
-      "title": "한밤의 현대식 대화",
-      "description": null
-    },
-    "burning-the-rumps-at-temple-bar-plate-eleven-from-hudibras": {
-      "title": "템플 바에서 럼프 태우기, 《휴디브라스》 제11도",
-      "description": null
-    },
-    "hudibras-and-the-lawyer-plate-twelve-from-hudibras": {
-      "title": "휴디브라스와 변호사, 《휴디브라스》 제12도",
-      "description": null
-    },
-    "plate-one-from-a-harlot-s-progress": {
-      "title": "제1도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "paul-before-felix": {
-      "title": "펠릭스 앞의 바오로",
-      "description": null
-    },
-    "hudibras-and-sidrophel-plate-eight-from-hudibras": {
-      "title": "휴디브라스와 시드로펠, 《휴디브라스》 제8도",
-      "description": null
-    },
-    "hudibras-and-the-skimmington-plate-seven-from-hudibras": {
-      "title": "휴디브라스와 스키밍턴 행렬, 《휴디브라스》 제7도",
-      "description": null
-    },
-    "hudibras-first-adventure-plate-three-from-hudibras": {
-      "title": "휴디브라스의 첫 모험, 《휴디브라스》 제3도",
-      "description": null
-    },
-    "hudibras-in-tribulation-plate-six-from-hudibras": {
-      "title": "곤경에 빠진 휴디브라스, 《휴디브라스》 제6도",
-      "description": null
-    },
-    "frontispiece-plate-one-from-hudibras": {
-      "title": "권두화, 《휴디브라스》 제1도",
-      "description": null
-    },
-    "plates-four-five-and-six-from-a-harlot-s-progress": {
-      "title": "제4·5·6도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "hudibras-triumphant-plate-four-from-hudibras": {
-      "title": "의기양양한 휴디브라스, 《휴디브라스》 제4도",
-      "description": null
-    },
-    "hudibras-vanquished-by-trulla-plate-five-from-hudibras": {
-      "title": "트룰라에게 진 휴디브라스, 《휴디브라스》 제5도",
-      "description": null
-    },
-    "the-reward-of-cruelty": {
-      "title": "잔인함의 보상",
-      "description": null
-    },
-    "moses-brought-to-pharaoh-s-daughter": {
-      "title": "파라오의 딸에게 데려온 모세",
-      "description": null
-    },
-    "cruelty-in-perfection": {
-      "title": "완성된 잔인함",
-      "description": null
-    },
-    "plate-two-from-a-harlot-s-progress": {
-      "title": "제2도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "plate-five-from-a-harlot-s-progress": {
-      "title": "제5도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "plate-six-from-a-harlot-s-progress": {
-      "title": "제6도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "plate-three-from-a-harlot-s-progress": {
-      "title": "제3도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "plate-four-from-a-harlot-s-progress": {
-      "title": "제4도, 《매춘부의 일대기》",
-      "description": null
-    },
-    "hudibras-sallying-forth-plate-two-from-hudibras": {
-      "title": "길을 나서는 휴디브라스, 《휴디브라스》 제2도",
-      "description": null
-    },
-    "hudibras-catechized-plate-nine-from-hudibras": {
-      "title": "심문받는 휴디브라스, 《휴디브라스》 제9도",
-      "description": null
-    },
-    "the-committee-plate-ten-from-hudibras": {
-      "title": "위원회, 《휴디브라스》 제10도",
-      "description": null
-    },
-    "simon-lord-lovat": {
-      "title": "로바트 경 사이먼",
-      "description": null
-    }
+  "the-wedding-of-stephen-beckingham-and-mary-cox": {
+   "title": "스티븐 베킹엄과 메리 콕스의 결혼식",
+   "description": null
+  },
+  "strolling-actresses-dressing-in-a-barn": {
+   "title": "헛간에서 옷을 갈아입는 유랑 여배우들",
+   "description": null
+  },
+  "the-sleeping-congregation": {
+   "title": "잠든 신도들",
+   "description": null
+  },
+  "tailpiece-or-the-bathos": {
+   "title": "끝장식, 또는 용두사미",
+   "description": null
+  },
+  "a-midnight-modern-conversation": {
+   "title": "한밤의 현대식 대화",
+   "description": null
+  },
+  "burning-the-rumps-at-temple-bar-plate-eleven-from-hudibras": {
+   "title": "템플 바에서 럼프 태우기, 《휴디브라스》 제11도",
+   "description": null
+  },
+  "hudibras-and-the-lawyer-plate-twelve-from-hudibras": {
+   "title": "휴디브라스와 변호사, 《휴디브라스》 제12도",
+   "description": null
+  },
+  "plate-one-from-a-harlot-s-progress": {
+   "title": "제1도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "paul-before-felix": {
+   "title": "펠릭스 앞의 바오로",
+   "description": null
+  },
+  "hudibras-and-sidrophel-plate-eight-from-hudibras": {
+   "title": "휴디브라스와 시드로펠, 《휴디브라스》 제8도",
+   "description": null
+  },
+  "hudibras-and-the-skimmington-plate-seven-from-hudibras": {
+   "title": "휴디브라스와 스키밍턴 행렬, 《휴디브라스》 제7도",
+   "description": null
+  },
+  "hudibras-first-adventure-plate-three-from-hudibras": {
+   "title": "휴디브라스의 첫 모험, 《휴디브라스》 제3도",
+   "description": null
+  },
+  "hudibras-in-tribulation-plate-six-from-hudibras": {
+   "title": "곤경에 빠진 휴디브라스, 《휴디브라스》 제6도",
+   "description": null
+  },
+  "frontispiece-plate-one-from-hudibras": {
+   "title": "권두화, 《휴디브라스》 제1도",
+   "description": null
+  },
+  "plates-four-five-and-six-from-a-harlot-s-progress": {
+   "title": "제4·5·6도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "hudibras-triumphant-plate-four-from-hudibras": {
+   "title": "의기양양한 휴디브라스, 《휴디브라스》 제4도",
+   "description": null
+  },
+  "hudibras-vanquished-by-trulla-plate-five-from-hudibras": {
+   "title": "트룰라에게 진 휴디브라스, 《휴디브라스》 제5도",
+   "description": null
+  },
+  "the-reward-of-cruelty": {
+   "title": "잔인함의 보상",
+   "description": null
+  },
+  "moses-brought-to-pharaoh-s-daughter": {
+   "title": "파라오의 딸에게 데려온 모세",
+   "description": null
+  },
+  "cruelty-in-perfection": {
+   "title": "완성된 잔인함",
+   "description": null
+  },
+  "plate-two-from-a-harlot-s-progress": {
+   "title": "제2도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "plate-five-from-a-harlot-s-progress": {
+   "title": "제5도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "plate-six-from-a-harlot-s-progress": {
+   "title": "제6도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "plate-three-from-a-harlot-s-progress": {
+   "title": "제3도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "plate-four-from-a-harlot-s-progress": {
+   "title": "제4도, 《매춘부의 일대기》",
+   "description": null
+  },
+  "hudibras-sallying-forth-plate-two-from-hudibras": {
+   "title": "길을 나서는 휴디브라스, 《휴디브라스》 제2도",
+   "description": null
+  },
+  "hudibras-catechized-plate-nine-from-hudibras": {
+   "title": "심문받는 휴디브라스, 《휴디브라스》 제9도",
+   "description": null
+  },
+  "the-committee-plate-ten-from-hudibras": {
+   "title": "위원회, 《휴디브라스》 제10도",
+   "description": null
+  },
+  "simon-lord-lovat": {
+   "title": "로바트 경 사이먼",
+   "description": null
+  },
+  "gulielmus-hogarth": {
+   "title": "굴리엘무스 호가스",
+   "description": null
+  },
+  "characters-and-caricaturas": {
+   "title": "인물과 캐리커처",
+   "description": null
   }
+ }
 }

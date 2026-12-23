@@ -1,0 +1,75 @@
+{
+  "slug": "johannes-vermeer",
+  "name": "요하네스 페르메이르",
+  "name_en": "Johannes Vermeer",
+  "nationality": "네덜란드",
+  "birth_year": 1632,
+  "death_year": 1675,
+  "summary": "요하네스 페르메이르(1632~1675)는 하를럼과 델프트에서 활동한 네덜란드 화가이다. 일상 장면을 그린 풍속화가이자 장인 자격을 갖춘 화가로 일했다. 여기 실린 작품은 1650년대 후반부터 1670년대 초까지 그린 유화 열두 점으로, 물주전자나 저울, 류트를 든 여인과 편지를 쓰고 읽는 여인처럼 제목 대부분이 여인을 가리킨다.",
+  "bio": {
+    "title": "요하네스 페르메이르의 생애와 작품 세계",
+    "content": "요하네스 페르메이르는 1632년에 태어나 1675년에 세상을 떠난 네덜란드 화가이다. 하를럼과 델프트에서 활동했고, 일상 장면을 그리는 풍속화가이자 장인 자격을 갖춘 화가로 일했다.\n\n여기 실린 작품은 열두 점이며 모두 유화이다. 열한 점은 캔버스에, 빨간 모자를 쓴 소녀 한 점은 나무 패널에 그렸다. 제작 시기는 1656~1657년 무렵의 잠든 하녀부터 1670~1672년 무렵의 가톨릭 신앙의 알레고리까지 약 15년에 걸친다. 1658년 무렵의 델프트 집들 풍경, 1660년 무렵의 우유 따르는 여인, 1660년대 전반의 편지를 읽는 여인과 저울을 든 여인, 류트를 든 젊은 여인이 그 사이에 놓인다.\n\n제목으로 보면 대부분이 실내에 있는 여인을 그린 그림이다. 물주전자를 들거나, 저울을 들거나, 글을 쓰거나 편지를 읽는 여인, 잠든 하녀와 연애편지를 받는 장면 등이 있다. 이와 달리 델프트의 집들 풍경은 작은 거리라는 이름으로 불리는 도시 풍경이고, 가톨릭 신앙의 알레고리는 신앙을 우의로 나타낸 그림이다.\n\n소장처는 메트로폴리탄 미술관 다섯 점, 라익스뮤지엄 네 점, 미국 국립미술관 세 점이다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500032927",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "페르메이르",
+    "요하네스 페르메이르",
+    "베르메르",
+    "요하네스 베르메르",
+    "페르메르",
+    "Johannes Vermeer",
+    "Vermeer"
+  ],
+  "confusable": [],
+  "artworks": {
+    "study-of-a-young-woman": {
+      "title": "젊은 여인 습작",
+      "description": null
+    },
+    "young-woman-with-a-water-pitcher": {
+      "title": "물주전자를 든 젊은 여인",
+      "description": null
+    },
+    "girl-with-the-red-hat": {
+      "title": "빨간 모자를 쓴 소녀",
+      "description": null
+    },
+    "woman-holding-a-balance": {
+      "title": "저울을 든 여인",
+      "description": null
+    },
+    "a-lady-writing": {
+      "title": "글을 쓰는 여인",
+      "description": null
+    },
+    "the-milkmaid": {
+      "title": "우유 따르는 여인",
+      "description": null
+    },
+    "the-love-letter-vermeer": {
+      "title": "연애편지",
+      "description": null
+    },
+    "view-of-houses-in-delft-known-as-the-little-street": {
+      "title": "델프트의 집들 풍경, 일명 작은 거리",
+      "description": null
+    },
+    "woman-reading-a-letter": {
+      "title": "편지를 읽는 여인",
+      "description": null
+    },
+    "allegory-of-the-catholic-faith": {
+      "title": "가톨릭 신앙의 알레고리",
+      "description": null
+    },
+    "a-maid-asleep": {
+      "title": "잠든 하녀",
+      "description": null
+    },
+    "young-woman-with-a-lute": {
+      "title": "류트를 든 젊은 여인",
+      "description": null
+    }
+  }
+}

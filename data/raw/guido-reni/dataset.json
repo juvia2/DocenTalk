@@ -186,28 +186,6 @@
    "description_basis": null
   },
   {
-   "slug": "study-for-king-david-with-harp-and-psalm-book",
-   "artist_slug": "guido-reni",
-   "movement_slug": "baroque",
-   "title": "하프와 시편집을 든 다윗 왕을 위한 습작",
-   "title_en": "Study for King David, with Harp and Psalm Book",
-   "year_label": "after 1621",
-   "year_start": 1621,
-   "medium": "Red chalk, with stumping, on cream laid paper",
-   "dimensions": "44 × 34.2 cm (17 3/8 × 13 1/2 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/7141a300-ecbf-91e5-b768-88abda1fb776/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/95898",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1922.3757",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/95898",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "The Leonora Hall Gurley Memorial Collection",
-   "description_basis": null
-  },
-  {
    "slug": "half-length-draped-figure",
    "artist_slug": "guido-reni",
    "movement_slug": "baroque",
@@ -690,6 +668,28 @@
    "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
    "credit_line": "Harris Brisbane Dick Fund, 1926",
    "description_basis": null
+  },
+  {
+   "slug": "young-saint-john-the-baptist-kneeling-before-the-infant-christ-who-caresses-his",
+   "artist_slug": "guido-reni",
+   "movement_slug": "baroque",
+   "title": "아기 그리스도 앞에 무릎 꿇은 어린 세례자 요한",
+   "title_en": "Young Saint John the Baptist kneeling before the infant Christ who caresses his face, the Virgin and Joseph in the background at right",
+   "year_label": "ca. 1600–40",
+   "year_start": 1595,
+   "medium": "Etching",
+   "dimensions": "12.5 × 17.4 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/dp/web-large/DP837839.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/396936",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "51.501.5053",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/396936",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1951",
+   "description_basis": null
   }
  ],
  "documents": [
@@ -697,7 +697,7 @@
    "document_key": "bio",
    "doc_type": "artist_bio",
    "title": "귀도 레니의 생애와 작품 세계",
-   "content": "귀도 레니는 1575년 볼로냐에서 태어나 1642년 같은 도시에서 세상을 떠난 이탈리아 화가이다. 화가이자 소묘가였고, 궁정 화가로 일했으며 프레스코와 장식화를 그리고 에칭 판화와 조각도 제작했다.\n\n그가 세상을 떠났을 때 작업실에는 대형 제단화 동방박사의 경배가 남아 있었다. 이 그림은 일부 인물에 색이 칠해지지 않았고, 나무 틀도 끝내 완성되지 않았다. 은빛 바탕층이 화면 곳곳에 드러나고, 천사 무릎 위의 개 머리나 파란 천으로 덮은 그리스도의 오른쪽 다리처럼 구도를 고친 흔적도 보인다. 말년의 레니는 당시 수집가들에게 인기 있던 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다. 클리블랜드 미술관은 이 미완의 느낌이 죽음 때문만은 아니라고 보며, 구체적인 형태로는 그가 그리려 한 이상적이고 영적인 세계를 결코 나타낼 수 없다는 생각이 그 방식에 담겼다고 해석한다.\n\n여기 실린 30점 가운데 유화는 1627년의 원죄 없는 잉태와 자비, 세례자 요한의 머리를 든 살로메, 동방박사의 경배까지 네 점이다. 드로잉 여덟 점은 검은 초크, 붉은 초크, 흰 초크로 그린 머리와 인물 습작이 많고, 홀로페르네스와 유디트를 다룬 습작도 있다. 가장 많은 것은 에칭 18점으로, 성가족과 성모자, 성 크리스토포로스, 성 히에로니무스 같은 종교 주제가 대부분이며 학문, 또는 배움에 대한 사랑 같은 우의화도 있다.",
+   "content": "귀도 레니는 1575년 볼로냐에서 태어나 1642년 같은 도시에서 세상을 떠난 이탈리아 화가이다. 화가이자 소묘가였고, 궁정 화가로 일했으며 프레스코와 장식화를 그리고 에칭 판화와 조각도 제작했다.\n\n그가 세상을 떠났을 때 작업실에는 대형 제단화 동방박사의 경배가 남아 있었다. 이 그림은 일부 인물에 색이 칠해지지 않았고, 나무 틀도 끝내 완성되지 않았다. 은빛 바탕층이 화면 곳곳에 드러나고, 천사 무릎 위의 개 머리나 파란 천으로 덮은 그리스도의 오른쪽 다리처럼 구도를 고친 흔적도 보인다. 말년의 레니는 당시 수집가들에게 인기 있던 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다. 클리블랜드 미술관은 이 미완의 느낌이 죽음 때문만은 아니라고 보며, 구체적인 형태로는 그가 그리려 한 이상적이고 영적인 세계를 결코 나타낼 수 없다는 생각이 그 방식에 담겼다고 해석한다.\n\n여기 실린 30점 가운데 유화는 1627년의 원죄 없는 잉태와 자비, 세례자 요한의 머리를 든 살로메, 동방박사의 경배까지 네 점이다. 드로잉 여덟 점은 검은 초크, 붉은 초크, 흰 초크로 그린 머리와 인물 습작이 많고, 홀로페르네스와 유디트를 다룬 습작도 있다. 가장 많은 것은 에칭 19점으로, 성가족과 성모자, 성 크리스토포로스, 성 히에로니무스 같은 종교 주제가 대부분이며 학문, 또는 배움에 대한 사랑 같은 우의화도 있다.",
    "artist_slugs": [
     "guido-reni"
    ],

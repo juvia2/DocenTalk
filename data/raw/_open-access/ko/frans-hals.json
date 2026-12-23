@@ -1,0 +1,149 @@
+{
+ "slug": "frans-hals",
+ "name": "프란스 할스",
+ "name_en": "Frans Hals",
+ "nationality": "네덜란드",
+ "birth_year": 1582,
+ "death_year": 1666,
+ "summary": "프란스 할스(1580년대 초~1666)는 안트베르펜에서 태어나 하를럼에서 평생 활동한 네덜란드의 초상화가이다. 부유한 시민과 시민군 집단을 자유롭고 생기 있는 붓질로 그렸다. 여기에는 1616년 무렵부터 1660년 무렵까지의 초상화와 풍속화 30점이 실렸다. 그의 작품은 집단 초상과 개인 초상 약 200점이다.",
+ "bio": {
+  "title": "프란스 할스의 생애와 작품 세계",
+  "content": "프란스 할스는 안트베르펜에서 태어나 1666년 하를럼에서 세상을 떠난 네덜란드 화가이다. 출생 연도는 자료에 따라 1580년 무렵에서 1585년 사이로 다르게 적혀 있다. 어려서 하를럼으로 옮겨 평생 그 도시에서 일했고, 화가이자 소묘가, 판화가로 활동하며 무엇보다 초상화에 힘을 쏟았다. 그가 남긴 작품은 집단 초상과 개인 초상 약 200점, 그리고 몇 점의 풍속화이다.\n\n시카고 미술관은 할스를 갓 태어난 네덜란드 공화국에서 손꼽히는 초상화가이자 명성에서 렘브란트 다음가는 화가로 소개한다. 그는 부유한 시민과 시민군 집단을 생기 있게 그렸고, 세부를 놀랄 만큼 자유롭게 칠해 실제 삶의 즉흥성을 느끼게 했다. 초기의 한 전기 작가는 이 방식을 대가의 손길이라 불렀다. 같은 미술관은 그의 뛰어난 색 감각이 당시의 수수한 옷차림 때문에 흔히 간과된다고 보며, 빈센트 반 고흐가 할스에게는 검은색이 27가지는 있었을 것이라고 말했다는 점을 든다. 또 할스를 양식상 근대를 앞선 화가로 보고, 에두아르 마네와 반 고흐, 존 싱어 사전트, 로버트 헨리에게 중요한 참고점이 되었다고 설명한다.\n\n여기 실린 30점은 대부분 1620~1650년대에 그린 유화 초상화이다. 1627년의 귀부인의 초상, 1634년의 하를럼 상인 틸레만 로스테르만, 1637년의 레이니르 레알 대위가 지휘하는 제11지구 민병대가 대표적이고, 1616~1617년 무렵의 사육제의 흥겨운 사람들, 즐거운 술꾼, 류트를 든 소년 같은 풍속화도 있다.",
+  "source_url": "https://www.artic.edu/artworks/105945",
+  "source_name": "시카고 미술관"
+ },
+ "aliases": [
+  "프란스 할스",
+  "프란츠 할스",
+  "Frans Hals"
+ ],
+ "confusable": [],
+ "artworks": {
+  "portrait-of-tieleman-roosterman": {
+   "title": "틸레만 로스테르만의 초상",
+   "description": "하를럼의 부유한 리넨·비단 상인 틸레만 로스테르만이 36세일 때 그린 초상이다. 힘 있게 드러나는 붓질로 인물의 생기를 전했고, 검은 옷에 넓은 리넨 깃과 레이스 소맷부리를 대비시켰다."
+  },
+  "merrymakers-at-shrovetide": {
+   "title": "사육제의 흥겨운 사람들",
+   "description": null
+  },
+  "portrait-of-a-lady-hals": {
+   "title": "귀부인의 초상",
+   "description": null
+  },
+  "portrait-of-a-woman-probably-aeltje-dircksdr-pater": {
+   "title": "알처 디르크스도흐터르 파터로 추정되는 여인의 초상",
+   "description": "물감이 마르기 전에 다음 층을 덧칠하는 웨트 인 웨트 기법을 시험한 초상으로, 이마 선의 섞인 붓질이 머리카락 가닥을 나타낸다. 인물은 하를럼 시장 얀 더 발의 아내로 추정되며, 명문에 따르면 당시 41세였다."
+  },
+  "portrait-of-a-member-of-the-haarlem-civic-guard": {
+   "title": "하를럼 시민군 대원의 초상",
+   "description": null
+  },
+  "willem-coymans": {
+   "title": "빌럼 코이만스",
+   "description": null
+  },
+  "adriaen-van-ostade": {
+   "title": "아드리안 판 오스타더",
+   "description": null
+  },
+  "portrait-of-a-young-man": {
+   "title": "젊은 남자의 초상",
+   "description": null
+  },
+  "a-young-man-in-a-large-hat": {
+   "title": "큰 모자를 쓴 젊은 남자",
+   "description": null
+  },
+  "portrait-of-a-man-hals": {
+   "title": "남자의 초상",
+   "description": null
+  },
+  "portrait-of-a-gentleman": {
+   "title": "신사의 초상",
+   "description": null
+  },
+  "portrait-of-jan-van-de-poll-1597-1678": {
+   "title": "얀 판 더 폴의 초상",
+   "description": null
+  },
+  "portrait-of-duijfje-van-gerwen-1618-1658": {
+   "title": "다위프여 판 헤르번의 초상",
+   "description": null
+  },
+  "portrait-of-a-married-couple-likely-isaac-abrahamsz-massa-and-beatrix-van-der-la": {
+   "title": "이사크 아브라함스 마사와 베아트릭스 판 데르 란으로 추정되는 부부의 초상",
+   "description": null
+  },
+  "the-merry-drinker": {
+   "title": "즐거운 술꾼",
+   "description": null
+  },
+  "portrait-of-feyntje-van-steenkiste": {
+   "title": "페인처 판 스테인키스터의 초상",
+   "description": null
+  },
+  "portrait-of-lucas-de-clercq": {
+   "title": "뤼카스 더 클레르크의 초상",
+   "description": null
+  },
+  "militia-company-of-district-xi-under-the-command-of-captain-reynier-reael": {
+   "title": "레이니르 레알 대위가 지휘하는 제11지구 민병대",
+   "description": null
+  },
+  "portrait-of-maritge-claesdr-vooght": {
+   "title": "마리트허 클라스도흐터르 포흐트의 초상",
+   "description": null
+  },
+  "portrait-of-a-man-possibly-a-clergyman": {
+   "title": "성직자로 추정되는 남자의 초상",
+   "description": null
+  },
+  "young-man-and-woman-in-an-inn": {
+   "title": "여관의 젊은 남녀",
+   "description": null
+  },
+  "portrait-of-a-bearded-man-with-a-ruff": {
+   "title": "주름 깃을 단 수염 난 남자의 초상",
+   "description": null
+  },
+  "anna-van-der-aar-born-1576-77-died-after-1626": {
+   "title": "안나 판 데르 아르",
+   "description": null
+  },
+  "petrus-scriverius-1576-1660": {
+   "title": "페트뤼스 스크리베리우스",
+   "description": null
+  },
+  "paulus-verschuur-1606-1667": {
+   "title": "파울뤼스 페르스휘르",
+   "description": null
+  },
+  "portrait-of-a-man-possibly-nicolaes-pietersz-duyst-van-voorhout-born-about-1600": {
+   "title": "니콜라스 피테르스 다위스트 판 포르하우트로 추정되는 남자의 초상",
+   "description": null
+  },
+  "portrait-of-a-man-hals-met-436623": {
+   "title": "남자의 초상",
+   "description": null
+  },
+  "portrait-of-a-woman-hals": {
+   "title": "여인의 초상",
+   "description": null
+  },
+  "the-smoker-hals": {
+   "title": "담배 피우는 사람",
+   "description": null
+  },
+  "boy-with-a-lute": {
+   "title": "류트를 든 소년",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "slug": "raphael",
+ "name": "라파엘로",
+ "name_en": "Raphael",
+ "nationality": "이탈리아",
+ "birth_year": 1483,
+ "death_year": 1520,
+ "summary": "라파엘로(1483~1520)는 이탈리아 전성기 르네상스의 화가이자 건축가이다. 우르비노에서 태어나 페루지노의 공방과 피렌체를 거쳐 로마에서 활동했고, 성모 그림과 바티칸 궁의 프레스코로 잘 알려졌다. 1514년 브라만테가 세상을 떠나자 교황에게 수석 건축가로 임명되었다.",
+ "bio": {
+  "title": "라파엘로의 생애와 작품 세계",
+  "content": "라파엘로 산치오는 1483년 4월 6일 우르비노에서 태어나 1520년 4월 6일 로마에서 세상을 떠났다. 화가이자 건축가였고 궁정화가, 프레스코 화가, 조각가, 디자이너로도 기록되며 시인과 고고학자로도 분류된다. 그는 페데리코 다 몬테펠트로 공작이 다스리던 시절 예술과 문화의 중심지였던 고향 우르비노에서 수련했다.\n\n1495년 무렵 페루자로 옮겨 피에트로 페루지노의 공방에 들어갔고, 시에나에 머문 뒤 1504년 가을에는 피렌체에 자리 잡았다. 그곳에서 레오나르도 다빈치, 미켈란젤로, 프라 바르톨로메오, 마사초의 작품을 연구했다. 1504년부터 1507년까지 그린 성모 그림으로 특히 잘 알려졌고, 로마 바티칸 궁에서는 교황 율리오 2세가 주문한 프레스코를 그렸다. 1514년 건축가 도나토 브라만테가 세상을 떠나자 교황은 라파엘로를 수석 건축가로 임명했다.\n\n클리블랜드 미술관은 그를 전성기 르네상스에서 가장 존경받은 이탈리아 화가이자 건축가의 한 사람으로 꼽는다. 또 그의 양식은 형태의 명료함과 조화로운 구성에 바탕을 두었고, 그가 죽은 뒤에는 매너리즘과 바로크 화가들이 그의 작품을 높이 평가했다고 설명한다.\n\n여기 실린 18점은 1504년 무렵부터 1520년까지의 작품이다. 알바 성모, 작은 카우퍼 성모, 성 게오르기우스와 용 같은 패널 유화가 7점이고, 금속첨필, 붉은 분필, 검은 분필, 펜과 잉크로 그린 소묘가 11점이다. 소묘에는 성모자와 아기 그리스도, 성 베드로를 위한 손 습작처럼 습작이 많다.",
+  "source_url": "https://clevelandart.org/art/1978.37",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "라파엘로",
+  "라파엘",
+  "라파엘로 산치오",
+  "라파엘로 산티",
+  "라파엘로 산지오",
+  "Raphael",
+  "Raffaello Sanzio"
+ ],
+ "confusable": [],
+ "artworks": {
+  "madonna-and-child-enthroned-with-saints": {
+   "title": "성인들과 함께 옥좌에 앉은 성모자",
+   "description": null
+  },
+  "studies-of-a-seated-female-child-s-head-and-three-studies-of-a-baby": {
+   "title": "앉은 여인, 아이의 머리, 아기 습작 세 점",
+   "description": "어머니와 아이의 변주를 담은 비슷한 크기 열 장, 이른바 분홍 스케치북 가운데 한 장으로, 분홍 바탕 종이에 금속첨필로 그렸다. 라파엘로가 여성 누드 모델을 보고 그린 가장 이른 습작의 하나가 들어 있다."
+  },
+  "lucretia-raphael": {
+   "title": "루크레티아",
+   "description": null
+  },
+  "the-alba-madonna": {
+   "title": "알바 성모",
+   "description": null
+  },
+  "the-niccolini-cowper-madonna": {
+   "title": "니콜리니 카우퍼 성모",
+   "description": null
+  },
+  "saint-george-and-the-dragon": {
+   "title": "성 게오르기우스와 용",
+   "description": null
+  },
+  "the-small-cowper-madonna": {
+   "title": "작은 카우퍼 성모",
+   "description": null
+  },
+  "bindo-altoviti": {
+   "title": "빈도 알토비티",
+   "description": null
+  },
+  "the-agony-in-the-garden": {
+   "title": "동산에서의 고뇌",
+   "description": null
+  },
+  "upraised-right-hand-with-palm-facing-outward-study-for-saint-peter": {
+   "title": "손바닥을 밖으로 향해 들어 올린 오른손, 성 베드로 습작",
+   "description": null
+  },
+  "saint-george-and-the-dragon-raphael": {
+   "title": "성 게오르기우스와 용",
+   "description": null
+  },
+  "the-madonna-and-child-with-saint-john-the-baptist": {
+   "title": "성모자와 세례자 성 요한",
+   "description": null
+  },
+  "the-prophets-hosea-and-jonah": {
+   "title": "예언자 호세아와 요나",
+   "description": null
+  },
+  "eight-apostles": {
+   "title": "여덟 사도",
+   "description": null
+  },
+  "a-marble-horse-on-the-quirinal-hill-recto": {
+   "title": "퀴리날레 언덕의 대리석 말, 앞면",
+   "description": null
+  },
+  "jacob-s-dream": {
+   "title": "야곱의 꿈",
+   "description": null
+  },
+  "study-of-the-head-and-left-shoulder-of-a-woman": {
+   "title": "여인의 머리와 왼쪽 어깨 습작",
+   "description": null
+  },
+  "madonna-and-child-with-the-infant-saint-john-the-baptist-upper-left-study-for-th": {
+   "title": "성모자와 어린 세례자 성 요한, 어린 성 요한의 오른팔과 옷 주름 습작, 뒷면 남성 누드 습작",
+   "description": null
+  },
+  "studies-of-the-christ-child": {
+   "title": "아기 그리스도 습작",
+   "description": null
+  }
+ }
+}

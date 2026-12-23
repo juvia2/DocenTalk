@@ -1,0 +1,98 @@
+{
+  "slug": "john-everett-millais",
+  "name": "존 에버렛 밀레이",
+  "name_en": "John Everett Millais",
+  "nationality": "영국",
+  "birth_year": 1829,
+  "death_year": 1896,
+  "summary": "존 에버렛 밀레이(1829~1896)는 사우샘프턴에서 태어나 런던에서 세상을 떠난 영국 화가이다. 유화와 초상화뿐 아니라 책 삽화, 에칭 판화, 수채화를 두루 다루었고 사진가와 미술 이론가로도 기록되어 있다. 여기 실린 작품은 1886년 유화 한 점과 1840~1850년대 소묘 여섯 점, 1850~1870년대 에칭 열 점이다.",
+  "bio": {
+    "title": "존 에버렛 밀레이의 생애와 작품 세계",
+    "content": "존 에버렛 밀레이는 1829년 사우샘프턴에서 태어나 1896년 런던에서 세상을 떠난 영국 화가이다. 유화가이자 초상화가였고, 펜 소묘와 수채화, 에칭 판화, 책 삽화를 두루 다루었다. 사진가와 미술 이론가로도 기록되어 있다.\n\n여기 실린 작품은 열일곱 점이다. 가장 이른 것은 열한 살 무렵인 1840년의 연필 소묘 나무 아래의 연인이고, 1842년 무렵의 도기 주전자 수채 습작, 1843년 베르길리우스의 아이네이스 장면을 펜으로 그린 소묘가 뒤를 잇는다. 1853년 고딕 아치 도안에는 화가 자신과 에피 러스킨이 껴안은 모습, 천사가 된 에피가 앞뒤로 그려져 있다. 1857년에는 이단자의 탈출에 쓸 머리 습작을 연필과 붉은 분필로 그렸다.\n\n에칭은 열 점으로 가장 많다. 1850년 중재의 성녀 아그네스부터 1878년 그녀는 무슨 생각을 할까까지 이르며, 대부분 중국 종이를 덧붙여 찍었다. 젊은 어머니, 행복한 봄날, 여름날의 나른함, 공원 가는 길처럼 일상과 가정을 다룬 제목이 많다. 인형의 집은 1863년 작과 1872년 작 두 점이 함께 실려 있다. 유화는 1886년 작 포셔 한 점이다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500031367",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "밀레이",
+    "존 에버렛 밀레이",
+    "존 에버릿 밀레이",
+    "존 밀레이",
+    "에버렛 밀레이",
+    "John Everett Millais",
+    "Sir John Everett Millais",
+    "Millais"
+  ],
+  "confusable": [
+    "장프랑수아 밀레 (프랑스 화가, 다른 작가)"
+  ],
+  "artworks": {
+    "portia": {
+      "title": "포셔",
+      "description": null
+    },
+    "lovers-under-a-tree": {
+      "title": "나무 아래의 연인",
+      "description": null
+    },
+    "study-of-a-pottery-jug-recto": {
+      "title": "도기 주전자 습작(앞면)",
+      "description": null
+    },
+    "design-for-a-gothic-arch-with-the-artist-and-effie-ruskin-embracing-recto-design": {
+      "title": "화가와 에피 러스킨이 껴안은 고딕 아치 도안(앞면), 천사가 된 에피가 있는 고딕 아치 도안(뒷면)",
+      "description": null
+    },
+    "study-for-the-head-of-the-rescuing-lover-in-escape-of-the-heretic": {
+      "title": "이단자의 탈출 속 구하러 온 연인의 머리 습작",
+      "description": null
+    },
+    "lovers-in-woods": {
+      "title": "숲속의 연인",
+      "description": null
+    },
+    "aeneas-shown-the-body-of-pallas-from-virgil-s-aeneid": {
+      "title": "팔라스의 시신을 마주한 아이네이아스, 베르길리우스의 아이네이스",
+      "description": null
+    },
+    "the-baby-house": {
+      "title": "인형의 집",
+      "description": null
+    },
+    "the-baby-house-millais": {
+      "title": "인형의 집",
+      "description": null
+    },
+    "bridge-of-sighs": {
+      "title": "탄식의 다리",
+      "description": null
+    },
+    "happy-springtime": {
+      "title": "행복한 봄날",
+      "description": null
+    },
+    "summer-indolence": {
+      "title": "여름날의 나른함",
+      "description": null
+    },
+    "going-to-the-park": {
+      "title": "공원 가는 길",
+      "description": null
+    },
+    "the-young-mother": {
+      "title": "젊은 어머니",
+      "description": null
+    },
+    "a-penny-for-her-thoughts": {
+      "title": "그녀는 무슨 생각을 할까",
+      "description": null
+    },
+    "saint-agnes-of-intercession": {
+      "title": "중재의 성녀 아그네스",
+      "description": null
+    },
+    "mr-wray-s-cash-box-or-the-mask-and-the-mystery": {
+      "title": "레이 씨의 돈 상자, 또는 가면과 수수께끼",
+      "description": null
+    }
+  }
+}

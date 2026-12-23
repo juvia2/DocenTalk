@@ -1,5 +1,5 @@
 {
- "_comment": "작가 후보 명단. 순서가 우선순위다(미술사 개설서에서 다루는 비중 기준으로 Claude가 정함). 저작권 기준: 사망 연도 1955년 이하(한국 저작권법 사후 70년, 2026년 기준 만료). scripts.collect_open_access 가 소장처의 퍼블릭 도메인 표시와 사망 연도를 다시 확인한다. names 는 소장처 표기를 맞추는 데 쓰는 영문 이름이다. nmk 는 국립중앙박물관 소장품 검색에 쓰는 한국어 이름이다. existing=true 는 이미 서비스에 있는 작가로, 30점에 모자란 만큼만 보충한다.",
+ "_comment": "작가 후보 명단. 순서가 우선순위다(미술사 개설서에서 다루는 비중 기준으로 Claude가 정함). 저작권 기준: 사망 연도 1955년 이하(한국 저작권법 사후 70년, 2026년 기준 만료). scripts.collect_open_access 가 소장처의 퍼블릭 도메인 표시와 사망 연도를 다시 확인한다. names 는 소장처 표기를 맞추는 데 쓰는 영문 이름이다. nmk 는 국립중앙박물관 소장품 검색에 쓰는 한국어 이름이다. existing=true 는 이미 서비스에 있는 작가로, 30점에 모자란 만큼만 보충한다. master=true 는 한국 대중에게 익숙한 거장(사용자 요청 2026-12-23)으로, 30점이 안 돼도 공개 작품 전부를 넣고 작가 수 정원에 세지 않는다. rijks 는 라익스뮤지엄 검색에 쓰는 표기다. death_year 는 소장처에 사망 연도가 없는 근대 한국 화가에만 적는다. no_prints=true 는 판화를 직접 만들지 않은 작가로, 그 이름이 붙은 판화(남이 새긴 복제 판화·책 삽화)를 뺀다.",
  "candidates": [
   {
    "slug": "albrecht-durer",
@@ -12,7 +12,9 @@
    "names": [
     "Pieter Bruegel the Elder",
     "Pieter Bruegel I"
-   ]
+   ],
+   "master": true,
+   "rijks": "Pieter Bruegel (I)"
   },
   {
    "slug": "titian",
@@ -20,7 +22,9 @@
     "Titian",
     "Titian (Tiziano Vecellio)",
     "Tiziano Vecellio"
-   ]
+   ],
+   "master": true,
+   "rijks": "Titiaan"
   },
   {
    "slug": "raphael",
@@ -28,27 +32,36 @@
     "Raphael",
     "Raphael (Raffaello Sanzio or Santi)",
     "Raffaello Sanzio"
-   ]
+   ],
+   "master": true,
+   "rijks": "Rafaël"
   },
   {
    "slug": "leonardo-da-vinci",
    "names": [
     "Leonardo da Vinci"
-   ]
+   ],
+   "master": true,
+   "no_prints": true
   },
   {
    "slug": "michelangelo",
    "names": [
     "Michelangelo Buonarroti",
     "Michelangelo"
-   ]
+   ],
+   "master": true,
+   "rijks": "Michelangelo",
+   "no_prints": true
   },
   {
    "slug": "sandro-botticelli",
    "names": [
     "Sandro Botticelli",
     "Botticelli (Alessandro Filipepi)"
-   ]
+   ],
+   "master": true,
+   "rijks": "Sandro Botticelli"
   },
   {
    "slug": "andrea-mantegna",
@@ -80,13 +93,15 @@
    "slug": "jan-van-eyck",
    "names": [
     "Jan van Eyck"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "hieronymus-bosch",
    "names": [
     "Hieronymus Bosch"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "el-greco",
@@ -94,7 +109,8 @@
     "El Greco",
     "El Greco (Domenikos Theotokopoulos)",
     "Domenikos Theotokopoulos"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "parmigianino",
@@ -139,22 +155,26 @@
   {
    "slug": "sin-yun-bok",
    "names": [],
-   "nmk": "신윤복"
+   "nmk": "신윤복",
+   "master": true
   },
   {
    "slug": "kim-jeong-hui",
    "names": [],
-   "nmk": "김정희"
+   "nmk": "김정희",
+   "master": true
   },
   {
    "slug": "sim-sa-jeong",
    "names": [],
-   "nmk": "심사정"
+   "nmk": "심사정",
+   "master": true
   },
   {
    "slug": "gang-se-hwang",
    "names": [],
-   "nmk": "강세황"
+   "nmk": "강세황",
+   "master": true
   },
   {
    "slug": "heo-ryeon",
@@ -174,7 +194,8 @@
   {
    "slug": "jang-seung-eop",
    "names": [],
-   "nmk": "장승업"
+   "nmk": "장승업",
+   "master": true
   },
   {
    "slug": "min-yeong-ik",
@@ -209,19 +230,24 @@
     "Velázquez (Diego Rodríguez de Silva y Velázquez)",
     "Diego Velázquez",
     "Diego Rodríguez de Silva y Velázquez"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "johannes-vermeer",
    "names": [
     "Johannes Vermeer"
-   ]
+   ],
+   "master": true,
+   "rijks": "Johannes Vermeer"
   },
   {
    "slug": "frans-hals",
    "names": [
     "Frans Hals"
-   ]
+   ],
+   "master": true,
+   "rijks": "Frans Hals"
   },
   {
    "slug": "jan-steen",
@@ -273,7 +299,8 @@
    "slug": "artemisia-gentileschi",
    "names": [
     "Artemisia Gentileschi"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "jusepe-de-ribera",
@@ -463,7 +490,8 @@
    "slug": "john-constable",
    "names": [
     "John Constable"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "william-blake",
@@ -475,7 +503,9 @@
    "slug": "caspar-david-friedrich",
    "names": [
     "Caspar David Friedrich"
-   ]
+   ],
+   "master": true,
+   "rijks": "Caspar David Friedrich"
   },
   {
    "slug": "camille-corot",
@@ -567,7 +597,8 @@
    "slug": "gustave-caillebotte",
    "names": [
     "Gustave Caillebotte"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "georges-seurat",
@@ -611,7 +642,9 @@
    "slug": "pierre-bonnard",
    "names": [
     "Pierre Bonnard"
-   ]
+   ],
+   "master": true,
+   "rijks": "Pierre Bonnard"
   },
   {
    "slug": "edouard-vuillard",
@@ -625,7 +658,8 @@
    "names": [
     "Henri Rousseau",
     "Henri Rousseau (le Douanier)"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "eugene-boudin",
@@ -720,7 +754,8 @@
    "names": [
     "Alphonse Mucha",
     "Alphonse Maria Mucha"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "edvard-munch",
@@ -775,7 +810,8 @@
   {
    "slug": "anders-zorn",
    "names": [
-    "Anders Zorn"
+    "Anders Zorn",
+    "Anders Leonard Zorn"
    ]
   },
   {
@@ -803,7 +839,8 @@
     "William Bouguereau",
     "William-Adolphe Bouguereau",
     "Adolphe-William Bouguereau"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "rosa-bonheur",
@@ -834,26 +871,33 @@
    "slug": "henri-matisse",
    "names": [
     "Henri Matisse"
-   ]
+   ],
+   "master": true,
+   "rijks": "Henri Matisse"
   },
   {
    "slug": "wassily-kandinsky",
    "names": [
     "Vasily Kandinsky",
     "Wassily Kandinsky"
-   ]
+   ],
+   "master": true
   },
   {
    "slug": "paul-klee",
    "names": [
     "Paul Klee"
-   ]
+   ],
+   "master": true,
+   "rijks": "Paul Klee"
   },
   {
    "slug": "piet-mondrian",
    "names": [
     "Piet Mondrian"
-   ]
+   ],
+   "master": true,
+   "rijks": "Piet Mondriaan"
   },
   {
    "slug": "amedeo-modigliani",
@@ -877,7 +921,9 @@
    "slug": "kathe-kollwitz",
    "names": [
     "Käthe Kollwitz"
-   ]
+   ],
+   "master": true,
+   "rijks": "Käthe Kollwitz"
   },
   {
    "slug": "max-beckmann",
@@ -1170,6 +1216,94 @@
     "Egon Schiele"
    ],
    "existing": true
+  },
+  {
+   "slug": "john-everett-millais",
+   "names": [
+    "John Everett Millais",
+    "Sir John Everett Millais"
+   ],
+   "master": true,
+   "rijks": "John Everett Millais"
+  },
+  {
+   "slug": "john-william-waterhouse",
+   "names": [
+    "John William Waterhouse"
+   ],
+   "master": true
+  },
+  {
+   "slug": "camille-claudel",
+   "names": [
+    "Camille Claudel"
+   ],
+   "master": true
+  },
+  {
+   "slug": "gian-lorenzo-bernini",
+   "names": [
+    "Gian Lorenzo Bernini",
+    "Gianlorenzo Bernini",
+    "Bernini"
+   ],
+   "master": true,
+   "rijks": "Gian Lorenzo Bernini",
+   "no_prints": true
+  },
+  {
+   "slug": "antonio-canova",
+   "names": [
+    "Antonio Canova"
+   ],
+   "master": true,
+   "no_prints": true
+  },
+  {
+   "slug": "giotto",
+   "names": [
+    "Giotto di Bondone",
+    "Giotto"
+   ],
+   "master": true
+  },
+  {
+   "slug": "sin-saimdang",
+   "names": [],
+   "nmk": "신사임당",
+   "master": true
+  },
+  {
+   "slug": "kim-deuk-sin",
+   "names": [],
+   "nmk": "김득신",
+   "master": true
+  },
+  {
+   "slug": "an-gyeon",
+   "names": [],
+   "nmk": "안견",
+   "master": true
+  },
+  {
+   "slug": "yun-du-seo",
+   "names": [],
+   "nmk": "윤두서",
+   "master": true
+  },
+  {
+   "slug": "na-hye-seok",
+   "names": [],
+   "nmk": "나혜석",
+   "death_year": 1948,
+   "master": true
+  },
+  {
+   "slug": "yi-in-seong",
+   "names": [],
+   "nmk": "이인성",
+   "death_year": 1950,
+   "master": true
   }
  ]
 }

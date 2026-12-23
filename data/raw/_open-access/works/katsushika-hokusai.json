@@ -74,27 +74,6 @@
    "slug": "monk-selling-ceremonial-tea-whisks"
   },
   {
-   "source": "aic",
-   "id": "24460",
-   "title": "Moon, Pine and Maple",
-   "date": "c. 1764–81",
-   "year": null,
-   "medium": "Hanging scroll, ink, colors and gold on silk",
-   "dimensions": "92 × 31.2 cm (36 1/4 × 12 5/16 in.); Mount: 180.5 × 47.2 cm (71 1/8 × 18 5/8 in.); Image: 92 × 31.2 cm (36 1/4 × 12 5/16 in.)",
-   "kind": "painting",
-   "classification": "Painting",
-   "credit": "Gift of Mr. and Mrs. Harold G. Henderson",
-   "accession": "1965.920",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/24460",
-   "api_url": "https://api.artic.edu/api/v1/artworks/24460",
-   "image_url": "https://www.artic.edu/iiif/2/54a24306-2ad5-47f5-32ef-bbc6470f5630/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": null,
-   "description_license": null,
-   "slug": "moon-pine-and-maple"
-  },
-  {
    "source": "cma",
    "id": "153622",
    "title": "Beauty (Bijin)",
@@ -639,6 +618,27 @@
    "description_en": "Katsushika Hokusai designed this print series from the perspective of a confused nurse attempting to illustrate classical poetry but missing the subtle allusions. This interpretation creates what would have been considered a comical disconnect between poem and image. The poem, by Kakinomoto no Hitomaro (about 660–739), reads as follows: Must I sleep alone through the long autumn nights, long like the dragging tail of the mountain pheasant separated from his dove? —translation by Joshua Mostow Hitomaro wrote of an emotionally tiring night. The nurse thought instead of the physically exhausting work of fishermen dragging a net upstream. Smoke billows across the scene, directing our attention to a figure, perhaps the nurse, in the distant house.",
    "description_license": "CC0 1.0 · The Cleveland Museum of Art",
    "slug": "poem-by-kakinomoto-no-hitomaro-from-one-hundred-poems-by-one-hundred-poets-expla"
+  },
+  {
+   "source": "cma",
+   "id": "123177",
+   "title": "Tsukasa and Other Courtesans of the Ogiya Watching the Autumn Moon Rise Over Rice Fields from a Balcony in the Yoshiwara",
+   "date": "1799",
+   "year": 1799,
+   "medium": "Surimono; color woodblock print",
+   "dimensions": "Sheet: 56.6 x 21 cm (22 5/16 x 8 1/4 in.)",
+   "kind": "print",
+   "classification": "Print",
+   "credit": "Gift of Mrs. Ralph King",
+   "accession": "1943.4",
+   "highlight": false,
+   "page_url": "https://clevelandart.org/art/1943.4",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/123177",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1943.4/1943.4_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "Gomeirō is another name for the fashionable teahouse Ōgi-ya (House of Fans) in the Yoshiwara district of Edo (present-day Tokyo). Two courtesans, each attended by a geisha and a shinzō (apprentice to a courtesan) view a full autumn moon as it rises over the surrounding paddy fields. The elegance of the women's flowing robes and the serenity of the evening with a full silver moon contribute to the poetic atmosphere of this surimono, a privately commissioned print usually accompanied by text—here, a poem, which reads:What liveliness! Geisha, shinzō, and jesters fill the room, all guests of the moon.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "tsukasa-and-other-courtesans-of-the-ogiya-watching-the-autumn-moon-rise-over-ric"
   }
  ]
 }

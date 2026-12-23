@@ -1,0 +1,92 @@
+{
+ "schema_version": "0.2-draft",
+ "record_status": "draft_requires_human_review",
+ "collected_at": "2026-12-23",
+ "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
+ "default_content_rights": {
+  "applies_to": [
+   "artist.summary",
+   "artworks[].title",
+   "artworks[].description",
+   "documents[].content"
+  ],
+  "license": "직접 작성한 한국어 글. 소장처 원문·이미지 이용 조건은 작품별 image_license·usage_terms_url"
+ },
+ "sources": {
+  "ulan": "http://vocab.getty.edu/page/ulan/500000759",
+  "institution_bios": []
+ },
+ "artist": {
+  "slug": "hieronymus-bosch",
+  "name": "히에로니무스 보스",
+  "name_en": "Hieronymus Bosch",
+  "birth_year": 1440,
+  "death_year": 1516,
+  "nationality": "네덜란드",
+  "movement_slug": "northern-renaissance",
+  "summary": "히에로니무스 보스(1440~1516)는 초기 네덜란드 회화를 대표하는 화가이자 소묘가이다. 출생 연도는 1450년경으로도 적히며, 1474년부터 활동한 기록이 있고 1516년에 세상을 떠났다. 참나무 판에 유채와 금으로 그린 동방박사의 경배처럼 성경 이야기와 죽음을 다룬 패널화를 남겼다.",
+  "portrait_url": null
+ },
+ "artworks": [
+  {
+   "slug": "death-and-the-miser",
+   "artist_slug": "hieronymus-bosch",
+   "movement_slug": "northern-renaissance",
+   "title": "죽음과 수전노",
+   "title_en": "Death and the Miser",
+   "year_label": "c. 1485/1490",
+   "year_start": 1485,
+   "medium": "oil on panel",
+   "dimensions": "93 × 31 cm (36 5/8 × 12 3/16 in.) framed: 107.95 × 46.04 × 9.53 cm (42 1/2 × 18 1/8 × 3 3/4 in.)",
+   "collection": "National Gallery of Art, Washington, D.C.",
+   "description": null,
+   "image_url": "https://api.nga.gov/iiif/03ee67ee-dd0e-443f-84ef-ede5f62ce0cd/full/!1280,1280/0/default.jpg",
+   "image_source_url": "https://www.nga.gov/collection/art-object-page.41645.html",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "is_featured": true,
+   "object_number": "1952.5.33",
+   "image_api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "usage_terms_url": "https://www.nga.gov/open-access-images.html",
+   "credit_line": "Samuel H. Kress Collection",
+   "description_basis": null
+  },
+  {
+   "slug": "the-adoration-of-the-magi-bosch",
+   "artist_slug": "hieronymus-bosch",
+   "movement_slug": "northern-renaissance",
+   "title": "동방박사의 경배",
+   "title_en": "The Adoration of the Magi",
+   "year_label": "ca. 1475",
+   "year_start": 1470,
+   "medium": "Oil and gold on oak",
+   "dimensions": "71.1 x 56.5cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP372687.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/435724",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "13.26",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435724",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "John Stewart Kennedy Fund, 1913",
+   "description_basis": null
+  }
+ ],
+ "documents": [
+  {
+   "document_key": "bio",
+   "doc_type": "artist_bio",
+   "title": "히에로니무스 보스의 생애와 작품 세계",
+   "content": "히에로니무스 보스는 네덜란드 지역에서 활동한 초기 네덜란드 화파의 화가이자 소묘가이다. 출생 연도는 자료에 따라 1440년 또는 1450년경으로 엇갈리며, 1474년부터 활동한 기록이 있고 1516년에 세상을 떠났다. 그는 성경과 역사 속 이야기를 그린 역사화가로도 분류된다.\n\n여기 실린 작품은 두 점이다. 1475년경 참나무 판에 유채와 금으로 그린 동방박사의 경배는 그리스도의 탄생을 찾아온 동방박사 이야기를 다룬다. 1485~1490년경 패널에 유채로 그린 죽음과 수전노는 재물에 매달린 사람과 죽음을 한 화면에 담은 작품이다. 두 점 모두 15세기 후반 나무 패널에 그린 유화이다.",
+   "artist_slugs": [
+    "hieronymus-bosch"
+   ],
+   "artwork_slug": null,
+   "source_url": "http://vocab.getty.edu/page/ulan/500000759",
+   "source_name": "게티 연구소 ULAN",
+   "license": "직접 작성한 한국어 소개. 기관 원문 복제 아님; 게시 전 사실 검수 필요",
+   "review_status": null
+  }
+ ]
+}

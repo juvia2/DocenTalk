@@ -1,0 +1,43 @@
+{
+ "slug": "artemisia-gentileschi",
+ "name": "아르테미시아 젠틸레스키",
+ "name_en": "Artemisia Gentileschi",
+ "nationality": "이탈리아",
+ "birth_year": 1593,
+ "death_year": 1654,
+ "summary": "아르테미시아 젠틸레스키는 1620년대에 캔버스 유화로 성경 속 여성 인물을 그린 화가이다. 여기 실린 두 점은 1625년 무렵의 〈황홀경에 빠진 막달라 마리아〉와 1620년대의 〈아하수에로 앞의 에스더〉로, 각각 미국 국립미술관과 뉴욕 메트로폴리탄 미술관이 소장한다.",
+ "bio": {
+  "title": "아르테미시아 젠틸레스키의 생애와 작품 세계",
+  "content": "아르테미시아 젠틸레스키의 작품은 여기 두 점이 실려 있다. 두 점 모두 캔버스에 유채로 그린 회화이고, 제작 시기는 1620년대에 몰려 있다. 생몰년과 국적, 활동지는 이 자료에 기록되어 있지 않아 작품 정보만으로 소개한다.\n\n〈황홀경에 빠진 막달라 마리아〉는 1625년 무렵 작품으로 미국 국립미술관이 소장한다. 〈아하수에로 앞의 에스더〉는 1620년대 작품으로 메트로폴리탄 미술관이 소장한다. 두 그림 모두 성경에 나오는 여성 인물을 제목에 내세웠다는 공통점이 있다. 한 점은 막달라 마리아 한 사람의 황홀한 순간을, 다른 한 점은 에스더가 아하수에로 앞에 선 장면을 제목으로 삼아, 한 인물에 집중한 그림과 두 인물이 마주한 장면을 함께 볼 수 있다.",
+  "source_url": "https://www.nga.gov/collection/art-object-page.231465.html",
+  "source_name": "미국 국립미술관"
+ },
+ "aliases": [
+  "아르테미시아",
+  "아르테미시아 젠틸레스키",
+  "아르테미지아 젠틸레스키",
+  "Artemisia Gentileschi",
+  "Artemisia"
+ ],
+ "confusable": [
+  "오라치오 젠틸레스키 (아버지, 다른 작가)"
+ ],
+ "artworks": {
+  "mary-magdalene-in-ecstasy": {
+   "title": "황홀경에 빠진 막달라 마리아",
+   "description": null
+  },
+  "esther-before-ahasuerus": {
+   "title": "아하수에로 앞의 에스더",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

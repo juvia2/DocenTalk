@@ -1,0 +1,94 @@
+{
+ "slug": "pieter-bruegel-the-elder",
+ "name": "피터르 브뤼헐",
+ "name_en": "Pieter Bruegel the Elder",
+ "nationality": "플랑드르",
+ "birth_year": 1515,
+ "death_year": 1569,
+ "summary": "피터르 브뤼헐(1515~1569)은 남부 네덜란드, 곧 플랑드르의 화가이자 소묘가, 판화가이다. 브레다에서 태어나 브뤼셀에서 세상을 떠났으며, 출생 연도를 1525~1530년 무렵으로 적은 기록도 있다. 여기 실린 작품은 농민과 풍경, 종교와 우의를 다룬 펜 소묘와 판화가 대부분이다.",
+ "bio": {
+  "title": "피터르 브뤼헐의 생애와 작품 세계",
+  "content": "피터르 브뤼헐은 브레다에서 태어나 1569년 브뤼셀에서 세상을 떠났다. 출생 연도는 1515년으로 기록되어 있지만, 1525년 무렵, 1525~1530년, 1526년, 1528년으로 적은 기록도 있다. 1551년부터 활동한 기록이 남아 있다. 플랑드르, 곧 남부 네덜란드 문화권의 작가로 분류되며 화가이자 소묘가, 판화가로 기록된다.\n\n여기 실린 15점 가운데 유화는 1565년 참나무 패널에 그린 추수하는 사람들 한 점이다. 소묘는 여섯 점으로 모두 펜과 잉크로 그렸다. 1553년의 성 히에로니무스의 참회가 있는 풍경, 1553~1554년 무렵의 농가 근처 농부와 소, 1560년의 강가 바위 도시, 1562년 무렵의 백파이프 연주자처럼 풍경과 농민을 다룬 것이 많고, 1559년의 믿음과 1564년의 마술사 헤르모게네스의 몰락 같은 우의·종교 주제도 있다.\n\n판화는 여덟 점으로 1550년대 중반에서 1560년대의 에칭과 인그레이빙이 대부분이다. 대풍경 연작의 엠마오로 가는 순례자가 있는 풍경, 미덕 연작의 믿음, 칠죄종 연작의 탐욕, 연금술사, 그리고 1560년과 1566년의 토끼 사냥 장면이 있다. 1566년 무렵의 더러운 신부는 사과나무 목판 위에 펜으로 그린 그림으로, 일부만 새겨진 상태로 남아 있다.",
+  "source_url": "http://vocab.getty.edu/page/ulan/500013247",
+  "source_name": "게티 연구소 ULAN"
+ },
+ "aliases": [
+  "피터르 브뤼헐",
+  "피테르 브뤼헐",
+  "피터 브뤼겔",
+  "피터르 브뤼헐 1세",
+  "대 피터르 브뤼헐",
+  "Pieter Bruegel the Elder",
+  "Pieter Bruegel"
+ ],
+ "confusable": [
+  "피터르 브뤼헐 2세 (같은 이름의 다른 작가)",
+  "얀 브뤼헐 (같은 성의 다른 작가)"
+ ],
+ "artworks": {
+  "the-harvesters": {
+   "title": "추수하는 사람들",
+   "description": null
+  },
+  "landscape-with-the-penitence-of-saint-jerome": {
+   "title": "성 히에로니무스의 참회가 있는 풍경",
+   "description": null
+  },
+  "peasants-and-cattle-near-a-farmhouse": {
+   "title": "농가 근처의 농부와 소",
+   "description": null
+  },
+  "the-bagpipe-player": {
+   "title": "백파이프 연주자",
+   "description": null
+  },
+  "val-van-de-magier-hermogenes": {
+   "title": "마술사 헤르모게네스의 몰락",
+   "description": null
+  },
+  "geloof-fides": {
+   "title": "믿음",
+   "description": null
+  },
+  "stad-met-hoge-rotsen-gelegen-aan-een-rivier": {
+   "title": "높은 바위 사이 강가의 도시",
+   "description": null
+  },
+  "the-resurrection": {
+   "title": "부활",
+   "description": null
+  },
+  "the-hare-hunters": {
+   "title": "산토끼 사냥꾼",
+   "description": null
+  },
+  "the-rabbit-hunters": {
+   "title": "토끼 사냥꾼",
+   "description": null
+  },
+  "euntes-in-emaus-landscape-with-pilgrims-at-emmaus-from-the-large-landscapes": {
+   "title": "엠마오로 가는 순례자가 있는 풍경, 《대풍경》",
+   "description": null
+  },
+  "the-alchemist": {
+   "title": "연금술사",
+   "description": null
+  },
+  "the-rabbit-hunt": {
+   "title": "토끼 사냥",
+   "description": null
+  },
+  "faith-fides-from-the-virtues": {
+   "title": "믿음, 《미덕》",
+   "description": null
+  },
+  "avarice-avaritia-from-the-series-the-seven-deadly-sins": {
+   "title": "탐욕, 《칠죄종》",
+   "description": null
+  },
+  "the-dirty-bride-or-the-wedding-of-mopsus-and-nisa": {
+   "title": "더러운 신부 또는 몹수스와 니사의 결혼",
+   "description": null
+  }
+ }
+}

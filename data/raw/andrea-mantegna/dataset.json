@@ -183,28 +183,6 @@
    "description_basis": null
   },
   {
-   "slug": "the-entombment-of-christ-mantegna",
-   "artist_slug": "andrea-mantegna",
-   "movement_slug": "italian-renaissance",
-   "title": "그리스도의 매장",
-   "title_en": "The Entombment of Christ",
-   "year_label": "n.d.",
-   "year_start": 1451,
-   "medium": "Pen and brown ink on cream tracing paper",
-   "dimensions": "31.8 × 41.5 cm (12 9/16 × 16 3/8 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/b5b7b1ac-be1e-655f-6a59-6a0ba8b0a418/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/114669",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1993.248.1580",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/114669",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "The Leonora Hall Gurley Memorial Collection",
-   "description_basis": null
-  },
-  {
    "slug": "roman-senators-and-soldiers",
    "artist_slug": "andrea-mantegna",
    "movement_slug": "italian-renaissance",
@@ -706,7 +684,7 @@
    "document_key": "bio",
    "doc_type": "artist_bio",
    "title": "안드레아 만테냐의 생애와 작품 세계",
-   "content": "안드레아 만테냐는 파도바 출신의 이탈리아 화가로, 1506년 만토바에서 세상을 떠났다. 게티 연구소 ULAN은 생년을 1426년으로 적지만, 함께 실린 약전 문장 대부분은 1431년 무렵으로 적고 출생지를 이솔라 디 카르투라로 밝힌 기록도 있다. 화가이자 소묘가, 동판화가였고 프레스코와 회색 단색화를 그렸으며 조각가로도 기록되어 있다.\n\n클리블랜드 미술관은 만테냐를 이탈리아에서 가장 먼저 동판화를 만든 화가 가운데 한 명으로 소개한다. 그는 1470년대에 판화를 시작했고, 자신이 구상한 그림을 판화로 옮기고 소묘를 복제하는 데 이 기법을 일찍부터 썼다. 판화의 평행한 사선 해칭과 굵은 윤곽, 부드러운 갈색 잉크는 그의 펜 소묘를 닮았다. 판을 얕게 새기고 압착기 대신 손 롤러를 썼을 가능성이 있어 인쇄 자국이 고르지 않은 경우가 많다. 미술관은 또 1494~1495년 이탈리아를 여행한 뒤러가 만토바에서 당시 예순넷쯤이던 만테냐를 만났을 것으로 보며, 두 화가의 판화가 서로에게 깊은 영향을 주었다고 설명한다.\n\n여기 실린 30점 가운데 21점이 동판화다. 바다 신들의 싸움의 왼쪽과 오른쪽 부분, 포도주 통이 있는 바쿠스 축제, 실레노스가 있는 바쿠스 축제, 그리스도의 매장, 성 안드레아와 성 롱기누스 사이의 부활한 그리스도가 여러 소장처의 인쇄본으로 거듭 실려 있다. 유화는 1450년대의 목자들의 경배와 세라핌과 케루빔에 둘러싸인 성모자부터 1495~1500년 무렵의 성가족과 막달라 마리아까지 템페라 작품 5점이고, 소묘는 펜과 잉크로 그린 4점이다.",
+   "content": "안드레아 만테냐는 파도바 출신의 이탈리아 화가로, 1506년 만토바에서 세상을 떠났다. 게티 연구소 ULAN은 생년을 1426년으로 적지만, 함께 실린 약전 문장 대부분은 1431년 무렵으로 적고 출생지를 이솔라 디 카르투라로 밝힌 기록도 있다. 화가이자 소묘가, 동판화가였고 프레스코와 회색 단색화를 그렸으며 조각가로도 기록되어 있다.\n\n클리블랜드 미술관은 만테냐를 이탈리아에서 가장 먼저 동판화를 만든 화가 가운데 한 명으로 소개한다. 그는 1470년대에 판화를 시작했고, 자신이 구상한 그림을 판화로 옮기고 소묘를 복제하는 데 이 기법을 일찍부터 썼다. 판화의 평행한 사선 해칭과 굵은 윤곽, 부드러운 갈색 잉크는 그의 펜 소묘를 닮았다. 판을 얕게 새기고 압착기 대신 손 롤러를 썼을 가능성이 있어 인쇄 자국이 고르지 않은 경우가 많다. 미술관은 또 1494~1495년 이탈리아를 여행한 뒤러가 만토바에서 당시 예순넷쯤이던 만테냐를 만났을 것으로 보며, 두 화가의 판화가 서로에게 깊은 영향을 주었다고 설명한다.\n\n여기 실린 29점 가운데 21점이 동판화다. 바다 신들의 싸움의 왼쪽과 오른쪽 부분, 포도주 통이 있는 바쿠스 축제, 실레노스가 있는 바쿠스 축제, 그리스도의 매장, 성 안드레아와 성 롱기누스 사이의 부활한 그리스도가 여러 소장처의 인쇄본으로 거듭 실려 있다. 유화는 1450년대의 목자들의 경배와 세라핌과 케루빔에 둘러싸인 성모자부터 1495~1500년 무렵의 성가족과 막달라 마리아까지 템페라 작품 5점이고, 소묘는 펜과 잉크로 그린 3점이다.",
    "artist_slugs": [
     "andrea-mantegna"
    ],

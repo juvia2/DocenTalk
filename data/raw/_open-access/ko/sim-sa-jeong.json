@@ -1,0 +1,51 @@
+{
+ "slug": "sim-sa-jeong",
+ "name": "심사정",
+ "name_en": "Sim Sa-jeong",
+ "nationality": "조선",
+ "birth_year": 1707,
+ "death_year": 1769,
+ "summary": "심사정은 국립중앙박물관이 소장한 종이 그림 다섯 점으로 이 데이터에 실린 화가이다. 작품 제목으로 보면 고사인물화, 선유도, 산수도처럼 인물과 산수를 두루 그렸고, 손가락으로 그리는 지두 기법의 하마선인도도 남겼다. 정선, 최북의 그림과 한 화첩에 함께 엮인 작품도 있다.",
+ "bio": {
+  "title": "심사정의 생애와 작품 세계",
+  "content": "이 데이터에 실린 심사정의 작품은 모두 국립중앙박물관 소장품이며, 다섯 점 모두 종이에 그린 그림이다. 소장처 자료에는 제작 연도가 적혀 있지 않고, 생몰년이나 생애를 알려 주는 기록도 이 자료에는 들어 있지 않다. 그래서 여기서는 작품 제목과 재료에서 확인되는 내용만 정리한다.\n\n다섯 점의 주제는 고르게 나뉜다. 고사인물화는 인물을, 산수도는 자연 경관을 주제로 한 그림이고, 선유도도 한 점 있다. 지두 하마선인도는 붓 대신 손가락을 쓰는 지두 기법으로 하마선인을 그린 그림이어서, 그가 붓 그림뿐 아니라 지두화도 그렸음을 보여 준다.\n\n심사정·정선·최북 합벽첩은 심사정의 그림을 정선, 최북의 그림과 함께 한 화첩으로 꾸민 것이다. 세 화가의 작품이 한자리에 묶여 있어 서로의 화풍을 나란히 견주어 볼 수 있다. 국립중앙박물관 소장품 검색에서 다섯 점의 세부 정보를 확인할 수 있다.",
+  "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=5816",
+  "source_name": "국립중앙박물관"
+ },
+ "aliases": [
+  "심사정",
+  "Sim Sa-jeong",
+  "Shim Sa-jeong",
+  "Sim Sajeong"
+ ],
+ "confusable": [],
+ "artworks": {
+  "sim-sa-jeong-5816": {
+   "title": "심사정·정선·최북 합벽첩",
+   "description": null
+  },
+  "sim-sa-jeong-211646": {
+   "title": "고사인물화",
+   "description": null
+  },
+  "sim-sa-jeong-36549392": {
+   "title": "선유도",
+   "description": null
+  },
+  "sim-sa-jeong-36549403": {
+   "title": "산수도",
+   "description": null
+  },
+  "sim-sa-jeong-36549487": {
+   "title": "지두 하마선인도",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "국립중앙박물관 소장품 정보 작가 칸"
+ }
+}

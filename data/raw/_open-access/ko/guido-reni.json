@@ -1,145 +1,149 @@
 {
-  "slug": "guido-reni",
-  "name": "귀도 레니",
-  "name_en": "Guido Reni",
-  "nationality": "이탈리아",
-  "birth_year": 1575,
-  "death_year": 1642,
-  "summary": "귀도 레니(1575~1642)는 볼로냐에서 태어나 볼로냐에서 세상을 떠난 이탈리아의 화가이자 소묘가이다. 유화와 프레스코, 초크 드로잉, 에칭을 남겼고 궁정 화가와 조각가로도 활동했다. 말년에는 당시 수집가들이 좋아한 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다.",
-  "bio": {
-    "title": "귀도 레니의 생애와 작품 세계",
-    "content": "귀도 레니는 1575년 볼로냐에서 태어나 1642년 같은 도시에서 세상을 떠난 이탈리아 화가이다. 화가이자 소묘가였고, 궁정 화가로 일했으며 프레스코와 장식화를 그리고 에칭 판화와 조각도 제작했다.\n\n그가 세상을 떠났을 때 작업실에는 대형 제단화 동방박사의 경배가 남아 있었다. 이 그림은 일부 인물에 색이 칠해지지 않았고, 나무 틀도 끝내 완성되지 않았다. 은빛 바탕층이 화면 곳곳에 드러나고, 천사 무릎 위의 개 머리나 파란 천으로 덮은 그리스도의 오른쪽 다리처럼 구도를 고친 흔적도 보인다. 말년의 레니는 당시 수집가들에게 인기 있던 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다. 클리블랜드 미술관은 이 미완의 느낌이 죽음 때문만은 아니라고 보며, 구체적인 형태로는 그가 그리려 한 이상적이고 영적인 세계를 결코 나타낼 수 없다는 생각이 그 방식에 담겼다고 해석한다.\n\n여기 실린 30점 가운데 유화는 1627년의 원죄 없는 잉태와 자비, 세례자 요한의 머리를 든 살로메, 동방박사의 경배까지 네 점이다. 드로잉 여덟 점은 검은 초크, 붉은 초크, 흰 초크로 그린 머리와 인물 습작이 많고, 홀로페르네스와 유디트를 다룬 습작도 있다. 가장 많은 것은 에칭 18점으로, 성가족과 성모자, 성 크리스토포로스, 성 히에로니무스 같은 종교 주제가 대부분이며 학문, 또는 배움에 대한 사랑 같은 우의화도 있다.",
-    "source_url": "https://clevelandart.org/art/1969.132",
-    "source_name": "클리블랜드 미술관"
+ "slug": "guido-reni",
+ "name": "귀도 레니",
+ "name_en": "Guido Reni",
+ "nationality": "이탈리아",
+ "birth_year": 1575,
+ "death_year": 1642,
+ "summary": "귀도 레니(1575~1642)는 볼로냐에서 태어나 볼로냐에서 세상을 떠난 이탈리아의 화가이자 소묘가이다. 유화와 프레스코, 초크 드로잉, 에칭을 남겼고 궁정 화가와 조각가로도 활동했다. 말년에는 당시 수집가들이 좋아한 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다.",
+ "bio": {
+  "title": "귀도 레니의 생애와 작품 세계",
+  "content": "귀도 레니는 1575년 볼로냐에서 태어나 1642년 같은 도시에서 세상을 떠난 이탈리아 화가이다. 화가이자 소묘가였고, 궁정 화가로 일했으며 프레스코와 장식화를 그리고 에칭 판화와 조각도 제작했다.\n\n그가 세상을 떠났을 때 작업실에는 대형 제단화 동방박사의 경배가 남아 있었다. 이 그림은 일부 인물에 색이 칠해지지 않았고, 나무 틀도 끝내 완성되지 않았다. 은빛 바탕층이 화면 곳곳에 드러나고, 천사 무릎 위의 개 머리나 파란 천으로 덮은 그리스도의 오른쪽 다리처럼 구도를 고친 흔적도 보인다. 말년의 레니는 당시 수집가들에게 인기 있던 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다. 클리블랜드 미술관은 이 미완의 느낌이 죽음 때문만은 아니라고 보며, 구체적인 형태로는 그가 그리려 한 이상적이고 영적인 세계를 결코 나타낼 수 없다는 생각이 그 방식에 담겼다고 해석한다.\n\n여기 실린 30점 가운데 유화는 1627년의 원죄 없는 잉태와 자비, 세례자 요한의 머리를 든 살로메, 동방박사의 경배까지 네 점이다. 드로잉 여덟 점은 검은 초크, 붉은 초크, 흰 초크로 그린 머리와 인물 습작이 많고, 홀로페르네스와 유디트를 다룬 습작도 있다. 가장 많은 것은 에칭 19점으로, 성가족과 성모자, 성 크리스토포로스, 성 히에로니무스 같은 종교 주제가 대부분이며 학문, 또는 배움에 대한 사랑 같은 우의화도 있다.",
+  "source_url": "https://clevelandart.org/art/1969.132",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "귀도 레니",
+  "구이도 레니",
+  "레니",
+  "Guido Reni",
+  "Reni"
+ ],
+ "confusable": [],
+ "artworks": {
+  "salome-with-the-head-of-saint-john-the-baptist": {
+   "title": "세례자 요한의 머리를 든 살로메",
+   "description": null
   },
-  "aliases": [
-    "귀도 레니",
-    "구이도 레니",
-    "레니",
-    "Guido Reni",
-    "Reni"
-  ],
-  "confusable": [],
-  "artworks": {
-    "salome-with-the-head-of-saint-john-the-baptist": {
-      "title": "세례자 요한의 머리를 든 살로메",
-      "description": null
-    },
-    "the-immaculate-conception": {
-      "title": "원죄 없는 잉태",
-      "description": null
-    },
-    "adoration-of-the-magi-reni": {
-      "title": "동방박사의 경배",
-      "description": "레니가 죽을 때 작업실에 남아 있던 대형 제단화로, 일부 인물에 색이 없고 은빛 바탕층과 구도를 고친 흔적이 드러난다. 말년의 레니는 수집가들이 좋아한 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다."
-    },
-    "charity": {
-      "title": "자비",
-      "description": null
-    },
-    "head-of-saint-francis": {
-      "title": "성 프란치스코의 머리",
-      "description": null
-    },
-    "the-head-of-christ": {
-      "title": "그리스도의 머리",
-      "description": null
-    },
-    "study-for-saint-benedict-receiving-gifts-from-the-peasants": {
-      "title": "농민들에게서 선물을 받는 성 베네딕토를 위한 습작",
-      "description": null
-    },
-    "study-for-king-david-with-harp-and-psalm-book": {
-      "title": "하프와 시편집을 든 다윗 왕을 위한 습작",
-      "description": null
-    },
-    "half-length-draped-figure": {
-      "title": "옷을 걸친 반신 인물",
-      "description": null
-    },
-    "the-reclining-headless-body-of-holofernes-study-of-female-semi-nude-figure-on-a": {
-      "title": "머리 없이 누운 홀로페르네스의 몸, 반나체 여성 인물 습작",
-      "description": null
-    },
-    "studies-of-flying-putti-recto-composition-studies-verso": {
-      "title": "날아다니는 푸토 습작(앞면), 구도 습작(뒷면)",
-      "description": null
-    },
-    "the-head-of-a-woman-looking-up-judith": {
-      "title": "위를 올려다보는 여인의 머리, 유디트",
-      "description": null
-    },
-    "saint-christopher-reni": {
-      "title": "성 크리스토포로스",
-      "description": null
-    },
-    "saint-jerome": {
-      "title": "성 히에로니무스",
-      "description": null
-    },
-    "holy-family": {
-      "title": "성가족",
-      "description": null
-    },
-    "the-holy-family": {
-      "title": "성가족",
-      "description": null
-    },
-    "the-infant-jesus-and-saint-john": {
-      "title": "아기 예수와 성 요한",
-      "description": null
-    },
-    "virgin-and-child-reni": {
-      "title": "성모자",
-      "description": null
-    },
-    "science-or-the-love-of-study": {
-      "title": "학문, 또는 배움에 대한 사랑",
-      "description": null
-    },
-    "the-holy-family-with-two-angels": {
-      "title": "두 천사와 함께 있는 성가족",
-      "description": null
-    },
-    "angels-in-glory": {
-      "title": "영광 속의 천사들",
-      "description": null
-    },
-    "the-holy-family-reni": {
-      "title": "성가족",
-      "description": null
-    },
-    "girl-with-a-cushion": {
-      "title": "쿠션을 든 소녀",
-      "description": null
-    },
-    "girl-with-a-crucifix": {
-      "title": "십자가상을 든 소녀",
-      "description": null
-    },
-    "entombment": {
-      "title": "그리스도의 매장",
-      "description": null
-    },
-    "the-holy-family-with-scriptural-scene-in-background": {
-      "title": "배경에 성경 장면이 있는 성가족",
-      "description": null
-    },
-    "the-madonna-and-child-in-the-round": {
-      "title": "원형 화면 속의 성모자",
-      "description": null
-    },
-    "the-holy-family-with-two-angels-reni": {
-      "title": "두 천사와 함께 있는 성가족",
-      "description": null
-    },
-    "the-virgin-and-child-at-a-table-with-the-young-john-the-baptist": {
-      "title": "탁자에 앉은 성모자와 어린 세례자 요한",
-      "description": null
-    },
-    "saint-christopher-walking-with-the-infant-christ-on-his-right-shoulder": {
-      "title": "아기 예수를 오른쪽 어깨에 메고 걷는 성 크리스토포로스",
-      "description": null
-    }
+  "the-immaculate-conception": {
+   "title": "원죄 없는 잉태",
+   "description": null
+  },
+  "adoration-of-the-magi-reni": {
+   "title": "동방박사의 경배",
+   "description": "레니가 죽을 때 작업실에 남아 있던 대형 제단화로, 일부 인물에 색이 없고 은빛 바탕층과 구도를 고친 흔적이 드러난다. 말년의 레니는 수집가들이 좋아한 느슨하고 스케치 같은 방식으로 점점 더 많이 그렸다."
+  },
+  "charity": {
+   "title": "자비",
+   "description": null
+  },
+  "head-of-saint-francis": {
+   "title": "성 프란치스코의 머리",
+   "description": null
+  },
+  "the-head-of-christ": {
+   "title": "그리스도의 머리",
+   "description": null
+  },
+  "study-for-saint-benedict-receiving-gifts-from-the-peasants": {
+   "title": "농민들에게서 선물을 받는 성 베네딕토를 위한 습작",
+   "description": null
+  },
+  "study-for-king-david-with-harp-and-psalm-book": {
+   "title": "하프와 시편집을 든 다윗 왕을 위한 습작",
+   "description": null
+  },
+  "half-length-draped-figure": {
+   "title": "옷을 걸친 반신 인물",
+   "description": null
+  },
+  "the-reclining-headless-body-of-holofernes-study-of-female-semi-nude-figure-on-a": {
+   "title": "머리 없이 누운 홀로페르네스의 몸, 반나체 여성 인물 습작",
+   "description": null
+  },
+  "studies-of-flying-putti-recto-composition-studies-verso": {
+   "title": "날아다니는 푸토 습작(앞면), 구도 습작(뒷면)",
+   "description": null
+  },
+  "the-head-of-a-woman-looking-up-judith": {
+   "title": "위를 올려다보는 여인의 머리, 유디트",
+   "description": null
+  },
+  "saint-christopher-reni": {
+   "title": "성 크리스토포로스",
+   "description": null
+  },
+  "saint-jerome": {
+   "title": "성 히에로니무스",
+   "description": null
+  },
+  "holy-family": {
+   "title": "성가족",
+   "description": null
+  },
+  "the-holy-family": {
+   "title": "성가족",
+   "description": null
+  },
+  "the-infant-jesus-and-saint-john": {
+   "title": "아기 예수와 성 요한",
+   "description": null
+  },
+  "virgin-and-child-reni": {
+   "title": "성모자",
+   "description": null
+  },
+  "science-or-the-love-of-study": {
+   "title": "학문, 또는 배움에 대한 사랑",
+   "description": null
+  },
+  "the-holy-family-with-two-angels": {
+   "title": "두 천사와 함께 있는 성가족",
+   "description": null
+  },
+  "angels-in-glory": {
+   "title": "영광 속의 천사들",
+   "description": null
+  },
+  "the-holy-family-reni": {
+   "title": "성가족",
+   "description": null
+  },
+  "girl-with-a-cushion": {
+   "title": "쿠션을 든 소녀",
+   "description": null
+  },
+  "girl-with-a-crucifix": {
+   "title": "십자가상을 든 소녀",
+   "description": null
+  },
+  "entombment": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "the-holy-family-with-scriptural-scene-in-background": {
+   "title": "배경에 성경 장면이 있는 성가족",
+   "description": null
+  },
+  "the-madonna-and-child-in-the-round": {
+   "title": "원형 화면 속의 성모자",
+   "description": null
+  },
+  "the-holy-family-with-two-angels-reni": {
+   "title": "두 천사와 함께 있는 성가족",
+   "description": null
+  },
+  "the-virgin-and-child-at-a-table-with-the-young-john-the-baptist": {
+   "title": "탁자에 앉은 성모자와 어린 세례자 요한",
+   "description": null
+  },
+  "saint-christopher-walking-with-the-infant-christ-on-his-right-shoulder": {
+   "title": "아기 예수를 오른쪽 어깨에 메고 걷는 성 크리스토포로스",
+   "description": null
+  },
+  "young-saint-john-the-baptist-kneeling-before-the-infant-christ-who-caresses-his": {
+   "title": "아기 그리스도 앞에 무릎 꿇은 어린 세례자 요한",
+   "description": null
   }
+ }
 }

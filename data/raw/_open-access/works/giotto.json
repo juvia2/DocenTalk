@@ -1,0 +1,94 @@
+{
+ "slug": "giotto",
+ "names": [
+  "Giotto di Bondone",
+  "Giotto"
+ ],
+ "existing": false,
+ "death_year": 1337,
+ "ulan": {
+  "ulan_url": "http://vocab.getty.edu/page/ulan/500010766",
+  "label": "Giotto",
+  "birth_year": 1267,
+  "death_year": 1337,
+  "born_at": [],
+  "died_at": [],
+  "nationality": [
+   "Italian (culture or style)",
+   "Florentine"
+  ],
+  "roles": [
+   "architects",
+   "artists (visual artists)",
+   "painters (artists)",
+   "designers",
+   "sculptors",
+   "history artists",
+   "muralists (painters)"
+  ],
+  "active_places": [],
+  "biography": [
+   "Italian painter, architect, ca.1266-1337",
+   "Italian artist, 1267-1337",
+   "artist, 1266?-1337",
+   "Italian muralist, 1276-1337",
+   "Italian painter and architect; born Colle di Vespignano (near Florence, Italy), 1267 ?; died Florence (Italy), 1337",
+   "painter, 1266-1337",
+   "Italian painter, 1267-1337",
+   "Italian painter, probably born 1266",
+   "Italian artist, 1276-1337",
+   "Italian architect, 1266-1337",
+   "Italian painter and architect, ca.1266-1337",
+   "Unknown artist",
+   "Italian painter, 1276-1337"
+  ],
+  "gender": [
+   "male"
+  ]
+ },
+ "institution_bios": {},
+ "works": [
+  {
+   "source": "met",
+   "id": "436504",
+   "title": "The Adoration of the Magi",
+   "date": "possibly ca. 1320",
+   "year": 1315,
+   "medium": "Tempera on wood, gold ground",
+   "dimensions": "17 3/4 x 17 1/4 in. (45.1 x 43.8 cm)",
+   "kind": "painting",
+   "classification": "Paintings",
+   "credit": "John Stewart Kennedy Fund, 1911",
+   "accession": "11.126.1",
+   "highlight": true,
+   "page_url": "http://www.metmuseum.org/art/collection/search/436504",
+   "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436504",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-31416-001.jpg",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "description_en": null,
+   "description_license": null,
+   "slug": "the-adoration-of-the-magi-giotto"
+  },
+  {
+   "source": "nga",
+   "id": "397",
+   "title": "Madonna and Child",
+   "date": "c. 1310/1315",
+   "year": 1310,
+   "medium": "tempera on poplar panel",
+   "dimensions": "painted surface: 85.4 × 61.8 cm (33 5/8 × 24 5/16 in.)\noverall (including added strips): 87.7 × 63.2 × 1.3 cm (34 1/2 × 24 7/8 × 1/2 in.)\nframed: 128.3 x 72.1 x 5.1 cm (50 1/2 x 28 3/8 x 2 in.)",
+   "kind": "painting",
+   "classification": "Painting",
+   "credit": "Samuel H. Kress Collection",
+   "accession": "1939.1.256",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.397.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/60f57752-0e44-477c-94e7-18cbf3a7d80f/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "madonna-and-child-giotto"
+  }
+ ]
+}

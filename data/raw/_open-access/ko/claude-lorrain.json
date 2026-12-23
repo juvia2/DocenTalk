@@ -1,147 +1,151 @@
 {
-  "slug": "claude-lorrain",
-  "name": "클로드 로랭",
-  "name_en": "Claude Lorrain",
-  "nationality": "프랑스",
-  "birth_year": 1604,
-  "death_year": 1682,
-  "summary": "클로드 로랭(1604~1682)은 프랑스 샹파뉴에서 태어나 이탈리아에서 활동한 화가이자 소묘가, 판화가이다. 본명은 클로드 젤레이며, 작업 생애 대부분을 로마에서 보내며 로마 근교 캄파냐와 나폴리 해안을 황금빛 빛으로 채운 이상적 풍경으로 그렸다. 1682년 로마에서 세상을 떠났다.",
-  "bio": {
-    "title": "클로드 로랭의 생애와 작품 세계",
-    "content": "클로드 로랭은 1604년 프랑스 샹파뉴에서 태어났다. 본명은 클로드 젤레이며, 화가이자 소묘가, 판화가, 에칭 화가로 활동했고 역사화도 그렸다. 프랑스 출신이지만 이탈리아에서 활동했으며 로마, 베네치아, 나폴리 등지와 독일 프라이부르크에서 활동한 기록이 있다. 1682년 로마에서 세상을 떠났다.\n\n클리블랜드 미술관은 로랭이 작업 생애 전부를 로마에서 보냈고, 로마 근교 시골인 캄파냐에서 영감을 얻은 질서 정연한 화면을 황금빛 아지랑이 같은 빛으로 채워 풍경화를 혁신했다고 설명한다. 같은 미술관은 그를 무성한 나무와 고요한 분위기에 상상 속 목가적 과거를 겹친 이상적 풍경의 대가로 보며, 자연보다 더 아름답고 조화로운 경치를 만드는 것이 목표였다고 소개한다. 이런 풍경화는 유럽의 부유한 수집가들에게 도시 생활을 벗어난 고요한 휴식처로 인기가 높았다.\n\n여기 실린 작품 30점 가운데 유화는 8점이고 나머지 22점은 소묘다. 소묘는 대부분 펜과 갈색 잉크에 붓으로 담채를 더한 것이며 흰색 과슈로 밝은 부분을 살리거나 붉은 분필과 검은 분필을 쓴 예도 있다. 제작 시기는 1630년대 초부터 세상을 떠난 1682년까지 걸쳐 있다. 주제는 강과 숲, 다리와 폐허가 있는 풍경, 나무와 소 같은 자연 습작, 그리고 이집트로 피신하던 중의 휴식, 파리스의 심판, 트로이 여인들처럼 성경과 고대 신화의 장면을 풍경 속에 담은 그림이 많다. 클리블랜드 미술관은 그의 펜과 담채 소묘가 자연에 대한 시적인 반응과 빛에 대한 비할 데 없는 감수성을 보여 준다고 평한다.",
-    "source_url": "https://clevelandart.org/art/1946.73",
-    "source_name": "클리블랜드 미술관"
+ "slug": "claude-lorrain",
+ "name": "클로드 로랭",
+ "name_en": "Claude Lorrain",
+ "nationality": "프랑스",
+ "birth_year": 1604,
+ "death_year": 1682,
+ "summary": "클로드 로랭(1604~1682)은 프랑스 샹파뉴에서 태어나 이탈리아에서 활동한 화가이자 소묘가, 판화가이다. 본명은 클로드 젤레이며, 작업 생애 대부분을 로마에서 보내며 로마 근교 캄파냐와 나폴리 해안을 황금빛 빛으로 채운 이상적 풍경으로 그렸다. 1682년 로마에서 세상을 떠났다.",
+ "bio": {
+  "title": "클로드 로랭의 생애와 작품 세계",
+  "content": "클로드 로랭은 1604년 프랑스 샹파뉴에서 태어났다. 본명은 클로드 젤레이며, 화가이자 소묘가, 판화가, 에칭 화가로 활동했고 역사화도 그렸다. 프랑스 출신이지만 이탈리아에서 활동했으며 로마, 베네치아, 나폴리 등지와 독일 프라이부르크에서 활동한 기록이 있다. 1682년 로마에서 세상을 떠났다.\n\n클리블랜드 미술관은 로랭이 작업 생애 전부를 로마에서 보냈고, 로마 근교 시골인 캄파냐에서 영감을 얻은 질서 정연한 화면을 황금빛 아지랑이 같은 빛으로 채워 풍경화를 혁신했다고 설명한다. 같은 미술관은 그를 무성한 나무와 고요한 분위기에 상상 속 목가적 과거를 겹친 이상적 풍경의 대가로 보며, 자연보다 더 아름답고 조화로운 경치를 만드는 것이 목표였다고 소개한다. 이런 풍경화는 유럽의 부유한 수집가들에게 도시 생활을 벗어난 고요한 휴식처로 인기가 높았다.\n\n여기 실린 작품 30점 가운데 유화는 8점이고 나머지 22점은 소묘다. 소묘는 대부분 펜과 갈색 잉크에 붓으로 담채를 더한 것이며 흰색 과슈로 밝은 부분을 살리거나 붉은 분필과 검은 분필을 쓴 예도 있다. 제작 시기는 1630년대 초부터 세상을 떠난 1682년까지 걸쳐 있다. 주제는 강과 숲, 다리와 폐허가 있는 풍경, 나무와 소 같은 자연 습작, 그리고 이집트로 피신하던 중의 휴식, 파리스의 심판, 트로이 여인들처럼 성경과 고대 신화의 장면을 풍경 속에 담은 그림이 많다. 클리블랜드 미술관은 그의 펜과 담채 소묘가 자연에 대한 시적인 반응과 빛에 대한 비할 데 없는 감수성을 보여 준다고 평한다.",
+  "source_url": "https://clevelandart.org/art/1946.73",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "로랭",
+  "클로드 로랭",
+  "클로드 로렝",
+  "클로드 젤레",
+  "Claude Lorrain",
+  "Claude Gellée",
+  "Lorrain"
+ ],
+ "confusable": [],
+ "artworks": {
+  "view-of-delphi-with-a-procession": {
+   "title": "행렬이 있는 델포이 풍경",
+   "description": null
   },
-  "aliases": [
-    "로랭",
-    "클로드 로랭",
-    "클로드 로렝",
-    "클로드 젤레",
-    "Claude Lorrain",
-    "Claude Gellée",
-    "Lorrain"
-  ],
-  "confusable": [],
-  "artworks": {
-    "view-of-delphi-with-a-procession": {
-      "title": "행렬이 있는 델포이 풍경",
-      "description": null
-    },
-    "the-trojan-women-setting-fire-to-their-fleet": {
-      "title": "함대에 불을 지르는 트로이 여인들",
-      "description": null
-    },
-    "panorama-from-the-sasso": {
-      "title": "사소에서 본 전경",
-      "description": null
-    },
-    "queen-esther-approaching-the-palace-of-ahasuerus": {
-      "title": "아하수에로 왕의 궁전으로 다가가는 에스더 왕비",
-      "description": null
-    },
-    "perseus-and-the-origin-of-coral": {
-      "title": "페르세우스와 산호의 기원",
-      "description": null
-    },
-    "rest-on-the-flight-into-egypt": {
-      "title": "이집트로 피신하던 중의 휴식",
-      "description": "그늘진 둑에서 쉬는 성가족과 아기 그리스도에게 과일을 바치는 천사들을 앞쪽에 둔 이상적 풍경화이다. 이런 그림은 유럽의 부유한 수집가들에게 도시 생활을 벗어난 고요한 휴식처로 인기가 높았다."
-    },
-    "italian-landscape": {
-      "title": "이탈리아 풍경",
-      "description": "로랭의 초기작으로, 고대 로마 신전 같은 건물이 선 숲 언덕과 넓은 전망을 그렸다. 어두운 왼쪽에서 오른쪽으로 휘어 나가는 앞땅이 점점 밝아지는 먼 곳으로 시선을 이끈다."
-    },
-    "the-ford": {
-      "title": "여울",
-      "description": null
-    },
-    "pastoral-landscape-the-roman-campagna": {
-      "title": "로마 캄파냐의 목가적 풍경",
-      "description": null
-    },
-    "sunrise": {
-      "title": "해돋이",
-      "description": null
-    },
-    "view-of-la-crescenza": {
-      "title": "라 크레셴차 풍경",
-      "description": null
-    },
-    "a-wooded-river-landscape-with-jacob-laban-and-his-daughters": {
-      "title": "야곱과 라반, 라반의 딸들이 있는 숲속 강 풍경",
-      "description": null
-    },
-    "view-of-the-acqua-acetosa-recto-david-and-goliath-verso": {
-      "title": "아쿠아 아체토사 풍경(앞면), 다윗과 골리앗(뒷면)",
-      "description": "19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천 아쿠아 아체토사를 그린 소묘이다. 지형은 정확하지만 현장 사생이 아니라 상상 속 아르카디아처럼 공들여 다듬은 장면이다."
-    },
-    "view-of-the-acqua-acetosa-recto": {
-      "title": "아쿠아 아체토사 풍경(앞면)",
-      "description": "19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천 아쿠아 아체토사를 그린 소묘이다. 지형은 정확하지만 현장 사생이 아니라 상상 속 아르카디아처럼 공들여 다듬은 장면이다."
-    },
-    "pastoral-scene-with-classical-figures": {
-      "title": "고대 인물이 있는 목가 풍경",
-      "description": "아침이나 저녁 햇빛 속으로 사라지는 먼 전망을 펼친 소묘이다. 다작의 소묘가였던 로랭은 로마 근교 시골의 고요하고 목가적인 성격을 강조했다."
-    },
-    "david-and-goliath-verso": {
-      "title": "다윗과 골리앗(뒷면)",
-      "description": "아쿠아 아체토사 풍경 소묘가 있는 종이의 뒷면 그림이다. 앞면은 19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천을 상상 속 아르카디아처럼 그렸다."
-    },
-    "the-rest-on-the-flight-into-egypt": {
-      "title": "이집트로 피신하던 중의 휴식",
-      "description": null
-    },
-    "river-landscape": {
-      "title": "강 풍경",
-      "description": null
-    },
-    "villa-di-papa-giulio": {
-      "title": "교황 율리오의 별장",
-      "description": null
-    },
-    "landscape-with-ruins-pastoral-figures-and-trees": {
-      "title": "폐허와 목동들, 나무가 있는 풍경",
-      "description": null
-    },
-    "two-women-in-classical-dress": {
-      "title": "고대 복식을 입은 두 여인",
-      "description": null
-    },
-    "landscape-with-a-bridge": {
-      "title": "다리가 있는 풍경",
-      "description": null
-    },
-    "torione-anticho-fori-di-roma": {
-      "title": "로마 성 밖의 옛 큰 탑",
-      "description": null
-    },
-    "grove-of-trees": {
-      "title": "나무숲",
-      "description": null
-    },
-    "four-cows": {
-      "title": "소 네 마리",
-      "description": null
-    },
-    "the-judgment-of-paris-lorrain": {
-      "title": "파리스의 심판",
-      "description": null
-    },
-    "study-for-pilgrims-at-emmaus": {
-      "title": "엠마오의 순례자들을 위한 습작",
-      "description": null
-    },
-    "a-rocky-hillside": {
-      "title": "바위 언덕",
-      "description": null
-    },
-    "two-frigate": {
-      "title": "프리깃 두 척",
-      "description": null
-    },
-    "sketch-of-foliage-and-branches": {
-      "title": "나뭇잎과 가지 스케치",
-      "description": null
-    }
+  "the-trojan-women-setting-fire-to-their-fleet": {
+   "title": "함대에 불을 지르는 트로이 여인들",
+   "description": null
+  },
+  "panorama-from-the-sasso": {
+   "title": "사소에서 본 전경",
+   "description": null
+  },
+  "queen-esther-approaching-the-palace-of-ahasuerus": {
+   "title": "아하수에로 왕의 궁전으로 다가가는 에스더 왕비",
+   "description": null
+  },
+  "perseus-and-the-origin-of-coral": {
+   "title": "페르세우스와 산호의 기원",
+   "description": null
+  },
+  "rest-on-the-flight-into-egypt": {
+   "title": "이집트로 피신하던 중의 휴식",
+   "description": "그늘진 둑에서 쉬는 성가족과 아기 그리스도에게 과일을 바치는 천사들을 앞쪽에 둔 이상적 풍경화이다. 이런 그림은 유럽의 부유한 수집가들에게 도시 생활을 벗어난 고요한 휴식처로 인기가 높았다."
+  },
+  "italian-landscape": {
+   "title": "이탈리아 풍경",
+   "description": "로랭의 초기작으로, 고대 로마 신전 같은 건물이 선 숲 언덕과 넓은 전망을 그렸다. 어두운 왼쪽에서 오른쪽으로 휘어 나가는 앞땅이 점점 밝아지는 먼 곳으로 시선을 이끈다."
+  },
+  "the-ford": {
+   "title": "여울",
+   "description": null
+  },
+  "pastoral-landscape-the-roman-campagna": {
+   "title": "로마 캄파냐의 목가적 풍경",
+   "description": null
+  },
+  "sunrise": {
+   "title": "해돋이",
+   "description": null
+  },
+  "view-of-la-crescenza": {
+   "title": "라 크레셴차 풍경",
+   "description": null
+  },
+  "a-wooded-river-landscape-with-jacob-laban-and-his-daughters": {
+   "title": "야곱과 라반, 라반의 딸들이 있는 숲속 강 풍경",
+   "description": null
+  },
+  "view-of-the-acqua-acetosa-recto-david-and-goliath-verso": {
+   "title": "아쿠아 아체토사 풍경(앞면), 다윗과 골리앗(뒷면)",
+   "description": "19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천 아쿠아 아체토사를 그린 소묘이다. 지형은 정확하지만 현장 사생이 아니라 상상 속 아르카디아처럼 공들여 다듬은 장면이다."
+  },
+  "view-of-the-acqua-acetosa-recto": {
+   "title": "아쿠아 아체토사 풍경(앞면)",
+   "description": "19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천 아쿠아 아체토사를 그린 소묘이다. 지형은 정확하지만 현장 사생이 아니라 상상 속 아르카디아처럼 공들여 다듬은 장면이다."
+  },
+  "pastoral-scene-with-classical-figures": {
+   "title": "고대 인물이 있는 목가 풍경",
+   "description": "아침이나 저녁 햇빛 속으로 사라지는 먼 전망을 펼친 소묘이다. 다작의 소묘가였던 로랭은 로마 근교 시골의 고요하고 목가적인 성격을 강조했다."
+  },
+  "david-and-goliath-verso": {
+   "title": "다윗과 골리앗(뒷면)",
+   "description": "아쿠아 아체토사 풍경 소묘가 있는 종이의 뒷면 그림이다. 앞면은 19세기까지 로마 사람들이 치유력을 믿고 즐겨 마신 광천을 상상 속 아르카디아처럼 그렸다."
+  },
+  "the-rest-on-the-flight-into-egypt": {
+   "title": "이집트로 피신하던 중의 휴식",
+   "description": null
+  },
+  "river-landscape": {
+   "title": "강 풍경",
+   "description": null
+  },
+  "villa-di-papa-giulio": {
+   "title": "교황 율리오의 별장",
+   "description": null
+  },
+  "landscape-with-ruins-pastoral-figures-and-trees": {
+   "title": "폐허와 목동들, 나무가 있는 풍경",
+   "description": null
+  },
+  "two-women-in-classical-dress": {
+   "title": "고대 복식을 입은 두 여인",
+   "description": null
+  },
+  "landscape-with-a-bridge": {
+   "title": "다리가 있는 풍경",
+   "description": null
+  },
+  "torione-anticho-fori-di-roma": {
+   "title": "로마 성 밖의 옛 큰 탑",
+   "description": null
+  },
+  "grove-of-trees": {
+   "title": "나무숲",
+   "description": null
+  },
+  "four-cows": {
+   "title": "소 네 마리",
+   "description": null
+  },
+  "the-judgment-of-paris-lorrain": {
+   "title": "파리스의 심판",
+   "description": null
+  },
+  "study-for-pilgrims-at-emmaus": {
+   "title": "엠마오의 순례자들을 위한 습작",
+   "description": null
+  },
+  "a-rocky-hillside": {
+   "title": "바위 언덕",
+   "description": null
+  },
+  "two-frigate": {
+   "title": "프리깃 두 척",
+   "description": null
+  },
+  "sketch-of-foliage-and-branches": {
+   "title": "나뭇잎과 가지 스케치",
+   "description": null
+  },
+  "river-scene": {
+   "title": "강 풍경",
+   "description": null
   }
+ }
 }

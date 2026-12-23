@@ -1,49 +1,152 @@
 {
-  "slug": "albrecht-durer",
-  "name": "알브레히트 뒤러",
-  "name_en": "Albrecht Dürer",
-  "nationality": "독일",
-  "birth_year": 1471,
-  "death_year": 1528,
-  "summary": "알브레히트 뒤러(1471~1528)는 뉘른베르크에서 태어나 뉘른베르크에서 세상을 떠난 독일 화가이자 판화가이다. 아버지에게 금세공을 배운 뒤 미하엘 볼게무트에게 그림을 배웠고, 1490년대부터 소묘와 판화를 만들었다. 시카고 미술관은 그의 소묘와 판화가 유럽 미술의 발전에 깊고 오래가는 영향을 주었다고 설명한다.",
-  "bio": {
-    "title": "알브레히트 뒤러의 생애와 작품 세계",
-    "content": "알브레히트 뒤러는 1471년 뉘른베르크에서 태어나 1528년 같은 도시에서 세상을 떠났다. 뉘른베르크는 신성 로마 제국의 부유한 자유 도시로, 상업과 책 인쇄, 인문학의 중심지였다. 그는 처음에 금세공사였던 아버지에게 기술을 배웠고, 이어 미하엘 볼게무트에게서 그림을 배웠으며 1490년대부터 종이 작품을 만들기 시작했다. 젊은 시절 두 차례 이탈리아를 여행했고, 원숙한 화가가 된 뒤에는 네덜란드를 한 차례 찾았다. 1506~1507년 겨울에는 베네치아에 머물렀다. 화가이자 판화가였을 뿐 아니라 디자이너, 삽화가, 저술가, 미술 이론가, 수학자로도 기록되어 있다.\n\n뒤러는 소묘, 목판화, 동판화를 주로 다루었고 에칭과 드라이포인트도 잠시 시도했다. 시카고 미술관은 그의 소묘와 판화가 기술적으로 새 길을 열어 유럽 미술의 발전에 깊고 오래가는 영향을 주었다고 평가한다. 미술관은 어린 황소 같은 소묘는 사실성과 세련된 펜 솜씨가, 네메시스 같은 동판화는 표면과 질감, 미묘한 빛을 정확히 전하는 전례 없는 정밀함이, 묵시록 연작이나 남자들의 목욕탕 같은 목판화는 크기와 복잡함, 새로운 주제가 돋보인다고 설명한다.\n\n여기 실린 30점은 유화 6점, 판화 3점, 소묘 21점이다. 유화는 1496~1499년 무렵 앞뒷면에 그린 성모자와 롯과 딸들부터 1519년 무렵의 성 안나와 성모자까지 성모와 그리스도를 주로 다룬다. 판화로는 1504년의 아담과 하와, 1514년의 멜랑콜리아 I이 있다. 소묘는 펜과 잉크를 쓴 성서 주제와 남녀 누드 습작이 많고, 은필 초상, 양피지에 과슈로 그린 앵초, 1521년 네덜란드 여행 무렵의 젊은 여인 그림도 들어 있다.",
-    "source_url": "https://www.artic.edu/artworks/23506",
-    "source_name": "시카고 미술관"
+ "slug": "albrecht-durer",
+ "name": "알브레히트 뒤러",
+ "name_en": "Albrecht Dürer",
+ "nationality": "독일",
+ "birth_year": 1471,
+ "death_year": 1528,
+ "summary": "알브레히트 뒤러(1471~1528)는 뉘른베르크에서 태어나 뉘른베르크에서 세상을 떠난 독일 화가이자 판화가이다. 아버지에게 금세공을 배운 뒤 미하엘 볼게무트에게 그림을 배웠고, 1490년대부터 소묘와 판화를 만들었다. 시카고 미술관은 그의 소묘와 판화가 유럽 미술의 발전에 깊고 오래가는 영향을 주었다고 설명한다.",
+ "bio": {
+  "title": "알브레히트 뒤러의 생애와 작품 세계",
+  "content": "알브레히트 뒤러는 1471년 뉘른베르크에서 태어나 1528년 같은 도시에서 세상을 떠났다. 뉘른베르크는 신성 로마 제국의 부유한 자유 도시로, 상업과 책 인쇄, 인문학의 중심지였다. 그는 처음에 금세공사였던 아버지에게 기술을 배웠고, 이어 미하엘 볼게무트에게서 그림을 배웠으며 1490년대부터 종이 작품을 만들기 시작했다. 젊은 시절 두 차례 이탈리아를 여행했고, 원숙한 화가가 된 뒤에는 네덜란드를 한 차례 찾았다. 1506~1507년 겨울에는 베네치아에 머물렀다. 화가이자 판화가였을 뿐 아니라 디자이너, 삽화가, 저술가, 미술 이론가, 수학자로도 기록되어 있다.\n\n뒤러는 소묘, 목판화, 동판화를 주로 다루었고 에칭과 드라이포인트도 잠시 시도했다. 시카고 미술관은 그의 소묘와 판화가 기술적으로 새 길을 열어 유럽 미술의 발전에 깊고 오래가는 영향을 주었다고 평가한다. 미술관은 어린 황소 같은 소묘는 사실성과 세련된 펜 솜씨가, 네메시스 같은 동판화는 표면과 질감, 미묘한 빛을 정확히 전하는 전례 없는 정밀함이, 묵시록 연작이나 남자들의 목욕탕 같은 목판화는 크기와 복잡함, 새로운 주제가 돋보인다고 설명한다.\n\n여기 실린 30점은 유화 6점, 판화 3점, 소묘 21점이다. 유화는 1496~1499년 무렵 앞뒷면에 그린 성모자와 롯과 딸들부터 1519년 무렵의 성 안나와 성모자까지 성모와 그리스도를 주로 다룬다. 판화로는 1504년의 아담과 하와, 1514년의 멜랑콜리아 I이 있다. 소묘는 펜과 잉크를 쓴 성서 주제와 남녀 누드 습작이 많고, 은필 초상, 양피지에 과슈로 그린 앵초, 1521년 네덜란드 여행 무렵의 젊은 여인 그림도 들어 있다.",
+  "source_url": "https://www.artic.edu/artworks/23506",
+  "source_name": "시카고 미술관"
+ },
+ "aliases": [
+  "뒤러",
+  "알브레히트 뒤러",
+  "알브레흐트 뒤러",
+  "알브레히트 듀러",
+  "듀러",
+  "Albrecht Dürer",
+  "Albrecht Durer",
+  "Dürer"
+ ],
+ "confusable": [],
+ "artworks": {
+  "virgin-and-child-with-saint-anne": {
+   "title": "성 안나와 성모자",
+   "description": null
   },
-  "aliases": ["뒤러", "알브레히트 뒤러", "알브레흐트 뒤러", "알브레히트 듀러", "듀러", "Albrecht Dürer", "Albrecht Durer", "Dürer"],
-  "confusable": [],
-  "artworks": {
-    "virgin-and-child-with-saint-anne": {"title": "성 안나와 성모자", "description": null},
-    "young-bull": {"title": "어린 황소", "description": null},
-    "arm-of-eve": {"title": "하와의 팔", "description": "프라도 미술관에 있는 실물 크기 아담과 하와 패널을 위한 준비 소묘 가운데 유일하게 남은 것이다. 1506~1507년 겨울 베네치아에서 쓰기 시작한 푸른 종이에 검은색과 회색 잉크, 약간의 담채와 과슈만으로 그렸다."},
-    "music-making-angels": {"title": "음악을 연주하는 천사들", "description": null},
-    "head-of-a-young-woman": {"title": "젊은 여인의 머리", "description": null},
-    "adam-and-eve": {"title": "아담과 하와", "description": null},
-    "melencolia-i": {"title": "멜랑콜리아 I", "description": null},
-    "embroidery-pattern-with-seven-six-pointed-stars-and-four-corner-pieces": {"title": "육각별 일곱 개와 모서리 장식 네 개가 있는 자수 도안", "description": null},
-    "madonna-and-child-obverse": {"title": "성모자, 앞면", "description": null},
-    "lot-and-his-daughters-reverse": {"title": "롯과 딸들, 뒷면", "description": null},
-    "portrait-of-a-clergyman-johann-dorsch": {"title": "요한 도르슈로 추정되는 성직자의 초상", "description": null},
-    "salvator-mundi": {"title": "세상의 구원자", "description": null},
-    "virgin-and-child": {"title": "성모자", "description": null},
-    "ascension-of-christ": {"title": "그리스도의 승천", "description": "부활 40일 뒤 올리브산에서 구름에 싸여 하늘로 오르는 그리스도를 그렸다. 오른손으로 축복하고 왼손에 십자가 달린 구슬을 든 구세주의 모습이며, 구름 속 아기 천사들과 산에 남은 발자국도 담았다."},
-    "young-woman-in-netherlandish-dress": {"title": "네덜란드 옷을 입은 젊은 여인", "description": null},
-    "portrait-of-a-man": {"title": "남자의 초상", "description": null},
-    "the-entombment": {"title": "그리스도의 매장", "description": null},
-    "an-eastern-ruler-seated-on-his-throne": {"title": "옥좌에 앉은 동방의 통치자", "description": null},
-    "the-centaur-family": {"title": "켄타우로스 가족", "description": null},
-    "male-nude-holding-a-mirror-recto": {"title": "거울을 든 남성 누드, 앞면", "description": null},
-    "male-nude-with-a-lion-verso": {"title": "사자와 함께 있는 남성 누드, 뒷면", "description": null},
-    "tuft-of-cowslips": {"title": "앵초 한 포기", "description": null},
-    "the-virgin-annunciate": {"title": "수태고지를 받는 성모", "description": null},
-    "female-nude-praying": {"title": "기도하는 여성 누드", "description": null},
-    "a-pastoral-landscape-with-shepherds-playing-a-viola-and-panpipes": {"title": "비올라와 팬파이프를 연주하는 목동들이 있는 전원 풍경", "description": null},
-    "pieta-vesperbild": {"title": "피에타", "description": null},
-    "the-dead-christ": {"title": "죽은 그리스도", "description": null},
-    "saint-catherine-of-alexandria-durer": {"title": "알렉산드리아의 성 카타리나", "description": null},
-    "standing-male-nude-holding-a-bow-poynter-apollo": {"title": "활을 들고 선 남성 누드, 포인터 아폴론", "description": null},
-    "knight-on-horseback-and-landsknecht": {"title": "말 탄 기사와 란츠크네히트", "description": null}
+  "young-bull": {
+   "title": "어린 황소",
+   "description": null
+  },
+  "arm-of-eve": {
+   "title": "하와의 팔",
+   "description": "프라도 미술관에 있는 실물 크기 아담과 하와 패널을 위한 준비 소묘 가운데 유일하게 남은 것이다. 1506~1507년 겨울 베네치아에서 쓰기 시작한 푸른 종이에 검은색과 회색 잉크, 약간의 담채와 과슈만으로 그렸다."
+  },
+  "music-making-angels": {
+   "title": "음악을 연주하는 천사들",
+   "description": null
+  },
+  "head-of-a-young-woman": {
+   "title": "젊은 여인의 머리",
+   "description": null
+  },
+  "adam-and-eve": {
+   "title": "아담과 하와",
+   "description": null
+  },
+  "melencolia-i": {
+   "title": "멜랑콜리아 I",
+   "description": null
+  },
+  "embroidery-pattern-with-seven-six-pointed-stars-and-four-corner-pieces": {
+   "title": "육각별 일곱 개와 모서리 장식 네 개가 있는 자수 도안",
+   "description": null
+  },
+  "madonna-and-child-obverse": {
+   "title": "성모자, 앞면",
+   "description": null
+  },
+  "lot-and-his-daughters-reverse": {
+   "title": "롯과 딸들, 뒷면",
+   "description": null
+  },
+  "portrait-of-a-clergyman-johann-dorsch": {
+   "title": "요한 도르슈로 추정되는 성직자의 초상",
+   "description": null
+  },
+  "salvator-mundi": {
+   "title": "세상의 구원자",
+   "description": null
+  },
+  "virgin-and-child": {
+   "title": "성모자",
+   "description": null
+  },
+  "ascension-of-christ": {
+   "title": "그리스도의 승천",
+   "description": "부활 40일 뒤 올리브산에서 구름에 싸여 하늘로 오르는 그리스도를 그렸다. 오른손으로 축복하고 왼손에 십자가 달린 구슬을 든 구세주의 모습이며, 구름 속 아기 천사들과 산에 남은 발자국도 담았다."
+  },
+  "young-woman-in-netherlandish-dress": {
+   "title": "네덜란드 옷을 입은 젊은 여인",
+   "description": null
+  },
+  "portrait-of-a-man": {
+   "title": "남자의 초상",
+   "description": null
+  },
+  "the-entombment": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "an-eastern-ruler-seated-on-his-throne": {
+   "title": "옥좌에 앉은 동방의 통치자",
+   "description": null
+  },
+  "the-centaur-family": {
+   "title": "켄타우로스 가족",
+   "description": null
+  },
+  "male-nude-holding-a-mirror-recto": {
+   "title": "거울을 든 남성 누드, 앞면",
+   "description": null
+  },
+  "male-nude-with-a-lion-verso": {
+   "title": "사자와 함께 있는 남성 누드, 뒷면",
+   "description": null
+  },
+  "tuft-of-cowslips": {
+   "title": "앵초 한 포기",
+   "description": null
+  },
+  "the-virgin-annunciate": {
+   "title": "수태고지를 받는 성모",
+   "description": null
+  },
+  "female-nude-praying": {
+   "title": "기도하는 여성 누드",
+   "description": null
+  },
+  "a-pastoral-landscape-with-shepherds-playing-a-viola-and-panpipes": {
+   "title": "비올라와 팬파이프를 연주하는 목동들이 있는 전원 풍경",
+   "description": null
+  },
+  "pieta-vesperbild": {
+   "title": "피에타",
+   "description": null
+  },
+  "the-dead-christ": {
+   "title": "죽은 그리스도",
+   "description": null
+  },
+  "saint-catherine-of-alexandria-durer": {
+   "title": "알렉산드리아의 성 카타리나",
+   "description": null
+  },
+  "standing-male-nude-holding-a-bow-poynter-apollo": {
+   "title": "활을 들고 선 남성 누드, 포인터 아폴론",
+   "description": null
+  },
+  "knight-on-horseback-and-landsknecht": {
+   "title": "말 탄 기사와 란츠크네히트",
+   "description": null
+  },
+  "self-portrait-study-of-a-hand-and-a-pillow-recto-six-studies-of-pillows-verso": {
+   "title": "자화상과 손·베개 습작",
+   "description": null
   }
+ }
 }

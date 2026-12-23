@@ -1,0 +1,92 @@
+{
+ "schema_version": "0.2-draft",
+ "record_status": "draft_requires_human_review",
+ "collected_at": "2026-12-23",
+ "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
+ "default_content_rights": {
+  "applies_to": [
+   "artist.summary",
+   "artworks[].title",
+   "artworks[].description",
+   "documents[].content"
+  ],
+  "license": "직접 작성한 한국어 글. 소장처 원문·이미지 이용 조건은 작품별 image_license·usage_terms_url"
+ },
+ "sources": {
+  "ulan": null,
+  "institution_bios": []
+ },
+ "artist": {
+  "slug": "artemisia-gentileschi",
+  "name": "아르테미시아 젠틸레스키",
+  "name_en": "Artemisia Gentileschi",
+  "birth_year": 1593,
+  "death_year": 1654,
+  "nationality": "이탈리아",
+  "movement_slug": "baroque",
+  "summary": "아르테미시아 젠틸레스키는 1620년대에 캔버스 유화로 성경 속 여성 인물을 그린 화가이다. 여기 실린 두 점은 1625년 무렵의 〈황홀경에 빠진 막달라 마리아〉와 1620년대의 〈아하수에로 앞의 에스더〉로, 각각 미국 국립미술관과 뉴욕 메트로폴리탄 미술관이 소장한다.",
+  "portrait_url": null
+ },
+ "artworks": [
+  {
+   "slug": "mary-magdalene-in-ecstasy",
+   "artist_slug": "artemisia-gentileschi",
+   "movement_slug": "baroque",
+   "title": "황홀경에 빠진 막달라 마리아",
+   "title_en": "Mary Magdalene in Ecstasy",
+   "year_label": "c. 1625",
+   "year_start": 1625,
+   "medium": "oil on canvas",
+   "dimensions": "81 × 105 cm (31 7/8 × 41 5/16 in.)",
+   "collection": "National Gallery of Art, Washington, D.C.",
+   "description": null,
+   "image_url": "https://api.nga.gov/iiif/bcf98c18-d393-4c8e-8c6f-f21fdaf4dc38/full/!1280,1280/0/default.jpg",
+   "image_source_url": "https://www.nga.gov/collection/art-object-page.231465.html",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "is_featured": true,
+   "object_number": "2025.88.1",
+   "image_api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "usage_terms_url": "https://www.nga.gov/open-access-images.html",
+   "credit_line": "Gift of Funds from Nina J. Cohen in honor of her father Emanuel Cohen and Patrons' Permanent Fund",
+   "description_basis": null
+  },
+  {
+   "slug": "esther-before-ahasuerus",
+   "artist_slug": "artemisia-gentileschi",
+   "movement_slug": "baroque",
+   "title": "아하수에로 앞의 에스더",
+   "title_en": "Esther before Ahasuerus",
+   "year_label": "1620s",
+   "year_start": 1620,
+   "medium": "Oil on canvas",
+   "dimensions": "208.3 × 273.7 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-20748-001.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/436453",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "69.281",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436453",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Gift of Elinor Dorrance Ingersoll, 1969",
+   "description_basis": null
+  }
+ ],
+ "documents": [
+  {
+   "document_key": "bio",
+   "doc_type": "artist_bio",
+   "title": "아르테미시아 젠틸레스키의 생애와 작품 세계",
+   "content": "아르테미시아 젠틸레스키의 작품은 여기 두 점이 실려 있다. 두 점 모두 캔버스에 유채로 그린 회화이고, 제작 시기는 1620년대에 몰려 있다. 생몰년과 국적, 활동지는 이 자료에 기록되어 있지 않아 작품 정보만으로 소개한다.\n\n〈황홀경에 빠진 막달라 마리아〉는 1625년 무렵 작품으로 미국 국립미술관이 소장한다. 〈아하수에로 앞의 에스더〉는 1620년대 작품으로 메트로폴리탄 미술관이 소장한다. 두 그림 모두 성경에 나오는 여성 인물을 제목에 내세웠다는 공통점이 있다. 한 점은 막달라 마리아 한 사람의 황홀한 순간을, 다른 한 점은 에스더가 아하수에로 앞에 선 장면을 제목으로 삼아, 한 인물에 집중한 그림과 두 인물이 마주한 장면을 함께 볼 수 있다.",
+   "artist_slugs": [
+    "artemisia-gentileschi"
+   ],
+   "artwork_slug": null,
+   "source_url": "https://www.nga.gov/collection/art-object-page.231465.html",
+   "source_name": "미국 국립미술관",
+   "license": "직접 작성한 한국어 소개. 기관 원문 복제 아님; 게시 전 사실 검수 필요",
+   "review_status": null
+  }
+ ]
+}

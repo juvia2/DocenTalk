@@ -1,0 +1,70 @@
+{
+ "schema_version": "0.2-draft",
+ "record_status": "draft_requires_human_review",
+ "collected_at": "2026-12-23",
+ "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
+ "default_content_rights": {
+  "applies_to": [
+   "artist.summary",
+   "artworks[].title",
+   "artworks[].description",
+   "documents[].content"
+  ],
+  "license": "직접 작성한 한국어 글. 소장처 원문·이미지 이용 조건은 작품별 image_license·usage_terms_url"
+ },
+ "sources": {
+  "ulan": null,
+  "institution_bios": []
+ },
+ "artist": {
+  "slug": "camille-claudel",
+  "name": "카미유 클로델",
+  "name_en": "Camille Claudel",
+  "birth_year": 1864,
+  "death_year": 1943,
+  "nationality": "프랑스",
+  "movement_slug": "modern-sculpture",
+  "summary": "카미유 클로델은 1880년대에 석고 조각 〈젊은 로마인〉의 원형을 만든 조각가이다. 시카고 미술관이 소장한 이 작품은 1882~1887년 무렵에 원형을 만들었고, 석고 표면에 여러 색의 파티나를 입혀 마감했다. 제목처럼 로마의 젊은 인물을 다룬 조각이다.",
+  "portrait_url": null
+ },
+ "artworks": [
+  {
+   "slug": "young-roman",
+   "artist_slug": "camille-claudel",
+   "movement_slug": "modern-sculpture",
+   "title": "젊은 로마인",
+   "title_en": "Young Roman",
+   "year_label": "Modeled c. 1882-87",
+   "year_start": 1882,
+   "medium": "Plaster with polychrome patina",
+   "dimensions": "52 × 45 × 27 cm (20 1/2 × 17 3/4 × 10 11/16 in.)",
+   "collection": "시카고 미술관",
+   "description": null,
+   "image_url": "https://www.artic.edu/iiif/2/c4568deb-8b88-8690-b2bc-cf73e1c84342/full/843,/0/default.jpg",
+   "image_source_url": "https://www.artic.edu/artworks/265059",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "is_featured": true,
+   "object_number": "2022.1438",
+   "image_api_url": "https://api.artic.edu/api/v1/artworks/265059",
+   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+   "credit_line": "Through prior bequest of Joseph Winterbotham; purchased with funds provided by an anonymous donor, Anne Searle Bent, and Celia and David Hilliard",
+   "description_basis": null
+  }
+ ],
+ "documents": [
+  {
+   "document_key": "bio",
+   "doc_type": "artist_bio",
+   "title": "카미유 클로델의 생애와 작품 세계",
+   "content": "카미유 클로델의 작품은 여기 한 점이 실려 있다. 시카고 미술관이 소장한 〈젊은 로마인〉으로, 1882~1887년 무렵에 원형을 만든 조각이다. 재료는 석고이고, 표면에 여러 색의 파티나를 입혀 마감했다. 제목이 알려 주듯 로마의 젊은 인물을 다룬 작품이다.\n\n생몰년과 국적, 활동지는 이 자료에 기록되어 있지 않다. 따라서 여기서는 작가의 생애를 더 적지 않고, 이 한 점이 1880년대에 만든 석고 조각이라는 사실만 전한다.",
+   "artist_slugs": [
+    "camille-claudel"
+   ],
+   "artwork_slug": null,
+   "source_url": "https://www.artic.edu/artworks/265059",
+   "source_name": "시카고 미술관",
+   "license": "직접 작성한 한국어 소개. 기관 원문 복제 아님; 게시 전 사실 검수 필요",
+   "review_status": null
+  }
+ ]
+}

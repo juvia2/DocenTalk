@@ -1,0 +1,60 @@
+{
+ "slug": "jang-seung-eop",
+ "name": "장승업",
+ "name_en": "Jang Seung-eop",
+ "nationality": "조선",
+ "birth_year": 1843,
+ "death_year": 1897,
+ "summary": "장승업은 국립중앙박물관이 소장한 그림 일곱 점이 이 자료에 실린 조선 화가이다. 꽃과 새, 짐승을 함께 그린 화조영모도가 병풍을 포함해 두 점이고, 산수도와 누각산수도, 세마도, 계도, 해도가 한 점씩 있다. 비단에 그린 그림이 세 점, 종이에 그린 그림이 두 점, 삼베에 그린 그림이 한 점이다.",
+ "bio": {
+  "title": "장승업의 생애와 작품 세계",
+  "content": "장승업의 생몰년과 생애는 이 자료에 근거가 없어 적지 않는다. 여기 실린 작품 일곱 점은 모두 국립중앙박물관 소장품이며, 소장처 기록에 제작 연도와 해설이 따로 남아 있지 않다. 그래서 이 소개는 작품 제목과 재료로 확인되는 내용만 담는다.\n\n주제로 보면 꽃과 새, 짐승을 함께 그린 화조영모도가 두 점으로 가장 많고, 그중 한 점은 병풍이다. 자연 경치를 그린 산수도가 한 점, 누각이 들어간 누각산수도가 한 점 있다. 이 밖에 세마도, 계도, 해도가 한 점씩 있다.\n\n재료는 비단에 그린 그림이 세 점으로 화조영모도, 산수도, 누각산수도가 여기에 든다. 종이에 그린 그림은 계도와 해도 두 점이고, 세마도는 삼베에 그렸다. 화조영모도 병풍은 재료 기록이 없다. 여기 실린 장승업의 그림은 화조와 산수를 두 축으로, 비단과 종이를 주로 쓴 작품들이다.",
+  "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?schM=view&searchId=search&relicId=84099",
+  "source_name": "국립중앙박물관"
+ },
+ "aliases": [
+  "장승업",
+  "장 승업",
+  "Jang Seung-eop",
+  "Jang Seungeop",
+  "Chang Sung-up"
+ ],
+ "confusable": [],
+ "artworks": {
+  "jang-seung-eop-36549489": {
+   "title": "계도",
+   "description": null
+  },
+  "jang-seung-eop-84099": {
+   "title": "화조영모도 병풍",
+   "description": null
+  },
+  "jang-seung-eop-36549302": {
+   "title": "화조영모도",
+   "description": null
+  },
+  "jang-seung-eop-36549304": {
+   "title": "세마도",
+   "description": null
+  },
+  "jang-seung-eop-36549314": {
+   "title": "해도",
+   "description": null
+  },
+  "jang-seung-eop-36549481": {
+   "title": "산수도",
+   "description": null
+  },
+  "jang-seung-eop-36558666": {
+   "title": "누각산수도",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "국립중앙박물관 소장품 정보 작가 칸"
+ }
+}

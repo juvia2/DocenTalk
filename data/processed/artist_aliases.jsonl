@@ -4,28 +4,35 @@
 {"slug": "albrecht-altdorfer", "name": "알브레히트 알트도르퍼", "status": "pending_review", "aliases": ["알트도르퍼", "알브레히트 알트도르퍼", "알브레크트 알트도르퍼", "알트도르퍼 알브레히트", "Albrecht Altdorfer", "Altdorfer"], "confusable": []}
 {"slug": "albrecht-durer", "name": "알브레히트 뒤러", "status": "pending_review", "aliases": ["뒤러", "알브레히트 뒤러", "알브레흐트 뒤러", "알브레히트 듀러", "듀러", "Albrecht Dürer", "Albrecht Durer", "Dürer"], "confusable": []}
 {"slug": "alfred-sisley", "name": "알프레드 시슬레", "status": "pending_review", "aliases": ["시슬레", "알프레드 시슬레", "알프레드 시슬리", "시슬리", "Alfred Sisley", "Sisley"], "confusable": []}
+{"slug": "alphonse-mucha", "name": "알폰스 무하", "status": "pending_review", "aliases": ["무하", "알폰스 무하", "알폰스 마리아 무하", "알퐁스 무하", "알퐁스 무샤", "Alphonse Mucha", "Alphonse Maria Mucha", "Mucha"], "confusable": []}
 {"slug": "amedeo-modigliani", "name": "아메데오 모딜리아니", "status": "pending_review", "aliases": ["모딜리아니", "아메데오 모딜리아니", "아메데오 모질리아니", "모질리아니", "Amedeo Modigliani", "Modigliani"], "confusable": []}
 {"slug": "anders-zorn", "name": "안데르스 소른", "status": "pending_review", "aliases": ["소른", "안데르스 소른", "안데르스 조른", "조른", "안더스 소른", "Anders Zorn", "Zorn"], "confusable": []}
 {"slug": "andrea-mantegna", "name": "안드레아 만테냐", "status": "pending_review", "aliases": ["만테냐", "안드레아 만테냐", "만테그나", "안드레아 만테그나", "Andrea Mantegna", "Mantegna"], "confusable": []}
 {"slug": "annibale-carracci", "name": "안니발레 카라치", "status": "pending_review", "aliases": ["안니발레 카라치", "아니발레 카라치", "안니발레 까라치", "Annibale Carracci"], "confusable": ["아고스티노 카라치 (형제, 다른 작가)", "로도비코 카라치 (사촌, 다른 작가)"]}
 {"slug": "anthony-van-dyck", "name": "안토니 반 다이크", "status": "pending_review", "aliases": ["반 다이크", "안토니 반 다이크", "안톤 반 다이크", "앤서니 반 다이크", "반다이크", "Anthony van Dyck", "Van Dyck"], "confusable": []}
 {"slug": "antoine-watteau", "name": "앙투안 와토", "status": "pending_review", "aliases": ["와토", "앙투안 와토", "장앙투안 와토", "장 앙투안 와토", "바토", "Antoine Watteau", "Jean-Antoine Watteau", "Watteau"], "confusable": []}
+{"slug": "antonio-canova", "name": "안토니오 카노바", "status": "pending_review", "aliases": ["카노바", "안토니오 카노바", "안또니오 카노바", "A. 카노바", "Antonio Canova", "Canova"], "confusable": []}
+{"slug": "artemisia-gentileschi", "name": "아르테미시아 젠틸레스키", "status": "pending_review", "aliases": ["아르테미시아", "아르테미시아 젠틸레스키", "아르테미지아 젠틸레스키", "Artemisia Gentileschi", "Artemisia"], "confusable": ["오라치오 젠틸레스키 (아버지, 다른 작가)"]}
 {"slug": "auguste-rodin", "name": "오귀스트 로댕", "status": "pending_review", "aliases": ["로댕", "오귀스트 로댕", "로뎅", "오귀스트 로뎅", "Auguste Rodin", "Rodin"], "confusable": []}
 {"slug": "berthe-morisot", "name": "베르트 모리조", "status": "pending_review", "aliases": ["모리조", "베르트 모리조", "베르트 모리소", "모리소", "Berthe Morisot", "Morisot"], "confusable": []}
+{"slug": "camille-claudel", "name": "카미유 클로델", "status": "pending_review", "aliases": ["클로델", "카미유 클로델", "까미유 끌로델", "카미유 끌로델", "Camille Claudel", "Claudel"], "confusable": []}
 {"slug": "camille-corot", "name": "카미유 코로", "status": "pending_review", "aliases": ["코로", "카미유 코로", "까미유 코로", "장바티스트 카미유 코로", "장 바티스트 카미유 코로", "Camille Corot", "Jean-Baptiste-Camille Corot", "Corot"], "confusable": ["카미유 피사로 (같은 이름, 다른 작가)"]}
 {"slug": "camille-pissarro", "name": "카미유 피사로", "status": "pending_review", "aliases": ["카미유 피사로", "까미유 피사로", "카밀 피사로", "Camille Pissarro"], "confusable": ["카미유 코로 (같은 이름, 다른 작가)"]}
 {"slug": "canaletto", "name": "카날레토", "status": "pending_review", "aliases": ["카날레토", "카나레토", "조반니 안토니오 카날", "안토니오 카날", "Canaletto", "Giovanni Antonio Canal"], "confusable": []}
 {"slug": "caravaggio", "name": "카라바조", "status": "collected", "aliases": ["카라바조", "카라바지오", "미켈란젤로 메리시 다 카라바조", "미켈란젤로 메리시", "메리시", "Caravaggio", "Michelangelo Merisi da Caravaggio", "Michelangelo Merisi"], "confusable": ["미켈란젤로 부오나로티 (르네상스 조각가, 다른 작가)"]}
+{"slug": "caspar-david-friedrich", "name": "카스파르 다비트 프리드리히", "status": "pending_review", "aliases": ["프리드리히", "카스파르 다비트 프리드리히", "카스파 다비드 프리드리히", "카스파르 다비드 프리드리히", "카스파르 프리드리히", "Caspar David Friedrich", "Friedrich"], "confusable": []}
 {"slug": "charles-francois-daubigny", "name": "샤를프랑수아 도비니", "status": "pending_review", "aliases": ["도비니", "샤를프랑수아 도비니", "샤를 프랑수아 도비니", "샤를 도비니", "Charles-François Daubigny", "Daubigny"], "confusable": []}
 {"slug": "childe-hassam", "name": "차일드 해섬", "status": "pending_review", "aliases": ["해섬", "차일드 해섬", "차일드 하삼", "하삼", "차일드 해쌈", "Childe Hassam", "Hassam"], "confusable": []}
 {"slug": "claude-lorrain", "name": "클로드 로랭", "status": "pending_review", "aliases": ["로랭", "클로드 로랭", "클로드 로렝", "클로드 젤레", "Claude Lorrain", "Claude Gellée", "Lorrain"], "confusable": []}
 {"slug": "claude-monet", "name": "클로드 모네", "status": "collected", "aliases": ["모네", "클로드 모네", "클로드모네", "끌로드 모네", "오스카클로드 모네", "Monet", "Claude Monet", "Oscar-Claude Monet"], "confusable": ["마네 (에두아르 마네, 다른 작가)"]}
+{"slug": "diego-velazquez", "name": "디에고 벨라스케스", "status": "pending_review", "aliases": ["디에고 벨라스케스", "벨라스케스", "벨라스께스", "디에고 벨라스께스", "Diego Velázquez", "Velázquez", "Velazquez"], "confusable": []}
 {"slug": "edgar-degas", "name": "에드가 드가", "status": "pending_review", "aliases": ["드가", "에드가 드가", "에드가르 드가", "일레르 제르맹 에드가 드가", "Edgar Degas", "Degas"], "confusable": []}
 {"slug": "edouard-manet", "name": "에두아르 마네", "status": "pending_review", "aliases": ["마네", "에두아르 마네", "에두아르드 마네", "Édouard Manet", "Edouard Manet", "Manet"], "confusable": ["클로드 모네 (이름이 비슷한 다른 작가)"]}
 {"slug": "edouard-vuillard", "name": "에두아르 뷔야르", "status": "pending_review", "aliases": ["뷔야르", "에두아르 뷔야르", "에두아르 뷰야르", "뷰야르", "Édouard Vuillard", "Edouard Vuillard", "Vuillard"], "confusable": []}
 {"slug": "edvard-munch", "name": "에드바르 뭉크", "status": "pending_review", "aliases": ["뭉크", "에드바르 뭉크", "에드바르드 뭉크", "에드워드 뭉크", "Edvard Munch", "Munch"], "confusable": []}
 {"slug": "edward-burne-jones", "name": "에드워드 번존스", "status": "pending_review", "aliases": ["번존스", "번 존스", "에드워드 번존스", "에드워드 번 존스", "에드워드 콜리 번존스", "Edward Burne-Jones", "Burne-Jones"], "confusable": []}
 {"slug": "egon-schiele", "name": "에곤 실레", "status": "collected", "aliases": ["실레", "에곤 실레", "쉴레", "에곤 쉴레", "에곤 시엘레", "Schiele", "Egon Schiele"], "confusable": []}
+{"slug": "el-greco", "name": "엘 그레코", "status": "pending_review", "aliases": ["엘 그레코", "엘그레코", "도메니코스 테오토코풀로스", "El Greco", "Domenikos Theotokopoulos"], "confusable": []}
 {"slug": "ernst-ludwig-kirchner", "name": "에른스트 루트비히 키르히너", "status": "pending_review", "aliases": ["키르히너", "에른스트 루트비히 키르히너", "에른스트 루드비히 키르히너", "에른스트 키르히너", "키르쉬너", "Ernst Ludwig Kirchner", "Kirchner"], "confusable": []}
 {"slug": "eugene-boudin", "name": "외젠 부댕", "status": "pending_review", "aliases": ["부댕", "외젠 부댕", "으젠 부댕", "외젠 부딘", "루이 외젠 부댕", "Eugène Boudin", "Eugene Boudin", "Boudin"], "confusable": []}
 {"slug": "eugene-delacroix", "name": "외젠 들라크루아", "status": "pending_review", "aliases": ["들라크루아", "외젠 들라크루아", "들라크로아", "외젠 들라크로아", "Eugène Delacroix", "Eugene Delacroix", "Delacroix"], "confusable": []}
@@ -33,19 +40,27 @@
 {"slug": "francesco-guardi", "name": "프란체스코 과르디", "status": "pending_review", "aliases": ["과르디", "프란체스코 과르디", "프란체스코 구아르디", "구아르디", "Francesco Guardi", "Guardi"], "confusable": []}
 {"slug": "francisco-goya", "name": "프란시스코 고야", "status": "pending_review", "aliases": ["고야", "프란시스코 고야", "프란시스코 데 고야", "프란시스코 데 고야 이 루시엔테스", "Francisco de Goya", "Francisco de Goya y Lucientes", "Goya"], "confusable": []}
 {"slug": "francois-boucher", "name": "프랑수아 부셰", "status": "pending_review", "aliases": ["부셰", "프랑수아 부셰", "프랑소와 부셰", "부쉐", "프랑수아 부쉐", "François Boucher", "Francois Boucher", "Boucher"], "confusable": []}
+{"slug": "frans-hals", "name": "프란스 할스", "status": "pending_review", "aliases": ["프란스 할스", "프란츠 할스", "Frans Hals"], "confusable": []}
+{"slug": "gang-se-hwang", "name": "강세황", "status": "pending_review", "aliases": ["강세황", "표암", "표암 강세황", "姜世晃", "Gang Se-hwang", "Kang Se-hwang"], "confusable": []}
 {"slug": "george-bellows", "name": "조지 벨로스", "status": "pending_review", "aliases": ["벨로스", "조지 벨로스", "조지 벨로우스", "벨로우스", "조지 웨슬리 벨로스", "George Bellows", "George Wesley Bellows", "Bellows"], "confusable": []}
 {"slug": "george-inness", "name": "조지 이네스", "status": "pending_review", "aliases": ["이네스", "조지 이네스", "조지 인니스", "인니스", "조지 이니스", "George Inness", "Inness"], "confusable": ["조지 이네스 2세 (다른 작가)"]}
 {"slug": "georges-seurat", "name": "조르주 쇠라", "status": "pending_review", "aliases": ["쇠라", "조르주 쇠라", "조르주피에르 쇠라", "Georges Seurat", "Georges-Pierre Seurat", "Seurat"], "confusable": []}
+{"slug": "gian-lorenzo-bernini", "name": "잔 로렌초 베르니니", "status": "pending_review", "aliases": ["잔 로렌초 베르니니", "베르니니", "지안 로렌초 베르니니", "잔로렌초 베르니니", "Gian Lorenzo Bernini", "Gianlorenzo Bernini", "Bernini"], "confusable": []}
+{"slug": "giotto", "name": "조토", "status": "pending_review", "aliases": ["조토", "지오토", "조토 디 본도네", "지오토 디 본도네", "Giotto", "Giotto di Bondone"], "confusable": []}
 {"slug": "giovanni-battista-piranesi", "name": "조반니 바티스타 피라네시", "status": "pending_review", "aliases": ["피라네시", "조반니 바티스타 피라네시", "지오반니 바티스타 피라네시", "잠바티스타 피라네시", "Giovanni Battista Piranesi", "Piranesi"], "confusable": []}
 {"slug": "giovanni-battista-tiepolo", "name": "조반니 바티스타 티에폴로", "status": "pending_review", "aliases": ["조반니 바티스타 티에폴로", "잠바티스타 티에폴로", "지오반니 바티스타 티에폴로", "Giovanni Battista Tiepolo", "Giambattista Tiepolo"], "confusable": ["조반니 도메니코 티에폴로 (아들, 다른 작가)", "로렌초 티에폴로 (아들, 다른 작가)"]}
 {"slug": "guercino", "name": "구에르치노", "status": "pending_review", "aliases": ["구에르치노", "게르치노", "궤르치노", "조반니 프란체스코 바르비에리", "Guercino", "Giovanni Francesco Barbieri", "il Guercino"], "confusable": []}
 {"slug": "guido-reni", "name": "귀도 레니", "status": "pending_review", "aliases": ["귀도 레니", "구이도 레니", "레니", "Guido Reni", "Reni"], "confusable": []}
 {"slug": "gustav-klimt", "name": "구스타프 클림트", "status": "collected", "aliases": ["클림트", "구스타프 클림트", "구스타브 클림트", "Klimt", "Gustav Klimt"], "confusable": []}
+{"slug": "gustave-caillebotte", "name": "귀스타브 카유보트", "status": "pending_review", "aliases": ["카유보트", "귀스타브 카유보트", "구스타브 카유보트", "카이유보트", "귀스타브 카이유보트", "Gustave Caillebotte", "Caillebotte"], "confusable": []}
 {"slug": "gustave-courbet", "name": "귀스타브 쿠르베", "status": "pending_review", "aliases": ["쿠르베", "귀스타브 쿠르베", "구스타브 쿠르베", "Gustave Courbet", "Courbet"], "confusable": []}
 {"slug": "gustave-dore", "name": "귀스타브 도레", "status": "pending_review", "aliases": ["도레", "귀스타브 도레", "구스타브 도레", "Gustave Doré", "Gustave Dore", "Doré"], "confusable": []}
 {"slug": "hans-baldung", "name": "한스 발둥", "status": "pending_review", "aliases": ["한스 발둥", "한스 발둥 그린", "발둥 그린", "발둥", "Hans Baldung", "Hans Baldung Grien", "Baldung"], "confusable": []}
 {"slug": "hans-holbein-the-younger", "name": "소 한스 홀바인", "status": "pending_review", "aliases": ["소 한스 홀바인", "한스 홀바인 2세", "소 홀바인", "홀바인 2세", "한스 홀바인", "Hans Holbein the Younger", "Hans Holbein II"], "confusable": ["대 한스 홀바인 (같은 이름의 다른 작가)"]}
 {"slug": "henri-de-toulouse-lautrec", "name": "앙리 드 툴루즈로트레크", "status": "pending_review", "aliases": ["툴루즈로트레크", "툴루즈 로트레크", "로트레크", "앙리 드 툴루즈 로트레크", "Henri de Toulouse-Lautrec", "Toulouse-Lautrec", "Lautrec"], "confusable": []}
+{"slug": "henri-matisse", "name": "앙리 마티스", "status": "pending_review", "aliases": ["마티스", "앙리 마티스", "앙리 마띠스", "헨리 마티스", "Henri Matisse", "Matisse"], "confusable": []}
+{"slug": "henri-rousseau", "name": "앙리 루소", "status": "pending_review", "aliases": ["앙리 루소", "세관원 루소", "두아니에 루소", "앙리 루쏘", "Henri Rousseau", "Le Douanier Rousseau"], "confusable": ["테오도르 루소 (바르비종파 풍경화가, 다른 작가)", "장자크 루소 (사상가, 다른 인물)", "앙리 루소 (1850년생 프랑스 건축가, 동명이인)"]}
+{"slug": "hieronymus-bosch", "name": "히에로니무스 보스", "status": "pending_review", "aliases": ["히에로니무스 보스", "히에로니뮈스 보스", "예로니뮈스 보스", "히에로니무스 보쉬", "Hieronymus Bosch", "Bosch"], "confusable": []}
 {"slug": "honore-daumier", "name": "오노레 도미에", "status": "pending_review", "aliases": ["도미에", "오노레 도미에", "오노레빅토랭 도미에", "Honoré Daumier", "Honore Daumier", "Daumier"], "confusable": []}
 {"slug": "hubert-robert", "name": "위베르 로베르", "status": "pending_review", "aliases": ["위베르 로베르", "위베르 로벨", "휴버트 로버트", "폐허의 로베르", "Hubert Robert"], "confusable": []}
 {"slug": "j-m-w-turner", "name": "윌리엄 터너", "status": "pending_review", "aliases": ["터너", "윌리엄 터너", "조지프 맬러드 윌리엄 터너", "J. M. W. 터너", "조지프 말로드 윌리엄 터너", "Joseph Mallord William Turner", "J. M. W. Turner", "William Turner"], "confusable": []}
@@ -53,39 +68,58 @@
 {"slug": "jacques-callot", "name": "자크 칼로", "status": "pending_review", "aliases": ["자크 칼로", "쟈크 칼로", "자끄 칼로", "Jacques Callot", "Callot"], "confusable": ["프리다 칼로 (다른 작가)"]}
 {"slug": "jacques-louis-david", "name": "자크루이 다비드", "status": "pending_review", "aliases": ["자크루이 다비드", "자크 루이 다비드", "쟈크 루이 다비드", "자끄 루이 다비드", "J. L. 다비드", "Jacques-Louis David", "Jacques Louis David"], "confusable": []}
 {"slug": "james-mcneill-whistler", "name": "제임스 맥닐 휘슬러", "status": "pending_review", "aliases": ["휘슬러", "제임스 휘슬러", "제임스 맥닐 휘슬러", "제임스 애벗 맥닐 휘슬러", "제임스 맥닐 위슬러", "James McNeill Whistler", "James Abbott McNeill Whistler", "Whistler"], "confusable": []}
+{"slug": "jan-van-eyck", "name": "얀 반 에이크", "status": "pending_review", "aliases": ["반 에이크", "얀 반 에이크", "얀 판 에이크", "얀 반 아이크", "Jan van Eyck", "van Eyck"], "confusable": []}
+{"slug": "jang-seung-eop", "name": "장승업", "status": "pending_review", "aliases": ["장승업", "장 승업", "Jang Seung-eop", "Jang Seungeop", "Chang Sung-up"], "confusable": []}
 {"slug": "jean-auguste-dominique-ingres", "name": "장오귀스트도미니크 앵그르", "status": "pending_review", "aliases": ["앵그르", "장오귀스트도미니크 앵그르", "장 오귀스트 도미니크 앵그르", "도미니크 앵그르", "J. A. D. 앵그르", "Jean-Auguste-Dominique Ingres", "Ingres"], "confusable": []}
 {"slug": "jean-baptiste-greuze", "name": "장바티스트 그뢰즈", "status": "pending_review", "aliases": ["그뢰즈", "장바티스트 그뢰즈", "장 바티스트 그뢰즈", "쟝 바티스트 그뢰즈", "그르즈", "Jean-Baptiste Greuze", "Greuze"], "confusable": []}
 {"slug": "jean-francois-millet", "name": "장프랑수아 밀레", "status": "pending_review", "aliases": ["밀레", "장프랑수아 밀레", "장 프랑수아 밀레", "쟝 프랑소아 밀레", "장 프랑소와 밀레", "Jean-François Millet", "Millet"], "confusable": []}
 {"slug": "jean-honore-fragonard", "name": "장오노레 프라고나르", "status": "pending_review", "aliases": ["프라고나르", "장오노레 프라고나르", "장 오노레 프라고나르", "쟝 오노레 프라고나르", "장 오노레 프라고나드", "Jean-Honoré Fragonard", "Fragonard"], "confusable": []}
 {"slug": "jeong-seon", "name": "정선", "status": "collected", "aliases": ["정선", "겸재", "겸재 정선", "Jeong Seon", "Gyeomjae"], "confusable": ["강원도 정선 (지명, 작가 아님)"]}
 {"slug": "johan-barthold-jongkind", "name": "요한 바르톨트 용킨트", "status": "pending_review", "aliases": ["용킨트", "욘킨트", "종킨트", "요한 용킨트", "요한 바르톨트 용킨트", "Johan Barthold Jongkind", "Jongkind"], "confusable": []}
+{"slug": "johannes-vermeer", "name": "요하네스 페르메이르", "status": "pending_review", "aliases": ["페르메이르", "요하네스 페르메이르", "베르메르", "요하네스 베르메르", "페르메르", "Johannes Vermeer", "Vermeer"], "confusable": []}
+{"slug": "john-constable", "name": "존 컨스터블", "status": "pending_review", "aliases": ["컨스터블", "존 컨스터블", "콘스터블", "존 콘스터블", "존 컨스타블", "John Constable", "Constable"], "confusable": []}
+{"slug": "john-everett-millais", "name": "존 에버렛 밀레이", "status": "pending_review", "aliases": ["밀레이", "존 에버렛 밀레이", "존 에버릿 밀레이", "존 밀레이", "에버렛 밀레이", "John Everett Millais", "Sir John Everett Millais", "Millais"], "confusable": ["장프랑수아 밀레 (프랑스 화가, 다른 작가)"]}
 {"slug": "john-singer-sargent", "name": "존 싱어 사전트", "status": "pending_review", "aliases": ["사전트", "존 싱어 사전트", "존 사전트", "존 싱어 서전트", "서전트", "John Singer Sargent", "Sargent"], "confusable": []}
 {"slug": "jusepe-de-ribera", "name": "주세페 데 리베라", "status": "pending_review", "aliases": ["리베라", "주세페 데 리베라", "후세페 데 리베라", "호세 데 리베라", "로 스파뇰레토", "Jusepe de Ribera", "Ribera", "Lo Spagnoletto"], "confusable": []}
+{"slug": "kathe-kollwitz", "name": "케테 콜비츠", "status": "pending_review", "aliases": ["콜비츠", "케테 콜비츠", "캐테 콜비츠", "케테 콜비치", "Käthe Kollwitz", "Kathe Kollwitz", "Kollwitz"], "confusable": []}
 {"slug": "katsushika-hokusai", "name": "가쓰시카 호쿠사이", "status": "pending_review", "aliases": ["호쿠사이", "가쓰시카 호쿠사이", "카츠시카 호쿠사이", "가츠시카 호쿠사이", "갈식북재", "Katsushika Hokusai", "Hokusai"], "confusable": []}
+{"slug": "kim-deuk-sin", "name": "김득신", "status": "pending_review", "aliases": ["김득신", "Kim Deuk-sin", "Kim Deuksin", "Kim Deuk-shin"], "confusable": []}
 {"slug": "kim-hong-do", "name": "김홍도", "status": "collected", "aliases": ["김홍도", "단원", "단원 김홍도", "Kim Hong-do", "Kim Hongdo", "Danwon"], "confusable": ["단원고·안산 단원구 등 지명 (작가 아님)"]}
+{"slug": "kim-jeong-hui", "name": "김정희", "status": "pending_review", "aliases": ["김정희", "추사", "추사 김정희", "완당", "완당 김정희", "김추사", "Kim Jeong-hui", "Kim Jeonghui"], "confusable": []}
 {"slug": "kitagawa-utamaro", "name": "기타가와 우타마로", "status": "pending_review", "aliases": ["우타마로", "기타가와 우타마로", "키타가와 우타마로", "기다가와 우타마로", "Kitagawa Utamaro", "Utamaro"], "confusable": []}
+{"slug": "leonardo-da-vinci", "name": "레오나르도 다빈치", "status": "pending_review", "aliases": ["다빈치", "레오나르도 다빈치", "레오나르도 다 빈치", "레오나르도", "다 빈치", "Leonardo da Vinci", "Leonardo"], "confusable": []}
 {"slug": "lovis-corinth", "name": "로비스 코린트", "status": "pending_review", "aliases": ["코린트", "로비스 코린트", "로비스 코린스", "로비스 코린", "Lovis Corinth", "Corinth"], "confusable": []}
 {"slug": "lucas-cranach-the-elder", "name": "루카스 크라나흐 1세", "status": "pending_review", "aliases": ["루카스 크라나흐", "루카스 크라나흐 1세", "대 루카스 크라나흐", "크라나흐 1세", "루카스 크라나흐 더 엘더", "Lucas Cranach the Elder", "Lucas Cranach"], "confusable": ["루카스 크라나흐 2세 (같은 이름, 다른 작가)"]}
 {"slug": "lucas-van-leyden", "name": "루카스 판 레이던", "status": "pending_review", "aliases": ["루카스 판 레이던", "루카스 반 레이덴", "루카스 판 레이덴", "루카스 반 라이덴", "레이던의 루카스", "Lucas van Leyden"], "confusable": []}
 {"slug": "martin-schongauer", "name": "마르틴 숀가우어", "status": "pending_review", "aliases": ["숀가우어", "마르틴 숀가우어", "마르틴 쇤가우어", "쇤가우어", "마틴 숀가우어", "Martin Schongauer", "Schongauer"], "confusable": []}
 {"slug": "mary-cassatt", "name": "메리 카사트", "status": "pending_review", "aliases": ["카사트", "메리 카사트", "메리 커셋", "메리 커샛", "메리 캐삿", "Mary Cassatt", "Cassatt", "Mary Stevenson Cassatt"], "confusable": []}
 {"slug": "max-liebermann", "name": "막스 리버만", "status": "pending_review", "aliases": ["리버만", "막스 리버만", "막스 리베르만", "막스 리이버만", "Max Liebermann", "Liebermann"], "confusable": []}
+{"slug": "michelangelo", "name": "미켈란젤로", "status": "pending_review", "aliases": ["미켈란젤로", "미켈란젤로 부오나로티", "미켈안젤로", "부오나로티", "Michelangelo", "Michelangelo Buonarroti", "Buonarroti"], "confusable": []}
 {"slug": "odilon-redon", "name": "오딜롱 르동", "status": "pending_review", "aliases": ["르동", "오딜롱 르동", "오딜롱 레동", "레동", "Odilon Redon", "Redon"], "confusable": []}
 {"slug": "parmigianino", "name": "파르미자니노", "status": "pending_review", "aliases": ["파르미자니노", "파르미지아니노", "파르메자니노", "지롤라모 프란체스코 마리아 마촐라", "프란체스코 마촐라", "Parmigianino", "Girolamo Francesco Maria Mazzola"], "confusable": []}
 {"slug": "paul-cezanne", "name": "폴 세잔", "status": "collected", "aliases": ["세잔", "폴 세잔", "폴세잔", "세잔느", "폴 세잔느", "Cézanne", "Cezanne", "Paul Cézanne", "Paul Cezanne"], "confusable": []}
 {"slug": "paul-gauguin", "name": "폴 고갱", "status": "collected", "aliases": ["고갱", "폴 고갱", "폴고갱", "고겡", "Gauguin", "Paul Gauguin"], "confusable": []}
+{"slug": "paul-klee", "name": "파울 클레", "status": "pending_review", "aliases": ["클레", "파울 클레", "폴 클레", "파울 클리", "Paul Klee", "Klee"], "confusable": []}
 {"slug": "paul-signac", "name": "폴 시냐크", "status": "pending_review", "aliases": ["시냐크", "폴 시냐크", "폴 시냑", "시냑", "Paul Signac", "Signac"], "confusable": []}
 {"slug": "peter-paul-rubens", "name": "페테르 파울 루벤스", "status": "pending_review", "aliases": ["루벤스", "페테르 파울 루벤스", "피터 폴 루벤스", "페터 파울 루벤스", "Peter Paul Rubens", "Rubens"], "confusable": []}
 {"slug": "pierre-auguste-renoir", "name": "피에르오귀스트 르누아르", "status": "pending_review", "aliases": ["르누아르", "오귀스트 르누아르", "피에르오귀스트 르누아르", "피에르 오귀스트 르누아르", "르노아르", "Pierre-Auguste Renoir", "Auguste Renoir", "Renoir"], "confusable": []}
+{"slug": "pierre-bonnard", "name": "피에르 보나르", "status": "pending_review", "aliases": ["보나르", "피에르 보나르", "피에르 보나아르", "Pierre Bonnard", "Bonnard"], "confusable": []}
 {"slug": "pierre-puvis-de-chavannes", "name": "피에르 퓌비 드 샤반", "status": "pending_review", "aliases": ["퓌비 드 샤반", "피에르 퓌비 드 샤반", "퓌비 드 샤반느", "퓌비", "샤반", "Pierre Puvis de Chavannes", "Puvis de Chavannes"], "confusable": []}
+{"slug": "piet-mondrian", "name": "피트 몬드리안", "status": "pending_review", "aliases": ["몬드리안", "피트 몬드리안", "피에트 몬드리안", "피트 몬드리언", "Piet Mondrian", "Mondrian"], "confusable": []}
+{"slug": "pieter-bruegel-the-elder", "name": "피터르 브뤼헐", "status": "pending_review", "aliases": ["피터르 브뤼헐", "피테르 브뤼헐", "피터 브뤼겔", "피터르 브뤼헐 1세", "대 피터르 브뤼헐", "Pieter Bruegel the Elder", "Pieter Bruegel"], "confusable": ["피터르 브뤼헐 2세 (같은 이름의 다른 작가)", "얀 브뤼헐 (같은 성의 다른 작가)"]}
+{"slug": "raphael", "name": "라파엘로", "status": "pending_review", "aliases": ["라파엘로", "라파엘", "라파엘로 산치오", "라파엘로 산티", "라파엘로 산지오", "Raphael", "Raffaello Sanzio"], "confusable": []}
 {"slug": "rembrandt", "name": "렘브란트 판 레인", "status": "collected", "aliases": ["렘브란트", "렘브란트 판 레인", "렘브란트 반 레인", "렘브란트 판레인", "렘브란트 하르먼손 판 레인", "렘브란트 반 라인", "Rembrandt", "Rembrandt van Rijn", "Rembrandt Harmenszoon van Rijn"], "confusable": []}
 {"slug": "salvator-rosa", "name": "살바토르 로사", "status": "pending_review", "aliases": ["살바토르 로사", "살바토레 로사", "살바토르 로자", "Salvator Rosa", "Salvatore Rosa"], "confusable": []}
+{"slug": "sandro-botticelli", "name": "산드로 보티첼리", "status": "pending_review", "aliases": ["보티첼리", "산드로 보티첼리", "보띠첼리", "Sandro Botticelli", "Botticelli", "Alessandro Filipepi"], "confusable": []}
+{"slug": "sim-sa-jeong", "name": "심사정", "status": "pending_review", "aliases": ["심사정", "Sim Sa-jeong", "Shim Sa-jeong", "Sim Sajeong"], "confusable": []}
+{"slug": "sin-yun-bok", "name": "신윤복", "status": "pending_review", "aliases": ["신윤복", "혜원", "혜원 신윤복", "Sin Yun-bok", "Shin Yun-bok", "Sin Yunbok"], "confusable": []}
 {"slug": "suzuki-harunobu", "name": "스즈키 하루노부", "status": "pending_review", "aliases": ["하루노부", "스즈키 하루노부", "스즈끼 하루노부", "Suzuki Harunobu", "Harunobu"], "confusable": []}
 {"slug": "theodore-gericault", "name": "테오도르 제리코", "status": "pending_review", "aliases": ["제리코", "테오도르 제리코", "제리꼬", "테오도르 제리꼬", "Théodore Géricault", "Theodore Gericault", "Géricault", "Gericault"], "confusable": []}
 {"slug": "theodore-rousseau", "name": "테오도르 루소", "status": "pending_review", "aliases": ["테오도르 루소", "테오도르 루쏘", "피에르 에티엔 테오도르 루소", "Théodore Rousseau", "Theodore Rousseau", "Pierre Étienne Théodore Rousseau"], "confusable": ["앙리 루소 (다른 작가)"]}
 {"slug": "thomas-cole", "name": "토머스 콜", "status": "pending_review", "aliases": ["토머스 콜", "토마스 콜", "Thomas Cole"], "confusable": []}
 {"slug": "thomas-eakins", "name": "토머스 에이킨스", "status": "pending_review", "aliases": ["에이킨스", "토머스 에이킨스", "토마스 에이킨스", "토머스 이킨스", "Thomas Eakins", "Eakins"], "confusable": []}
 {"slug": "thomas-gainsborough", "name": "토머스 게인즈버러", "status": "pending_review", "aliases": ["게인즈버러", "토머스 게인즈버러", "토마스 게인즈버러", "게인즈버로", "토머스 게인즈보로", "Thomas Gainsborough", "Gainsborough"], "confusable": []}
+{"slug": "titian", "name": "티치아노", "status": "pending_review", "aliases": ["티치아노", "티치아노 베첼리오", "티치안", "티티안", "Titian", "Tiziano Vecellio", "Tiziano"], "confusable": []}
 {"slug": "torii-kiyonaga", "name": "도리이 기요나가", "status": "pending_review", "aliases": ["기요나가", "도리이 기요나가", "토리이 기요나가", "도리이 키요나가", "토리이 키요나가", "Torii Kiyonaga", "Kiyonaga"], "confusable": []}
 {"slug": "toshusai-sharaku", "name": "도슈사이 샤라쿠", "status": "pending_review", "aliases": ["샤라쿠", "도슈사이 샤라쿠", "토슈사이 샤라쿠", "도슈사이 사라쿠", "Tōshūsai Sharaku", "Toshusai Sharaku", "Sharaku"], "confusable": []}
 {"slug": "umberto-boccioni", "name": "움베르토 보초니", "status": "pending_review", "aliases": ["보초니", "움베르토 보초니", "움베르토 보치오니", "보치오니", "Umberto Boccioni", "Boccioni"], "confusable": []}
@@ -93,8 +127,11 @@
 {"slug": "utagawa-kunisada", "name": "우타가와 구니사다", "status": "pending_review", "aliases": ["구니사다", "우타가와 구니사다", "우따가와 구니사다", "우타가와 도요쿠니 3세", "도요쿠니 3세", "Utagawa Kunisada", "Utagawa Toyokuni III", "Kunisada"], "confusable": ["우타가와 구니요시 (다른 작가)", "우타가와 히로시게 (다른 작가)"]}
 {"slug": "utagawa-kuniyoshi", "name": "우타가와 구니요시", "status": "pending_review", "aliases": ["구니요시", "우타가와 구니요시", "우따가와 구니요시", "우타가와 쿠니요시", "Utagawa Kuniyoshi", "Kuniyoshi"], "confusable": ["우타가와 구니사다 (다른 작가)", "우타가와 히로시게 (다른 작가)"]}
 {"slug": "vincent-van-gogh", "name": "빈센트 반 고흐", "status": "collected", "aliases": ["고흐", "반 고흐", "반고흐", "빈센트 반 고흐", "빈센트 반고흐", "빈센트", "고호", "Van Gogh", "van Gogh", "Vincent van Gogh", "Vincent"], "confusable": ["테오 반 고흐 (동생, 화가가 아님)"]}
+{"slug": "wassily-kandinsky", "name": "바실리 칸딘스키", "status": "pending_review", "aliases": ["칸딘스키", "바실리 칸딘스키", "와실리 칸딘스키", "바실리 칸딘스끼", "Wassily Kandinsky", "Vasily Kandinsky", "Kandinsky"], "confusable": []}
 {"slug": "wenceslaus-hollar", "name": "벤체슬라우스 홀라르", "status": "pending_review", "aliases": ["홀라르", "벤체슬라우스 홀라르", "벤첼 홀라르", "바츨라프 홀라르", "웬체슬라우스 홀라르", "Wenceslaus Hollar", "Hollar"], "confusable": []}
+{"slug": "william-adolphe-bouguereau", "name": "윌리앙아돌프 부그로", "status": "pending_review", "aliases": ["부그로", "윌리앙 부그로", "윌리엄 부그로", "윌리앙 아돌프 부그로", "아돌프 부그로", "William-Adolphe Bouguereau", "William Bouguereau", "Bouguereau"], "confusable": []}
 {"slug": "william-blake", "name": "윌리엄 블레이크", "status": "pending_review", "aliases": ["블레이크", "윌리엄 블레이크", "윌리엄 블레익", "William Blake", "Blake"], "confusable": []}
 {"slug": "william-hogarth", "name": "윌리엄 호가스", "status": "pending_review", "aliases": ["호가스", "윌리엄 호가스", "윌리엄 호가드", "호가드", "William Hogarth", "Hogarth"], "confusable": []}
 {"slug": "william-merritt-chase", "name": "윌리엄 메릿 체이스", "status": "pending_review", "aliases": ["체이스", "윌리엄 체이스", "윌리엄 메릿 체이스", "윌리엄 메리트 체이스", "William Merritt Chase", "William Chase", "Chase"], "confusable": []}
 {"slug": "winslow-homer", "name": "윈슬로 호머", "status": "pending_review", "aliases": ["호머", "윈슬로 호머", "윈즐로 호머", "윈슬로우 호머", "Winslow Homer", "Homer"], "confusable": []}
+{"slug": "yun-du-seo", "name": "윤두서", "status": "pending_review", "aliases": ["윤두서", "공재", "공재 윤두서", "윤공재", "Yun Du-seo", "Yun Duseo"], "confusable": ["윤덕희 (아들, 다른 화가)", "윤용 (손자, 다른 화가)"]}

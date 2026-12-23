@@ -1,49 +1,146 @@
 {
-  "slug": "andrea-mantegna",
-  "name": "안드레아 만테냐",
-  "name_en": "Andrea Mantegna",
-  "nationality": "이탈리아",
-  "birth_year": 1426,
-  "death_year": 1506,
-  "summary": "안드레아 만테냐(1426~1506)는 파도바 출신으로 만토바에서 세상을 떠난 이탈리아 화가이자 판화가이다. 1470년대에 동판화를 만들기 시작해 이탈리아에서 가장 먼저 동판화를 제작한 화가 가운데 한 명이 되었다. 바쿠스 축제와 바다 신들의 싸움 같은 그의 판화는 뒤러에게도 영향을 주었다.",
-  "bio": {
-    "title": "안드레아 만테냐의 생애와 작품 세계",
-    "content": "안드레아 만테냐는 파도바 출신의 이탈리아 화가로, 1506년 만토바에서 세상을 떠났다. 게티 연구소 ULAN은 생년을 1426년으로 적지만, 함께 실린 약전 문장 대부분은 1431년 무렵으로 적고 출생지를 이솔라 디 카르투라로 밝힌 기록도 있다. 화가이자 소묘가, 동판화가였고 프레스코와 회색 단색화를 그렸으며 조각가로도 기록되어 있다.\n\n클리블랜드 미술관은 만테냐를 이탈리아에서 가장 먼저 동판화를 만든 화가 가운데 한 명으로 소개한다. 그는 1470년대에 판화를 시작했고, 자신이 구상한 그림을 판화로 옮기고 소묘를 복제하는 데 이 기법을 일찍부터 썼다. 판화의 평행한 사선 해칭과 굵은 윤곽, 부드러운 갈색 잉크는 그의 펜 소묘를 닮았다. 판을 얕게 새기고 압착기 대신 손 롤러를 썼을 가능성이 있어 인쇄 자국이 고르지 않은 경우가 많다. 미술관은 또 1494~1495년 이탈리아를 여행한 뒤러가 만토바에서 당시 예순넷쯤이던 만테냐를 만났을 것으로 보며, 두 화가의 판화가 서로에게 깊은 영향을 주었다고 설명한다.\n\n여기 실린 30점 가운데 21점이 동판화다. 바다 신들의 싸움의 왼쪽과 오른쪽 부분, 포도주 통이 있는 바쿠스 축제, 실레노스가 있는 바쿠스 축제, 그리스도의 매장, 성 안드레아와 성 롱기누스 사이의 부활한 그리스도가 여러 소장처의 인쇄본으로 거듭 실려 있다. 유화는 1450년대의 목자들의 경배와 세라핌과 케루빔에 둘러싸인 성모자부터 1495~1500년 무렵의 성가족과 막달라 마리아까지 템페라 작품 5점이고, 소묘는 펜과 잉크로 그린 4점이다.",
-    "source_url": "https://clevelandart.org/art/1926.260",
-    "source_name": "클리블랜드 미술관"
+ "slug": "andrea-mantegna",
+ "name": "안드레아 만테냐",
+ "name_en": "Andrea Mantegna",
+ "nationality": "이탈리아",
+ "birth_year": 1426,
+ "death_year": 1506,
+ "summary": "안드레아 만테냐(1426~1506)는 파도바 출신으로 만토바에서 세상을 떠난 이탈리아 화가이자 판화가이다. 1470년대에 동판화를 만들기 시작해 이탈리아에서 가장 먼저 동판화를 제작한 화가 가운데 한 명이 되었다. 바쿠스 축제와 바다 신들의 싸움 같은 그의 판화는 뒤러에게도 영향을 주었다.",
+ "bio": {
+  "title": "안드레아 만테냐의 생애와 작품 세계",
+  "content": "안드레아 만테냐는 파도바 출신의 이탈리아 화가로, 1506년 만토바에서 세상을 떠났다. 게티 연구소 ULAN은 생년을 1426년으로 적지만, 함께 실린 약전 문장 대부분은 1431년 무렵으로 적고 출생지를 이솔라 디 카르투라로 밝힌 기록도 있다. 화가이자 소묘가, 동판화가였고 프레스코와 회색 단색화를 그렸으며 조각가로도 기록되어 있다.\n\n클리블랜드 미술관은 만테냐를 이탈리아에서 가장 먼저 동판화를 만든 화가 가운데 한 명으로 소개한다. 그는 1470년대에 판화를 시작했고, 자신이 구상한 그림을 판화로 옮기고 소묘를 복제하는 데 이 기법을 일찍부터 썼다. 판화의 평행한 사선 해칭과 굵은 윤곽, 부드러운 갈색 잉크는 그의 펜 소묘를 닮았다. 판을 얕게 새기고 압착기 대신 손 롤러를 썼을 가능성이 있어 인쇄 자국이 고르지 않은 경우가 많다. 미술관은 또 1494~1495년 이탈리아를 여행한 뒤러가 만토바에서 당시 예순넷쯤이던 만테냐를 만났을 것으로 보며, 두 화가의 판화가 서로에게 깊은 영향을 주었다고 설명한다.\n\n여기 실린 29점 가운데 21점이 동판화다. 바다 신들의 싸움의 왼쪽과 오른쪽 부분, 포도주 통이 있는 바쿠스 축제, 실레노스가 있는 바쿠스 축제, 그리스도의 매장, 성 안드레아와 성 롱기누스 사이의 부활한 그리스도가 여러 소장처의 인쇄본으로 거듭 실려 있다. 유화는 1450년대의 목자들의 경배와 세라핌과 케루빔에 둘러싸인 성모자부터 1495~1500년 무렵의 성가족과 막달라 마리아까지 템페라 작품 5점이고, 소묘는 펜과 잉크로 그린 3점이다.",
+  "source_url": "https://clevelandart.org/art/1926.260",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "만테냐",
+  "안드레아 만테냐",
+  "만테그나",
+  "안드레아 만테그나",
+  "Andrea Mantegna",
+  "Mantegna"
+ ],
+ "confusable": [],
+ "artworks": {
+  "the-adoration-of-the-shepherds": {
+   "title": "목자들의 경배",
+   "description": null
   },
-  "aliases": ["만테냐", "안드레아 만테냐", "만테그나", "안드레아 만테그나", "Andrea Mantegna", "Mantegna"],
-  "confusable": [],
-  "artworks": {
-    "the-adoration-of-the-shepherds": {"title": "목자들의 경배", "description": null},
-    "bacchanal-with-a-wine-vat": {"title": "포도주 통이 있는 바쿠스 축제", "description": null},
-    "portrait-of-a-man-mantegna": {"title": "남자의 초상", "description": null},
-    "the-infant-savior": {"title": "아기 구세주", "description": null},
-    "the-holy-family-with-saint-mary-magdalen": {"title": "성가족과 막달라 마리아", "description": null},
-    "madonna-and-child-with-seraphim-and-cherubim": {"title": "세라핌과 케루빔에 둘러싸인 성모자", "description": null},
-    "a-bird-perched-on-a-branch-with-fruit": {"title": "열매 달린 가지에 앉은 새", "description": null},
-    "the-entombment-of-christ-mantegna": {"title": "그리스도의 매장", "description": null},
-    "roman-senators-and-soldiers": {"title": "로마 원로원 의원과 병사들", "description": null},
-    "saint-christopher": {"title": "성 크리스토포로스", "description": null},
-    "bacchanal-with-silenus": {"title": "실레노스가 있는 바쿠스 축제", "description": "포도주 통이 있는 바쿠스 축제의 오른쪽 짝으로 구상했을 판화로, 가운데 관을 쓴 인물이 술에 흠뻑 취해 있다. 술 취한 잠에서 깨어 노래를 부르게 되는 바쿠스의 스승 실레노스를 읊은 베르길리우스의 시에서 나온 장면일 수 있다."},
-    "bacchanal-with-a-wine-vat-mantegna": {"title": "포도주 통이 있는 바쿠스 축제", "description": "고대 로마의 술 축제를 얕은 무대 위처럼 배치한 판화로, 부조로 새긴 로마 석관에 대한 만테냐의 관심을 보여 준다. 풍요의 뿔을 든 바쿠스는 정신이 맑지만 주변 인간들은 술에 취해 비틀거린다."},
-    "battle-of-the-sea-gods-right-portion": {"title": "바다 신들의 싸움, 오른쪽 부분", "description": "1494~1495년 이탈리아를 여행한 뒤러가 만테냐를 만났을 것으로 보이며, 두 화가의 판화는 서로에게 깊은 영향을 주었다. 뒤러는 이 판화 속 님프 하나를 자신의 판화 갈림길의 헤라클레스에 옮겨 넣었다."},
-    "the-risen-christ-between-saints-andrew-and-longinus": {"title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도", "description": "그리스도의 피 유물을 모신 만토바 산탄드레아 성당의 1472년 창건 때 만들었을 판화이다. 유물을 만토바로 가져온 성 롱기누스와 유물이 묻힌 곳을 찾은 성 안드레아 사이에 그리스도가 서 있다."},
-    "bacchanal-with-a-wine-vat-mantegna-nga-583": {"title": "포도주 통이 있는 바쿠스 축제", "description": null},
-    "battle-of-the-sea-gods-left-half": {"title": "바다 신들의 싸움, 왼쪽 부분", "description": null},
-    "battle-of-the-sea-gods-right-half": {"title": "바다 신들의 싸움, 오른쪽 부분", "description": null},
-    "the-virgin-and-child": {"title": "성모자", "description": null},
-    "the-entombment-mantegna": {"title": "그리스도의 매장", "description": null},
-    "risen-christ-between-saints-andrew-and-longinus": {"title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도", "description": null},
-    "the-entombment-mantegna-nga-69604": {"title": "그리스도의 매장", "description": null},
-    "the-risen-christ-between-st-andrew-and-longinus": {"title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도", "description": null},
-    "battle-of-the-sea-gods-left-portion": {"title": "바다 신들의 싸움, 왼쪽 부분", "description": null},
-    "virgin-and-child-mantegna": {"title": "성모자", "description": null},
-    "battle-of-the-sea-gods-right-portion-of-frieze": {"title": "바다 신들의 싸움, 프리즈 오른쪽 부분", "description": null},
-    "the-battle-of-the-sea-gods-left-portion-of-frieze": {"title": "바다 신들의 싸움, 프리즈 왼쪽 부분", "description": null},
-    "battle-of-the-sea-gods-right-portion-of-frieze-mantegna": {"title": "바다 신들의 싸움, 프리즈 오른쪽 부분", "description": null},
-    "bacchanal-with-silenus-mantegna": {"title": "실레노스가 있는 바쿠스 축제", "description": null},
-    "the-entombment-of-christ-mantegna-met-368620": {"title": "그리스도의 매장", "description": null},
-    "bacchanal-with-wine-vat": {"title": "포도주 통이 있는 바쿠스 축제", "description": null}
+  "bacchanal-with-a-wine-vat": {
+   "title": "포도주 통이 있는 바쿠스 축제",
+   "description": null
+  },
+  "portrait-of-a-man-mantegna": {
+   "title": "남자의 초상",
+   "description": null
+  },
+  "the-infant-savior": {
+   "title": "아기 구세주",
+   "description": null
+  },
+  "the-holy-family-with-saint-mary-magdalen": {
+   "title": "성가족과 막달라 마리아",
+   "description": null
+  },
+  "madonna-and-child-with-seraphim-and-cherubim": {
+   "title": "세라핌과 케루빔에 둘러싸인 성모자",
+   "description": null
+  },
+  "a-bird-perched-on-a-branch-with-fruit": {
+   "title": "열매 달린 가지에 앉은 새",
+   "description": null
+  },
+  "the-entombment-of-christ-mantegna": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "roman-senators-and-soldiers": {
+   "title": "로마 원로원 의원과 병사들",
+   "description": null
+  },
+  "saint-christopher": {
+   "title": "성 크리스토포로스",
+   "description": null
+  },
+  "bacchanal-with-silenus": {
+   "title": "실레노스가 있는 바쿠스 축제",
+   "description": "포도주 통이 있는 바쿠스 축제의 오른쪽 짝으로 구상했을 판화로, 가운데 관을 쓴 인물이 술에 흠뻑 취해 있다. 술 취한 잠에서 깨어 노래를 부르게 되는 바쿠스의 스승 실레노스를 읊은 베르길리우스의 시에서 나온 장면일 수 있다."
+  },
+  "bacchanal-with-a-wine-vat-mantegna": {
+   "title": "포도주 통이 있는 바쿠스 축제",
+   "description": "고대 로마의 술 축제를 얕은 무대 위처럼 배치한 판화로, 부조로 새긴 로마 석관에 대한 만테냐의 관심을 보여 준다. 풍요의 뿔을 든 바쿠스는 정신이 맑지만 주변 인간들은 술에 취해 비틀거린다."
+  },
+  "battle-of-the-sea-gods-right-portion": {
+   "title": "바다 신들의 싸움, 오른쪽 부분",
+   "description": "1494~1495년 이탈리아를 여행한 뒤러가 만테냐를 만났을 것으로 보이며, 두 화가의 판화는 서로에게 깊은 영향을 주었다. 뒤러는 이 판화 속 님프 하나를 자신의 판화 갈림길의 헤라클레스에 옮겨 넣었다."
+  },
+  "the-risen-christ-between-saints-andrew-and-longinus": {
+   "title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도",
+   "description": "그리스도의 피 유물을 모신 만토바 산탄드레아 성당의 1472년 창건 때 만들었을 판화이다. 유물을 만토바로 가져온 성 롱기누스와 유물이 묻힌 곳을 찾은 성 안드레아 사이에 그리스도가 서 있다."
+  },
+  "bacchanal-with-a-wine-vat-mantegna-nga-583": {
+   "title": "포도주 통이 있는 바쿠스 축제",
+   "description": null
+  },
+  "battle-of-the-sea-gods-left-half": {
+   "title": "바다 신들의 싸움, 왼쪽 부분",
+   "description": null
+  },
+  "battle-of-the-sea-gods-right-half": {
+   "title": "바다 신들의 싸움, 오른쪽 부분",
+   "description": null
+  },
+  "the-virgin-and-child": {
+   "title": "성모자",
+   "description": null
+  },
+  "the-entombment-mantegna": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "risen-christ-between-saints-andrew-and-longinus": {
+   "title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도",
+   "description": null
+  },
+  "the-entombment-mantegna-nga-69604": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "the-risen-christ-between-st-andrew-and-longinus": {
+   "title": "성 안드레아와 성 롱기누스 사이의 부활한 그리스도",
+   "description": null
+  },
+  "battle-of-the-sea-gods-left-portion": {
+   "title": "바다 신들의 싸움, 왼쪽 부분",
+   "description": null
+  },
+  "virgin-and-child-mantegna": {
+   "title": "성모자",
+   "description": null
+  },
+  "battle-of-the-sea-gods-right-portion-of-frieze": {
+   "title": "바다 신들의 싸움, 프리즈 오른쪽 부분",
+   "description": null
+  },
+  "the-battle-of-the-sea-gods-left-portion-of-frieze": {
+   "title": "바다 신들의 싸움, 프리즈 왼쪽 부분",
+   "description": null
+  },
+  "battle-of-the-sea-gods-right-portion-of-frieze-mantegna": {
+   "title": "바다 신들의 싸움, 프리즈 오른쪽 부분",
+   "description": null
+  },
+  "bacchanal-with-silenus-mantegna": {
+   "title": "실레노스가 있는 바쿠스 축제",
+   "description": null
+  },
+  "the-entombment-of-christ-mantegna-met-368620": {
+   "title": "그리스도의 매장",
+   "description": null
+  },
+  "bacchanal-with-wine-vat": {
+   "title": "포도주 통이 있는 바쿠스 축제",
+   "description": null
   }
+ }
 }

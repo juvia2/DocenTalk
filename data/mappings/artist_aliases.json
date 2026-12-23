@@ -1302,6 +1302,474 @@
         "Homer"
       ],
       "confusable": []
+    },
+    "alphonse-mucha": {
+      "name": "알폰스 무하",
+      "aliases": [
+        "무하",
+        "알폰스 무하",
+        "알폰스 마리아 무하",
+        "알퐁스 무하",
+        "알퐁스 무샤",
+        "Alphonse Mucha",
+        "Alphonse Maria Mucha",
+        "Mucha"
+      ],
+      "confusable": []
+    },
+    "antonio-canova": {
+      "name": "안토니오 카노바",
+      "aliases": [
+        "카노바",
+        "안토니오 카노바",
+        "안또니오 카노바",
+        "A. 카노바",
+        "Antonio Canova",
+        "Canova"
+      ],
+      "confusable": []
+    },
+    "artemisia-gentileschi": {
+      "name": "아르테미시아 젠틸레스키",
+      "aliases": [
+        "아르테미시아",
+        "아르테미시아 젠틸레스키",
+        "아르테미지아 젠틸레스키",
+        "Artemisia Gentileschi",
+        "Artemisia"
+      ],
+      "confusable": [
+        "오라치오 젠틸레스키 (아버지, 다른 작가)"
+      ]
+    },
+    "camille-claudel": {
+      "name": "카미유 클로델",
+      "aliases": [
+        "클로델",
+        "카미유 클로델",
+        "까미유 끌로델",
+        "카미유 끌로델",
+        "Camille Claudel",
+        "Claudel"
+      ],
+      "confusable": []
+    },
+    "caspar-david-friedrich": {
+      "name": "카스파르 다비트 프리드리히",
+      "aliases": [
+        "프리드리히",
+        "카스파르 다비트 프리드리히",
+        "카스파 다비드 프리드리히",
+        "카스파르 다비드 프리드리히",
+        "카스파르 프리드리히",
+        "Caspar David Friedrich",
+        "Friedrich"
+      ],
+      "confusable": []
+    },
+    "diego-velazquez": {
+      "name": "디에고 벨라스케스",
+      "aliases": [
+        "디에고 벨라스케스",
+        "벨라스케스",
+        "벨라스께스",
+        "디에고 벨라스께스",
+        "Diego Velázquez",
+        "Velázquez",
+        "Velazquez"
+      ],
+      "confusable": []
+    },
+    "el-greco": {
+      "name": "엘 그레코",
+      "aliases": [
+        "엘 그레코",
+        "엘그레코",
+        "도메니코스 테오토코풀로스",
+        "El Greco",
+        "Domenikos Theotokopoulos"
+      ],
+      "confusable": []
+    },
+    "frans-hals": {
+      "name": "프란스 할스",
+      "aliases": [
+        "프란스 할스",
+        "프란츠 할스",
+        "Frans Hals"
+      ],
+      "confusable": []
+    },
+    "gang-se-hwang": {
+      "name": "강세황",
+      "aliases": [
+        "강세황",
+        "표암",
+        "표암 강세황",
+        "姜世晃",
+        "Gang Se-hwang",
+        "Kang Se-hwang"
+      ],
+      "confusable": []
+    },
+    "gian-lorenzo-bernini": {
+      "name": "잔 로렌초 베르니니",
+      "aliases": [
+        "잔 로렌초 베르니니",
+        "베르니니",
+        "지안 로렌초 베르니니",
+        "잔로렌초 베르니니",
+        "Gian Lorenzo Bernini",
+        "Gianlorenzo Bernini",
+        "Bernini"
+      ],
+      "confusable": []
+    },
+    "giotto": {
+      "name": "조토",
+      "aliases": [
+        "조토",
+        "지오토",
+        "조토 디 본도네",
+        "지오토 디 본도네",
+        "Giotto",
+        "Giotto di Bondone"
+      ],
+      "confusable": []
+    },
+    "gustave-caillebotte": {
+      "name": "귀스타브 카유보트",
+      "aliases": [
+        "카유보트",
+        "귀스타브 카유보트",
+        "구스타브 카유보트",
+        "카이유보트",
+        "귀스타브 카이유보트",
+        "Gustave Caillebotte",
+        "Caillebotte"
+      ],
+      "confusable": []
+    },
+    "henri-matisse": {
+      "name": "앙리 마티스",
+      "aliases": [
+        "마티스",
+        "앙리 마티스",
+        "앙리 마띠스",
+        "헨리 마티스",
+        "Henri Matisse",
+        "Matisse"
+      ],
+      "confusable": []
+    },
+    "henri-rousseau": {
+      "name": "앙리 루소",
+      "aliases": [
+        "앙리 루소",
+        "세관원 루소",
+        "두아니에 루소",
+        "앙리 루쏘",
+        "Henri Rousseau",
+        "Le Douanier Rousseau"
+      ],
+      "confusable": [
+        "테오도르 루소 (바르비종파 풍경화가, 다른 작가)",
+        "장자크 루소 (사상가, 다른 인물)",
+        "앙리 루소 (1850년생 프랑스 건축가, 동명이인)"
+      ]
+    },
+    "hieronymus-bosch": {
+      "name": "히에로니무스 보스",
+      "aliases": [
+        "히에로니무스 보스",
+        "히에로니뮈스 보스",
+        "예로니뮈스 보스",
+        "히에로니무스 보쉬",
+        "Hieronymus Bosch",
+        "Bosch"
+      ],
+      "confusable": []
+    },
+    "jan-van-eyck": {
+      "name": "얀 반 에이크",
+      "aliases": [
+        "반 에이크",
+        "얀 반 에이크",
+        "얀 판 에이크",
+        "얀 반 아이크",
+        "Jan van Eyck",
+        "van Eyck"
+      ],
+      "confusable": []
+    },
+    "jang-seung-eop": {
+      "name": "장승업",
+      "aliases": [
+        "장승업",
+        "장 승업",
+        "Jang Seung-eop",
+        "Jang Seungeop",
+        "Chang Sung-up"
+      ],
+      "confusable": []
+    },
+    "johannes-vermeer": {
+      "name": "요하네스 페르메이르",
+      "aliases": [
+        "페르메이르",
+        "요하네스 페르메이르",
+        "베르메르",
+        "요하네스 베르메르",
+        "페르메르",
+        "Johannes Vermeer",
+        "Vermeer"
+      ],
+      "confusable": []
+    },
+    "john-constable": {
+      "name": "존 컨스터블",
+      "aliases": [
+        "컨스터블",
+        "존 컨스터블",
+        "콘스터블",
+        "존 콘스터블",
+        "존 컨스타블",
+        "John Constable",
+        "Constable"
+      ],
+      "confusable": []
+    },
+    "john-everett-millais": {
+      "name": "존 에버렛 밀레이",
+      "aliases": [
+        "밀레이",
+        "존 에버렛 밀레이",
+        "존 에버릿 밀레이",
+        "존 밀레이",
+        "에버렛 밀레이",
+        "John Everett Millais",
+        "Sir John Everett Millais",
+        "Millais"
+      ],
+      "confusable": [
+        "장프랑수아 밀레 (프랑스 화가, 다른 작가)"
+      ]
+    },
+    "kathe-kollwitz": {
+      "name": "케테 콜비츠",
+      "aliases": [
+        "콜비츠",
+        "케테 콜비츠",
+        "캐테 콜비츠",
+        "케테 콜비치",
+        "Käthe Kollwitz",
+        "Kathe Kollwitz",
+        "Kollwitz"
+      ],
+      "confusable": []
+    },
+    "kim-deuk-sin": {
+      "name": "김득신",
+      "aliases": [
+        "김득신",
+        "Kim Deuk-sin",
+        "Kim Deuksin",
+        "Kim Deuk-shin"
+      ],
+      "confusable": []
+    },
+    "kim-jeong-hui": {
+      "name": "김정희",
+      "aliases": [
+        "김정희",
+        "추사",
+        "추사 김정희",
+        "완당",
+        "완당 김정희",
+        "김추사",
+        "Kim Jeong-hui",
+        "Kim Jeonghui"
+      ],
+      "confusable": []
+    },
+    "leonardo-da-vinci": {
+      "name": "레오나르도 다빈치",
+      "aliases": [
+        "다빈치",
+        "레오나르도 다빈치",
+        "레오나르도 다 빈치",
+        "레오나르도",
+        "다 빈치",
+        "Leonardo da Vinci",
+        "Leonardo"
+      ],
+      "confusable": []
+    },
+    "michelangelo": {
+      "name": "미켈란젤로",
+      "aliases": [
+        "미켈란젤로",
+        "미켈란젤로 부오나로티",
+        "미켈안젤로",
+        "부오나로티",
+        "Michelangelo",
+        "Michelangelo Buonarroti",
+        "Buonarroti"
+      ],
+      "confusable": []
+    },
+    "paul-klee": {
+      "name": "파울 클레",
+      "aliases": [
+        "클레",
+        "파울 클레",
+        "폴 클레",
+        "파울 클리",
+        "Paul Klee",
+        "Klee"
+      ],
+      "confusable": []
+    },
+    "pierre-bonnard": {
+      "name": "피에르 보나르",
+      "aliases": [
+        "보나르",
+        "피에르 보나르",
+        "피에르 보나아르",
+        "Pierre Bonnard",
+        "Bonnard"
+      ],
+      "confusable": []
+    },
+    "piet-mondrian": {
+      "name": "피트 몬드리안",
+      "aliases": [
+        "몬드리안",
+        "피트 몬드리안",
+        "피에트 몬드리안",
+        "피트 몬드리언",
+        "Piet Mondrian",
+        "Mondrian"
+      ],
+      "confusable": []
+    },
+    "pieter-bruegel-the-elder": {
+      "name": "피터르 브뤼헐",
+      "aliases": [
+        "피터르 브뤼헐",
+        "피테르 브뤼헐",
+        "피터 브뤼겔",
+        "피터르 브뤼헐 1세",
+        "대 피터르 브뤼헐",
+        "Pieter Bruegel the Elder",
+        "Pieter Bruegel"
+      ],
+      "confusable": [
+        "피터르 브뤼헐 2세 (같은 이름의 다른 작가)",
+        "얀 브뤼헐 (같은 성의 다른 작가)"
+      ]
+    },
+    "raphael": {
+      "name": "라파엘로",
+      "aliases": [
+        "라파엘로",
+        "라파엘",
+        "라파엘로 산치오",
+        "라파엘로 산티",
+        "라파엘로 산지오",
+        "Raphael",
+        "Raffaello Sanzio"
+      ],
+      "confusable": []
+    },
+    "sandro-botticelli": {
+      "name": "산드로 보티첼리",
+      "aliases": [
+        "보티첼리",
+        "산드로 보티첼리",
+        "보띠첼리",
+        "Sandro Botticelli",
+        "Botticelli",
+        "Alessandro Filipepi"
+      ],
+      "confusable": []
+    },
+    "sim-sa-jeong": {
+      "name": "심사정",
+      "aliases": [
+        "심사정",
+        "Sim Sa-jeong",
+        "Shim Sa-jeong",
+        "Sim Sajeong"
+      ],
+      "confusable": []
+    },
+    "sin-yun-bok": {
+      "name": "신윤복",
+      "aliases": [
+        "신윤복",
+        "혜원",
+        "혜원 신윤복",
+        "Sin Yun-bok",
+        "Shin Yun-bok",
+        "Sin Yunbok"
+      ],
+      "confusable": []
+    },
+    "titian": {
+      "name": "티치아노",
+      "aliases": [
+        "티치아노",
+        "티치아노 베첼리오",
+        "티치안",
+        "티티안",
+        "Titian",
+        "Tiziano Vecellio",
+        "Tiziano"
+      ],
+      "confusable": []
+    },
+    "wassily-kandinsky": {
+      "name": "바실리 칸딘스키",
+      "aliases": [
+        "칸딘스키",
+        "바실리 칸딘스키",
+        "와실리 칸딘스키",
+        "바실리 칸딘스끼",
+        "Wassily Kandinsky",
+        "Vasily Kandinsky",
+        "Kandinsky"
+      ],
+      "confusable": []
+    },
+    "william-adolphe-bouguereau": {
+      "name": "윌리앙아돌프 부그로",
+      "aliases": [
+        "부그로",
+        "윌리앙 부그로",
+        "윌리엄 부그로",
+        "윌리앙 아돌프 부그로",
+        "아돌프 부그로",
+        "William-Adolphe Bouguereau",
+        "William Bouguereau",
+        "Bouguereau"
+      ],
+      "confusable": []
+    },
+    "yun-du-seo": {
+      "name": "윤두서",
+      "aliases": [
+        "윤두서",
+        "공재",
+        "공재 윤두서",
+        "윤공재",
+        "Yun Du-seo",
+        "Yun Duseo"
+      ],
+      "confusable": [
+        "윤덕희 (아들, 다른 화가)",
+        "윤용 (손자, 다른 화가)"
+      ]
     }
   }
 }

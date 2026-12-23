@@ -1,0 +1,32 @@
+{
+  "slug": "titian",
+  "name": "티치아노",
+  "name_en": "Titian",
+  "nationality": "이탈리아",
+  "birth_year": 1483,
+  "death_year": 1576,
+  "summary": "티치아노(1483~1576)는 피에베 디 카도레에서 태어나 베네치아에서 활동한 이탈리아 화가이다. 클리블랜드 미술관은 그를 16세기 베네치아에서 가장 위대한 화가로 꼽으며, 표현적인 붓질과 찬란한 색, 흐릿한 대기 효과로 이름났다고 설명한다. 교황과 국왕, 황제의 주문을 받았고 1576년 베네치아에서 세상을 떠났다.",
+  "bio": {
+    "title": "티치아노의 생애와 작품 세계",
+    "content": "티치아노 베첼리오는 알프스 자락 베네치아 쪽의 작은 마을 피에베 디 카도레에서 태어났다. 출생 연도는 기록마다 1477년에서 1490년 무렵까지 다르며, 게티 연구소 ULAN은 1483년, 클리블랜드 미술관은 1490년 무렵으로 적는다. 열 살 때 베네치아로 옮겨 모자이크 장인 세바스티아노 주카토에게 처음 배웠고, 뒤에 젠틸레 벨리니와 조반니 벨리니의 공방에 들어갔다. 1508년에는 조르조네와 함께 폰다코 데이 테데스키의 프레스코 작업을 했다.\n\n1516년부터 1518년까지 성당 중앙 제단을 위해 그린 성모 승천은 그를 베네치아 일대의 대표 화가로 자리 잡게 했다. 이후 교황 바오로 3세, 스페인 국왕 펠리페 2세, 카를 5세 같은 이름난 주문자를 위해 그렸고, 말년에는 주로 종교와 신화 주제를 다뤘다. 1576년 8월 27일 베네치아에서 흑사병으로 세상을 떠났다. 클리블랜드 미술관은 그의 작품이 렘브란트, 디에고 벨라스케스, 안토니 반 다이크, 페테르 파울 루벤스 같은 후대 화가에게 큰 영향을 주었다고 설명한다.\n\n이 데이터에 실린 열세 점은 1500년 무렵부터 1570년 무렵까지에 걸친다. 비너스와 아도니스 같은 신화화, 동방박사의 경배와 성모자 같은 종교화, 밀라노 대주교 필리포 아르킨토 같은 초상화가 있고, 펜과 갈색 잉크로 그린 풍경·동물 소묘와 목판화도 있다. 홍해에 잠기는 파라오의 군대는 따로 찍은 목판 열두 장을 이어 붙인 대형 판화로, 그의 소묘를 바탕으로 만들었다.",
+    "source_url": "https://clevelandart.org/art/1957.150",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": ["티치아노", "티치아노 베첼리오", "티치안", "티티안", "Titian", "Tiziano Vecellio", "Tiziano"],
+  "confusable": [],
+  "artworks": {
+    "venus-and-adonis-titian": {"title": "비너스와 아도니스", "description": null},
+    "the-submersion-of-pharaoh-s-army-in-the-red-sea": {"title": "홍해에 잠기는 파라오의 군대", "description": "따로 찍은 목판 열두 장을 이어 한 화면을 이룬 대형 목판화로, 역사화에 견줄 크기라 벽에 걸도록 만들어졌다. 티치아노의 소묘를 바탕으로 했으며, 남은 인쇄본은 모두 1549년 도메니코 달레 그레케가 펴낸 후대 판본이다."},
+    "adoration-of-the-magi-titian": {"title": "동방박사의 경배", "description": "티치아노와 그의 공방이 여러 점 그린 같은 주제 가운데 하나로, 티치아노 본인이 얼마나 그렸는지는 더 연구가 필요하다. 지나친 세척으로 손상되었지만 절하는 흰 말과 그늘 속 마부, 안긴 아기 예수 등 뛰어난 부분이 많다."},
+    "filippo-archinto-born-about-1500-died-1558-archbishop-of-milan": {"title": "밀라노 대주교 필리포 아르킨토", "description": null},
+    "madonna-and-child-titian": {"title": "성모자", "description": null},
+    "portrait-of-a-man-titian": {"title": "남자의 초상", "description": null},
+    "venus-and-the-lute-player": {"title": "비너스와 류트 연주자", "description": null},
+    "an-eagle": {"title": "독수리", "description": null},
+    "two-satyrs-in-a-landscape": {"title": "풍경 속 두 사티로스", "description": null},
+    "landscape-with-a-goat": {"title": "염소가 있는 풍경", "description": null},
+    "the-submersion-of-pharoah-s-army-in-the-red-sea": {"title": "홍해에 잠기는 파라오의 군대", "description": null},
+    "saint-francis-receiving-the-stigmata": {"title": "성흔을 받는 성 프란치스코", "description": null},
+    "group-of-trees": {"title": "나무 무리", "description": null}
+  }
+}
