@@ -1,0 +1,146 @@
+{
+  "slug": "camille-pissarro",
+  "name": "카미유 피사로",
+  "name_en": "Camille Pissarro",
+  "nationality": "프랑스",
+  "birth_year": 1831,
+  "death_year": 1903,
+  "summary": "카미유 피사로(1831~1903)는 카리브해 세인트토머스섬에서 태어나 파리에서 세상을 떠난 프랑스 화가이다. 1874년 제1회 인상주의 전시회 조직을 도왔고, 한때 점묘법을 시도했다가 인상주의 방식으로 돌아와 연작을 자주 그렸다. 에칭과 석판화도 시도했다. 퐁투아즈와 에라니의 시골, 파리의 대로를 그렸다.",
+  "bio": {
+    "title": "카미유 피사로의 생애와 작품 세계",
+    "content": "카미유 피사로는 1831년 세인트토머스섬의 샬럿아말리에에서 태어나 1903년 파리에서 세상을 떠난 프랑스 화가이다. 부모는 섬에서 잡화점을 운영했다. 파리에서 기숙학교를 다닌 뒤 서인도제도로 돌아가 1847년부터 1852년까지 아버지 일을 도왔고, 그림은 거의 독학으로 익혔다. 1852년 덴마크 화가 프리츠 멜뷔에와 베네수엘라를 여행하며 가르침을 받았다.\n\n1855년 파리로 돌아와 에콜 데 보자르에서 수업을 듣고 아카데미 쉬스에 다니며 세잔, 모네, 기요맹과 친구가 되었다. 코로의 권유로 파리 근교 풍경을 그렸다. 1859년부터 1870년까지 살롱에 꾸준히 출품했지만 주목받지 못했고 그림도 거의 팔리지 않았다. 1866년 퐁투아즈에 자리 잡았고, 보불전쟁 때는 가족과 런던으로 피해 모네, 도비니와 작업하며 화상 뒤랑뤼엘을 소개받았다. 1872년 퐁투아즈로 돌아와 세잔과 함께 그렸고, 1874년 제1회 인상주의 전시회 조직을 도왔다.\n\n1884년 에라니쉬르엡트로 옮겨 쇠라, 시냐크와 교류하며 점묘법으로 그렸으나 곧 한계를 느끼고 인상주의 방식으로 돌아와 연작을 자주 그렸다. 말년에는 풍경과 도시 그림이 잘 팔렸고 1892년 뒤랑뤼엘 화랑에서 회고전을 열었다.\n\n여기 실린 유화 30점에는 1856년 세인트토머스섬 풍경부터 퐁투아즈와 루브시엔, 에라니의 시골, 런던, 1890년대 파리의 대로와 광장, 1902년 디에프 항구까지 담겨 있다. 클리블랜드 미술관은 피사로가 빛과 대기의 순간적 효과를 잡으려 야외에서 빠르게 그리는 인상주의 기법을 발전시키는 데 중요한 역할을 했다고 설명한다.",
+    "source_url": "https://clevelandart.org/art/1990.7",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "카미유 피사로",
+    "까미유 피사로",
+    "카밀 피사로",
+    "Camille Pissarro"
+  ],
+  "confusable": [
+    "카미유 코로 (같은 이름, 다른 작가)"
+  ],
+  "artworks": {
+    "jalais-hill-pontoise": {
+      "title": "퐁투아즈의 잘레 언덕",
+      "description": null
+    },
+    "woman-bathing-her-feet-in-a-brook": {
+      "title": "시냇물에 발을 씻는 여인",
+      "description": null
+    },
+    "the-place-du-havre-paris": {
+      "title": "파리 아브르 광장",
+      "description": null
+    },
+    "the-crystal-palace": {
+      "title": "수정궁",
+      "description": null
+    },
+    "woman-and-child-at-the-well": {
+      "title": "우물가의 여인과 아이",
+      "description": null
+    },
+    "young-peasant-having-her-coffee": {
+      "title": "커피를 마시는 젊은 농민 여인",
+      "description": null
+    },
+    "rabbit-warren-at-pontoise-snow": {
+      "title": "눈 내린 퐁투아즈의 토끼 사육장",
+      "description": null
+    },
+    "the-banks-of-the-marne-in-winter": {
+      "title": "겨울의 마른강 둑",
+      "description": null
+    },
+    "snow-at-louveciennes": {
+      "title": "루브시엔의 눈",
+      "description": null
+    },
+    "edge-of-the-woods-near-l-hermitage-pontoise": {
+      "title": "퐁투아즈 레르미타주 근처의 숲 가장자리",
+      "description": "피사로가 몹시 가난하던 시절 그린 큰 풍경화로, 퐁투아즈 근처 레르미타주의 햇살 어린 숲에서 잠든 남자를 담았다. 순색을 대각선 붓질로 규칙적으로 쌓았고 1879년 제4회 인상주의 전시회에 나왔다."
+    },
+    "fishmarket": {
+      "title": "어시장",
+      "description": "1902년 여름 디에프 항구를 그린 연작 가운데 한 점으로, 북적이는 어시장을 높은 곳에서 내려다보며 생생한 색과 힘찬 붓질로 그렸다. 햇빛 비치는 하늘에 산업 증기와 구름이 뒤섞인다."
+    },
+    "the-lock-at-pontoise": {
+      "title": "퐁투아즈의 수문",
+      "description": "퐁투아즈 집 근처 강의 수문을 그린 그림으로, 흐르는 물과 흐린 하늘을 순색의 빠르고 끊어진 붓질로 나타냈다. 밑그림 없이 캔버스에 바로 그려 한 번에 완성했을 수도 있다."
+    },
+    "the-bather-pissarro": {
+      "title": "목욕하는 사람",
+      "description": null
+    },
+    "boulevard-des-italiens-morning-sunlight": {
+      "title": "햇빛 비치는 아침의 이탈리앵 대로",
+      "description": null
+    },
+    "peasant-woman": {
+      "title": "농민 여인",
+      "description": null
+    },
+    "orchard-in-bloom-louveciennes": {
+      "title": "꽃 핀 과수원, 루브시엔",
+      "description": null
+    },
+    "hampton-court-green": {
+      "title": "햄프턴 코트 그린",
+      "description": null
+    },
+    "the-artist-s-garden-at-eragny": {
+      "title": "에라니의 화가의 정원",
+      "description": null
+    },
+    "place-du-carrousel-paris": {
+      "title": "파리 카루젤 광장",
+      "description": null
+    },
+    "a-creek-in-st-thomas-virgin-islands": {
+      "title": "버진아일랜드 세인트토머스섬의 개울",
+      "description": null
+    },
+    "two-women-chatting-by-the-sea-st-thomas": {
+      "title": "바닷가에서 이야기하는 두 여인, 세인트토머스섬",
+      "description": null
+    },
+    "the-fence": {
+      "title": "울타리",
+      "description": null
+    },
+    "charing-cross-bridge-london": {
+      "title": "런던 채링크로스 다리",
+      "description": null
+    },
+    "landscape-at-les-patis-pontoise": {
+      "title": "퐁투아즈 레파티의 풍경",
+      "description": null
+    },
+    "peasant-girl-with-a-straw-hat": {
+      "title": "밀짚모자를 쓴 농민 소녀",
+      "description": null
+    },
+    "landscape-ile-de-france": {
+      "title": "일드프랑스 풍경",
+      "description": null
+    },
+    "young-peasant-girls-resting-in-the-fields-near-pontoise": {
+      "title": "퐁투아즈 근처 들판에서 쉬는 젊은 농민 소녀들",
+      "description": null
+    },
+    "haymaking-at-eragny": {
+      "title": "에라니의 건초 만들기",
+      "description": null
+    },
+    "woman-mending": {
+      "title": "옷을 깁는 여인",
+      "description": null
+    },
+    "a-cowherd-at-valhermeil-auvers-sur-oise": {
+      "title": "오베르쉬르우아즈 발레르메유의 소 치는 사람",
+      "description": null
+    }
+  }
+}

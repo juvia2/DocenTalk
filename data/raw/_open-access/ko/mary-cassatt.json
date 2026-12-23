@@ -1,0 +1,148 @@
+{
+  "slug": "mary-cassatt",
+  "name": "메리 카사트",
+  "name_en": "Mary Cassatt",
+  "nationality": "미국",
+  "birth_year": 1844,
+  "death_year": 1926,
+  "summary": "메리 카사트(1844~1926)는 지금의 피츠버그에서 태어나 파리에서 활동한 미국 화가이자 판화가이다. 1877년 프랑스 인상주의 화가들과 함께하며 이 무리와 전시한 유일한 미국인이 되었다. 아이를 돌보는 여성처럼 일상 속 여성을 대담하게 그린 유화와 파스텔, 컬러 판화로 이름을 얻었다.",
+  "bio": {
+    "title": "메리 카사트의 생애와 작품 세계",
+    "content": "메리 카사트는 1844년 지금의 피츠버그인 앨러게니시티에서 태어났다. 여성이 미술계에서 큰 장벽에 부딪히던 때에 직업 화가의 길을 택해 열여섯 살에 펜실베이니아 미술 아카데미에 들어갔고, 5년 뒤 유럽으로 건너가 공부를 이어 갔다. 1874년 파리에 자리 잡았고 1926년 프랑스 르메닐테리뷔스에서 세상을 떠났다.\n\n1877년 그는 독립파라고도 불린 프랑스 인상주의 화가들과 함께하게 되었고, 이 무리와 전시한 유일한 미국인으로 핵심 구성원이 되었다. 1880년 제5회 인상주의 전시에서 처음 판화를 선보였다. 시카고 미술관은 그가 인물 그림을 바탕으로 색, 형태, 선, 재료를 탐구했으며, 아이를 돌보는 여성 같은 일상 속 여성을 대담하게 그린 그림이 현대 생활을 섬세하고 생생하게 해석했다는 평가를 받는다고 설명한다. 1880년대 말부터 1900년대 초까지 어머니와 아이 주제를 넓히고, 복잡한 컬러 판화를 만들고, 1893년 시카고 세계 콜럼버스 박람회의 벽화를 맡았다. 클리블랜드 미술관은 1890년부터 1891년 사이의 컬러 에칭 연작이 일본 목판화의 평평한 색면과 집안 소재에서 영향을 받았다고 설명한다.\n\n미술 자문가로서 미국 소장품을 키우는 데도 힘을 보탰다. 1906년 시카고 미술관이 엘 그레코의 성모 승천을 사들일 때 큰 역할을 했다. 여기 실린 작품은 1873년부터 1905년 무렵까지의 유화와 파스텔, 그리고 1890년 무렵 판화를 위해 그린 연필 습작이 많다.",
+    "source_url": "https://www.artic.edu/artworks/111442",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": [
+    "카사트",
+    "메리 카사트",
+    "메리 커셋",
+    "메리 커샛",
+    "메리 캐삿",
+    "Mary Cassatt",
+    "Cassatt",
+    "Mary Stevenson Cassatt"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-child-s-bath": {
+      "title": "아이의 목욕",
+      "description": null
+    },
+    "after-the-bath": {
+      "title": "목욕 후",
+      "description": "카사트가 즐겨 그린 어머니와 아이를 파스텔로 담은 그림이다. 얼굴은 세밀하게 마무리하고 나머지는 훨씬 느슨하고 스케치하듯 그리는 그의 전형적인 방식이 보인다."
+    },
+    "in-the-omnibus": {
+      "title": "합승 마차 안에서",
+      "description": "일본 목판화의 영향을 받은 1890~1891년 컬러 에칭 연작의 한 점이다. 중산층 여성이 유모, 아이와 함께 합승 마차를 타고 파리를 다니는데, 유모는 아이에게 집중하고 여성은 바깥을 바라본다."
+    },
+    "on-a-balcony": {
+      "title": "발코니에서",
+      "description": null
+    },
+    "after-the-bullfight": {
+      "title": "투우가 끝난 뒤",
+      "description": null
+    },
+    "portrait-of-a-lady-cassatt": {
+      "title": "부인의 초상",
+      "description": null
+    },
+    "the-boating-party": {
+      "title": "뱃놀이",
+      "description": null
+    },
+    "woman-with-a-fan": {
+      "title": "부채를 든 여인",
+      "description": null
+    },
+    "the-loge": {
+      "title": "칸막이 관람석",
+      "description": null
+    },
+    "girl-arranging-her-hair": {
+      "title": "머리를 매만지는 소녀",
+      "description": null
+    },
+    "woman-with-a-sunflower": {
+      "title": "해바라기를 단 여인",
+      "description": null
+    },
+    "woman-with-a-red-zinnia-revery": {
+      "title": "붉은 백일홍을 든 여인, 몽상",
+      "description": null
+    },
+    "children-playing-on-the-beach": {
+      "title": "바닷가에서 노는 아이들",
+      "description": null
+    },
+    "child-in-a-straw-hat": {
+      "title": "밀짚모자를 쓴 아이",
+      "description": null
+    },
+    "little-girl-in-a-blue-armchair": {
+      "title": "파란 안락의자에 앉은 어린 소녀",
+      "description": null
+    },
+    "susan-in-a-straw-bonnet": {
+      "title": "밀짚 보닛을 쓴 수전",
+      "description": null
+    },
+    "after-dinner-coffee-recto": {
+      "title": "식후 커피, 앞면",
+      "description": "부드러운 방식제 에칭과 애쿼틴트로 만든 판화 식후 커피를 위한 습작이다. 카사트는 1880년 제5회 인상주의 전시에서 처음 판화를 선보였다."
+    },
+    "after-dinner-coffee-recto-after-dinner-coffee-verso": {
+      "title": "식후 커피, 앞면과 뒷면",
+      "description": "부드러운 방식제 에칭과 애쿼틴트로 만든 판화 식후 커피를 위한 습작이다. 1890년 봄 화가판화가 전시에서 그는 섬세한 드라이포인트와 즉흥적인 느낌의 판화를 함께 선보였다."
+    },
+    "the-coiffure": {
+      "title": "머리 손질",
+      "description": null
+    },
+    "in-the-opera-box-no-3-recto": {
+      "title": "오페라 관람석에서 3번, 앞면",
+      "description": null
+    },
+    "in-the-opera-box-verso": {
+      "title": "오페라 관람석에서, 뒷면",
+      "description": null
+    },
+    "the-loge-recto": {
+      "title": "칸막이 관람석, 앞면",
+      "description": null
+    },
+    "the-loge-verso": {
+      "title": "칸막이 관람석, 뒷면",
+      "description": null
+    },
+    "the-bath-recto": {
+      "title": "목욕, 앞면",
+      "description": null
+    },
+    "the-bath-verso": {
+      "title": "목욕, 뒷면",
+      "description": null
+    },
+    "in-the-omnibus-recto": {
+      "title": "합승 마차 안에서, 앞면",
+      "description": null
+    },
+    "in-the-omnibus-verso": {
+      "title": "합승 마차 안에서, 뒷면",
+      "description": null
+    },
+    "the-coiffure-cassatt": {
+      "title": "머리 손질",
+      "description": null
+    },
+    "the-fitting-recto": {
+      "title": "옷 맞추기, 앞면",
+      "description": null
+    },
+    "the-fitting-verso": {
+      "title": "옷 맞추기, 뒷면",
+      "description": null
+    }
+  }
+}

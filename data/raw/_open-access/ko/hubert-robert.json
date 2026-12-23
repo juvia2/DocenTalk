@@ -1,0 +1,145 @@
+{
+  "slug": "hubert-robert",
+  "name": "위베르 로베르",
+  "name_en": "Hubert Robert",
+  "nationality": "프랑스",
+  "birth_year": 1733,
+  "death_year": 1808,
+  "summary": "위베르 로베르(1733~1808)는 파리에서 태어나 파리에서 세상을 떠난 프랑스의 화가이자 소묘가, 조경가이다. 1754~1765년 이탈리아에서 공부하고 일했으며, 파리로 돌아온 뒤 고전 건축과 폐허를 평생의 주제로 삼았다. 철학자 디드로는 그에게 폐허의 로베르라는 별명을 붙였다.",
+  "bio": {
+    "title": "위베르 로베르의 생애와 작품 세계",
+    "content": "위베르 로베르는 1733년 파리에서 태어나 1808년 파리에서 세상을 떠난 프랑스 화가이다. 화가이자 소묘가, 수채화가, 에칭 판화가였고 조경가이자 정원 설계가로도 일했다.\n\n그는 1754년부터 1765년까지 이탈리아에서 공부하고 일했다. 이탈리아의 건축과 정원에 매료되었고, 풍부한 예술의 과거와 거리의 일상이 어우러지는 그림 같은 모습에 특히 관심을 가졌다. 로마에 산 지 5년째인 1760년의 수채화 아치형 다리가 있는 궁전은 실제 풍경이 아니라 로마에서 익힌 여러 건축물을 조합한 상상의 건축 풍경이다. 이탈리아에서 그린 수많은 드로잉은 파리로 돌아온 뒤 수십 년 동안 그림과 판화의 바탕이 되었다.\n\n파리로 돌아온 그는 1766년 건축화가로 왕립 아카데미의 정회원이 되었고, 이후 고전 건축이 그의 작품을 지배했다. 철학자이자 미술 비평가 드니 디드로는 폐허에 대한 그의 변함없는 관심 때문에 폐허의 로베르라는 별명을 붙였다. 1770~1779년 파리에 머문 러시아의 스트로가노프 백작은 그에게 기념비적인 그림 연작을 주문했다. 여기 실린 30점 가운데 유화 20점에는 1770~1780년대의 분수, 오벨리스크, 옛 신전, 무너진 수도교와 아치와 주랑, 그네와 춤 같은 정원 장면이 있고, 드로잉 10점은 붉은 초크와 펜, 수채로 그렸다.",
+    "source_url": "https://clevelandart.org/art/1976.97",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "위베르 로베르",
+    "위베르 로벨",
+    "휴버트 로버트",
+    "폐허의 로베르",
+    "Hubert Robert"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-fountains": {
+      "title": "분수들",
+      "description": null
+    },
+    "the-old-temple": {
+      "title": "옛 신전",
+      "description": null
+    },
+    "the-landing-place": {
+      "title": "선착장",
+      "description": null
+    },
+    "the-obelisk": {
+      "title": "오벨리스크",
+      "description": null
+    },
+    "the-colonnade-of-saint-peter-s-rome-during-the-conclave": {
+      "title": "교황 선출 회의 중의 로마 산피에트로 대성당 주랑",
+      "description": "교황 클레멘스 13세 레초니코가 선출된 1758년의 드로잉을 바탕으로 한다. 로베르는 기둥을 낡게 표현하고 고대 로마 갑옷 차림의 병사를 넣어 주제를 고풍스럽게 꾸몄다."
+    },
+    "the-grotto-of-posillipo": {
+      "title": "포실리포 동굴",
+      "description": "산피에트로 대성당 주랑 그림과 짝을 이루는 그림으로, 로베르는 길이가 2000피트가 넘는 포실리포 동굴을 상상을 더해 그렸다. 이탈리아에서 보낸 시절이 남긴 고전 주제를 보여 준다."
+    },
+    "pair-of-paintings-the-colonnade-of-saint-peter-s-rome-during-the-conclave-and-th": {
+      "title": "한 쌍의 그림, 교황 선출 회의 중의 로마 산피에트로 대성당 주랑과 포실리포 동굴",
+      "description": "1754~1765년 이탈리아에서 공부하고 일한 로베르가 파리로 돌아온 뒤 그린 한 쌍의 그림이다. 기둥을 낡게 표현하고 고대 로마 갑옷의 병사를 넣는 등 주제를 고풍스럽게 다뤘다."
+    },
+    "the-ponte-salario": {
+      "title": "살라리오 다리",
+      "description": null
+    },
+    "the-portico-of-a-country-mansion": {
+      "title": "시골 저택의 주랑 현관",
+      "description": null
+    },
+    "the-mouth-of-a-cave": {
+      "title": "동굴 입구",
+      "description": null
+    },
+    "aqueduct-in-ruins": {
+      "title": "무너진 수도교",
+      "description": null
+    },
+    "arches-in-ruins": {
+      "title": "무너진 아치",
+      "description": null
+    },
+    "the-bathing-pool": {
+      "title": "목욕 연못",
+      "description": null
+    },
+    "bridge-over-a-cascade": {
+      "title": "폭포 위의 다리",
+      "description": null
+    },
+    "a-colonnade-in-ruins": {
+      "title": "무너진 주랑",
+      "description": null
+    },
+    "the-dance": {
+      "title": "춤",
+      "description": null
+    },
+    "the-fountain": {
+      "title": "분수",
+      "description": null
+    },
+    "the-return-of-the-cattle": {
+      "title": "돌아오는 소 떼",
+      "description": null
+    },
+    "the-swing-robert": {
+      "title": "그네",
+      "description": null
+    },
+    "wandering-minstrels": {
+      "title": "떠돌이 악사들",
+      "description": null
+    },
+    "the-nest-robber": {
+      "title": "둥지 도둑",
+      "description": null
+    },
+    "vaulted-staircase": {
+      "title": "둥근 천장의 계단",
+      "description": "아치형 문 위 판의 글귀는 1770~1779년 파리에 머물며 로베르에게 기념비적인 그림 연작을 주문한 러시아 후원자 알렉산드르 세르게예비치 스트로가노프 백작을 가리키는 것으로 보인다."
+    },
+    "roman-ruins-villa-pamfili": {
+      "title": "로마 유적, 팜필리 별장",
+      "description": "디드로가 폐허의 로베르라는 별명을 붙일 만큼 로베르는 고전 건축에 오래 관심을 두었다. 고대 로마 건물의 풍화된 잔해 사이의 당대 일상을 그렸지만, 팜필리 별장에 이런 유적이 있었다는 증거는 없다."
+    },
+    "a-palace-with-an-arched-bridge-a-roman-villa": {
+      "title": "아치형 다리가 있는 궁전, 로마의 별장",
+      "description": "로마에 산 지 5년째에 그린 수채화로, 실제 풍경이 아니라 로마에서 익힌 여러 건축물을 조합한 상상의 건축 풍경이다. 빨래하는 여인들을 넣어 장면에 생기를 더했다."
+    },
+    "charitable-ladies": {
+      "title": "자선을 베푸는 부인들",
+      "description": null
+    },
+    "the-peasant-dance": {
+      "title": "농민의 춤",
+      "description": null
+    },
+    "ruined-farm": {
+      "title": "무너진 농가",
+      "description": null
+    },
+    "herdsmen-crossing-a-waterfall": {
+      "title": "폭포를 건너는 목동들",
+      "description": null
+    },
+    "statue-of-a-female-in-a-toga": {
+      "title": "토가를 입은 여인상",
+      "description": null
+    },
+    "statue-of-abundance-recto": {
+      "title": "풍요의 여신상(앞면)",
+      "description": null
+    }
+  }
+}

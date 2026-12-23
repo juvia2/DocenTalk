@@ -1,0 +1,147 @@
+{
+  "slug": "hans-baldung",
+  "name": "한스 발둥",
+  "name_en": "Hans Baldung",
+  "nationality": "독일",
+  "birth_year": 1484,
+  "death_year": 1545,
+  "summary": "한스 발둥(1484~1545)은 슈베비슈그뮌트에서 태어나 스트라스부르에서 세상을 떠난 독일의 화가이자 판화가이다. 알브레히트 뒤러의 제자로 스트라스부르에 살며 약 550점의 목판화를 남겼다. 관습적인 구도 대신 더 큰 비애와 극적 효과를 추구했으며, 그린이라는 별명으로도 불린다.",
+  "bio": {
+    "title": "한스 발둥의 생애와 작품 세계",
+    "content": "한스 발둥은 1484년 슈베비슈그뮌트에서 태어나 1545년 스트라스부르에서 세상을 떠난 독일 미술가이다. 화가이자 소묘가, 판화가였고 초상화와 유리화, 스테인드글라스, 책 디자인에도 손댔다. 스트라스부르에 살았던 그는 알브레히트 뒤러의 제자였으며, 클리블랜드 미술관은 그를 뒤러의 가장 재능 있는 제자라고 부른다. 모노그램의 G가 가리키는 별명 그린의 유래는 분명하지 않다. 초록색을 좋아했다는 데서 왔을 수도 있고, 악마를 뜻하는 그린한스에서 왔을 수도 있다.\n\n발둥은 약 550점의 목판화를 남겼고, 관습적인 구도를 피하고 더 큰 비애와 극적 효과를 담는 경우가 많았다. 천사들이 그리스도의 시신을 하늘로 나르는 장면은 전례가 없는 표현이고, 애도 장면에서는 급격한 단축법과 과장된 자세로 슬픔을 강조했다. 16세기 초에 흔하던 마녀 주제도 다루었는데, 클리블랜드 미술관은 그가 여성의 성이 지닌 악한 힘에 사로잡혀 있었던 것 같다고 본다. 말년의 목판화 마법에 걸린 마부에는 그의 문장이 그려져 있다.\n\n여기 실린 30점 가운데 유화는 1511년 무렵의 성 그레고리우스의 미사, 파트모스섬의 성 요한 등 세 점이다. 드로잉 다섯 점은 펜과 잉크, 검은 초크, 목탄으로 그린 그리스도와 성인, 노파의 모습이고, 가장 많은 것은 1505년부터 1545년 무렵까지의 목판화 22점이다. 십자가 처형과 순교, 아담과 하와, 최후의 심판 같은 종교 주제가 중심이고, 말 무리와 초상 판화도 있다.",
+    "source_url": "https://clevelandart.org/art/1980.93",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "한스 발둥",
+    "한스 발둥 그린",
+    "발둥 그린",
+    "발둥",
+    "Hans Baldung",
+    "Hans Baldung Grien",
+    "Baldung"
+  ],
+  "confusable": [],
+  "artworks": {
+    "saint-john-on-patmos": {
+      "title": "파트모스섬의 성 요한",
+      "description": null
+    },
+    "ecstatic-christ": {
+      "title": "황홀경에 든 그리스도",
+      "description": null
+    },
+    "the-mass-of-saint-gregory": {
+      "title": "성 그레고리우스의 미사",
+      "description": "미사 중 그리스도의 실재를 의심하는 말을 들은 교황 그레고리우스가 그리스도와 수난의 도구들을 환시로 보았다는 전설을 그렸다. 에르하르트 퀴니히가 주문한 제단화의 일부이며, 그는 오른쪽 끝에 몰타 십자가를 달고 서 있다."
+    },
+    "saint-anne-with-the-christ-child-the-virgin-and-saint-john-the-baptist": {
+      "title": "아기 예수, 성모, 세례자 요한과 함께 있는 성 안나",
+      "description": null
+    },
+    "half-figure-of-an-old-woman-with-a-cap": {
+      "title": "모자를 쓴 노파의 반신상",
+      "description": null
+    },
+    "head-of-saint-john-the-baptist": {
+      "title": "세례자 요한의 머리",
+      "description": null
+    },
+    "the-lamentation": {
+      "title": "그리스도의 죽음을 애도함",
+      "description": null
+    },
+    "saint-catherine-leaning-on-a-sword": {
+      "title": "칼에 기댄 성녀 카타리나",
+      "description": null
+    },
+    "saint-catherine-baldung": {
+      "title": "성녀 카타리나",
+      "description": null
+    },
+    "saint-barbara": {
+      "title": "성녀 바르바라",
+      "description": null
+    },
+    "caspar-hedio": {
+      "title": "카스파르 헤디오",
+      "description": null
+    },
+    "madonna-and-child-on-a-grassy-bench": {
+      "title": "풀밭 벤치에 앉은 성모자",
+      "description": null
+    },
+    "the-bewitched-groom": {
+      "title": "마법에 걸린 마부",
+      "description": "마녀가 말의 힘을 빌려 마법을 부려 마부를 쓰러뜨린 것으로 보이는 수수께끼 같은 장면이다. 마부 뒤 벽에 발둥의 문장이 있고 마부의 얼굴도 화가의 초상과 닮아 자전적 의미가 담겼을 수 있다."
+    },
+    "adam-and-eve-baldung": {
+      "title": "아담과 하와",
+      "description": "에덴동산을 나무 한 그루로 줄여 아담과 하와의 몸과 욕망에 초점을 맞춘 후기 판화이다. 뱀을 없애고, 깊은 그림자 속에서 다가오는 아담에게 불길한 기운을 주었다."
+    },
+    "adam-and-eve-baldung-cma-130634": {
+      "title": "아담과 하와",
+      "description": "스승 알브레히트 뒤러의 생각을 받아들여 만든 판화로, 어두운 북유럽 숲에서 아담과 하와가 이미 열매를 땄다. 나무를 휘감은 거대한 뱀이 입을 벌린 채 아담을 향하며 주인공 역할을 한다."
+    },
+    "lamentation": {
+      "title": "그리스도의 죽음을 애도함",
+      "description": "급격한 단축법, 과장된 자세로 압축된 인물, 위가 잘린 구도, 막달라 마리아의 흘러내리는 곱슬머리까지 모두 슬픔을 강조한다. 낮은 시점 때문에 수난의 도구들이 보는 이의 공간으로 튀어나온다."
+    },
+    "christ-carried-to-heaven-by-angels": {
+      "title": "천사들에게 들려 하늘로 올라가는 그리스도",
+      "description": "살아 있는 그리스도의 승천은 오래전부터 그려졌지만, 천사들이 그리스도의 시신을 하늘로 나르는 이 표현은 전례가 없다. 발둥은 관습적인 구도 대신 더 큰 비애와 극적 효과를 추구했다."
+    },
+    "christ-nailed-to-the-cross": {
+      "title": "십자가에 못 박히는 그리스도",
+      "description": null
+    },
+    "christ-raised-on-the-cross": {
+      "title": "십자가에 매달려 세워지는 그리스도",
+      "description": null
+    },
+    "lamentation-for-christ": {
+      "title": "그리스도를 위한 애도",
+      "description": null
+    },
+    "christ-on-the-cross": {
+      "title": "십자가 위의 그리스도",
+      "description": null
+    },
+    "the-martyrdom-of-saint-sebastian": {
+      "title": "성 세바스티아노의 순교",
+      "description": null
+    },
+    "the-stoning-of-saint-stephen": {
+      "title": "돌에 맞는 성 스테파노",
+      "description": null
+    },
+    "martyrdom-of-saint-lawrence": {
+      "title": "성 라우렌시오의 순교",
+      "description": null
+    },
+    "the-conversion-of-saint-paul-baldung": {
+      "title": "성 바울의 회심",
+      "description": null
+    },
+    "the-last-judgment-baldung": {
+      "title": "최후의 심판",
+      "description": null
+    },
+    "apostle-judas-thaddeus": {
+      "title": "사도 유다 타대오",
+      "description": null
+    },
+    "group-of-seven-horses": {
+      "title": "일곱 마리 말의 무리",
+      "description": null
+    },
+    "saint-sebastian": {
+      "title": "성 세바스티아노",
+      "description": null
+    },
+    "christopher-margrave-of-baden": {
+      "title": "바덴 변경백 크리스토프",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "william-blake",
+  "name": "윌리엄 블레이크",
+  "name_en": "William Blake",
+  "nationality": "영국",
+  "birth_year": 1757,
+  "death_year": 1827,
+  "summary": "윌리엄 블레이크(1757~1827)는 런던에서 나고 죽은 영국의 시인이자 판화가, 화가이다. 성경과 그에 바탕을 둔 문학을 자기만의 방식으로 읽어 환상적인 그림을 그렸고, 책의 저자이자 삽화가, 판각가로도 일했다. 어린 시절부터 환상을 보았고, 소수의 후원자들이 그의 작품을 주문했다.",
+  "bio": {
+    "title": "윌리엄 블레이크의 생애와 작품 세계",
+    "content": "윌리엄 블레이크는 1757년 런던에서 태어나 1827년 같은 도시에서 세상을 떠났다. 시인이자 판화가, 화가, 수채화가, 삽화가, 세밀화가로 활동했고 철학자로도 기록된다. 클리블랜드 미술관에 따르면 그는 어린 시절부터 환상을 보았고, 그 경험이 작품의 비현실적인 분위기에 배어 있다. 미술계 주류에게는 인정받지 못했지만, 그의 재능을 믿은 소수의 후원자들이 그에게 작품을 주문해 독특한 환상을 마음껏 펼치게 했다.\n\n블레이크는 제도화된 종교를 거부했지만 신앙심이 매우 깊었다. 클리블랜드 미술관은 그의 작품 상당수가 성경이나 존 밀턴의 실낙원 같은 성경 바탕의 문학을 아주 개인적으로 읽은 데서 나왔다고 설명한다. 여기 실린 작품에도 1799~1800년 캔버스에 템페라로 그린 성 마태오, 최후의 만찬, 욥과 그의 딸들, 즈카르야에게 나타난 천사가 있고, 1805년 무렵의 큰 붉은 용 수채화와 성가족 소묘가 있다.\n\n그는 저자이자 삽화가로 책 작업을 많이 했고, 다른 사람의 작품을 출판용으로 판각하기도 했다. 1797년판 에드워드 영의 장시 밤의 상념을 위해 수채화 약 550점을 그린 일은 그의 가장 야심 찬 상업 작업이었으나, 주문한 출판업자 리처드 에드워즈가 사업을 접으면서 계획한 네 권 가운데 한 권만 나왔다. 이 데이터에는 1779년 무렵부터 1820년 무렵까지의 연필·펜 소묘가 많으며, 앞뒷면에 그린 습작과 크누트 왕, 에드워드 왕, 와트 타일러의 딸 같은 역사 인물 그림도 들어 있다.",
+    "source_url": "https://clevelandart.org/art/1950.239",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "블레이크",
+    "윌리엄 블레이크",
+    "윌리엄 블레익",
+    "William Blake",
+    "Blake"
+  ],
+  "confusable": [],
+  "artworks": {
+    "angel-of-the-revelation-book-of-revelation-chapter-10": {
+      "title": "요한계시록 10장의 천사",
+      "description": null
+    },
+    "st-matthew": {
+      "title": "성 마태오",
+      "description": "복음서 저자 성 마태오가 신의 영감을 받은 글을 건네는 천사에게 힘차고 경외에 찬 반응을 보이는 장면이다. 클리블랜드 미술관은 이 모습이 예술적 영감에 대한 블레이크의 태도와 닮았다고 본다."
+    },
+    "job-and-his-daughters": {
+      "title": "욥과 그의 딸들",
+      "description": null
+    },
+    "the-last-supper-blake": {
+      "title": "최후의 만찬",
+      "description": null
+    },
+    "evening": {
+      "title": "저녁",
+      "description": null
+    },
+    "the-angel-appearing-to-zacharias": {
+      "title": "즈카르야에게 나타난 천사",
+      "description": null
+    },
+    "the-holy-family-christ-in-the-lap-of-truth": {
+      "title": "성가족, 진리의 무릎에 안긴 그리스도",
+      "description": "성모 마리아가 화면 중앙에서 팔을 벌린 아기 그리스도를 무릎에 안고, 왼쪽에 성 요셉, 오른쪽에 성 안나가 있다. 아기의 벌린 팔은 십자가 처형을 예고하며, 아래에서는 세례자 요한이 어린양과 논다."
+    },
+    "sketch-for-the-thought-of-death-alone-the-fear-destroys": {
+      "title": "죽음을 생각하는 것만으로 두려움은 사라진다 습작",
+      "description": "벼랑 끝에서 개와 함께 잠든 양치기를 그린 스케치이다. 1797년판 에드워드 영의 장시 밤의 상념을 위해 블레이크가 그린 수채화 약 550점 가운데 한 점과 관련된다."
+    },
+    "moses-staying-the-plague-recto": {
+      "title": "역병을 멈추는 모세로 보이는 장면, 앞면",
+      "description": null
+    },
+    "the-belvedere-torso-verso": {
+      "title": "벨베데레 토르소, 뒷면",
+      "description": null
+    },
+    "and-saul-said-unto-david-go-and-the-lord-be-with-thee-recto": {
+      "title": "사울이 다윗에게 가거라, 주님께서 너와 함께하시기를 하고 말하다, 앞면",
+      "description": null
+    },
+    "group-of-men-seated-in-a-circle-recto": {
+      "title": "둥글게 둘러앉은 남자들, 앞면",
+      "description": null
+    },
+    "a-resurrection-scene-the-gambols-of-ghosts-recto": {
+      "title": "부활 장면 또는 유령들의 장난, 앞면",
+      "description": null
+    },
+    "the-ghost-of-samuel-appearing-to-saul": {
+      "title": "사울에게 나타난 사무엘의 혼령",
+      "description": null
+    },
+    "the-great-red-dragon-and-the-beast-from-the-sea": {
+      "title": "큰 붉은 용과 바다에서 나온 짐승",
+      "description": null
+    },
+    "los-and-his-spectre-verso": {
+      "title": "로스와 그의 스펙터, 뒷면",
+      "description": null
+    },
+    "the-great-red-dragon-and-the-woman-clothed-with-the-sun": {
+      "title": "큰 붉은 용과 해를 입은 여인",
+      "description": null
+    },
+    "wat-tyler-s-daughter": {
+      "title": "와트 타일러의 딸",
+      "description": null
+    },
+    "king-canute": {
+      "title": "크누트 왕",
+      "description": null
+    },
+    "king-edward": {
+      "title": "에드워드 왕",
+      "description": null
+    },
+    "a-warring-angel-recto": {
+      "title": "싸우는 천사, 앞면",
+      "description": null
+    },
+    "time-s-triple-bow-recto": {
+      "title": "시간의 세 겹 활, 앞면",
+      "description": null
+    },
+    "saint-augustine-converting-king-ethelbert-of-kent": {
+      "title": "켄트 왕 에설버트를 개종시키는 성 아우구스티노",
+      "description": null
+    },
+    "a-man-seen-from-behind-rising-on-clouds": {
+      "title": "구름 위로 오르는 남자의 뒷모습",
+      "description": null
+    },
+    "the-infant-hercules-throttling-the-serpents": {
+      "title": "뱀의 목을 조르는 아기 헤라클레스",
+      "description": null
+    },
+    "two-legs": {
+      "title": "두 다리",
+      "description": null
+    },
+    "the-descent-of-peace-recto": {
+      "title": "평화의 강림, 앞면",
+      "description": null
+    },
+    "a-figure-ascending-in-a-glory-of-clouds": {
+      "title": "영광의 구름 속으로 오르는 인물로 보이는 그림",
+      "description": null
+    },
+    "an-armed-man-spurning-a-woman-recto": {
+      "title": "여인을 뿌리치는 무장한 남자, 앞면",
+      "description": null
+    },
+    "an-ascending-spiral-of-figures-recto": {
+      "title": "나선을 그리며 오르는 인물들, 앞면",
+      "description": null
+    }
+  }
+}

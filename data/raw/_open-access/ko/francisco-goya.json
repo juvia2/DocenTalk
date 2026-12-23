@@ -1,0 +1,155 @@
+{
+ "slug": "francisco-goya",
+ "name": "프란시스코 고야",
+ "name_en": "Francisco de Goya",
+ "nationality": "스페인",
+ "birth_year": 1746,
+ "death_year": 1828,
+ "summary": "프란시스코 고야는 초상화와 종교화, 풍속화를 그린 화가이자 많은 판화와 소묘를 남긴 미술가이다. 30년에 걸쳐 소묘 화첩 여덟 권을 만들었고, 클리블랜드 미술관은 그 소묘들에서 창의력과 관찰력, 신랄한 풍자가 드러난다고 평가한다. 여기 실린 작품은 1786년 무렵부터 1820년까지의 유화와 소묘, 판화이다.",
+ "bio": {
+  "title": "프란시스코 고야의 생애와 작품 세계",
+  "content": "프란시스코 데 고야 이 루시엔테스는 유화뿐 아니라 판화와 소묘로도 큰 업적을 남겼다. 클리블랜드 미술관은 그를 서양 회화의 거장 가운데 판화가로서의 작업이 그림보다 더 중요하다고 할 만한 드문 인물로 평가한다. 그는 많은 판화와 함께 30년에 걸쳐 소묘 화첩 여덟 권을 만들었는데, 이 화첩들은 그가 세상을 떠난 뒤 흩어져 세계 여러 공공·개인 소장처로 들어갔다. 클리블랜드 미술관은 이 소묘들에서 그의 창의력과 관찰력, 신랄한 풍자가 드러난다고 설명한다.\n\n그는 산페르난도 왕립 아카데미 원장 후안 안토니오 쿠에르보와 친분을 맺고 그의 초상을 그렸다. 1790년대 후반에는 초기 가톨릭의 핵심 인물인 암브로시오, 예로니모, 아우구스티노, 그레고리오를 그린 연작을 맡았는데, 클리블랜드 미술관은 예수회가 추방된 뒤 초기 교회사로 눈을 돌린 개혁 단체가 주문했을 것으로 본다.\n\n여기 실린 작품은 1786년 무렵부터 1820년까지의 유화와 소묘, 판화이다. 1780년대 후반에는 귀족 가문의 아이와 모녀를 그린 초상, 숫양을 탄 소년이나 겨울 풍경 같은 풍속 장면이 있다. 1800년대에는 군인과 기술자, 배우, 건축가, 부인들의 초상이 많고, 1806년 무렵에는 수사 페드로가 도적 엘 마라가토를 붙잡는 이야기를 여섯 장면으로 나눈 패널화를 그렸다. 1796~1797년의 마드리드 화첩, 1810년대의 검은 테두리 화첩과 스페인의 이미지 화첩에서 나온 붓 소묘와 애쿼틴트 판화 앉아 있는 거인도 들어 있다.",
+  "source_url": "https://clevelandart.org/art/1995.15",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "고야",
+  "프란시스코 고야",
+  "프란시스코 데 고야",
+  "프란시스코 데 고야 이 루시엔테스",
+  "Francisco de Goya",
+  "Francisco de Goya y Lucientes",
+  "Goya"
+ ],
+ "confusable": [],
+ "artworks": {
+  "boy-on-a-ram": {
+   "title": "숫양을 탄 소년",
+   "description": null
+  },
+  "friar-pedro-shoots-el-maragato-as-his-horse-runs-off": {
+   "title": "말이 달아나는 사이 엘 마라가토를 쏘는 수사 페드로",
+   "description": null
+  },
+  "manuel-osorio-manrique-de-zuniga-1784-1792": {
+   "title": "마누엘 오소리오 만리케 데 수니가",
+   "description": null
+  },
+  "condesa-de-altamira-and-her-daughter-maria-agustina": {
+   "title": "알타미라 백작 부인과 딸 마리아 아구스티나",
+   "description": null
+  },
+  "young-woman-possibly-a-sex-worker-with-a-man-recto-young-woman-wringing-her-hand": {
+   "title": "남자와 함께 있는 젊은 여인(앞면), 남자의 벗은 몸 앞에서 손을 비트는 젊은 여인(뒷면)",
+   "description": "마드리드 화첩이라고도 하는 화첩 B에서 나온 양면 소묘이다. 앞면에는 매춘부와 배불뚝이 호색한의 저속한 만남이 직설적으로 그려져 있다."
+  },
+  "self-portrait-goya": {
+   "title": "자화상",
+   "description": null
+  },
+  "god-save-us-from-such-a-bitter-fate-a-bandit-threatening-a-woman-and-a-child-wit": {
+   "title": "신이시여 이런 쓰라린 운명에서 구하소서, 칼로 여인과 아이를 위협하는 도적, 《검은 테두리 화첩》",
+   "description": null
+  },
+  "seated-giant": {
+   "title": "앉아 있는 거인",
+   "description": null
+  },
+  "portrait-of-general-jose-manuel-romero": {
+   "title": "호세 마누엘 로메로 장군의 초상",
+   "description": null
+  },
+  "winter-scene": {
+   "title": "겨울 풍경",
+   "description": null
+  },
+  "el-maragato-threatens-friar-pedro-de-zaldivia-with-his-gun": {
+   "title": "총으로 수사 페드로 데 살디비아를 위협하는 엘 마라가토",
+   "description": null
+  },
+  "friar-pedro-binds-el-maragato-with-a-rope": {
+   "title": "엘 마라가토를 밧줄로 묶는 수사 페드로",
+   "description": null
+  },
+  "friar-pedro-offers-shoes-to-el-maragato-and-prepares-to-push-aside-his-gun": {
+   "title": "엘 마라가토에게 신발을 건네며 총을 밀쳐 낼 준비를 하는 수사 페드로",
+   "description": null
+  },
+  "friar-pedro-clubs-el-maragato-with-the-butt-of-the-gun": {
+   "title": "총 개머리로 엘 마라가토를 내리치는 수사 페드로",
+   "description": null
+  },
+  "friar-pedro-wrests-the-gun-from-el-maragato": {
+   "title": "엘 마라가토에게서 총을 빼앗는 수사 페드로",
+   "description": null
+  },
+  "portrait-of-don-juan-antonio-cuervo": {
+   "title": "돈 후안 안토니오 쿠에르보의 초상",
+   "description": "고야와 쿠에르보의 우정을 보여 주는 초상화이다. 산페르난도 왕립 아카데미 원장이던 쿠에르보가 마드리드 산티아고 성당 개축 도면과 함께 아카데미 회원임을 나타내는 붉은색·금색 수단 재킷 차림으로 앉아 있다."
+  },
+  "saint-ambrose": {
+   "title": "성 암브로시오",
+   "description": "초기 가톨릭의 핵심 인물 네 사람을 그린 연작 가운데 밀라노 주교 암브로시오를 그린 그림이다. 낮은 시점과 큰 크기로 보아 종교 기관의 벽 높은 곳에 걸렸던 것으로 보이나 원래 자리는 알려지지 않았다."
+  },
+  "the-hanged-monk": {
+   "title": "목매달린 수사",
+   "description": null
+  },
+  "portrait-of-isidoro-maiquez": {
+   "title": "이시도로 마이케스의 초상",
+   "description": null
+  },
+  "sebastian-martinez-y-perez-1747-1800": {
+   "title": "세바스티안 마르티네스 이 페레스",
+   "description": null
+  },
+  "ignacio-garcini-y-queralt-1752-1825-brigadier-of-engineers": {
+   "title": "공병 준장 이그나시오 가르시니 이 케랄트",
+   "description": null
+  },
+  "josefa-de-castilla-portugal-y-van-asbrock-de-garcini-1775-about-1850": {
+   "title": "호세파 데 카스티야 포르투갈 이 반 아스브록 데 가르시니",
+   "description": null
+  },
+  "tiburcio-perez-y-cuervo-1785-86-1841-the-architect": {
+   "title": "건축가 티부르시오 페레스 이 쿠에르보",
+   "description": null
+  },
+  "jose-costa-y-bonells-died-l870-called-pepito": {
+   "title": "페피토라 불린 호세 코스타 이 보넬스",
+   "description": null
+  },
+  "narcisa-baranano-gayoso-de-goicoechea": {
+   "title": "나르시사 바라냐노 가요소 데 고이코에체아",
+   "description": null
+  },
+  "three-men-carrying-a-wounded-soldier-from-the-images-of-spain-album-f": {
+   "title": "부상병을 옮기는 세 남자, 《스페인의 이미지 화첩 F》",
+   "description": null
+  },
+  "be-careful-with-that-step": {
+   "title": "발밑 조심해!",
+   "description": null
+  },
+  "prostitute-soliciting-a-fat-ugly-man-folio-49-recto": {
+   "title": "뚱뚱하고 못생긴 남자를 유혹하는 매춘부, 49장 앞면",
+   "description": "마드리드 화첩이라고도 하는 화첩 B의 양면 소묘 가운데 앞면이다. 매춘부와 배불뚝이 호색한의 저속한 만남을 직설적으로 그렸다."
+  },
+  "young-woman-wringing-her-hands-over-a-man-s-naked-body-folio-50-verso": {
+   "title": "남자의 벗은 몸 앞에서 손을 비트는 젊은 여인, 50장 뒷면",
+   "description": "마드리드 화첩이라고도 하는 화첩 B에서 나온 양면 소묘의 뒷면이다. 고야는 30년에 걸쳐 소묘 화첩 여덟 권을 만들었고, 이 화첩들은 그의 사후 세계 곳곳으로 흩어졌다."
+  },
+  "dream-of-flogging": {
+   "title": "채찍질의 꿈",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

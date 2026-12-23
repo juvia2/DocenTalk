@@ -1,0 +1,50 @@
+{
+ "_comment": "공개 소장처 보충 작품(카드만). scripts.collect_open_access build 가 만든다.",
+ "collected_at": "2026-12-23",
+ "artworks": [
+  {
+   "slug": "the-musicians-caravaggio",
+   "artist_slug": "caravaggio",
+   "movement_slug": null,
+   "title": "음악가들",
+   "title_en": "The Musicians",
+   "year_label": "1597",
+   "year_start": 1597,
+   "medium": "Oil on canvas",
+   "dimensions": "92.1 x 118.4 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-687-001.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/435844",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "52.81",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435844",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Rogers Fund, 1952",
+   "description_basis": null
+  },
+  {
+   "slug": "the-denial-of-saint-peter",
+   "artist_slug": "caravaggio",
+   "movement_slug": null,
+   "title": "성 베드로의 부인",
+   "title_en": "The Denial of Saint Peter",
+   "year_label": "1610",
+   "year_start": 1610,
+   "medium": "Oil on canvas",
+   "dimensions": "94 x 125.4 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-12413-001.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/437986",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "1997.167",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437986",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Gift of Herman and Lila Shickman, and Purchase, Lila Acheson Wallace Gift, 1997",
+   "description_basis": null
+  }
+ ]
+}

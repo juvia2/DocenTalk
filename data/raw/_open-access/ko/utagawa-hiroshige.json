@@ -1,0 +1,156 @@
+{
+ "slug": "utagawa-hiroshige",
+ "name": "우타가와 히로시게",
+ "name_en": "Utagawa Hiroshige",
+ "nationality": "일본",
+ "birth_year": 1797,
+ "death_year": 1858,
+ "summary": "우타가와 히로시게(?~1858)는 에도 시대 일본의 일상과 풍경을 판화 약 8,000점에 담은 우키요에 작가이다. 도카이도 53역참과 명소 에도 백경 같은 풍경 연작으로 이름을 얻었고, 그의 판화는 뒷날 서양 화가들에게도 영향을 주었다. 1856년 불가에 들어가 명소 에도 백경을 완성했다.",
+ "bio": {
+  "title": "우타가와 히로시게의 생애와 작품 세계",
+  "content": "우타가와 히로시게는 열두 살에 부모를 잃고 얼마 뒤 우타가와파의 도요히로에게 그림을 배우기 시작했다. 초기에는 벼랑 사이에 자리한 초가집을 담은 세로로 좁은 풍경과 꽃가지에 앉은 새를 그렸는데, 시카고 미술관은 여기에 중국 두루마리 그림과 그때까지 주류였던 가노파 그림의 영향이 보인다고 설명한다.\n\n그의 작업은 대부분 풍경이다. 가쓰시카 호쿠사이의 후가쿠 36경에서 일부 자극을 받아, 에도와 교토를 잇는 해안길을 직접 여행한 뒤 도카이도 53역참(1833~1834)을 완성했다. 시카고 미술관은 그가 호쿠사이보다 부드럽고 덜 격식 있는 방식을 택했다고 본다. 연작 한 벌에 받는 돈이 아주 적었던 것도 그가 판화 약 8,000점을 남긴 까닭의 하나였다. 1856년에는 불가에 들어가 명소 에도 백경(1856~1858)을 완성했고, 1858년에 세상을 떠났다. 그가 즐겨 쓴 색의 점층 기법 보카시는 폴 고갱과 프랭크 로이드 라이트 같은 작가에게 뚜렷한 영향을 남겼다.\n\n여기 실린 작품은 1830년 무렵부터 1850년대 후반까지의 것이다. 1830년대 초에는 도토 명소, 길쭉한 단책형 판화에 담은 눈 속의 참새와 동백, 원앙 같은 화조화를 냈고, 1830년대 후반에는 오미 팔경과 에도 근교 팔경, 주신구라 각 단과 야습 장면을 그린 연작을 펴냈다. 가장 많은 것은 1856~1857년 명소 에도 백경의 판화들로, 가메이도의 매화 정원, 오하시와 아타케의 소나기, 오지의 섣달그믐 여우불 등이 들어 있다. 비단에 그린 족자 스와호와 스미다강의 마쓰치야마도 함께 있다.",
+  "source_url": "https://www.artic.edu/artworks/26577",
+  "source_name": "시카고 미술관"
+ },
+ "aliases": [
+  "히로시게",
+  "우타가와 히로시게",
+  "안도 히로시게",
+  "초대 우타가와 히로시게",
+  "우따가와 히로시게",
+  "Utagawa Hiroshige",
+  "Andō Hiroshige",
+  "Hiroshige"
+ ],
+ "confusable": [
+  "2대 우타가와 히로시게 (이름을 이은 다른 작가)"
+ ],
+ "artworks": {
+  "matsuchiyama-on-the-sumida-river": {
+   "title": "스미다강의 마쓰치야마",
+   "description": null
+  },
+  "lake-suwa": {
+   "title": "스와호",
+   "description": null
+  },
+  "sparrows-and-camellia-in-snow": {
+   "title": "눈 속의 참새와 동백",
+   "description": null
+  },
+  "fox-fires-on-new-year-s-eve-at-the-changing-tree-in-oji-oji-shozoku-enoki-omisok": {
+   "title": "오지 쇼조쿠 팽나무의 섣달그믐 여우불, 《명소 에도 백경》",
+   "description": null
+  },
+  "plum-garden-at-kameido-kameido-umeyashiki-from-the-series-one-hundred-famous-vie": {
+   "title": "가메이도의 매화 정원, 《명소 에도 백경》",
+   "description": null
+  },
+  "autumn-flower-and-sparrow": {
+   "title": "가을꽃과 참새",
+   "description": null
+  },
+  "the-evening-bell-at-miidera-mii-no-bansho-from-the-series-eight-views-in-omi-pro": {
+   "title": "미이데라의 저녁 종, 《오미 팔경》",
+   "description": null
+  },
+  "twilight-moon-at-the-ryogoku-bridge-ryogoku-no-yoizuki-from-the-series-famous-vi": {
+   "title": "료고쿠 다리의 초저녁 달, 《도토 명소》",
+   "description": null
+  },
+  "kinryuzan-temple-at-asakusa-asakusa-kinryuzan-from-the-series-one-hundred-famous": {
+   "title": "아사쿠사 긴류잔, 《명소 에도 백경》",
+   "description": null
+  },
+  "fukagawa-susaki-and-jumantsubo-fukagawa-susaki-jumantsubo-from-the-series-one-hu": {
+   "title": "후카가와 스사키와 주만쓰보, 《명소 에도 백경》",
+   "description": null
+  },
+  "lingering-snow-at-asukayama-asukayama-no-bosetsu-from-the-series-eight-views-in": {
+   "title": "아스카야마의 저녁 눈, 《에도 근교 팔경》",
+   "description": null
+  },
+  "a-mandarin-duck-on-a-snowy-bank": {
+   "title": "눈 덮인 둑 위의 원앙",
+   "description": null
+  },
+  "descending-geese": {
+   "title": "내려앉는 기러기",
+   "description": null
+  },
+  "act-11-part-1-the-approach-to-the-night-attack-juichidanme-ichi-yochi-oshiyose-f": {
+   "title": "11단 첫째, 야습을 향한 진격, 《주신구라》",
+   "description": null
+  },
+  "suijin-shrine-and-massaki-on-the-sumida-river-sumidagawa-suijin-no-mori-massaki": {
+   "title": "스미다강의 스이진 숲과 맛사키, 《명소 에도 백경》",
+   "description": null
+  },
+  "act-1-daijo-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "1단, 《주신구라》",
+   "description": null
+  },
+  "sudden-shower-over-shin-ohashi-bridge-and-atake-ohashi-atake-no-yudachi-from-the": {
+   "title": "오하시와 아타케의 소나기, 《명소 에도 백경》",
+   "description": null
+  },
+  "surugacho-from-the-series-one-hundred-famous-views-of-edo-meisho-edo-hyakkei": {
+   "title": "스루가초, 《명소 에도 백경》",
+   "description": null
+  },
+  "new-year-s-eve-fox-fires-at-the-changing-tree-oji-shozoku-enoki-omisoka-no-kitsu": {
+   "title": "오지 쇼조쿠 팽나무의 섣달그믐 여우불, 《명소 에도 백경》",
+   "description": null
+  },
+  "act-3-sandanme-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "3단, 《주신구라》",
+   "description": null
+  },
+  "act-7-shichidanme-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "7단, 《주신구라》",
+   "description": null
+  },
+  "act-8-hachidanme-from-the-series-storehouse-of-loyal-retainers-chushingura": {
+   "title": "8단, 《주신구라》",
+   "description": null
+  },
+  "act-4-yondanme-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "4단, 《주신구라》",
+   "description": null
+  },
+  "the-night-attack-part-3-mission-accomplished-youchi-san-honmo-from-the-series-th": {
+   "title": "야습 셋째, 본뜻을 이루다, 《주신구라》",
+   "description": null
+  },
+  "act-9-kyudanme-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "9단, 《주신구라》",
+   "description": null
+  },
+  "the-night-attack-part-2-breaking-in-youchi-ni-rannyu-from-the-series-the-revenge": {
+   "title": "야습 둘째, 쳐들어감, 《주신구라》",
+   "description": null
+  },
+  "asakusa-rice-fields-and-torinomachi-festival-asakusa-tanbo-torinomachi-mode-from": {
+   "title": "아사쿠사 논과 도리노마치 참배, 《명소 에도 백경》",
+   "description": null
+  },
+  "act-5-godanme-from-the-series-storehouse-of-loyal-retainers-chushingura": {
+   "title": "5단, 《주신구라》",
+   "description": null
+  },
+  "the-night-attack-part-6-offering-incense-youchi-roku-shoko-ba-from-the-series-th": {
+   "title": "야습 여섯째, 분향, 《주신구라》",
+   "description": null
+  },
+  "act-2-nidanme-from-the-series-the-revenge-of-the-loyal-retainers-chushingura": {
+   "title": "2단, 《주신구라》",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

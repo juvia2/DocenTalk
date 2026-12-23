@@ -1,0 +1,146 @@
+{
+  "slug": "odilon-redon",
+  "name": "오딜롱 르동",
+  "name_en": "Odilon Redon",
+  "nationality": "프랑스",
+  "birth_year": 1840,
+  "death_year": 1916,
+  "summary": "오딜롱 르동(1840~1916)은 프랑스 상징주의를 이끈 화가이자 판화가이다. 1870년대부터 목탄과 석판화로 떠다니는 눈과 잘린 머리 같은 환상적 이미지를 담은 흑백 작품 ‘누아르’를 그렸다. 1890년 이후에는 빛나는 색채의 파스텔과 유화로 꽃과 신화, 여인 초상을 그려 마티스와 야수파 화가들의 찬사를 받았다.",
+  "bio": {
+    "title": "오딜롱 르동의 생애와 작품 세계",
+    "content": "오딜롱 르동은 1840년 보르도에서 태어나 그 일대에서 자랐다. 그 지역의 식물학자이자 철학자인 아르망 클라보와 친분을 쌓으며 낭만주의 미술과 문학에 깊이 빠졌다. 1864년 파리에서 제롬에게 잠시 배웠으나 실망하고 보르도로 돌아와 로돌프 브레댕에게 판화를 배웠다. 그는 이성적 경험을 중시하는 아카데미 미술과 자연주의를 거부하고 들라크루아와 고야, 보들레르에게서 영감을 얻었다.\n\n보불전쟁에 참전한 뒤 1870년 파리에 자리 잡은 르동은 첫 ‘누아르’ 연작을 그렸다. 공중에 뜬 눈, 날개에 실려 가는 잘린 머리 같은 환상적 이미지로, 상상력을 ‘무의식의 전령’이라 여긴 그의 믿음이 담겨 있다. 1876년에는 목탄 소묘를 석판화로 옮기는 방법을 찾았고, 1880년대 내내 목탄과 에칭, 석판화를 주로 썼다. 열두 권의 석판화집을 낸 뒤 1890년대 후반 이 장르를 그만두었다.\n\n1880년대 르동은 인상주의에 맞선 상징주의의 지도자로 떠올랐다. 위스망스는 소설 『거꾸로』에 그의 삽화를 실었고, 시인 말라르메와도 가까이 지냈다. 모리스 드니는 그를 ‘우리의 말라르메’라 불렀고, 비평가 알베르 오리에는 1892년 그를 새로운 ‘관념주의’ 경향의 지도자로 평했다. 클리블랜드 미술관은 그의 반자연주의적 환상 미술이 고갱과 뷔야르 등 상징주의와 나비파 화가들에게 영감을 주었다고 설명한다.\n\n1890년 이후 르동은 흑백 소묘와 판화에서 벗어나 공들인 파스텔로 색채를 탐구했다. 1900년 뒤랑뤼엘 화랑에 낸 파스텔과 유화의 빛나는 색은 마티스와 야수파 화가들의 찬사를 받았다. 1903년 레지옹 도뇌르 훈장을 받았고, 1904년 살롱 도톤의 창립 회원이 되었으며, 1913년 아모리 쇼에는 참가 작가 중 가장 많은 40점이 걸렸다. 1916년 여름 파리의 집에서 세상을 떠났다.",
+    "source_url": "https://clevelandart.org/art/1926.25",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "르동",
+    "오딜롱 르동",
+    "오딜롱 레동",
+    "레동",
+    "Odilon Redon",
+    "Redon"
+  ],
+  "confusable": [],
+  "artworks": {
+    "flower-clouds": {
+      "title": "꽃구름",
+      "description": null
+    },
+    "orpheus": {
+      "title": "오르페우스",
+      "description": "음악의 신 오르페우스의 머리를 선명한 파스텔 층으로 그린 작품이다. 머리는 멈춘 듯 떠 있고 그 뒤로 아폴론과 뮤즈들의 거처인 파르나소스산이 솟아 있다."
+    },
+    "armor": {
+      "title": "갑옷",
+      "description": null
+    },
+    "vase-of-flowers": {
+      "title": "꽃병",
+      "description": "르동 말년 15년 동안 주를 이루며 가장 큰 상업적 성공을 안긴 꽃 정물화이다. 젊은 시절 식물학자 아르망 클라보의 꽃 그림에 자극받아 ‘꿈속에서 본 자연’을 그리고자 했다."
+    },
+    "symbolic-head": {
+      "title": "상징적인 머리",
+      "description": "르동이 즐겨 그린 옆얼굴 머리를 무너지듯 겹친 사각형 틀 안에 담아 내면을 향한 시선을 드러낸 그림이다. 보존 분석 결과 투구를 쓰고 오른손에 녹색 지팡이를 든 여인으로 확인되었다."
+    },
+    "pandora": {
+      "title": "판도라",
+      "description": null
+    },
+    "saint-sebastian-redon": {
+      "title": "성 세바스티아누스",
+      "description": null
+    },
+    "evocation-of-roussel": {
+      "title": "루셀의 환기",
+      "description": null
+    },
+    "flowers-in-a-vase": {
+      "title": "꽃병의 꽃",
+      "description": null
+    },
+    "village-by-the-sea-in-brittany": {
+      "title": "브르타뉴의 바닷가 마을",
+      "description": null
+    },
+    "still-life-with-flowers": {
+      "title": "꽃이 있는 정물",
+      "description": null
+    },
+    "flowers-poppies-and-daisies": {
+      "title": "꽃: 양귀비와 데이지",
+      "description": null
+    },
+    "bouquet-in-a-chinese-vase": {
+      "title": "중국 꽃병의 꽃다발",
+      "description": null
+    },
+    "the-chariot-of-apollo": {
+      "title": "아폴론의 전차",
+      "description": null
+    },
+    "etruscan-vase-with-flowers": {
+      "title": "꽃이 꽂힌 에트루리아 꽃병",
+      "description": null
+    },
+    "vase-of-flowers-pink-background": {
+      "title": "꽃병, 분홍 배경",
+      "description": null
+    },
+    "pandora-redon": {
+      "title": "판도라",
+      "description": null
+    },
+    "sita": {
+      "title": "시타",
+      "description": null
+    },
+    "false-glory": {
+      "title": "거짓 영광",
+      "description": null
+    },
+    "the-die-also-called-the-weight-of-passions": {
+      "title": "주사위, 또는 정념의 무게",
+      "description": null
+    },
+    "primitive-being": {
+      "title": "원시의 존재",
+      "description": null
+    },
+    "violette-heymann": {
+      "title": "비올레트 에망",
+      "description": "르동이 말년에 주력한 꽃과 함께 있는 여인 초상 파스텔 주문작이다. 파리의 수집가 마르셀 카페레의 어린 조카가 화사한 꽃 사이에서 꿈꾸듯 앞을 바라본다."
+    },
+    "vase-of-flowers-redon": {
+      "title": "꽃병",
+      "description": "클리블랜드의 수집가 레너드 C. 해나 2세가 1937년 사들인 꽃 정물 파스텔이다. 1939년 뉴욕 세계박람회에 르동의 작품을 대표해 출품되었다."
+    },
+    "melancholy": {
+      "title": "우울",
+      "description": "르동이 1870년대 고향 피레네산맥의 험한 풍경으로 고독과 고립을 불러낸 소묘 연작 가운데 하나이다. 몸을 앞으로 숙이고 눈을 내리깐 여인이 체념한 듯 보인다."
+    },
+    "quasimodo": {
+      "title": "콰지모도",
+      "description": "빅토르 위고의 소설 『노트르담 드 파리』의 주인공 콰지모도를 그렸지만 소설 내용과 직접 이어지지는 않는 소묘이다. 목탄을 겹쳐 칠하고 문질러 지워 두 인물 뒤의 모호한 공간을 만들었다."
+    },
+    "the-book-of-light": {
+      "title": "빛의 책",
+      "description": null
+    },
+    "wildflowers": {
+      "title": "들꽃",
+      "description": null
+    },
+    "pansies": {
+      "title": "팬지",
+      "description": null
+    },
+    "five-butterflies": {
+      "title": "나비 다섯 마리",
+      "description": null
+    },
+    "leon-fayet": {
+      "title": "레옹 파이예로 추정되는 초상",
+      "description": null
+    }
+  }
+}

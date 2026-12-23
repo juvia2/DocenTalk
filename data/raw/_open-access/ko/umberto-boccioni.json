@@ -1,0 +1,146 @@
+{
+  "slug": "umberto-boccioni",
+  "name": "움베르토 보초니",
+  "name_en": "Umberto Boccioni",
+  "nationality": "이탈리아",
+  "birth_year": 1882,
+  "death_year": 1916,
+  "summary": "움베르토 보초니(1882~1916)는 레조디칼라브리아에서 태어나 베로나에서 세상을 떠난 이탈리아 미래주의의 조각가이자 화가이다. 회화와 조각뿐 아니라 소묘, 판화, 디자인, 삽화, 사진, 글쓰기까지 폭넓게 작업했다. 1913년 청동 조각 반우아와 1914년 유화 도로 포장공들, 누이와 어머니를 그린 소묘를 남겼다.",
+  "bio": {
+    "title": "움베르토 보초니의 생애와 작품 세계",
+    "content": "움베르토 보초니는 1882년 레조디칼라브리아에서 태어나 1916년 베로나에서 세상을 떠났다. 이탈리아에서 활동한 미래주의 조각가이자 화가였고, 소묘와 판화, 그래픽 작업, 디자인과 삽화, 사진, 글쓰기에도 손을 댔다.\n\n여기 실린 작품은 1902년부터 1915년까지 그의 작업을 거의 해마다 보여 준다. 가장 이른 것은 1902년 과슈와 목탄, 파스텔로 그린 강가의 젊은이로, 뒷면에는 바그너 오페라 장면 습작이 있다. 1905년의 유화 자화상, 1907년 어머니에게 바치는 경의 습작, 1908년 재봉사 이야기를 위한 재봉틀 습작, 1908~1909년 앉은 여인과 남성 누드, 팔 습작처럼 초기에는 가까운 사람과 인체를 흑연으로 꼼꼼히 그린 소묘가 많다.\n\n1910년에는 소묘가 크게 늘어난다. 애도, 꿈 파올로와 프란체스카, 폭동 같은 회화를 위한 습작과 말을 돌보는 사람들, 감볼로이타 다리를 그린 그림, 책 읽는 여인을 새긴 에칭이 이 해에 나왔다. 1911~1912년에는 현대의 우상 습작과 마음의 상태 연작 가운데 작별과 떠나는 사람들을 위한 소묘를 남겼다.\n\n1913년에는 청동 조각 반우아를 만들었고, 이 청동 주물은 1950년에 떴다. 1914년에는 도로 포장공들을 유화로 그리면서 두 일꾼과 포석 까는 남자, 전체 구도를 따로 습작했다. 그의 누이와 어머니는 1909년부터 1915년까지 여러 차례 소묘의 모델이 되었고, 여기 실린 것 가운데 가장 늦은 작품도 1915년 어머니를 그린 소묘 두 점이다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500012624",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "보초니",
+    "움베르토 보초니",
+    "움베르토 보치오니",
+    "보치오니",
+    "Umberto Boccioni",
+    "Boccioni"
+  ],
+  "confusable": [],
+  "artworks": {
+    "antigraceful": {
+      "title": "반우아",
+      "description": null
+    },
+    "self-portrait-boccioni": {
+      "title": "자화상",
+      "description": null
+    },
+    "the-street-pavers": {
+      "title": "도로 포장공들",
+      "description": null
+    },
+    "woman-leaning-on-a-chair-the-artist-s-sister": {
+      "title": "의자에 기댄 여인, 화가의 누이",
+      "description": null
+    },
+    "young-woman-reading-ines": {
+      "title": "책 읽는 젊은 여인, 이네스",
+      "description": null
+    },
+    "self-portrait-boccioni-met-485521": {
+      "title": "자화상",
+      "description": null
+    },
+    "the-gamboloita-bridge": {
+      "title": "감볼로이타 다리",
+      "description": null
+    },
+    "study-for-mourning": {
+      "title": "애도 습작",
+      "description": null
+    },
+    "study-for-the-dream-paolo-and-francesca": {
+      "title": "꿈, 파올로와 프란체스카 습작",
+      "description": null
+    },
+    "three-horses-tended-by-men-stone-pavement-recto-horses-and-figures-in-a-landscap": {
+      "title": "사람들이 돌보는 말 세 마리와 돌 포장길(앞면), 풍경 속 말과 인물(뒷면)",
+      "description": null
+    },
+    "man-leading-a-horse-recto-study-of-a-man-verso": {
+      "title": "말을 끄는 남자(앞면), 남자 습작(뒷면)",
+      "description": null
+    },
+    "sheet-of-studies-recto-group-of-figures-verso": {
+      "title": "습작 낱장(앞면), 인물 무리(뒷면)",
+      "description": null
+    },
+    "study-for-the-riot": {
+      "title": "폭동 습작",
+      "description": null
+    },
+    "study-for-modern-idol": {
+      "title": "현대의 우상 습작",
+      "description": null
+    },
+    "head-of-a-young-woman-with-a-large-hat": {
+      "title": "큰 모자를 쓴 젊은 여인의 머리",
+      "description": null
+    },
+    "states-of-mind-the-farewells-recto-study-for-female-figure-ines-verso": {
+      "title": "작별, 《마음의 상태》(앞면), 여성 인물 습작 이네스(뒷면)",
+      "description": null
+    },
+    "head-against-the-light-the-artist-s-sister": {
+      "title": "역광 속의 머리, 화가의 누이",
+      "description": null
+    },
+    "states-of-mind-those-who-go": {
+      "title": "떠나는 사람들, 《마음의 상태》",
+      "description": null
+    },
+    "study-for-the-street-pavers-two-workmen": {
+      "title": "도로 포장공들 습작, 두 일꾼",
+      "description": null
+    },
+    "study-for-the-street-pavers-man-laying-paving-stones": {
+      "title": "도로 포장공들 습작, 포석 까는 남자",
+      "description": null
+    },
+    "head-of-the-artist-s-mother": {
+      "title": "화가 어머니의 머리",
+      "description": null
+    },
+    "the-artist-s-mother": {
+      "title": "화가의 어머니",
+      "description": null
+    },
+    "young-man-on-a-riverbank-recto-study-of-a-wagnerian-scene-verso": {
+      "title": "강가의 젊은이(앞면), 바그너 오페라 장면 습작(뒷면)",
+      "description": null
+    },
+    "study-for-homage-to-mother": {
+      "title": "어머니에게 바치는 경의 습작",
+      "description": null
+    },
+    "study-for-the-story-of-a-seamstress-sewing-machine": {
+      "title": "재봉사 이야기 습작, 재봉틀",
+      "description": null
+    },
+    "study-of-a-man-s-forearm-recto-study-of-extended-arms-with-hands-clasped-verso": {
+      "title": "남자 팔뚝 습작(앞면), 깍지 끼고 뻗은 두 팔 습작(뒷면)",
+      "description": null
+    },
+    "composition-study-for-the-street-pavers": {
+      "title": "도로 포장공들 구도 습작",
+      "description": null
+    },
+    "seated-male-nude-recto-seated-woman-with-a-dark-blouse-verso": {
+      "title": "앉은 남성 누드(앞면), 짙은 블라우스를 입은 앉은 여인(뒷면)",
+      "description": null
+    },
+    "seated-woman-boccioni": {
+      "title": "앉은 여인",
+      "description": null
+    },
+    "woman-reading-donna-che-legge": {
+      "title": "책 읽는 여인",
+      "description": null
+    }
+  }
+}

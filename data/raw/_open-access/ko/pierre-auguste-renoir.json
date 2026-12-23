@@ -1,0 +1,148 @@
+{
+  "slug": "pierre-auguste-renoir",
+  "name": "피에르오귀스트 르누아르",
+  "name_en": "Pierre-Auguste Renoir",
+  "nationality": "프랑스",
+  "birth_year": 1841,
+  "death_year": 1919,
+  "summary": "피에르오귀스트 르누아르(1841~1919)는 리모주에서 태어나 파리에서 주로 활동한 프랑스의 화가이자 판화가, 조각가이다. 도자기 장식 견습으로 시작해 모네와 함께 인상주의 양식을 이끌었고, 1874년 첫 인상주의 전시에 참여했다. 1880년대 이후에는 윤곽이 뚜렷하고 묵직한 인물을 그리는 고전적 양식으로 나아갔다.",
+  "bio": {
+    "title": "피에르오귀스트 르누아르의 생애와 작품 세계",
+    "content": "피에르오귀스트 르누아르는 1841년 리모주에서 재단사 아버지와 재봉사 어머니 사이에서 태어났고, 1844년 가족과 함께 파리로 옮겼다. 열세 살에 도자기 장식 공방에 견습으로 들어갔고, 부채와 블라인드, 카페 벽화를 그려 돈을 벌었다. 1860년 루브르에서 옛 거장의 그림을 모사했고, 이듬해 샤를 글레르의 화실에 들어가 바지유, 모네, 시슬레를 만났다. 1862년에는 에콜 데 보자르에도 입학했다.\n\n글레르 화실 친구들과 야외에서 그림을 그리기 시작했고, 1864년 처음으로 살롱에 입선했다. 이해 클리블랜드 미술관이 소장한 『로멘 라코』를 그렸다. 1867년 무렵 바지유, 모네와 화실을 함께 썼고, 모네는 그의 미술에 큰 영향을 주었다. 1869년 센강의 물놀이터 라 그르누예르에서 두 사람이 각각 그린 그림에는 비슷한 인상주의 양식이 드러난다. 보불전쟁 뒤 모네의 소개로 화상 뒤랑뤼엘이 그의 작품을 사기 시작했다.\n\n살롱에서 거듭 낙선하자 1874년 첫 인상주의 전시에 참여했고, 1877년 세 번째 인상주의 전시에는 현대 생활을 큰 화면에 담은 『물랭 드 라 갈레트의 무도회』를 냈다. 1878년 살롱으로 돌아가 『샤르팡티에 부인과 아이들』로 초상화가로서 이름을 굳혔고, 출판인 샤르팡티에 부부 같은 후원자들의 도움을 받았다. 1881년 북아프리카와 이탈리아를 여행한 뒤 레스타크에서 세잔과 함께 작업했다.\n\n클리블랜드 미술관은 이탈리아에서 르네상스 회화를 본 르누아르가 깜빡이는 빛과 단단한 형태를 합쳐 인상주의에 질서와 안정을 더하려 했다고 설명한다. 1880년대 중반부터 더 선적인 윤곽과 얇은 물감층을 실험했고, 1883년부터 1919년 세상을 떠날 때까지 목욕하는 누드 연작에 몰두했다. 말년에는 부피감 있는 기념비적 인물을 그리는 고전적 양식으로 나아갔다.",
+    "source_url": "https://clevelandart.org/art/1942.1065",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "르누아르",
+    "오귀스트 르누아르",
+    "피에르오귀스트 르누아르",
+    "피에르 오귀스트 르누아르",
+    "르노아르",
+    "Pierre-Auguste Renoir",
+    "Auguste Renoir",
+    "Renoir"
+  ],
+  "confusable": [],
+  "artworks": {
+    "two-sisters-on-the-terrace": {
+      "title": "두 자매, 테라스에서",
+      "description": null
+    },
+    "acrobats-at-the-cirque-fernando-francisca-and-angelina-wartenberg": {
+      "title": "페르난도 서커스의 곡예사들, 프란치스카와 안젤리나 바르텐베르크",
+      "description": null
+    },
+    "romaine-lacaux": {
+      "title": "로멘 라코",
+      "description": "르누아르가 서명한 가장 이른 캔버스일 수 있는 초상화로, 파리 근교 바르비종에 머물 때 휴가 온 라코 가족의 주문으로 그렸다. 소녀 얼굴의 섬세한 색 변화에 도자기 장식가로 일한 경험이 드러난다."
+    },
+    "by-the-seashore": {
+      "title": "바닷가에서",
+      "description": null
+    },
+    "madame-georges-charpentier-marguerite-louise-lemonnier-1848-1904-and-her-childre": {
+      "title": "조르주 샤르팡티에 부인과 아이들",
+      "description": null
+    },
+    "young-girl-bathing": {
+      "title": "목욕하는 소녀",
+      "description": null
+    },
+    "two-young-girls-at-the-piano": {
+      "title": "피아노 앞의 두 소녀",
+      "description": null
+    },
+    "chrysanthemums": {
+      "title": "국화",
+      "description": null
+    },
+    "young-woman-sewing": {
+      "title": "바느질하는 젊은 여인",
+      "description": null
+    },
+    "lucie-berard-child-in-white": {
+      "title": "뤼시 베라르, 흰옷 입은 아이",
+      "description": null
+    },
+    "jean-renoir-sewing": {
+      "title": "바느질하는 장 르누아르",
+      "description": null
+    },
+    "the-laundress-renoir": {
+      "title": "세탁부",
+      "description": null
+    },
+    "young-woman-arranging-her-earring": {
+      "title": "귀걸이를 매만지는 젊은 여인",
+      "description": "르누아르가 말년에 순수한 인상주의에서 벗어나 부피감 있는 기념비적 인물을 그린 고전적 양식의 대표작이다. 들라크루아의 『알제의 여인들』 속 인물에서 영감을 받았을 수 있다."
+    },
+    "the-apple-seller": {
+      "title": "사과 파는 소녀",
+      "description": "시골 소녀가 르누아르의 아내 알린에게 사과를 건네는 장면으로, 밀짚모자 쓴 소년은 화가의 조카 에드몽일 수 있다. 부드러운 햇살과 유려한 붓질이 인물을 하나로 묶고, 뛰어오르는 개가 고요한 장면에 움직임을 더한다."
+    },
+    "roses-in-a-vase": {
+      "title": "꽃병의 장미",
+      "description": "붉은색부터 따뜻한 흰색, 연노랑, 분홍까지 다양한 색으로 장미 일곱 송이를 그린 정물화이다. 르누아르는 꽃을 그리면 머리가 쉰다고 말했고, 빠른 붓질과 얇게 문지른 배경에서 모네의 영향이 보인다."
+    },
+    "bathers-playing-with-a-crab": {
+      "title": "게와 노는 목욕하는 여인들",
+      "description": "1881년 이탈리아에서 르네상스 회화를 본 르누아르가 깜빡이는 빛과 단단한 형태를 합쳐 인상주의에 질서를 더하려 한 누드 연작의 하나이다. 그는 1883년부터 세상을 떠난 1919년까지 이 주제에 몰두했다."
+    },
+    "the-dancer": {
+      "title": "무용수",
+      "description": null
+    },
+    "head-of-a-young-girl": {
+      "title": "소녀의 머리",
+      "description": null
+    },
+    "woman-with-a-cat": {
+      "title": "고양이를 안은 여인",
+      "description": null
+    },
+    "oarsmen-at-chatou": {
+      "title": "샤투의 뱃사공들",
+      "description": null
+    },
+    "the-mussel-harvest": {
+      "title": "홍합 따기",
+      "description": null
+    },
+    "girl-with-a-basket-of-fish": {
+      "title": "생선 바구니를 든 소녀",
+      "description": null
+    },
+    "girl-with-a-basket-of-oranges": {
+      "title": "오렌지 바구니를 든 소녀",
+      "description": null
+    },
+    "madame-henriot": {
+      "title": "앙리오 부인",
+      "description": null
+    },
+    "girl-with-a-hoop": {
+      "title": "굴렁쇠를 든 소녀",
+      "description": null
+    },
+    "marie-murer": {
+      "title": "마리 뮈레르",
+      "description": null
+    },
+    "suzanne-valadon": {
+      "title": "쉬잔 발라동",
+      "description": null
+    },
+    "bather-arranging-her-hair": {
+      "title": "머리를 매만지는 목욕하는 여인",
+      "description": null
+    },
+    "diana": {
+      "title": "디아나",
+      "description": null
+    },
+    "a-girl-with-a-watering-can": {
+      "title": "물뿌리개를 든 소녀",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "parmigianino",
+  "name": "파르미자니노",
+  "name_en": "Parmigianino",
+  "nationality": "이탈리아",
+  "birth_year": 1503,
+  "death_year": 1540,
+  "summary": "파르미자니노(1503~1540)는 이탈리아 매너리즘의 화가이자 소묘가, 판화가이다. 본명은 지롤라모 프란체스코 마리아 마촐라이며, 파르마와 로마, 볼로냐에서 활동했다. 클리블랜드 미술관은 그를 에칭의 유연하고 표현적인 가능성을 처음 살린 화가로 꼽으며, 볼로냐에서는 키아로스쿠로 목판화 작업도 했다.",
+  "bio": {
+    "title": "파르미자니노의 생애와 작품 세계",
+    "content": "파르미자니노는 본명이 지롤라모 프란체스코 마리아 마촐라로, 1503년에 태어나 1540년에 세상을 떠난 이탈리아 매너리즘의 화가이자 소묘가, 판화가이다. 파르마에서 활동하다 1524년 로마로 갔고, 파르마와 로마에서 판화로 라파엘로 같은 존경하는 화가들의 작품을 연구했다. 1527년 로마 약탈 때 로마를 떠나 볼로냐로 옮겼고, 그곳에서 우고 다 카르피, 안토니오 다 트렌토와 함께 키아로스쿠로 목판화 작업을 시작했다. 1530년에는 파르마로 돌아왔다.\n\n클리블랜드 미술관은 그를 가장 중요한 매너리즘 화가 가운데 하나로 꼽고, 에칭의 유연하고 표현적인 가능성을 처음으로 살린 화가라고 설명한다. 당시 판화는 판각에서 온 평행선과 교차선이 기본이었는데, 1510년 무렵 새로 나온 에칭은 그 틀과 복제 판화가에 대한 의존에서 화가를 자유롭게 했다. 그는 이 기법으로 펜 소묘의 우아함과 즉흥성을 옮겼고, 그에게 귀속된 에칭 스무 점 가운데 『매장』이 걸작으로 꼽힌다.\n\n이 데이터에 실린 작품 30점은 에칭 한 점을 빼면 모두 소묘이고, 대부분 1520년대 초부터 1540년 사이에 그려졌다. 재료는 펜과 갈색 잉크에 갈색 담채를 더한 것이 가장 많고, 붉은 분필과 검은 분필 소묘가 그다음이며, 흰 과슈로 밝은 부분을 살린 것도 여럿이다. 주제는 십자가 처형, 그리스도의 탄생과 요셉의 꿈, 목자들의 경배, 성모자 같은 종교화와 메르쿠리우스, 디아나, 마르시아스, 루크레티아, 미네르바 같은 신화와 고대 인물이 고루 섞여 있다. 파르마 산타 마리아 델라 스테카타 성당의 모세와 하와를 위한 습작, 제단화 밑그림, 젊은이의 무덤 설계도처럼 큰 작업을 준비한 그림도 있고, 아이의 머리를 손질하는 여인이나 책 읽는 젊은이, 왼손과 손목 스케치처럼 일상의 인물과 신체를 관찰한 그림도 있다.",
+    "source_url": "https://clevelandart.org/art/1985.10",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "파르미자니노",
+    "파르미지아니노",
+    "파르메자니노",
+    "지롤라모 프란체스코 마리아 마촐라",
+    "프란체스코 마촐라",
+    "Parmigianino",
+    "Girolamo Francesco Maria Mazzola"
+  ],
+  "confusable": [],
+  "artworks": {
+    "group-of-nine-standing-figures": {
+      "title": "서 있는 아홉 인물",
+      "description": null
+    },
+    "lucretia": {
+      "title": "루크레티아",
+      "description": null
+    },
+    "kneeling-woman-lifting-her-hand-to-her-head": {
+      "title": "손을 머리로 올린 무릎 꿇은 여인",
+      "description": null
+    },
+    "mercury": {
+      "title": "메르쿠리우스",
+      "description": null
+    },
+    "three-feminine-heads": {
+      "title": "여인의 머리 셋",
+      "description": null
+    },
+    "the-fall-of-the-rebel-angels-recto": {
+      "title": "반역 천사들의 추락, 앞면",
+      "description": null
+    },
+    "jael-and-cisera-verso": {
+      "title": "야엘과 시스라로 추정되는 장면, 뒷면",
+      "description": null
+    },
+    "the-flaying-of-marsyas": {
+      "title": "마르시아스의 가죽 벗기기",
+      "description": null
+    },
+    "old-shepherd-leaning-on-a-staff": {
+      "title": "지팡이에 기댄 늙은 목자",
+      "description": null
+    },
+    "crucifixion": {
+      "title": "십자가 처형",
+      "description": null
+    },
+    "woman-delousing-a-child": {
+      "title": "아이의 이를 잡아 주는 여인",
+      "description": null
+    },
+    "page-serving-wine-or-the-painter-s-apprentice": {
+      "title": "포도주를 따르는 시동 또는 화가의 도제",
+      "description": null
+    },
+    "young-man-reading": {
+      "title": "책 읽는 젊은이",
+      "description": null
+    },
+    "sketch-of-left-hand-and-wrist": {
+      "title": "왼손과 손목 스케치",
+      "description": null
+    },
+    "the-nativity-with-the-dream-of-joseph": {
+      "title": "그리스도의 탄생과 요셉의 꿈",
+      "description": null
+    },
+    "male-nude-torso-with-raised-arms": {
+      "title": "팔을 든 남성 누드 상반신",
+      "description": null
+    },
+    "seated-goddess-diana-recto-studies-of-a-nude-male-torso-seen-from-the-rear-and-a": {
+      "title": "앉아 있는 여신 디아나, 앞면 / 뒤에서 본 남성 누드 상반신과 다리 습작, 뒷면",
+      "description": null
+    },
+    "the-virgin-walking-to-the-right-carrying-the-christ-child": {
+      "title": "아기 그리스도를 안고 오른쪽으로 걷는 성모",
+      "description": null
+    },
+    "roman-or-greek-warriors-celebrating-after-a-victory": {
+      "title": "승리를 축하하는 로마 또는 그리스 전사들",
+      "description": null
+    },
+    "nine-studies-of-the-moses-in-santa-maria-della-steccata-parma-recto-nine-studies": {
+      "title": "파르마 산타 마리아 델라 스테카타 성당의 모세 습작 아홉 점, 앞면 / 같은 성당의 하와 습작 아홉 점, 뒷면",
+      "description": null
+    },
+    "design-for-the-tomb-of-a-youth": {
+      "title": "젊은이의 무덤 설계",
+      "description": null
+    },
+    "madonna-and-child-recto-head-and-bust-of-saint-john-the-evangelist-verso": {
+      "title": "성모자, 앞면 / 복음사가 성 요한의 머리와 상반신, 뒷면",
+      "description": null
+    },
+    "the-adoration-of-the-shepherds-parmigianino": {
+      "title": "목자들의 경배",
+      "description": null
+    },
+    "justice-holding-scales": {
+      "title": "저울을 든 정의",
+      "description": null
+    },
+    "head-of-a-man-in-profile-to-right": {
+      "title": "오른쪽을 향한 남자의 옆얼굴",
+      "description": null
+    },
+    "head-of-a-bearded-man-in-profile-to-left-possibly-the-portrait-of-the-poet-giorg": {
+      "title": "왼쪽을 향한 수염 난 남자의 옆얼굴, 시인 조르조 안셀미의 초상으로 추정, 해골 같은 머리의 희미한 스케치와 함께",
+      "description": null
+    },
+    "bishop-saint-in-bust-length-cartoon-for-an-altarpiece": {
+      "title": "주교 성인 반신상, 제단화 밑그림",
+      "description": null
+    },
+    "seated-figure-of-mercury": {
+      "title": "앉아 있는 메르쿠리우스",
+      "description": null
+    },
+    "standing-female-figure-in-armor-drawing-her-sword-minerva-or-bellona": {
+      "title": "칼을 뽑는 갑옷 입은 여인 입상, 미네르바 또는 벨로나",
+      "description": null
+    },
+    "the-entombment-parmigianino": {
+      "title": "매장",
+      "description": "에칭의 유연하고 표현적인 가능성을 처음 살린 파르미자니노가 펜 소묘의 우아함과 즉흥성을 옮긴 판화이다. 그에게 귀속된 에칭 스무 점 가운데 걸작으로 꼽힌다."
+    }
+  }
+}

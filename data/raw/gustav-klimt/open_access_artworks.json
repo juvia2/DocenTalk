@@ -1,0 +1,28 @@
+{
+ "_comment": "공개 소장처 보충 작품(카드만). scripts.collect_open_access build 가 만든다.",
+ "collected_at": "2026-12-23",
+ "artworks": [
+  {
+   "slug": "mada-primavesi-1903-2000",
+   "artist_slug": "gustav-klimt",
+   "movement_slug": null,
+   "title": "메다 프리마베시",
+   "title_en": "Mäda Primavesi (1903–2000)",
+   "year_label": "1912–13",
+   "year_start": 1912,
+   "medium": "Oil on canvas",
+   "dimensions": "149.9 x 110.5 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/web-large/DP243354.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/436819",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "64.148",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436819",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Gift of André and Clara Mertens, in memory of her mother, Jenny Pulitzer Steiner, 1964",
+   "description_basis": null
+  }
+ ]
+}

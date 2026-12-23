@@ -1,0 +1,147 @@
+{
+  "slug": "william-merritt-chase",
+  "name": "윌리엄 메릿 체이스",
+  "name_en": "William Merritt Chase",
+  "nationality": "미국",
+  "birth_year": 1849,
+  "death_year": 1916,
+  "summary": "윌리엄 메릿 체이스(1849~1916)는 뉴욕을 중심으로 활동한 미국의 화가이자 판화가, 교육자이다. 뮌헨 유학 뒤 뉴욕에 교습 화실을 열었고, 롱아일랜드 시네콕에 여름 학교를 세워 학생들과 야외에서 그림을 그렸다. 초상과 바닷가 풍경, 정물을 유화와 파스텔로 그렸다.",
+  "bio": {
+    "title": "윌리엄 메릿 체이스의 생애와 작품 세계",
+    "content": "윌리엄 메릿 체이스는 1849년 윌리엄스버그에서 태어나 1916년 뉴욕에서 세상을 떠났다. 화가이자 판화가였고 초상화와 풍경화를 그렸으며, 교사와 강연자, 사진가로도 활동했다. 주된 활동지는 뉴욕이다.\n\n체이스는 뮌헨에서 유학한 뒤 뉴욕으로 돌아와 교습 화실을 열었다. 첫 제자는 도라 휠러였는데, 당시에는 여성을 개인 제자로 받는 미국 화가가 드물었다. 그가 그린 도라 휠러의 초상은 1883년 뮌헨 국제 현대미술전에서 금메달을 받았고 같은 해 파리에서도 전시되었다. 1891년부터 1902년까지는 롱아일랜드 동쪽 끝 시네콕에 여름 학교를 열었다. 클리블랜드 미술관은 체이스를 가장 영향력 있는 미국 인상주의 화가 가운데 한 사람으로 꼽고, 그와 학생들이 미국에서 가장 먼저 야외 회화에 나선 화가들에 속하며 이 학교가 미국에 인상주의를 퍼뜨리는 데 큰 역할을 했다고 설명한다.\n\n여기 실린 작품은 1875년 무렵부터 1910년까지에 걸쳐 있고 대부분 유화이다. 1880년대에는 도시 공원과 프로스펙트 공원, 브루클린이나 뉴욕항 주변의 바다를 그렸는데, 클리블랜드 미술관은 그의 작은 항구 그림들이 당시로서는 드물게 간결한 구도였다고 소개한다. 1890년대에는 바닷가와 바람 부는 모래밭, 꽃 따는 장면 같은 야외 풍경과 1887년에 태어난 딸 앨리스를 비롯한 인물 초상이 많다. 제임스 애벗 맥닐 휘슬러와 카르멘시타의 초상, 물고기 정물, 파스텔화와 에칭, 모노타이프도 남겼다.",
+    "source_url": "https://clevelandart.org/art/1938.333",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "체이스",
+    "윌리엄 체이스",
+    "윌리엄 메릿 체이스",
+    "윌리엄 메리트 체이스",
+    "William Merritt Chase",
+    "William Chase",
+    "Chase"
+  ],
+  "confusable": [],
+  "artworks": {
+    "a-city-park": {
+      "title": "도시 공원",
+      "description": null
+    },
+    "portrait-of-dora-wheeler": {
+      "title": "도라 휠러의 초상",
+      "description": "체이스가 뮌헨 유학에서 돌아와 뉴욕에 연 교습 화실의 첫 제자 도라 휠러를 그렸다. 배경을 채운 자수 비단 태피스트리는 직물을 디자인한 그녀의 일을 가리키며, 이 초상은 1883년 뮌헨 국제 현대미술전에서 금메달을 받았다."
+    },
+    "at-the-seaside": {
+      "title": "바닷가에서",
+      "description": null
+    },
+    "wind-swept-sands": {
+      "title": "바람 부는 모래밭",
+      "description": null
+    },
+    "marine": {
+      "title": "바다 풍경",
+      "description": "체이스가 그린 작은 항구 풍경 가운데 하나로, 당시로서는 드물게 간결한 구도이다. 한 비평가는 이런 그림에는 액자값을 할 만큼 담긴 것이 없다고 불평했다."
+    },
+    "the-old-road-to-the-sea": {
+      "title": "바다로 가는 옛길",
+      "description": "체이스가 롱아일랜드 시네콕에 연 여름 학교 시절의 그림으로, 다양한 붓질과 따뜻한 색으로 여름날 빛이 감도는 넓은 풍경을 그렸다. 클리블랜드 미술관은 시네콕에서 그린 작품 가운데 손꼽히는 작품으로 본다."
+    },
+    "portrait-of-my-daughter-alice": {
+      "title": "내 딸 앨리스의 초상",
+      "description": "1887년에 태어난 딸 앨리스 디외도네 체이스를 그린 초상이다. 체이스 가족은 앨리스를 코지라는 애칭으로 불렀다."
+    },
+    "gray-day-on-the-bay": {
+      "title": "만의 흐린 날",
+      "description": "브루클린이나 뉴욕항 주변 산업 지역에서 그린 그림이다. 주로 석탄을 때서 점점 심해지던 대기 오염의 영향이 화면에 드러나 보인다."
+    },
+    "a-friendly-call": {
+      "title": "다정한 방문",
+      "description": null
+    },
+    "gathering-autumn-flowers": {
+      "title": "가을꽃 따기",
+      "description": null
+    },
+    "alice": {
+      "title": "앨리스",
+      "description": null
+    },
+    "carmencita": {
+      "title": "카르멘시타",
+      "description": null
+    },
+    "edward-guthrie-kennedy-chase": {
+      "title": "에드워드 거스리 케네디",
+      "description": null
+    },
+    "fish": {
+      "title": "물고기",
+      "description": null
+    },
+    "for-the-little-one": {
+      "title": "아기를 위하여",
+      "description": null
+    },
+    "james-abbott-mcneill-whistler": {
+      "title": "제임스 애벗 맥닐 휘슬러",
+      "description": null
+    },
+    "lady-in-black": {
+      "title": "검은 옷의 여인",
+      "description": null
+    },
+    "alice-gerson-in-prospect-park": {
+      "title": "프로스펙트 공원의 앨리스 거슨",
+      "description": null
+    },
+    "bessie-potter": {
+      "title": "베시 포터",
+      "description": null
+    },
+    "pink-azalea-chinese-vase": {
+      "title": "분홍 아잘레아와 중국 꽃병",
+      "description": null
+    },
+    "roland": {
+      "title": "롤랜드",
+      "description": null
+    },
+    "seventeenth-century-lady": {
+      "title": "17세기 여인",
+      "description": null
+    },
+    "still-life-fish": {
+      "title": "물고기 정물",
+      "description": null
+    },
+    "venetian-lace-making": {
+      "title": "베네치아의 레이스 뜨기",
+      "description": null
+    },
+    "study-of-flesh-color-and-gold": {
+      "title": "살색과 금색의 습작",
+      "description": null
+    },
+    "self-portrait-chase": {
+      "title": "자화상",
+      "description": null
+    },
+    "gathering-flowers-shinnecock-long-island": {
+      "title": "꽃 따기, 롱아일랜드 시네콕",
+      "description": null
+    },
+    "keying-up-the-court-jester": {
+      "title": "마음 다잡기, 궁정 광대",
+      "description": null
+    },
+    "keying-up": {
+      "title": "마음 다잡기",
+      "description": null
+    },
+    "head-of-a-boy-chase": {
+      "title": "소년의 머리",
+      "description": null
+    }
+  }
+}

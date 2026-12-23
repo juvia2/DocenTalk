@@ -1,0 +1,148 @@
+{
+  "slug": "george-bellows",
+  "name": "조지 벨로스",
+  "name_en": "George Bellows",
+  "nationality": "미국",
+  "birth_year": 1882,
+  "death_year": 1925,
+  "summary": "조지 벨로스(1882~1925)는 미국의 화가이자 석판화가, 삽화가이다. 오하이오주 콜럼버스에서 자라 대학에서 야구와 농구 대표 선수로 뛰었으나, 미술을 택해 뉴욕으로 옮겨 그림을 공부했다. 샤키 클럽의 스태그 경기 같은 권투 그림으로 짧은 기간에 같은 세대를 대표하는 화가가 되었고, 42세에 맹장 파열 합병증으로 세상을 떠났다.",
+  "bio": {
+    "title": "조지 벨로스의 생애와 작품 세계",
+    "content": "조지 벨로스는 1882년에 태어나 1925년에 세상을 떠난 미국의 화가이다. 화가이자 소묘가, 판화가, 석판화가, 삽화가였고 풍경화도 그렸다.\n\n그는 오하이오주 콜럼버스에서 나고 자랐다. 어려서부터 야구와 농구를 했고, 오하이오 주립대학교에서 두 종목 모두 대표 선수로 뛸 만큼 실력이 있었다. 일부 기록에 따르면 신시내티 레즈의 스카우트가 유격수로서 그의 재능을 눈여겨보았다고 한다. 그러나 그는 미술을 택해 대학 3학년을 마친 뒤 뉴욕으로 가 그림을 공부했다. 클리블랜드 미술관은 그가 매우 짧은 기간에 같은 세대를 이끄는 화가가 되었고, 샤키 클럽의 스태그 경기 같은 권투 그림이 그 명성을 키웠다고 설명한다. 스스로 뛰어난 운동선수였던 만큼 스포츠를 다루기에 잘 맞는 화가였다는 것이다. 말년에는 친구들과 테니스와 당구를 즐겼다. 맹장이 터진 뒤 생긴 합병증으로 42세에 세상을 떠났다.\n\n여기 실린 작품은 1907년부터 1924년까지의 유화와 소묘로, 크레용과 분필, 흑연 소묘가 대부분이다. 권투 경기와 권투 선수의 팔, 거리 싸움 같은 격렬한 장면, 브루클린 다리 근처 고가 철도 아래의 겨울, 허드슨강 같은 뉴욕 풍경, 강가에서 노는 소년들을 위한 습작이 있다. 1918년에는 제1차 세계대전을 다룬 그림을 그렸고, 1920년대에는 가족과 지인의 초상 스케치, 누드, 우드스톡의 시골 풍경을 많이 그렸다.",
+    "source_url": "https://clevelandart.org/art/1922.1133",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "벨로스",
+    "조지 벨로스",
+    "조지 벨로우스",
+    "벨로우스",
+    "조지 웨슬리 벨로스",
+    "George Bellows",
+    "George Wesley Bellows",
+    "Bellows"
+  ],
+  "confusable": [],
+  "artworks": {
+    "love-of-winter": {
+      "title": "겨울 사랑",
+      "description": null
+    },
+    "stag-at-sharkey-s": {
+      "title": "샤키 클럽의 스태그 경기",
+      "description": "벨로스의 작업실 근처, 뒷방에 권투 링이 있던 샤키 운동 클럽의 경기를 그렸다. 당시 뉴욕에서는 공개 권투가 불법이어서, 회원이 아닌 선수는 임시 회원인 스태그로 등록해 사적인 경기에 나섰다."
+    },
+    "boy-in-a-blue-coat": {
+      "title": "파란 코트를 입은 소년",
+      "description": "1915년 7월 메인주 오건킷에서 그린 초상화이다. 비 오는 날이 잦아 벨로스는 주로 실내에서 초상화를 그렸고, 이 모델이 누구인지는 알려지지 않았다."
+    },
+    "the-germans-arrive": {
+      "title": "독일군이 오다",
+      "description": null
+    },
+    "up-the-hudson": {
+      "title": "허드슨강을 거슬러",
+      "description": null
+    },
+    "dance-at-insane-asylum": {
+      "title": "정신병원의 춤",
+      "description": null
+    },
+    "seated-boy": {
+      "title": "앉아 있는 소년",
+      "description": "석판화 스플린터 비치나 강변, 또는 관련 그림 속 소년들을 위한 습작으로 보인다. 빠른 스케치로 소년의 마르고 다부진 몸과 재빠른 눈길을 잡아냈다."
+    },
+    "the-donkey-cart": {
+      "title": "당나귀 수레",
+      "description": null
+    },
+    "family-in-a-surrey": {
+      "title": "사륜마차를 탄 가족",
+      "description": null
+    },
+    "caricature-of-adam-and-eve-and-two-female-portrait-sketches": {
+      "title": "아담과 하와 캐리커처와 여성 초상 스케치 두 점",
+      "description": null
+    },
+    "sketches-of-heads-including-one-of-chester-dale": {
+      "title": "체스터 데일을 포함한 얼굴 스케치",
+      "description": null
+    },
+    "sketches-of-three-female-heads-recto": {
+      "title": "세 여인의 얼굴 스케치(앞면)",
+      "description": null
+    },
+    "elsie-speicher-verso": {
+      "title": "엘시 스파이커(뒷면)",
+      "description": null
+    },
+    "anne-and-her-mother": {
+      "title": "앤과 어머니",
+      "description": null
+    },
+    "study-for-mr-and-mrs-philip-wase": {
+      "title": "필립 와스 부부를 위한 습작",
+      "description": null
+    },
+    "an-irish-girl": {
+      "title": "아일랜드 소녀",
+      "description": null
+    },
+    "the-kindliness-came-not-from-her": {
+      "title": "그 친절은 그녀에게서 나온 것이 아니었다",
+      "description": null
+    },
+    "lady-of-1860-the-actress": {
+      "title": "1860년의 숙녀, 여배우",
+      "description": null
+    },
+    "nude-girl-reclining": {
+      "title": "누워 있는 누드 소녀",
+      "description": null
+    },
+    "dancing-town-the-top-of-the-world": {
+      "title": "춤추는 마을, 세상의 꼭대기",
+      "description": null
+    },
+    "a-winter-day-under-the-elevated-near-brooklyn-bridge": {
+      "title": "겨울날, 브루클린 다리 근처 고가 철도 아래",
+      "description": null
+    },
+    "woodstock-road-woodstock-new-york": {
+      "title": "뉴욕주 우드스톡의 우드스톡 길",
+      "description": null
+    },
+    "studies-of-jean": {
+      "title": "진 습작",
+      "description": null
+    },
+    "arms-of-a-boxer": {
+      "title": "권투 선수의 팔",
+      "description": null
+    },
+    "study-for-nude-with-hexagonal-quilt": {
+      "title": "육각형 무늬 퀼트와 누드를 위한 습작",
+      "description": null
+    },
+    "street-fight-recto": {
+      "title": "거리 싸움(앞면)",
+      "description": null
+    },
+    "society-ball-verso": {
+      "title": "사교 무도회(뒷면)",
+      "description": null
+    },
+    "ghost-of-sergeant-pelly": {
+      "title": "펠리 병장의 유령",
+      "description": null
+    },
+    "study-for-riverfront-no-1": {
+      "title": "강변 1번을 위한 습작",
+      "description": null
+    },
+    "the-eve-of-victory": {
+      "title": "승리 전야",
+      "description": null
+    }
+  }
+}

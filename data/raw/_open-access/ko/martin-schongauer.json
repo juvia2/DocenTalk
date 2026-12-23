@@ -1,0 +1,147 @@
+{
+  "slug": "martin-schongauer",
+  "name": "마르틴 숀가우어",
+  "name_en": "Martin Schongauer",
+  "nationality": "독일",
+  "birth_year": 1450,
+  "death_year": 1491,
+  "summary": "마르틴 숀가우어(1450년경~1491)는 콜마르에서 태어나 라인강 유역에서 활동한 독일 판화가이자 화가이다. 1470년 무렵부터 M+S 모노그램을 새긴 동판화 116점을 남겼으며, 15세기 마지막 사반세기 유럽에서 가장 솜씨 좋고 영향력 큰 판화가로 꼽힌다. 뒤러와 이탈리아 판화가들이 그의 판화를 본떴다.",
+  "bio": {
+    "title": "마르틴 숀가우어의 생애와 작품 세계",
+    "content": "마르틴 숀가우어는 1450년 무렵 콜마르에서 태어났다. 아우크스부르크 출신 금세공인인 아버지 카스파르 숀가우어 밑에서 처음 일을 배웠고, 1465년 라이프치히 대학에 입학했다가 1년 만에 콜마르로 돌아왔다. 1466년부터 1469년까지 화가 카스파르 이젠만에게 그림을 배운 뒤 라인강을 따라 쾰른, 부르고뉴, 네덜란드를 여행했다. 1489년 브라이자흐의 시민이 되었고, 1491년 그곳에서 아마도 흑사병으로 세상을 떠났다. 출생 연도는 기록에 따라 1430년 무렵으로도 적힌다.\n\n남은 회화는 많지 않지만 동판화는 116점에 이른다. 모두 연도가 없고 M+S 모노그램이 새겨져 있다. 시카고 미술관은 그가 동판화에 새로운 명암의 깊이와 질감 표현을 들여와 판화 발전에 결정적 역할을 했다고 설명한다. 이 미술관에 따르면 향로의 정교한 장식에는 금세공 수련이, 성모의 죽음과 갈보리로 가는 길의 복잡한 공간과 덩어리감에는 회화 작업이 드러나며, 성 세바스티아누스에 이르러서는 흰 종이 위 검은 선의 아름다움이 앞에 나선다.\n\n그의 판화는 국경을 넘어 퍼졌다. 이스라헬 판 메케넴은 그의 판화 58점을 다시 새겼고, 알브레히트 뒤러와 이탈리아 판화가들도 그를 본떴다. 1487년 피렌체에서 미켈란젤로는 성 안토니우스의 유혹 인쇄본을 보고 그대로 옮겨 그렸는데, 이것이 미켈란젤로의 첫 회화로 알려져 있다. 여기 실린 작품은 소묘 세 점을 빼면 모두 동판화이며, 슬기로운 처녀와 어리석은 처녀 연작, 야인이 든 문장 방패 같은 장식 도안이 많다.",
+    "source_url": "https://www.artic.edu/artworks/86268",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": [
+    "숀가우어",
+    "마르틴 숀가우어",
+    "마르틴 쇤가우어",
+    "쇤가우어",
+    "마틴 숀가우어",
+    "Martin Schongauer",
+    "Schongauer"
+  ],
+  "confusable": [],
+  "artworks": {
+    "bust-of-a-man-in-a-hat-gazing-upward": {
+      "title": "위를 올려다보는 모자 쓴 남자의 흉상",
+      "description": null
+    },
+    "christ-carrying-the-cross": {
+      "title": "십자가를 지고 가는 그리스도",
+      "description": null
+    },
+    "the-censer": {
+      "title": "향로",
+      "description": null
+    },
+    "bust-of-a-monk-assisting-at-communion": {
+      "title": "영성체를 돕는 수도사의 흉상",
+      "description": null
+    },
+    "young-woman-wearing-a-scarf": {
+      "title": "스카프를 두른 젊은 여인",
+      "description": null
+    },
+    "the-first-wise-virgin": {
+      "title": "첫째 슬기로운 처녀",
+      "description": null
+    },
+    "saint-george": {
+      "title": "성 게오르기우스",
+      "description": null
+    },
+    "the-lion-of-saint-mark": {
+      "title": "성 마르코의 사자",
+      "description": null
+    },
+    "the-elephant": {
+      "title": "코끼리",
+      "description": null
+    },
+    "the-fourth-wise-virgin": {
+      "title": "넷째 슬기로운 처녀",
+      "description": null
+    },
+    "the-second-foolish-virgin": {
+      "title": "둘째 어리석은 처녀",
+      "description": null
+    },
+    "christ-blessing-the-virgin": {
+      "title": "성모를 축복하는 그리스도",
+      "description": null
+    },
+    "the-road-to-calvary": {
+      "title": "갈보리로 가는 길",
+      "description": null
+    },
+    "st-sebastian": {
+      "title": "성 세바스티아누스",
+      "description": null
+    },
+    "the-virgin-of-the-annunciation": {
+      "title": "수태고지의 성모",
+      "description": null
+    },
+    "the-death-of-the-virgin": {
+      "title": "성모의 죽음",
+      "description": null
+    },
+    "the-first-foolish-virgin": {
+      "title": "첫째 어리석은 처녀",
+      "description": null
+    },
+    "the-flight-into-egypt": {
+      "title": "이집트로의 피신",
+      "description": null
+    },
+    "two-shields-with-a-hare-and-a-moor-s-head-held-by-a-wild-man": {
+      "title": "야인이 든 토끼와 무어인 머리 문장 방패 두 개",
+      "description": null
+    },
+    "the-third-foolish-virgin": {
+      "title": "셋째 어리석은 처녀",
+      "description": null
+    },
+    "the-censer-schongauer": {
+      "title": "향로",
+      "description": null
+    },
+    "shield-with-a-greyhound-held-by-a-wild-man": {
+      "title": "야인이 든 그레이하운드 문장 방패",
+      "description": null
+    },
+    "the-fifth-foolish-virgin": {
+      "title": "다섯째 어리석은 처녀",
+      "description": null
+    },
+    "the-second-wise-virgin": {
+      "title": "둘째 슬기로운 처녀",
+      "description": null
+    },
+    "the-fifth-wise-virgin": {
+      "title": "다섯째 슬기로운 처녀",
+      "description": null
+    },
+    "the-baptism-of-christ-schongauer": {
+      "title": "그리스도의 세례",
+      "description": null
+    },
+    "shield-with-a-lion-s-head-held-by-a-wild-woman": {
+      "title": "야인 여인이 든 사자 머리 문장 방패",
+      "description": null
+    },
+    "bishop-s-crosier": {
+      "title": "주교 지팡이",
+      "description": null
+    },
+    "shield-with-a-unicorn-held-by-a-lady": {
+      "title": "귀부인이 든 일각수 문장 방패",
+      "description": null
+    },
+    "the-third-wise-virgin": {
+      "title": "셋째 슬기로운 처녀",
+      "description": null
+    }
+  }
+}

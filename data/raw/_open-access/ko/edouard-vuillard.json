@@ -1,0 +1,147 @@
+{
+  "slug": "edouard-vuillard",
+  "name": "에두아르 뷔야르",
+  "name_en": "Édouard Vuillard",
+  "nationality": "프랑스",
+  "birth_year": 1868,
+  "death_year": 1940,
+  "summary": "에두아르 뷔야르(1868~1940)는 프랑스 퀴조에서 태어나 라볼에서 세상을 떠난 화가이자 판화가이다. 1889년 모리스 드니의 권유로 나비파에 합류해 장식적인 무늬와 색으로 어머니와 누나가 있는 실내 정경을 그렸다. 뒤에는 공공 장식화와 초상 주문을 맡았고 프랑스 학사원 회원으로 뽑혔다.",
+  "bio": {
+    "title": "에두아르 뷔야르의 생애와 작품 세계",
+    "content": "에두아르 뷔야르는 1868년 프랑스 퀴조에서 태어났다. 리세 콩도르세를 다닌 뒤 역사화가 디오젠 마이야르의 작업실에 들어갔고, 1886년 아카데미 쥘리앙에서 토니 로베르플뢰리와 부그로에게 배웠다. 이듬해 에콜 데 보자르에 들어가 잠시 제롬의 작업실에 있었으며, 이 무렵 17세기 네덜란드 회화와 샤르댕을 공부했다.\n\n1889년 친구인 화가이자 이론가 모리스 드니의 권유로 새로 생긴 나비파에 합류했다. 나비파는 고갱과 에밀 베르나르가 처음 내세운 종합주의에 바탕을 두어, 자연을 보고 그리기보다 기억에 기대어 그리고자 했다. 초기 작품은 무늬와 밝은 색에 몰두해 대상의 입체감을 지웠지만, 1892년 무렵에는 상징주의 연극에서 본 독특한 조명을 따라 색이 차분해졌다. 이때 알렉상드르 나탕송의 식당 패널 아홉 점과 앙리 바케 박사의 서재 장식 패널 네 점 같은 첫 큰 주문을 받았다. 클리블랜드 미술관은 그가 1890년대 초 어머니와 누나 마리를 실내 장면에 거듭 그렸다고 설명한다.\n\n1898년 베네치아와 피렌체를 찾았고, 이듬해 같은 나비파인 보나르와 런던에 다녀온 뒤 밀라노, 베네치아, 스페인도 여행했다. 1912년 파리 코메디 데 샹젤리제 극장 휴게실 패널로 첫 공공 주문을 받았고, 이 시기 나비파의 종합주의를 넘어 보다 전통적인 원근법으로 돌아가며 초상 주문도 받았다. 1936년 제네바 국제연맹 본부 팔레 데 나시옹의 벽화를 맡았고 이어 프랑스 학사원 회원이 되었다. 1940년 라볼에서 세상을 떠났다.",
+    "source_url": "https://clevelandart.org/art/1953.212",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "뷔야르",
+    "에두아르 뷔야르",
+    "에두아르 뷰야르",
+    "뷰야르",
+    "Édouard Vuillard",
+    "Edouard Vuillard",
+    "Vuillard"
+  ],
+  "confusable": [],
+  "artworks": {
+    "under-the-trees-from-the-public-gardens": {
+      "title": "나무 아래에서, 《공원》",
+      "description": "튈르리 정원과 불로뉴 숲에서 노는 아이들을 그린 아홉 폭 장식 연작의 한 점이다. 나무 뒤에 숨은 소녀의 숨바꼭질을 색색의 장식 띠로 배치해 태피스트리 같은 화면을 이루었다."
+    },
+    "woman-ironing": {
+      "title": "다림질하는 여인",
+      "description": "옷을 다리는 여인의 옆얼굴과 왼손의 컵에 가느다란 빛이 비치는 간결한 그림이다. 비좁은 파리 아파트에서 코르셋과 옷을 만들던 어머니와 누나를 관찰해 그린 연작에 속한다."
+    },
+    "cafe-wepler": {
+      "title": "카페 웨플레르",
+      "description": "파리 몽마르트르 클리시 광장에 있는 큰 브라스리 웨플레르를 그렸다. 층이 다른 여러 방으로 이루어진 이곳은 피카소와 모딜리아니 같은 예술가들이 드나들던 곳이다."
+    },
+    "at-the-cafe-vuillard": {
+      "title": "카페에서",
+      "description": "파리 카페의 두 여인을 따뜻한 색과 가스등 불빛으로 감싸 고요한 분위기를 살린 그림이다. 1890년대 함께 그림을 그린 친구 발로통의 떠들썩한 비스트로와는 분위기가 사뭇 다르다."
+    },
+    "luncheon-annette-and-her-grandmother": {
+      "title": "점심(아네트와 할머니)",
+      "description": "파리 아파트에서 뷔야르의 어머니가 손녀 아네트 루셀에게 밥을 먹이는 장면이다. 가파르게 내려다보는 시점 덕에 관람자는 어머니 어깨 너머로 보는 화가의 자리에 서게 된다."
+    },
+    "andre-benac": {
+      "title": "앙드레 베나크",
+      "description": "파리 전력 배급 회사가 사장 앙드레 베나크의 레지옹 도뇌르 대십자 훈장 수훈을 기념해 주문한 초상이다. 나비파로 성공한 뒤 뷔야르는 부유한 후원자들에게 사실적인 초상을 주문받았다."
+    },
+    "orchard": {
+      "title": "과수원",
+      "description": "유기적인 붓질로 그린 나무가 곧게 나뉜 농지와 대비를 이룬다. 강을 따라 함께 걸었던 기억을 적은 뮤즈 미시아 나탕송의 글을 떠올리게 하는 장면이다."
+    },
+    "theodore-duret": {
+      "title": "테오도르 뒤레",
+      "description": null
+    },
+    "repast-in-a-garden": {
+      "title": "정원의 식사",
+      "description": null
+    },
+    "child-wearing-a-red-scarf": {
+      "title": "빨간 목도리를 두른 아이",
+      "description": null
+    },
+    "woman-at-her-toilette-vuillard": {
+      "title": "몸단장하는 여인",
+      "description": null
+    },
+    "the-conversation": {
+      "title": "대화",
+      "description": null
+    },
+    "woman-in-black": {
+      "title": "검은 옷의 여인",
+      "description": null
+    },
+    "two-women-drinking-coffee": {
+      "title": "커피를 마시는 두 여인",
+      "description": null
+    },
+    "the-yellow-curtain": {
+      "title": "노란 커튼",
+      "description": null
+    },
+    "woman-sitting-by-the-fireside": {
+      "title": "난롯가에 앉은 여인",
+      "description": null
+    },
+    "breakfast": {
+      "title": "아침 식사",
+      "description": null
+    },
+    "the-artist-s-paint-box-and-moss-roses": {
+      "title": "화가의 물감 상자와 이끼장미",
+      "description": null
+    },
+    "vase-of-flowers-on-a-mantelpiece": {
+      "title": "벽난로 선반 위의 꽃병",
+      "description": null
+    },
+    "woman-in-a-striped-dress": {
+      "title": "줄무늬 옷을 입은 여인",
+      "description": null
+    },
+    "on-the-beach": {
+      "title": "해변에서",
+      "description": null
+    },
+    "women-sewing": {
+      "title": "바느질하는 여인들",
+      "description": null
+    },
+    "the-beach-at-saint-jacut": {
+      "title": "생자퀴 해변",
+      "description": "1909년 여름 해수욕지 생자퀴드라메르에서 그린 그림이다. 끝없이 펼쳐진 하늘과 같은 회색 옷을 입고 홀로 앉은 여인으로 해변의 외딴 느낌을 강조했다."
+    },
+    "in-front-of-the-mirror-recto": {
+      "title": "거울 앞에서(앞면)",
+      "description": "거울 앞에 서서 머리를 매만지듯 두 팔을 올린 누나 마리를 그린 파스텔화이다. 같은 장면을 그린 파스텔과 유화가 따로 있으며, 뒷면에는 남성 누드 목탄 습작이 있다."
+    },
+    "in-front-of-the-mirror-recto-reclining-male-nude-verso": {
+      "title": "거울 앞에서(앞면), 누워 있는 남성 누드(뒷면)",
+      "description": "앞면에는 거울 앞에서 머리를 매만지듯 두 팔을 올린 누나 마리를, 뒷면에는 남성 누드 목탄 습작을 그린 종이이다. 화가가 종이를 다시 썼음을 보여 준다."
+    },
+    "reclining-male-nude-verso": {
+      "title": "누워 있는 남성 누드(뒷면)",
+      "description": "거울 앞에 선 누나 마리를 그린 파스텔화의 뒷면에 있는 남성 누드 목탄 습작이다. 화가가 앞서 쓴 종이를 다시 썼음을 보여 준다."
+    },
+    "two-nude-figure-studies": {
+      "title": "누드 인물 습작 두 점",
+      "description": null
+    },
+    "madame-v-sleeping": {
+      "title": "잠든 V 부인",
+      "description": null
+    },
+    "the-square": {
+      "title": "광장",
+      "description": null
+    },
+    "four-ladies-with-fancy-hats": {
+      "title": "멋진 모자를 쓴 네 여인",
+      "description": null
+    }
+  }
+}

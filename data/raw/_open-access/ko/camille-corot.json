@@ -1,0 +1,150 @@
+{
+  "slug": "camille-corot",
+  "name": "카미유 코로",
+  "name_en": "Camille Corot",
+  "nationality": "프랑스",
+  "birth_year": 1796,
+  "death_year": 1875,
+  "summary": "카미유 코로(1796~1875)는 파리에서 태어나 파리에서 세상을 떠난 프랑스 풍경화가이다. 이탈리아에서 그린 밝은 풍경으로 출발해, 야외 습작을 바탕으로 구도와 빛을 자유롭게 바꾼 풍경을 그렸다. 바르비종과 파리에서 활동했고 석판화와 사진 작업도 했다. 퐁텐블로 숲과 빌다브레의 연못을 즐겨 그렸다.",
+  "bio": {
+    "title": "카미유 코로의 생애와 작품 세계",
+    "content": "카미유 코로는 1796년 파리에서 태어나 1875년 파리에서 세상을 떠난 프랑스 화가이다. 풍경화가이자 소묘가, 석판화가로 일했고 사진 작업도 했으며 바르비종과 파리에서 활동했다. 아버지를 따라 옷감 장사에 8년 동안 종사하다가, 1821년 여동생이 세상을 떠나 그 몫의 연금이 생기자 그림에 전념했다. 1822년 풍경화가 아실에트나 미샬롱에게, 그해 미샬롱이 일찍 죽은 뒤로는 베르탱에게 배웠다. 미샬롱이 자주 찾던 바르비종 마을과 퐁텐블로 숲은 훗날 코로와 바르비종파 화가들의 중요한 주제가 되었다.\n\n1825년 처음 이탈리아로 가서 여러 나라 화가들과 어울렸고, 1827년 로마에서 파리 살롱에 처음 출품했다. 초기 이탈리아 풍경은 그늘이 적고 밝고 따뜻한 빛이 특징이다. 1840년대에는 중경에 큰 인물을 두고 빛을 더 복잡하게 다루며 초록과 갈색의 차분한 색으로 옮겨 갔다. 야외 습작을 완성작의 바탕으로 삼되 구도와 빛, 색은 자유롭게 바꾸었고, 몇 해 전에 그린 풍경에 인물을 더하거나 동료 화가에게 인물을 그려 달라고 하기도 했다.\n\n여기 실린 작품 30점은 모두 유화이다. 로마 근교 캄파냐와 볼테라, 네미 호수 같은 이탈리아 풍경, 퐁텐블로 숲, 파리 서쪽 빌다브레의 연못이 많고, 1860~1870년대에는 만돌린을 든 여인과 책 읽는 여인 같은 인물화도 그렸다.\n\n클리블랜드 미술관은 예전 전기 작가들이 코로를 상업과 거리를 둔 소박한 화가로 그렸지만 최근 연구로 이 시각이 크게 바뀌었다고 설명한다. 코로가 인상주의의 급진적 작업, 특히 도시와 교외라는 당대 주제를 받아들이지 않고 산업화와 동떨어진 시골 풍경을 그렸다는 것이다.",
+    "source_url": "https://clevelandart.org/art/1944.80",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "코로",
+    "카미유 코로",
+    "까미유 코로",
+    "장바티스트 카미유 코로",
+    "장 바티스트 카미유 코로",
+    "Camille Corot",
+    "Jean-Baptiste-Camille Corot",
+    "Corot"
+  ],
+  "confusable": [
+    "카미유 피사로 (같은 이름, 다른 작가)"
+  ],
+  "artworks": {
+    "interrupted-reading": {
+      "title": "중단된 독서",
+      "description": null
+    },
+    "la-cervara-the-roman-campagna": {
+      "title": "라 체르바라, 로마 캄파냐",
+      "description": "야외에서 그린 소묘와 유화 습작을 바탕으로 한 큰 유화이다. 대각선을 따라 멀리 물러나는 형태로 짜인 구도가 코로의 초기 양식을 보여 준다."
+    },
+    "hagar-in-the-wilderness": {
+      "title": "광야의 하갈",
+      "description": null
+    },
+    "sibylle": {
+      "title": "시빌",
+      "description": null
+    },
+    "diana-and-actaeon-diana-surprised-in-her-bath": {
+      "title": "디아나와 악타이온, 목욕하다 들킨 디아나",
+      "description": null
+    },
+    "souvenir-of-the-environs-of-lake-nemi": {
+      "title": "네미 호수 근처의 추억",
+      "description": null
+    },
+    "lormes-goat-girl-sitting-beside-a-stream-in-a-forest": {
+      "title": "로름, 숲속 시냇가에 앉은 염소 치는 소녀",
+      "description": "1842년 여름 부르고뉴 모르방 지방의 마을 로름에서 그린 숲 풍경이다. 굽은 나무줄기에 기대앉은 인물보다 화면을 가로지르며 얽힌 줄기와 가지가 더 눈에 띈다."
+    },
+    "pond-at-ville-d-avray": {
+      "title": "빌다브레의 연못",
+      "description": "파리 서쪽 빌다브레의 집 근처 연못을 부드럽고 흐릿한 형태와 은은한 은빛으로 그린 후기 양식의 풍경이다. 평생의 자연 관찰과 향수 어린 기억이 어우러진다."
+    },
+    "willows-and-farmhouse-at-sainte-catherine-les-arras": {
+      "title": "생트카트린레자라스의 버드나무와 농가",
+      "description": "1871년 아라스에 머물 때 그린 그림으로, 고요한 물과 하늘, 빛이 어린 나무가 코로에게 대중적 성공을 안긴 양식을 보여 준다."
+    },
+    "the-pond-at-the-entrance-of-the-woods": {
+      "title": "숲 어귀의 연못",
+      "description": "큰 나무에 둘러싸인 빌다브레의 연못을 그린 풍경으로, 흐릿한 빛과 절제된 색, 작은 농민과 흰 염소가 1860~1870년대 후기 양식의 특징이다."
+    },
+    "corot-s-studio-woman-seated-before-an-easel-a-mandolin-in-her-hand": {
+      "title": "코로의 화실, 만돌린을 들고 이젤 앞에 앉은 여인",
+      "description": null
+    },
+    "the-forest-of-coubron": {
+      "title": "쿠브롱 숲",
+      "description": null
+    },
+    "view-near-epernon": {
+      "title": "에페르농 근처 풍경",
+      "description": null
+    },
+    "the-eel-gatherers": {
+      "title": "뱀장어 잡는 사람들",
+      "description": null
+    },
+    "river-view": {
+      "title": "강 풍경",
+      "description": null
+    },
+    "gypsy-woman-with-mandolin": {
+      "title": "만돌린을 든 집시 여인",
+      "description": null
+    },
+    "italian-woman-la-morieri": {
+      "title": "이탈리아 여인, 라 모리에리",
+      "description": null
+    },
+    "ville-d-avray": {
+      "title": "빌다브레",
+      "description": null
+    },
+    "saint-sebastian-succored-by-the-holy-women": {
+      "title": "성녀들의 간호를 받는 성 세바스티아누스",
+      "description": null
+    },
+    "italian-peasant-boy": {
+      "title": "이탈리아 농민 소년",
+      "description": null
+    },
+    "portrait-of-a-young-girl": {
+      "title": "소녀의 초상",
+      "description": null
+    },
+    "agostina": {
+      "title": "아고스티나",
+      "description": null
+    },
+    "forest-of-fontainebleau": {
+      "title": "퐁텐블로 숲",
+      "description": null
+    },
+    "rocks-in-the-forest-of-fontainebleau": {
+      "title": "퐁텐블로 숲의 바위들",
+      "description": null
+    },
+    "a-view-near-volterra": {
+      "title": "볼테라 근처 풍경",
+      "description": null
+    },
+    "bridge-on-the-saone-river-at-macon": {
+      "title": "마콩의 손강 다리",
+      "description": null
+    },
+    "madame-stumpf-and-her-daughter": {
+      "title": "슈툼프 부인과 딸",
+      "description": null
+    },
+    "beach-near-etretat": {
+      "title": "에트르타 근처 해변",
+      "description": null
+    },
+    "woman-reading-in-the-studio": {
+      "title": "화실에서 책 읽는 여인",
+      "description": null
+    },
+    "the-repose": {
+      "title": "휴식",
+      "description": null
+    }
+  }
+}

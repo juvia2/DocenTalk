@@ -1,0 +1,147 @@
+{
+  "slug": "anthony-van-dyck",
+  "name": "안토니 반 다이크",
+  "name_en": "Anthony van Dyck",
+  "nationality": "플랑드르",
+  "birth_year": 1599,
+  "death_year": 1641,
+  "summary": "안토니 반 다이크(1599~1641)는 안트베르펜에서 태어나 런던에서 세상을 떠난 플랑드르 화가이다. 안트베르펜과 제노바, 런던에서 활동하며 초상화를 많이 그렸고 영국에서 궁정화가로 일했다. 소묘와 에칭 판화도 남겼다. 1620년대에는 제노바 귀족의 초상을, 1630년대에는 헨리에타 마리아 왕비를 비롯한 영국 궁정 인물의 초상을 그렸다.",
+  "bio": {
+    "title": "안토니 반 다이크의 생애와 작품 세계",
+    "content": "안토니 반 다이크는 1599년 안트베르펜에서 태어나 1641년 런던에서 세상을 떠난 플랑드르 화가이다. 안트베르펜과 제노바, 런던에서 활동했고 영국에서는 궁정화가로 일했다. 화가이자 소묘가, 판화가, 에칭 작가였으며 초상화와 풍경을 그렸다.\n\n여기 실린 작품 30점 가운데 28점이 유화이고, 에칭과 소묘가 한 점씩 있다. 1617~1620년 무렵의 작품으로는 젊은 남자와 젊은 여인, 흰 수염 노인의 머리를 그린 습작과 성모자 그림이 있다. 1620년대 중반에는 제노바 귀족의 초상이 많다. 1623년에 그린 엘레나 그리말디 카타네오 후작 부인과 그 자녀 필리포·마달레나 카타네오의 초상, 조반니 빈첸초 임페리알레와 라파엘레 라기의 초상이 이 시기에 속한다. 1624년에는 팔레르모의 역병 환자들을 위해 전구하는 성 로살리아를 그렸다.\n\n1630년대 작품은 영국 궁정 인물의 초상이 중심이다. 헨리에타 마리아 왕비를 1633년과 1636년에 그렸고, 리치먼드·레녹스 공작 제임스 스튜어트, 제2대 워릭 백작 로버트 리치, 오비니 부인 캐서린 하워드, 필립 워튼 경의 초상도 있다. 1640년 무렵의 에칭 자화상은 《도상집》에 실린 것으로 일곱 단계 가운데 첫 단계 인쇄본이다. 같은 1630년대에 펜과 갈색 잉크로 숲 가장자리를 그린 풍경 소묘도 남겼다.\n\n클리블랜드 미술관은 아이와 함께 있는 제노바 귀부인 초상을 두고, 반 다이크가 신분의 표시를 앞세우던 전신 초상의 전통을 바꾸어 제노바 상류층 초상화의 방향을 단번에 돌려놓았다고 설명한다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500115190",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "반 다이크",
+    "안토니 반 다이크",
+    "안톤 반 다이크",
+    "앤서니 반 다이크",
+    "반다이크",
+    "Anthony van Dyck",
+    "Van Dyck"
+  ],
+  "confusable": [],
+  "artworks": {
+    "lucas-van-uffel-died-1637": {
+      "title": "루카스 반 우펠",
+      "description": null
+    },
+    "queen-henrietta-maria": {
+      "title": "헨리에타 마리아 왕비",
+      "description": null
+    },
+    "self-portrait-from-the-iconography": {
+      "title": "자화상, 《도상집》",
+      "description": null
+    },
+    "a-genoese-lady-with-her-child": {
+      "title": "아이와 함께 있는 제노바 귀부인",
+      "description": "신분을 드러내는 화려한 옷과 큰 화면에 더해, 인물 얼굴의 따뜻함과 극적인 배경, 위로 손을 뻗는 아이의 모습으로 생기를 불어넣은 제노바 귀부인의 전신 초상이다."
+    },
+    "marchesa-balbi": {
+      "title": "발비 후작 부인",
+      "description": null
+    },
+    "philip-lord-wharton": {
+      "title": "필립 워튼 경",
+      "description": null
+    },
+    "portrait-of-a-flemish-lady": {
+      "title": "플랑드르 귀부인의 초상",
+      "description": null
+    },
+    "the-virgin-as-intercessor": {
+      "title": "중재자 성모",
+      "description": null
+    },
+    "giovanni-vincenzo-imperiale": {
+      "title": "조반니 빈첸초 임페리알레",
+      "description": null
+    },
+    "the-prefect-raffaele-raggi": {
+      "title": "라파엘레 라기 장관",
+      "description": null
+    },
+    "a-genoese-noblewoman-and-her-son": {
+      "title": "제노바 귀부인과 아들",
+      "description": null
+    },
+    "marchesa-elena-grimaldi-cattaneo": {
+      "title": "엘레나 그리말디 카타네오 후작 부인",
+      "description": null
+    },
+    "filippo-cattaneo": {
+      "title": "필리포 카타네오",
+      "description": null
+    },
+    "maddalena-cattaneo": {
+      "title": "마달레나 카타네오",
+      "description": null
+    },
+    "catherine-howard-lady-d-aubigny": {
+      "title": "오비니 부인 캐서린 하워드",
+      "description": null
+    },
+    "henri-ii-de-lorraine": {
+      "title": "앙리 2세 드 로렌",
+      "description": null
+    },
+    "queen-henrietta-maria-with-sir-jeffrey-hudson": {
+      "title": "헨리에타 마리아 왕비와 제프리 허드슨 경",
+      "description": null
+    },
+    "head-of-a-young-man": {
+      "title": "젊은 남자의 머리",
+      "description": null
+    },
+    "lady-with-a-fan": {
+      "title": "부채를 든 여인",
+      "description": null
+    },
+    "james-stuart-1612-1655-duke-of-richmond-and-lennox": {
+      "title": "리치먼드·레녹스 공작 제임스 스튜어트",
+      "description": null
+    },
+    "portrait-of-a-man-dyck": {
+      "title": "남자의 초상",
+      "description": null
+    },
+    "portrait-of-a-woman-called-the-marchesa-durazzo": {
+      "title": "두라초 후작 부인으로 불리는 여인의 초상",
+      "description": null
+    },
+    "robert-rich-1587-1658-second-earl-of-warwick": {
+      "title": "제2대 워릭 백작 로버트 리치",
+      "description": null
+    },
+    "saint-rosalie-interceding-for-the-plague-stricken-of-palermo": {
+      "title": "팔레르모의 역병 환자들을 위해 전구하는 성 로살리아",
+      "description": null
+    },
+    "self-portrait": {
+      "title": "자화상",
+      "description": null
+    },
+    "study-head-of-a-young-woman": {
+      "title": "젊은 여인의 머리 습작",
+      "description": null
+    },
+    "study-head-of-an-old-man-with-a-white-beard": {
+      "title": "흰 수염 노인의 머리 습작",
+      "description": null
+    },
+    "virgin-and-child-dyck": {
+      "title": "성모자",
+      "description": null
+    },
+    "virgin-and-child-with-saint-catherine-of-alexandria": {
+      "title": "성모자와 알렉산드리아의 성 카타리나",
+      "description": null
+    },
+    "the-edge-of-a-wood": {
+      "title": "숲 가장자리",
+      "description": null
+    }
+  }
+}

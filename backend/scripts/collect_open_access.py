@@ -580,6 +580,9 @@ def build(args: argparse.Namespace) -> int:
         if not movement:
             raise SystemExit(f"{slug}: movements.json artist_movement 에 사조가 없음")
         u = sel.get("ulan") or {}
+        # 이름으로 찾은 ULAN이 동명이인일 수 있다(과르디·토머스 콜·히로시게에서 확인). 사망 연도가 소장처와 다르면 버린다
+        if u and (u.get("death_year") is None or abs(u["death_year"] - sel["death_year"]) > 2):
+            u = {}
         dataset = {
             "schema_version": "0.2-draft",
             "record_status": "draft_requires_human_review",
@@ -593,8 +596,9 @@ def build(args: argparse.Namespace) -> int:
             "sources": {"ulan": u.get("ulan_url"), "institution_bios": sorted(sel.get("institution_bios") or {})},
             "artist": {
                 "slug": slug, "name": ko["name"], "name_en": ko["name_en"],
-                "birth_year": ko.get("birth_year") or u.get("birth_year"),
-                "death_year": ko.get("death_year") or u.get("death_year") or sel["death_year"],
+                # 한국어 파일 값이 기준이다(에이전트가 ULAN 오류를 고친 값, 생몰 미상이면 null)
+                "birth_year": ko.get("birth_year"),
+                "death_year": ko.get("death_year"),
                 "nationality": ko.get("nationality"), "movement_slug": movement, "summary": ko["summary"],
                 "portrait_url": None,
             },

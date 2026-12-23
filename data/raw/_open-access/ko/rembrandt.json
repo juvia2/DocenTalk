@@ -1,0 +1,8 @@
+{
+  "slug": "rembrandt",
+  "artworks": {
+    "old-man-with-a-gold-chain": {"title": "금목걸이를 한 노인", "description": null},
+    "aristotle-with-a-bust-of-homer": {"title": "호메로스 흉상과 아리스토텔레스", "description": null},
+    "portrait-of-gerard-de-lairesse": {"title": "헤라르트 더 라이레서의 초상", "description": null}
+  }
+}

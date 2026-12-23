@@ -1,0 +1,146 @@
+{
+  "slug": "giovanni-battista-piranesi",
+  "name": "조반니 바티스타 피라네시",
+  "name_en": "Giovanni Battista Piranesi",
+  "nationality": "이탈리아",
+  "birth_year": 1720,
+  "death_year": 1778,
+  "summary": "조반니 바티스타 피라네시(1720~1778)는 이탈리아의 판화가이자 건축가이다. 베네치아에서 건축과 공학을 배우고 로마에 정착해 고대와 근대 로마의 기념물을 담은 에칭을 수없이 남겼다. 상상의 감옥 연작과 로마의 풍경 연작으로 18세기에 가장 큰 영향을 끼친 판화가 가운데 하나가 되었다.",
+  "bio": {
+    "title": "조반니 바티스타 피라네시의 생애와 작품 세계",
+    "content": "조반니 바티스타 피라네시는 1720년 모랴노베네토에서 태어나 1778년 로마에서 세상을 떠났다. 로마와 베네치아, 나폴리에서 활동했으며 건축가, 판화가, 소묘가였고 출판인, 실내·가구 디자이너, 저술가, 고고학자로도 일했다.\n\n그는 베네치아에서 건축과 공학을 배웠고 스무 살에 로마로 옮겨 화가 조반니 파올로 판니니, 건축가이자 측량가 잠바티스타 놀리와 관계를 맺었다. 1740년대에 몇 차례 베네치아를 다녀간 뒤 로마에 아주 자리 잡았다. 그곳에서 낸 대표작 상상의 감옥은 큰 에칭 14점으로 된 연작으로, 아치형 천장의 동굴 같은 실내에 작은 인물과 미로 같은 계단, 기괴한 기계를 담았다. 1749~1750년 무렵 초판을 찍은 뒤 1761년에 판을 다시 손보아 더 음산하게 만들고 새 구성 두 점을 더했다. 1740년대에 시작해 30년 넘게 펴낸 135점의 로마의 풍경 연작은 여행객 시장을 겨냥한 것으로, 시카고 미술관은 이 연작이 고대 기념물과 근대 로마의 도시 풍경을 그리는 방식을 바꾸어 놓았다고 평가한다.\n\n40년 활동 동안 1,000점이 넘는 판화를 디자인했지만 독창적인 소묘가이기도 했다. 시카고 미술관은 그의 힘찬 펜 소묘가 복잡한 건축 공간과 생동하는 인물을 그리는 재능을 보여 준다고 설명한다.\n\n여기 실린 작품은 대부분 1740년대부터 1778년까지의 펜·담채·분필 소묘이다. 환상적인 개선문과 건물 정면, 고대 목욕탕, 궁전 실내 같은 건축 환상화, 판테온 주랑과 티볼리의 하드리아누스 별장, 폼페이 같은 고대 유적, 지팡이를 든 남자 같은 인물 스케치가 많고, 상상의 감옥 연작의 판화도 들어 있다.",
+    "source_url": "https://www.artic.edu/artworks/16769",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": [
+    "피라네시",
+    "조반니 바티스타 피라네시",
+    "지오반니 바티스타 피라네시",
+    "잠바티스타 피라네시",
+    "Giovanni Battista Piranesi",
+    "Piranesi"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-round-tower-from-carceri-d-invenzione-imaginary-prisons": {
+      "title": "둥근 탑, 《상상의 감옥》",
+      "description": null
+    },
+    "grottesco-with-the-tomb-of-nero": {
+      "title": "네로의 무덤이 있는 그로테스크",
+      "description": null
+    },
+    "a-gentleman-with-a-walking-stick": {
+      "title": "지팡이를 든 신사",
+      "description": null
+    },
+    "an-old-man-with-a-cape-and-a-rustic-with-a-backpack": {
+      "title": "망토를 두른 노인과 등짐을 진 시골 사람",
+      "description": null
+    },
+    "a-pregnant-young-woman-and-a-young-man-with-a-staff": {
+      "title": "임신한 젊은 여인과 막대를 든 젊은이",
+      "description": null
+    },
+    "fantasy-on-a-magnificent-triumphal-artch": {
+      "title": "웅장한 개선문 환상",
+      "description": null
+    },
+    "a-fantastic-vase": {
+      "title": "환상적인 화병",
+      "description": null
+    },
+    "the-carrying-of-the-cross": {
+      "title": "십자가를 지고 가는 그리스도",
+      "description": null
+    },
+    "a-young-man-with-a-staff": {
+      "title": "막대를 든 젊은이",
+      "description": null
+    },
+    "fantasy-of-a-facade-with-bizarre-ornaments": {
+      "title": "기묘한 장식이 있는 건물 정면 환상",
+      "description": null
+    },
+    "the-portico-of-the-pantheon": {
+      "title": "판테온의 주랑",
+      "description": null
+    },
+    "a-magnificent-palatial-interior": {
+      "title": "웅장한 궁전 실내",
+      "description": null
+    },
+    "the-canopus-of-the-villa-adriana-at-tivoli": {
+      "title": "티볼리 하드리아누스 별장의 카노푸스",
+      "description": null
+    },
+    "fantasy-of-a-magnificent-wall-monument": {
+      "title": "웅장한 벽면 기념물 환상",
+      "description": null
+    },
+    "an-ancient-forum-with-porticos": {
+      "title": "주랑이 있는 고대 광장",
+      "description": null
+    },
+    "scherzo-with-antique-figures": {
+      "title": "고대 인물이 있는 스케르초",
+      "description": null
+    },
+    "fantasy-of-an-ancient-bath": {
+      "title": "고대 목욕탕 환상",
+      "description": null
+    },
+    "a-battle-of-nude-men": {
+      "title": "벌거벗은 남자들의 싸움",
+      "description": null
+    },
+    "two-workmen-at-tables-recto": {
+      "title": "탁자 앞의 두 일꾼(앞면)",
+      "description": null
+    },
+    "fragment-of-a-lion-bas-relief-verso": {
+      "title": "사자 부조 조각(뒷면)",
+      "description": null
+    },
+    "palatial-courtyard-with-a-fountain": {
+      "title": "분수가 있는 궁전 안뜰",
+      "description": null
+    },
+    "sheet-of-sketches-six-figures": {
+      "title": "스케치, 여섯 인물",
+      "description": null
+    },
+    "three-column-capitals": {
+      "title": "기둥머리 세 개",
+      "description": null
+    },
+    "sheet-of-sketches-standing-man-with-raised-arm-cherubim": {
+      "title": "스케치, 팔을 든 남자와 아기 천사들",
+      "description": null
+    },
+    "sacrificial-offering-in-a-temple": {
+      "title": "신전의 제물 봉헌",
+      "description": null
+    },
+    "the-octagonal-room-in-the-small-baths-at-the-villa-of-hadrian-tivoli": {
+      "title": "티볼리 하드리아누스 별장 작은 목욕탕의 팔각실",
+      "description": null
+    },
+    "two-men-holding-long-staffs-recto-proof-impression-of-part-of-an-etching-and-scr": {
+      "title": "긴 막대를 든 두 남자(앞면), 에칭 일부의 시험 인쇄와 작가의 낙서(뒷면)",
+      "description": null
+    },
+    "coat-of-arms-of-clement-xiii-rezzonico": {
+      "title": "교황 클레멘스 13세 레초니코의 문장",
+      "description": null
+    },
+    "view-through-the-herculaneum-gate-pompeii": {
+      "title": "헤르쿨라네움 문을 통해 본 폼페이",
+      "description": null
+    },
+    "the-skeletons": {
+      "title": "해골들",
+      "description": null
+    }
+  }
+}

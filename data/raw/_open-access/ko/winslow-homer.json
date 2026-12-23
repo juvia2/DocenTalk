@@ -1,0 +1,146 @@
+{
+  "slug": "winslow-homer",
+  "name": "윈슬로 호머",
+  "name_en": "Winslow Homer",
+  "nationality": "미국",
+  "birth_year": 1836,
+  "death_year": 1910,
+  "summary": "윈슬로 호머(1836~1910)는 보스턴에서 태어나 메인주 프라우츠넥에서 세상을 떠난 미국의 화가이자 삽화가이다. 남북 전쟁 때 잡지 특파 화가로 전선을 그렸고, 뒤에는 바다와 맞선 사람들과 거친 해안 풍경을 유화와 수채화로 그렸다. 1883년부터는 프라우츠넥 해안에 살며 바다 그림을 그렸다.",
+  "bio": {
+    "title": "윈슬로 호머의 생애와 작품 세계",
+    "content": "윈슬로 호머는 1836년 보스턴에서 태어나 1910년 메인주 프라우츠넥에서 세상을 떠났다. 매사추세츠에서 자랐고, 1850년대 중반 보스턴의 석판 인쇄소에서 도제로 일한 뒤 프리랜서 삽화가가 되었다. 뉴욕으로 옮겨 하퍼스 위클리 등의 잡지 일을 맡았고 국립 디자인 아카데미에서 소묘 수업을 들었다. 남북 전쟁 중에는 하퍼스 위클리의 특파 화가로 전선에 나가 북군의 전장과 야영지, 군 병원을 그렸으며, 이 그림들은 목판화로 잡지에 실렸다. 이 무렵 유화도 시작했다.\n\n전쟁이 끝난 뒤에는 유화에 집중했고, 1866년 12월부터 1년 동안 프랑스에 머물며 주로 파리에서 작업했다. 이후 10년 동안 뉴햄프셔 화이트산맥과 애디론댁산맥 같은 자연 속 여가 장면을 그렸고, 여름마다 뉴잉글랜드의 어촌을 찾았다. 1881년에는 잉글랜드의 어촌 컬러코츠에서 1년 넘게 지냈다. 시카고 미술관은 이 체류가 자연과 맞서는 인간이라는 주제에 대한 오랜 관심을 불러일으켰고, 이후 화면이 커지고 인물과 형태가 더 웅장해졌다고 설명한다.\n\n1883년 여름 메인주 프라우츠넥으로 옮겨 평생 그곳에서 살며 날씨와 계절에 따라 달라지는 해안을 관찰했다. 청어 그물 같은 대표적인 바다 그림과, 사람 없이 자연에 대한 감정에 집중한 메인 해안이 이곳에서 나왔다. 말년에는 바하마, 버뮤다, 쿠바, 플로리다를 다니며 새로운 빛과 대기를 그렸고, 시카고 미술관은 특히 허리케인이 지나간 뒤, 바하마 같은 수채화에서 그 성과가 두드러진다고 본다. 시카고 미술관은 그를 19세기 미국에서 가장 영향력 있는 화가 가운데 한 사람으로 소개한다.",
+    "source_url": "https://www.artic.edu/artworks/25865",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": [
+    "호머",
+    "윈슬로 호머",
+    "윈즐로 호머",
+    "윈슬로우 호머",
+    "Winslow Homer",
+    "Homer"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-herring-net": {
+      "title": "청어 그물",
+      "description": null
+    },
+    "croquet-scene": {
+      "title": "크로케 놀이",
+      "description": null
+    },
+    "the-gulf-stream": {
+      "title": "멕시코 만류",
+      "description": null
+    },
+    "the-veteran-in-a-new-field": {
+      "title": "새 들판의 참전 군인",
+      "description": null
+    },
+    "after-the-hurricane-bahamas": {
+      "title": "허리케인이 지나간 뒤, 바하마",
+      "description": null
+    },
+    "boy-with-anchor": {
+      "title": "닻과 소년",
+      "description": "1873년 여름 매사추세츠주 글로스터에서 그린 수채화 연작의 한 점이다. 바다를 가리키는 커다란 닻이 소년이 짊어질 바다의 운명을 예고하며, 연필 밑그림 위에 파랑, 회색, 갈색의 투명 수채를 겹쳐 해변과 하늘을 그렸다."
+    },
+    "inside-the-bar": {
+      "title": "모래톱 안쪽",
+      "description": null
+    },
+    "mount-washington": {
+      "title": "워싱턴산",
+      "description": null
+    },
+    "peach-blossoms": {
+      "title": "복숭아꽃",
+      "description": null
+    },
+    "coast-of-maine": {
+      "title": "메인 해안",
+      "description": null
+    },
+    "early-morning-after-a-storm-at-sea": {
+      "title": "바다의 폭풍이 지난 이른 아침",
+      "description": "프라우츠넥 해안에 부딪치는 대서양 파도를 그렸다. 처음에는 수채화로 구상했고, 거의 20년 뒤 유화로 옮기며 알맞은 날씨를 기다려 2년 동안 네 차례에 걸쳐 그렸다."
+    },
+    "the-brierwood-pipe": {
+      "title": "브라이어 파이프",
+      "description": "남북 전쟁 중에 그린 그림으로, 화려한 연대 군복을 입은 북군 지원병 둘이 야영지에서 쉬고 있다. 한 병사는 불붙은 파이프를 들고 동료가 나무토막을 깎는 모습을 지켜본다."
+    },
+    "women-working-in-a-field": {
+      "title": "들판에서 일하는 여인들",
+      "description": "호머가 1866년 12월 보스턴을 떠나 프랑스에서 1년 동안 공부할 때 피카르디의 시골 마을 세르네라빌에서 그렸을 것으로 보이는 작은 유화 스케치이다."
+    },
+    "white-mare": {
+      "title": "흰 암말",
+      "description": "1868년 8월 프리랜서 삽화가로 일하던 호머가 뉴햄프셔 화이트산맥을 찾았을 때 그린 유화 스케치이다. 큰 그림 화이트산맥의 신부 길에 나오는 말을 위한 습작이다."
+    },
+    "breezing-up-a-fair-wind": {
+      "title": "순풍",
+      "description": null
+    },
+    "hound-and-hunter": {
+      "title": "사냥개와 사냥꾼",
+      "description": null
+    },
+    "right-and-left": {
+      "title": "오른쪽과 왼쪽",
+      "description": null
+    },
+    "sunset-homer": {
+      "title": "해 질 녘",
+      "description": null
+    },
+    "the-red-school-house": {
+      "title": "빨간 학교",
+      "description": null
+    },
+    "autumn": {
+      "title": "가을",
+      "description": null
+    },
+    "sparrow-hall": {
+      "title": "스패로 홀",
+      "description": null
+    },
+    "east-hampton-beach-long-island": {
+      "title": "롱아일랜드 이스트햄프턴 해변",
+      "description": null
+    },
+    "a-light-on-the-sea": {
+      "title": "바다 위의 빛",
+      "description": null
+    },
+    "the-beach-late-afternoon": {
+      "title": "늦은 오후의 해변",
+      "description": null
+    },
+    "camp-fire": {
+      "title": "모닥불",
+      "description": null
+    },
+    "cannon-rock": {
+      "title": "캐넌 바위",
+      "description": null
+    },
+    "dressing-for-the-carnival": {
+      "title": "카니발 채비",
+      "description": null
+    },
+    "eagle-head-manchester-massachusetts-high-tide": {
+      "title": "매사추세츠 맨체스터의 이글헤드, 만조",
+      "description": null
+    },
+    "harvest-scene": {
+      "title": "추수 장면",
+      "description": null
+    },
+    "maine-coast": {
+      "title": "메인 해안 풍경",
+      "description": null
+    }
+  }
+}

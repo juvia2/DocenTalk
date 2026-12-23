@@ -1,0 +1,146 @@
+{
+  "slug": "auguste-rodin",
+  "name": "오귀스트 로댕",
+  "name_en": "Auguste Rodin",
+  "nationality": "프랑스",
+  "birth_year": 1840,
+  "death_year": 1917,
+  "summary": "오귀스트 로댕(1840~1917)은 파리에서 태어나 뫼동에서 세상을 떠난 프랑스 조각가이다. 조각가이자 소묘가, 화가, 에칭 작가, 수채화가로 일했고 미술품을 모으기도 했다. 피렌체와 로마, 브뤼셀에서 활동했다. 청동시대와 아담 같은 조각 외에, 수채를 엷게 입힌 여성 누드 소묘를 1900년대에 많이 그렸다.",
+  "bio": {
+    "title": "오귀스트 로댕의 생애와 작품 세계",
+    "content": "오귀스트 로댕은 1840년 11월 12일 파리에서 태어나 1917년 11월 18일 뫼동에서 세상을 떠난 프랑스 조각가이다. 조각가이자 소묘가, 화가, 에칭 작가, 수채화가로 일했고 미술품 수집가이기도 했다. 피렌체와 로마, 브뤼셀에서 활동했다.\n\n여기 실린 작품 30점 가운데 조각은 4점이다. 1875~1876년에 만든 청동시대는 로댕이 남긴 가장 이른 실물 크기 조각으로, 손에 들고 있던 창을 없애 이야기를 드러내는 상징을 걷어 냈다. 당시 사람들은 이 인물이 너무 사실적이어서 로댕이 살아 있는 사람의 몸을 떠서 만들었다고 잘못 비난했다. 1880~1881년에 원형을 만든 아담은 청동 주조본 두 점이 실려 있고, 1891년 테라코타로 만든 오노레 드 발자크도 있다.\n\n나머지 26점은 소묘이다. 1878년 무렵의 목탄화 봄, 1880년대의 펜 소묘 조각가의 천재와 과슈로 그린 마녀들의 안식일, 기수 같은 작품이 있다. 그러나 대부분은 1900~1910년 무렵의 것으로, 연필로 윤곽을 잡고 수채를 엷게 입힌 여성 누드와 춤추는 인물이 많다. 앉은 여성 누드, 몸을 앞으로 숙인 인물, 옷을 벗는 인물, 무릎 꿇은 소녀 같은 습작과 함께 하나코, 네로, 휘슬러 기념비 인물을 위한 스케치도 있다.\n\n클리블랜드 미술관은 청동시대를 새로운 의식에 눈떠 가는 남자의 수수께끼 같고 도발적인 이미지라고 설명한다. 조각가의 천재에 대해서는 로댕이 날개 달린 뮤즈라는 전통 주제에서 날개 없는 천재를 끌어내 내면의 창조적 힘을 상징하게 했다고 설명한다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500016619",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "로댕",
+    "오귀스트 로댕",
+    "로뎅",
+    "오귀스트 로뎅",
+    "Auguste Rodin",
+    "Rodin"
+  ],
+  "confusable": [],
+  "artworks": {
+    "adam-rodin": {
+      "title": "아담",
+      "description": null
+    },
+    "the-age-of-bronze": {
+      "title": "청동시대",
+      "description": "로댕이 남긴 가장 이른 실물 크기 조각으로, 원래 손에 들었던 창을 없애 남성 누드의 관능과 심리적 힘에 집중했다. 너무 사실적이어서 살아 있는 사람을 떠서 만들었다는 오해를 받았다."
+    },
+    "adam-rodin-met-191803": {
+      "title": "아담",
+      "description": null
+    },
+    "honore-de-balzac": {
+      "title": "오노레 드 발자크",
+      "description": null
+    },
+    "the-genius-of-the-sculptor": {
+      "title": "조각가의 천재",
+      "description": "손을 머리에 얹고 생각에 잠긴 예술가 위로 날개 없는 천재가 떠 있는 펜 소묘이다. 로댕은 날개 달린 뮤즈라는 전통 주제에서 이 내면의 창조적 힘의 상징을 끌어냈다."
+    },
+    "nude-woman-carrying-vase-on-head": {
+      "title": "머리에 항아리를 인 누드 여인",
+      "description": null
+    },
+    "figure-bending-forward-with-right-knee-raised": {
+      "title": "오른쪽 무릎을 들고 앞으로 몸을 숙인 인물",
+      "description": null
+    },
+    "figure-facing-forward": {
+      "title": "앞을 향한 인물",
+      "description": null
+    },
+    "rear-view-of-female-figure-in-action": {
+      "title": "움직이는 여인의 뒷모습",
+      "description": null
+    },
+    "dancing-figure": {
+      "title": "춤추는 인물",
+      "description": null
+    },
+    "two-figures": {
+      "title": "두 인물",
+      "description": null
+    },
+    "seated-female-nude-leaning-to-the-left": {
+      "title": "왼쪽으로 몸을 기울인 앉은 여성 누드",
+      "description": null
+    },
+    "seated-female-nude-looking-forward": {
+      "title": "앞을 바라보는 앉은 여성 누드",
+      "description": null
+    },
+    "seated-female-nude-rodin": {
+      "title": "앉은 여성 누드",
+      "description": null
+    },
+    "standing-nude-with-draperies": {
+      "title": "천을 두른 서 있는 누드",
+      "description": null
+    },
+    "the-witches-sabbath-recto-sketches-of-centaurs-verso": {
+      "title": "마녀들의 안식일, 뒷면은 켄타우로스 스케치",
+      "description": null
+    },
+    "sunset-rodin": {
+      "title": "해 질 녘",
+      "description": null
+    },
+    "springtime-rodin": {
+      "title": "봄",
+      "description": null
+    },
+    "horseman-recto-horse-and-rider-verso": {
+      "title": "기수, 뒷면은 말과 기수",
+      "description": null
+    },
+    "standing-female-nude-bending-forward": {
+      "title": "앞으로 몸을 숙인 서 있는 여성 누드",
+      "description": null
+    },
+    "leaving-the-earth": {
+      "title": "땅을 떠나며",
+      "description": null
+    },
+    "woman-with-a-shawl": {
+      "title": "숄을 두른 여인",
+      "description": null
+    },
+    "faunesse": {
+      "title": "여자 목신",
+      "description": null
+    },
+    "the-embrace": {
+      "title": "포옹",
+      "description": null
+    },
+    "the-abandoned": {
+      "title": "버림받은 사람",
+      "description": null
+    },
+    "figure-disrobing": {
+      "title": "옷을 벗는 인물",
+      "description": null
+    },
+    "hanako": {
+      "title": "하나코",
+      "description": null
+    },
+    "young-girl-kneeling": {
+      "title": "무릎 꿇은 소녀",
+      "description": null
+    },
+    "sketch-for-figure-on-whistler-monument": {
+      "title": "휘슬러 기념비 인물을 위한 스케치",
+      "description": null
+    },
+    "nero": {
+      "title": "네로",
+      "description": null
+    }
+  }
+}

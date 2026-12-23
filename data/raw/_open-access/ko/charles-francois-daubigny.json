@@ -1,0 +1,146 @@
+{
+  "slug": "charles-francois-daubigny",
+  "name": "샤를프랑수아 도비니",
+  "name_en": "Charles-François Daubigny",
+  "nationality": "프랑스",
+  "birth_year": 1817,
+  "death_year": 1878,
+  "summary": "샤를프랑수아 도비니(1817~1878)는 파리에서 태어나 파리에서 세상을 떠난 프랑스 풍경화가이다. 배를 화실로 고쳐 우아즈강과 센강을 다니며 풍경을 그렸고, 가볍고 빠른 붓질로 변하는 자연을 잡으려 했다. 에칭 판화가로도 활동했다. 1868년 살롱 심사위원으로서 인상주의 화가들의 작품이 받아들여지도록 힘썼다.",
+  "bio": {
+    "title": "샤를프랑수아 도비니의 생애와 작품 세계",
+    "content": "샤를프랑수아 도비니는 1817년 파리에서 태어나 1878년 파리에서 세상을 떠난 프랑스 풍경화가이다. 베르탱의 제자였던 화가 아버지에게 처음 그림을 배웠고, 삼촌 부부도 화가였다. 이탈리아 여행 경비를 마련하려고 베르사유 미술관의 장식 패널을 그렸고, 1835년 로마와 피렌체, 피사, 제노바를 돌며 시골 풍경을 공부했다. 1836년 파리로 돌아와 루브르의 회화 복원 부서에서 그라네 밑에서 일했고, 1838년 살롱에 데뷔해 1868년까지 꾸준히 출품했다. 이 무렵 익힌 에칭은 좋은 수입원이 되었다.\n\n코로와 친구가 되어 스위스와 도피네에서 함께 그렸고, 1857년에는 배를 사서 화실로 고쳐 우아즈강과 마른강, 센강을 다녔다. 1859년 레지옹 도뇌르 훈장을 받았고 이듬해 오베르에 집과 화실을 지었다. 1861년에는 그림이 어둡고 스케치 같다는 비판을 받았지만, 실은 가볍고 빠른 붓질로 변하는 자연을 담으려 한 초기 화가 가운데 한 사람이었다. 판화 출판업자 카다르의 전속 작가가 되었고 코로와 함께 클리셰 베르 기법도 실험했다.\n\n1868년 살롱 심사위원으로서 드가, 모리조, 피사로, 르누아르, 시슬레, 모네, 바지유의 작품이 받아들여지도록 힘썼다. 1870년 보불전쟁을 피해 런던으로 가서 피사로와 모네를 화상 폴 뒤랑뤼엘에게 소개했다.\n\n여기 실린 작품은 유화 21점과 소묘 9점으로 우아즈강과 센강의 강변 풍경이 많다. 클리블랜드 미술관은 도비니를 야외 회화의 개척자이자 모네와 인상주의자들에게 큰 영향을 준 화가로 소개한다.",
+    "source_url": "https://clevelandart.org/art/1951.323",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "도비니",
+    "샤를프랑수아 도비니",
+    "샤를 프랑수아 도비니",
+    "샤를 도비니",
+    "Charles-François Daubigny",
+    "Daubigny"
+  ],
+  "confusable": [],
+  "artworks": {
+    "villerville-seen-from-le-ratier": {
+      "title": "르라티에에서 본 빌레르빌",
+      "description": "노르망디 해안 마을 빌레르빌이 화면 가운데에서 조금 오른쪽에 보이는 넓은 풍경이다. 지평선을 따라 번지는 밝은 빛줄기가 앞쪽 바위 해안의 어두운 덩어리를 돋보이게 한다."
+    },
+    "washerwomen-at-the-oise-river-near-valmondois": {
+      "title": "발몽두아 근처 우아즈강의 빨래하는 여인들",
+      "description": null
+    },
+    "the-farm": {
+      "title": "농가",
+      "description": null
+    },
+    "the-marsh": {
+      "title": "늪",
+      "description": null
+    },
+    "house-of-mere-bazot": {
+      "title": "바조 아주머니의 집",
+      "description": null
+    },
+    "river-boat": {
+      "title": "강배",
+      "description": null
+    },
+    "village-in-brittany": {
+      "title": "브르타뉴의 마을",
+      "description": null
+    },
+    "on-the-bank-of-the-seine-at-portejoie": {
+      "title": "포르트주아의 센강 기슭에서",
+      "description": null
+    },
+    "houses-in-optevoz-france": {
+      "title": "프랑스 옵트보의 집들",
+      "description": null
+    },
+    "sunset-on-the-river-oise": {
+      "title": "우아즈강의 해 질 녘",
+      "description": null
+    },
+    "the-hillsides-of-mery-sur-oise-opposite-auvers": {
+      "title": "오베르 맞은편 메리쉬르우아즈의 언덕",
+      "description": null
+    },
+    "the-banks-of-the-oise": {
+      "title": "우아즈강 기슭",
+      "description": null
+    },
+    "landscape-on-a-river": {
+      "title": "강가 풍경",
+      "description": null
+    },
+    "a-river-landscape-with-storks": {
+      "title": "황새가 있는 강 풍경",
+      "description": null
+    },
+    "boats-on-the-seacoast-at-etaples": {
+      "title": "에타플 해안의 배들",
+      "description": null
+    },
+    "apple-blossoms": {
+      "title": "사과꽃",
+      "description": null
+    },
+    "the-seine-morning": {
+      "title": "아침의 센강",
+      "description": null
+    },
+    "portejoie-on-the-seine": {
+      "title": "센강의 포르트주아",
+      "description": null
+    },
+    "the-hamlet-of-optevoz": {
+      "title": "옵트보 마을",
+      "description": null
+    },
+    "landscape-with-a-sunlit-stream": {
+      "title": "햇빛 비치는 시내가 있는 풍경",
+      "description": null
+    },
+    "landscape-with-ducks": {
+      "title": "오리가 있는 풍경",
+      "description": null
+    },
+    "marsh-and-screen-of-trees": {
+      "title": "늪과 늘어선 나무들",
+      "description": null
+    },
+    "the-oak-tree-and-the-reed": {
+      "title": "떡갈나무와 갈대",
+      "description": "라퐁텐의 우화 떡갈나무와 갈대를 그린 소묘로, 거센 북풍에 뿌리째 뽑힌 떡갈나무에 초점을 맞추었다. 왼쪽에서 밀려오는 짙푸른 구름과 회색 담채의 사선이 몰아치는 비를 나타낸다."
+    },
+    "bridge-over-an-estuary": {
+      "title": "강어귀의 다리",
+      "description": null
+    },
+    "a-woodland-pond": {
+      "title": "숲속 연못",
+      "description": null
+    },
+    "landscape-with-a-rainbow": {
+      "title": "무지개가 있는 풍경",
+      "description": null
+    },
+    "two-sketches-of-oxen-hauling-a-log": {
+      "title": "통나무를 끄는 소 스케치 두 점",
+      "description": null
+    },
+    "two-sketches-of-an-ox-cart": {
+      "title": "소달구지 스케치 두 점",
+      "description": null
+    },
+    "path-in-the-woods": {
+      "title": "숲속 오솔길",
+      "description": null
+    },
+    "sketches-the-hotel-de-ville-tours-and-a-girl-playing-recto-stork-verso": {
+      "title": "투르 시청과 노는 소녀 스케치, 뒷면은 황새",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+ "slug": "utagawa-kuniyoshi",
+ "name": "우타가와 구니요시",
+ "name_en": "Utagawa Kuniyoshi",
+ "nationality": "일본",
+ "birth_year": 1797,
+ "death_year": 1861,
+ "summary": "우타가와 구니요시는 에도 시대 후기에 활동한 우키요에 작가이다. 클리블랜드 미술관은 그를 이 시기의 주요 우키요에 작가 가운데 한 사람으로 꼽는다. 수호전 호걸과 무사 그림, 에도 명소 풍경, 시 모임의 스리모노 등을 채색 목판화로 남겼으며, 여기 실린 작품은 1827년 무렵부터 1854년까지 만든 것이 대부분이다.",
+ "bio": {
+  "title": "우타가와 구니요시의 생애와 작품 세계",
+  "content": "우타가와 구니요시는 에도 시대 후기에 활동한 우키요에 작가로, 클리블랜드 미술관은 그를 이 시기의 주요 우키요에 작가 가운데 한 사람으로 소개한다. 여기 실린 작품은 1827년 무렵부터 1854년까지 만든 것이 대부분이고, 거의 모두 채색 목판화이며 먹으로 그린 그림도 몇 점 있다.\n\n1820년대 후반에는 통속 수호전 호걸 108인 연작을 펴내 노지심, 무송, 연청, 호삼랑 같은 중국 소설의 영웅을 한 사람씩 그렸다. 1830년대 초의 동도 명소 연작에서는 에도 주변 명소를 다뤘다. 오모리 바다에서 김을 거두는 두 여인을 그린 장면과, 커다란 달무리 아래 신요시와라 유곽으로 오가는 사람들을 그린 밤 장면이 이 연작에 들어 있다. 클리블랜드 미술관은 이 밤 장면에서 구니요시가 인물과 가마 아래에 서양식 그림자를 썼다고 설명한다. 같은 무렵 도카이도 역참 풍경과 니치렌의 일대기도 연작으로 만들었다.\n\n1830년 무렵의 썰물 5폭 판화는 개인 주문으로 찍은 스리모노 다섯 장이 한 화면을 이루는 작품이다. 썰물 때 바다 생물을 줍는 사람들 위로, 히사카타야 미소라가 이끈 에도의 시 모임 회원들이 지은 시 열 수가 장마다 두 수씩 적혀 있다. 1840년대에는 십이지에 빗댄 무사, 백인일수의 시인, 아이들을 위한 이십사효 연작과 나가토 아카마 해안의 겐페이 대전, 고조 다리의 요시쓰네와 벤케이 같은 역사 장면을 그렸다. 1854년 작 후타미가우라 만의 절경은 세 장을 이어 이세 신궁 근처 부부 바위 사이로 해가 뜨는 바닷가를 담았다.",
+  "source_url": "https://clevelandart.org/art/1930.202",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "구니요시",
+  "우타가와 구니요시",
+  "우따가와 구니요시",
+  "우타가와 쿠니요시",
+  "Utagawa Kuniyoshi",
+  "Kuniyoshi"
+ ],
+ "confusable": [
+  "우타가와 구니사다 (다른 작가)",
+  "우타가와 히로시게 (다른 작가)"
+ ],
+ "artworks": {
+  "gathering-salt-water-at-the-beach": {
+   "title": "바닷가에서 소금물 긷기",
+   "description": null
+  },
+  "daikoku-and-ebisu-two-of-the-seven-gods-of-happiness": {
+   "title": "칠복신 가운데 다이코쿠와 에비스",
+   "description": "칠복신 가운데 다이코쿠와 에비스를 먹으로 그린 그림이다. 그물을 든 인물의 손 위치를 바꾸려고 손을 그린 작은 종잇조각을 덧붙였다."
+  },
+  "the-young-yoshitsune-defeats-benkei-at-gojo-bridge": {
+   "title": "고조 다리에서 벤케이를 물리치는 어린 요시쓰네",
+   "description": null
+  },
+  "a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화",
+   "description": "개인 주문으로 찍은 스리모노 다섯 장이 이어져 썰물 때 바다 생물을 줍는 여인들을 이룬다. 위쪽에 시 모임 회원들의 시 열 수가 있고, 한 수를 빼면 모두 썰물이라는 말이 들어 있다."
+  },
+  "splendid-view-at-futamigaura-bay": {
+   "title": "후타미가우라 만의 절경",
+   "description": "세 장이 이어진 화면에 이세 신궁 근처 후타미가우라 만을 찾은 사람들을 그렸다. 뒤편에서 시메나와로 묶인 부부 바위 사이로 해가 떠오른다."
+  },
+  "omori-from-the-series-famous-places-in-the-eastern-capital": {
+   "title": "오모리, 《동도 명소》",
+   "description": "김 양식으로 이름난 에도만의 오모리에서 두 여인이 배를 타고 김을 거두는 장면이다. 한 사람은 젓가락을 쓰고, 다른 사람은 갈퀴로 김을 바구니에 모은다."
+  },
+  "new-yoshiwara-shin-yoshiwara-from-the-series-famous-places-in-the-eastern-capita": {
+   "title": "신요시와라, 《동도 명소》",
+   "description": "달과 커다란 달무리를 강조한 밤 장면으로, 인물과 가마 아래에 서양식 그림자를 썼다. 논 너머 낮은 지붕선으로 유곽 신요시와라가 보인다."
+  },
+  "second-print-from-a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화 가운데 둘째 장",
+   "description": "썰물 때 바다 생물을 줍는 사람들을 담은 스리모노 다섯 장 가운데 하나로, 장마다 시 두 수가 있다. 시를 쓴 에도의 시 모임은 히사카타야 미소라가 이끌었다."
+  },
+  "fifth-print-from-a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화 가운데 다섯째 장",
+   "description": "썰물 때 바다 생물을 줍는 사람들을 담은 스리모노 다섯 장 가운데 하나로, 장마다 시 두 수가 있다. 시를 쓴 에도의 시 모임은 히사카타야 미소라가 이끌었다."
+  },
+  "third-print-from-a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화 가운데 셋째 장",
+   "description": "썰물 때 바다 생물을 줍는 사람들을 담은 스리모노 다섯 장 가운데 하나로, 장마다 시 두 수가 있다. 시를 쓴 에도의 시 모임은 히사카타야 미소라가 이끌었다."
+  },
+  "the-strange-occurrence-of-ukiyo-matahei-and-his-famous-paintings": {
+   "title": "우키요 마타헤이와 그의 명화에 일어난 기이한 일",
+   "description": "오쓰에의 민간 영웅들이 살아 나와 화가 앞의 그림에 그림자만 남긴 장면이다. 도깨비, 원숭이, 등나무 아가씨, 장수의 신 후쿠로쿠주가 보인다."
+  },
+  "fourth-print-from-a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화 가운데 넷째 장",
+   "description": "썰물 때 바다 생물을 줍는 사람들을 담은 스리모노 다섯 장 가운데 하나로, 장마다 시 두 수가 있다. 시를 쓴 에도의 시 모임은 히사카타야 미소라가 이끌었다."
+  },
+  "first-print-from-a-low-tide-pentaptych": {
+   "title": "썰물 5폭 판화 가운데 첫째 장",
+   "description": "썰물 때 바다 생물을 줍는 사람들을 담은 스리모노 다섯 장 가운데 하나로, 장마다 시 두 수가 있다. 시를 쓴 에도의 시 모임은 히사카타야 미소라가 이끌었다."
+  },
+  "gathering-seaweed-at-omori": {
+   "title": "오모리의 김 따기",
+   "description": null
+  },
+  "asakusa-imado-from-the-series-famous-places-in-the-eastern-capital-toto-meisho": {
+   "title": "아사쿠사 이마도, 《동도 명소》",
+   "description": null
+  },
+  "kasumigaseki-from-the-series-famous-places-in-the-eastern-capital-toto-meisho": {
+   "title": "가스미가세키, 《동도 명소》",
+   "description": null
+  },
+  "snake-mi-nitan-shiro-from-the-series-heroes-for-the-twelve-animals-of-the-zodiac": {
+   "title": "뱀에 빗댄 니탄 시로, 《십이지에 빗댄 무사들》",
+   "description": null
+  },
+  "meng-zong-moso-from-the-series-twenty-four-paragons-of-filial-piety-as-a-mirror": {
+   "title": "맹종, 《아이들의 거울 이십사효》",
+   "description": null
+  },
+  "dong-yong-toei-from-the-series-twenty-four-paragons-of-filial-piety-as-a-mirror": {
+   "title": "동영, 《아이들의 거울 이십사효》",
+   "description": null
+  },
+  "yamanobe-no-akahito-from-the-series-one-hundred-poems-by-one-hundred-poets-hyaku": {
+   "title": "야마노베노 아카히토, 《백인일수》",
+   "description": null
+  },
+  "memorial-portrait-of-the-actor-ichimura-takenojo-v": {
+   "title": "배우 5대 이치무라 다케노조 추모 초상",
+   "description": null
+  },
+  "hara-yoshiwara-and-kanbara-from-the-series-famous-places-on-the-fifty-three-stat": {
+   "title": "하라, 요시와라, 간바라, 《도카이도 53역 세 역참 명소》",
+   "description": null
+  },
+  "the-utter-defeat-of-the-taira-clan-in-the-great-genpei-war-at-akama-bay-in-nagat": {
+   "title": "나가토 아카마 해안의 겐페이 대전에서 멸망하는 헤이케 일문",
+   "description": null
+  },
+  "lu-zhishen-originally-named-lu-da-kaosho-rochishin-shomei-rotatsu-from-the-serie": {
+   "title": "본명 노달, 화화상 노지심, 《통속 수호전 호걸 108인》",
+   "description": null
+  },
+  "oe-no-chisato-from-the-series-one-hundred-poems-by-one-hundred-poets-hyakunin-is": {
+   "title": "오에노 지사토, 《백인일수》",
+   "description": null
+  },
+  "hu-sanniang-ko-sanjo-ichijosei-from-the-series-one-hundred-and-eight-heroes-of-t": {
+   "title": "일장청 호삼랑, 《통속 수호전 호걸 108인》",
+   "description": null
+  },
+  "casting-a-mantra-on-the-waves-at-kakuta-on-his-exile-to-sado-island-sashu-rukei": {
+   "title": "사도 유배 길에 가쿠타의 파도에 제목을 쓰다, 《니치렌 대사 일대기 약도》",
+   "description": null
+  },
+  "wu-song-seikaken-no-san-busho-from-the-series-one-hundred-and-eight-heroes-of-th": {
+   "title": "청하현의 셋째 무송, 《통속 수호전 호걸 108인》",
+   "description": null
+  },
+  "memorial-portrait-of-the-actor-segawa-kikunojo-v": {
+   "title": "배우 5대 세가와 기쿠노조 추모 초상",
+   "description": null
+  },
+  "yan-qing-roshi-ensei-from-the-series-one-hundred-and-eight-heroes-of-the-popular": {
+   "title": "낭자 연청, 《통속 수호전 호걸 108인》",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

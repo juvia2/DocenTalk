@@ -1,0 +1,152 @@
+{
+ "slug": "suzuki-harunobu",
+ "name": "스즈키 하루노부",
+ "name_en": "Suzuki Harunobu",
+ "nationality": "일본",
+ "birth_year": 1725,
+ "death_year": 1770,
+ "summary": "스즈키 하루노부는 1760년대를 중심으로 에도의 미인과 유녀, 고전 시가의 장면을 다색 목판화로 펴낸 우키요에 작가이다. 색마다 판목을 따로 써서 찍는 니시키에를 처음 만든 판화가로 널리 알려져 있으며, 기둥에 거는 길쭉한 하시라에와 물감 없는 판목을 눌러 옷 주름을 도드라지게 하는 엠보싱 기법도 즐겨 썼다.",
+ "bio": {
+  "title": "스즈키 하루노부의 생애와 작품 세계",
+  "content": "스즈키 하루노부는 우키요에 판화가이다. 이 데이터에 실린 작품은 대부분 1760년대 중반에서 1770년 무렵 사이에 찍은 다색 목판화이고, 중형 판형인 주반, 폭이 좁은 호소반, 두 장을 세로로 이어 붙여 기둥 장식으로 걸던 하시라에 등 여러 판형이 섞여 있다. 1765년 달력 판화를 디자인한 기록도 있는데, 당시에는 정부 허가 없이 달력을 팔 수 없어서 달력 부분을 바둑판무늬로 바꾼 판본을 따로 찍어 시중에 팔았다.\n\n하루노부는 각 색을 서로 다른 판목으로 찍어 한 화면을 완성한 첫 일본 판화가로 널리 인정받는다. 이렇게 만든 판화는 당시 사람들이 입던 화려한 비단에 빗대어 니시키에, 곧 비단 그림이라 불렸다. 물감을 묻히지 않은 판목을 종이에 눌러 옷 주름을 도드라지게 하는 엠보싱도 자주 썼다. 클리블랜드 미술관은 그를 우키요에 작가 가운데 가장 이름나고 작품을 많이 남긴 인물의 한 사람으로 소개한다.\n\n주제는 에도 유곽의 유녀와 젊은 여인의 일상이 중심이다. 다섯 권짜리 그림책에 유곽 미인 166명을 담았고, 유녀를 꽃에 빗댄 연작도 남겼다. 헤이안 시대 시인 오노노 고마치를 소재로 한 판화가 여러 점이며, 유교의 다섯 덕목이나 불교의 문수보살, 중국의 효자 고사 같은 옛 주제를 당대의 젊은 남녀로 바꾸어 그린 작품도 많다. 화면 위쪽에 와카를 적어 그림과 시를 함께 읽게 한 것도 특징이다.",
+  "source_url": "https://clevelandart.org/art/1985.304",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "하루노부",
+  "스즈키 하루노부",
+  "스즈끼 하루노부",
+  "Suzuki Harunobu",
+  "Harunobu"
+ ],
+ "confusable": [],
+ "artworks": {
+  "evening-snow-on-a-floss-shaper-nurioke-no-bosetsu-from-the-series-eight-views-of": {
+   "title": "솜 펴는 틀의 저녁 눈, 《객실 팔경》",
+   "description": null
+  },
+  "the-poetess-ono-no-komachi": {
+   "title": "여류 시인 오노노 고마치",
+   "description": null
+  },
+  "ono-no-komachi-washing-the-book": {
+   "title": "책을 씻는 오노노 고마치",
+   "description": null
+  },
+  "ono-no-komachi-praying-for-rain": {
+   "title": "비를 비는 오노노 고마치",
+   "description": null
+  },
+  "catching-fireflies": {
+   "title": "반딧불이 잡기",
+   "description": null
+  },
+  "parody-of-act-vii-of-the-storehouse-of-loyal-retainers-chushingura": {
+   "title": "주신구라 제7막의 패러디",
+   "description": null
+  },
+  "ono-no-komachi-by-the-waterfall-shimizu-komachi-from-the-series-the-seven-fashio": {
+   "title": "폭포 곁의 오노노 고마치, 《풍류 일곱 고마치》",
+   "description": null
+  },
+  "parrot-komachi-omu-komachi-from-the-series-the-seven-fashionable-aspects-of-koma": {
+   "title": "앵무 고마치, 《풍류 일곱 고마치》",
+   "description": null
+  },
+  "ono-no-komachi-at-seki-temple-seki-from-the-series-the-seven-fashionable-aspects": {
+   "title": "세키데라의 오노노 고마치, 《풍류 일곱 고마치》",
+   "description": null
+  },
+  "searching-for-fireflies": {
+   "title": "반딧불이 찾기",
+   "description": null
+  },
+  "an-inauspicious-day": {
+   "title": "불길한 날",
+   "description": null
+  },
+  "sugawara-michizane-going-into-exile": {
+   "title": "유배 길에 오르는 스가와라노 미치자네",
+   "description": null
+  },
+  "beauty-and-morning-glories": {
+   "title": "미인과 나팔꽃",
+   "description": null
+  },
+  "courtesan-dreaming-of-her-childhood": {
+   "title": "어린 시절을 꿈꾸는 유녀",
+   "description": "가족 품에서 떠나 유녀가 되던 날을 꿈꾸는 유녀를 그린 판화이다. 소녀의 손을 끄는 남자는 에도의 유곽 요시와라로 데려가는 사람으로 보이며, 두 장을 세로로 붙인 하시라에 판형이다."
+  },
+  "young-woman-looking-at-a-pot-of-pinks": {
+   "title": "패랭이꽃 화분을 바라보는 젊은 여인",
+   "description": "목욕을 마친 소녀가 툇마루에 나와 패랭이꽃 화분을 보는 장면이다. 바람에 풍경의 시 쪽지가 흔들리고 뒤쪽 연못에는 붓꽃이 피었으며, 사계절 꽃 연작 가운데 여름 그림으로 여겨진다."
+  },
+  "righteousness-from-the-five-virtues": {
+   "title": "의, 《다섯 덕목》",
+   "description": "젊은 남성 유객 둘이 촛불 아래 책을 읽는 장면이다. 한 사람이 든 책은 1720년 다치바나 모리쿠니가 펴낸 그림 교본이며, 위쪽의 시는 겸손하고 도리를 분별하며 거짓을 멀리하는 것을 의라 한다고 읊는다."
+  },
+  "sojo-henjo": {
+   "title": "소조 헨조",
+   "description": "두 젊은 여인이 목화씨를 빼는 장면이다. 위에 적힌 승려의 시는 출가하며 깎은 검은 머리를 백합 씨앗 빛깔에 빗대는데, 그림에서는 목화씨가 그 자리를 대신한다."
+  },
+  "young-woman-standing-under-an-umbrella-in-the-snow": {
+   "title": "눈 속에 우산을 쓰고 선 젊은 여인",
+   "description": "기둥을 장식하려고 만든 길고 좁은 일본 목판화인 하시라에 형식의 작품이다."
+  },
+  "courtesan-and-sleeping-attendant": {
+   "title": "유녀와 잠든 시녀",
+   "description": "잠자리에서 나온 유녀가 잠든 시녀를 발견하는 장면이다. 화려한 이불과 유녀의 흰 옷이 대비되고, 물감 없는 판목을 눌러 찍은 엠보싱으로 옷 주름을 입체적으로 살렸다."
+  },
+  "youth-as-a-stand-in-monju": {
+   "title": "문수보살로 분한 젊은이",
+   "description": "사자를 탄 문수보살 자리에 잘생긴 젊은이를 앉힌 그림이다. 칼과 경전 대신 담배 도구와 긴 담뱃대를 들었고, 원래는 보현보살로 분한 젊은 여인 그림과 짝을 이루었다."
+  },
+  "passing-the-bamboo-grove": {
+   "title": "대숲을 지나며",
+   "description": "젊은 여인은 한겨울에 늙은 부모를 위해 죽순을 캐러 나간 중국 효자 맹종을 대신하는 인물로 보인다. 첫 판은 1766년 달력 판화로 개인 배포되었다."
+  },
+  "kureha-of-gakuiseya-from-selection-of-beauties-from-the-pleasure-quarters": {
+   "title": "가쿠이세야의 구레하, 《유곽 미인 선집》",
+   "description": "편지를 읽는 유녀 구레하를 담은 장으로, 에도 유곽의 미인 166명을 실은 다섯 권짜리 그림책 가운데 넷째 권에서 잘라 낸 것이다. 옷소매의 솔가지 문장은 그녀가 속한 가쿠이세야의 표시이다."
+  },
+  "hatsuito-of-the-yamashiroya-likened-to-bush-clover-from-beauties-of-the-floating": {
+   "title": "싸리꽃에 비긴 야마시로야의 하쓰이토, 《꽃에 비긴 우키요 미인》",
+   "description": "유녀 하쓰이토를 가을 싸리꽃에 빗댄 그림이다. 하쓰이토가 시녀의 허리띠를 매어 주는 사이, 도코노마 그림 속 긴팔원숭이가 빠져나와 그녀의 이름이 적힌 연애편지를 내민다."
+  },
+  "love-at-the-brothel-gate": {
+   "title": "유곽 문 앞의 사랑",
+   "description": "학 무늬 허리띠를 맨 유녀가 창살 너머로 작은 인형극 무대를 든 연인과 이야기하는 장면이다. 위쪽 구름 속 시는 신고금와카집에서 따온 것이다."
+  },
+  "benevolence-from-the-five-virtues": {
+   "title": "인, 《다섯 덕목》",
+   "description": "유교의 다섯 덕목을 그린 다섯 점 연작 가운데 하나로, 유녀가 시녀의 목덜미를 면도해 주며 인을 보여 준다. 나머지 덕목은 의, 예, 지, 신이다."
+  },
+  "woman-bijin-looking-at-the-moon-s-reflection-from-the-series-mu-tamagawa": {
+   "title": "달그림자를 바라보는 여인, 《여섯 다마강》",
+   "description": "기둥을 장식하려고 만든 길고 좁은 일본 목판화인 하시라에 형식의 작품이다."
+  },
+  "beauty-under-an-umbrella-in-the-snow": {
+   "title": "눈 속 우산 아래의 미인",
+   "description": null
+  },
+  "the-heron-maiden": {
+   "title": "백로 처녀",
+   "description": null
+  },
+  "ise-from-an-untitled-series-of-thirty-six-immortal-poets": {
+   "title": "이세, 《삼십육가선》",
+   "description": null
+  },
+  "double-flowered-cherry-motoura-of-the-minami-yamasakiya-minami-yamasakiya-uchi-m": {
+   "title": "겹벚꽃에 비긴 미나미야마사키야의 모토우라, 《꽃에 비긴 우키요 미인》",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

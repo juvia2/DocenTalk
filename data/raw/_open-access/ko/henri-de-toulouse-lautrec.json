@@ -1,0 +1,147 @@
+{
+  "slug": "henri-de-toulouse-lautrec",
+  "name": "앙리 드 툴루즈로트레크",
+  "name_en": "Henri de Toulouse-Lautrec",
+  "nationality": "프랑스",
+  "birth_year": 1864,
+  "death_year": 1901,
+  "summary": "앙리 드 툴루즈로트레크(1864~1901)는 알비에서 태어나 랑공에서 세상을 떠난 프랑스의 화가이자 판화가, 소묘가이다. 파리의 카페 콩세르와 물랭 루주, 서커스, 무대의 가수와 무용수, 서커스의 곡마사를 즐겨 그렸다. 친구와 동네 사람들을 그린 그림으로 당대에는 초상화가로 여겨졌다.",
+  "bio": {
+    "title": "앙리 드 툴루즈로트레크의 생애와 작품 세계",
+    "content": "앙리 드 툴루즈로트레크는 1864년 알비에서 태어나 1901년 랑공에서 세상을 떠난 프랑스 미술가이다. 화가이자 소묘가, 판화가였고 석판화와 그래픽 디자인, 도자기에도 손댔다.\n\n그는 가수와 연예인이 무대에 서는 파리의 대중 유흥 공간, 카페 콩세르에서 영감을 받았다. 1895년 나이트클럽 레 데카당에서 가수 메이 벨포트를 발견했고, 그녀는 곧 그가 즐겨 그린 모델이 되었다. 나이트클럽 르 미를리통에서 술을 많이 마시기로 알려진 가십 칼럼니스트를 그린 카페의 부알로 씨처럼, 친구와 동네 사람들을 그린 그림 때문에 당대에는 초상화가로 여겨졌다. 클리블랜드 미술관은 그가 즉흥성 때문에 드로잉을 좋아했고, 재료와 형식을 골라 모델의 성격을 기록했다고 설명한다. 이 미술관이 1925년 카페의 부알로 씨를 사들인 것은 미국 미술관이 그의 드로잉을 처음 소장한 일이었다.\n\n여기 실린 30점 가운데 28점이 유화이며, 1890년대에 판지에 그린 그림이 특히 많다. 물랭 루주와 물랭 드 라 갈레트, 페르낭도 서커스의 곡마사, 잔 아브릴과 마르셀 랑데르 같은 무대의 여인, 여러 인물의 초상이 주를 이룬다. 1881년 무렵의 화가의 개 플레슈 같은 이른 작품도 있다. 이 밖에 네 가지 색으로 찍은 1891년 석판화 물랭 루주, 라 굴뤼와 1899년 파스텔 드로잉 서커스에서, 스페인 걸음이 한 점씩 있다.",
+    "source_url": "https://clevelandart.org/art/1925.1409",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "툴루즈로트레크",
+    "툴루즈 로트레크",
+    "로트레크",
+    "앙리 드 툴루즈 로트레크",
+    "Henri de Toulouse-Lautrec",
+    "Toulouse-Lautrec",
+    "Lautrec"
+  ],
+  "confusable": [],
+  "artworks": {
+    "at-the-moulin-rouge": {
+      "title": "물랭 루주에서",
+      "description": null
+    },
+    "equestrienne-at-the-cirque-fernando": {
+      "title": "곡마사, 페르낭도 서커스에서",
+      "description": null
+    },
+    "monsieur-boileau-at-the-cafe": {
+      "title": "카페의 부알로 씨",
+      "description": "나이트클럽 르 미를리통에서 술을 많이 마시기로 알려진 가십 칼럼니스트 부알로 씨를 그렸다. 강렬하고 시큼한 색조가 가스등을 떠올리게 하고, 묽은 유화 물감이 바탕에 스며 장면의 거친 분위기에 맞는 질감을 낸다."
+    },
+    "the-englishman-william-tom-warrener-1861-1934-at-the-moulin-rouge": {
+      "title": "물랭 루주의 영국인 윌리엄 톰 워러너",
+      "description": null
+    },
+    "at-the-circus-the-spanish-walk-au-cirque-le-pas-espagnol": {
+      "title": "서커스에서, 스페인 걸음",
+      "description": null
+    },
+    "moulin-rouge-la-goulue": {
+      "title": "물랭 루주, 라 굴뤼",
+      "description": null
+    },
+    "moulin-de-la-galette": {
+      "title": "물랭 드 라 갈레트",
+      "description": null
+    },
+    "portrait-of-jeanne-wenz": {
+      "title": "잔 벤츠의 초상",
+      "description": null
+    },
+    "at-the-circus-the-bareback-rider-au-cirque-ecuyere": {
+      "title": "서커스에서, 안장 없이 말을 타는 곡마사",
+      "description": null
+    },
+    "may-belfort": {
+      "title": "메이 벨포트",
+      "description": "1895년 나이트클럽 레 데카당에서 발견한 가수 메이 벨포트를 그린 그림이다. 그녀는 곧 화가가 즐겨 그린 모델이 되었고, 여기서 공연의 상징이 된 주름 장식 드레스와 보닛 차림이다."
+    },
+    "jane-avril": {
+      "title": "잔 아브릴",
+      "description": null
+    },
+    "a-corner-of-the-moulin-de-la-galette": {
+      "title": "물랭 드 라 갈레트의 한구석",
+      "description": null
+    },
+    "rue-des-moulins-1894": {
+      "title": "물랭 거리, 1894",
+      "description": null
+    },
+    "maxime-dethomas": {
+      "title": "막심 드토마",
+      "description": null
+    },
+    "alfred-la-guigne": {
+      "title": "불운한 알프레드",
+      "description": null
+    },
+    "quadrille-at-the-moulin-rouge": {
+      "title": "물랭 루주의 카드리유",
+      "description": null
+    },
+    "the-artist-s-dog-fleche": {
+      "title": "화가의 개 플레슈",
+      "description": null
+    },
+    "carmen-gaudin": {
+      "title": "카르멘 고댕",
+      "description": null
+    },
+    "lady-with-a-dog": {
+      "title": "개와 함께 있는 부인",
+      "description": null
+    },
+    "a-la-bastille-jeanne-wenz": {
+      "title": "바스티유에서, 잔 벤츠",
+      "description": null
+    },
+    "marcelle-lender-dancing-the-bolero-in-chilperic": {
+      "title": "실페리크에서 볼레로를 추는 마르셀 랑데르",
+      "description": null
+    },
+    "ballet-dancers": {
+      "title": "발레 무용수들",
+      "description": null
+    },
+    "mme-lili-grenier-recto-landscape-with-church-verso": {
+      "title": "릴리 그르니에 부인(앞면), 교회가 있는 풍경(뒷면)",
+      "description": null
+    },
+    "at-the-circus-fernando-medrano-with-a-piglet": {
+      "title": "페르낭도 서커스에서, 새끼 돼지와 함께 있는 메드라노",
+      "description": null
+    },
+    "la-macarona-in-the-costume-of-a-jockey": {
+      "title": "기수 차림의 라 마카로나",
+      "description": null
+    },
+    "madame-thadee-natanson-misia-godebska-1872-1950-at-the-theater": {
+      "title": "극장의 타데 나탕송 부인, 미시아 고뎁스카",
+      "description": null
+    },
+    "mademoiselle-nys": {
+      "title": "니스 양",
+      "description": null
+    },
+    "albert-rene-grenier-1858-1925": {
+      "title": "알베르 르네 그르니에",
+      "description": null
+    },
+    "the-sofa": {
+      "title": "소파",
+      "description": null
+    },
+    "woman-in-the-garden-of-monsieur-forest": {
+      "title": "포레 씨의 정원에 있는 여인",
+      "description": null
+    }
+  }
+}

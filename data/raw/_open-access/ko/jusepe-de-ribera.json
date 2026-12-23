@@ -1,0 +1,148 @@
+{
+  "slug": "jusepe-de-ribera",
+  "name": "주세페 데 리베라",
+  "name_en": "Jusepe de Ribera",
+  "nationality": "스페인",
+  "birth_year": 1590,
+  "death_year": 1652,
+  "summary": "주세페 데 리베라(1590~1652)는 스페인 하티바에서 태어나 이탈리아에서 활동한 화가이자 판화가이다. 발렌시아와 로마를 거쳐 나폴리에서 일했고 궁정화가로도 활동했으며, 1652년 나폴리에서 세상을 떠났다. 성인의 고행과 순교, 술 취한 실레노스 같은 주제를 회화와 에칭, 소묘로 다루었다.",
+  "bio": {
+    "title": "주세페 데 리베라의 생애와 작품 세계",
+    "content": "주세페 데 리베라는 1590년 무렵 스페인 하티바에서 태어났다. 1591년에 세례를 받았다는 기록도 있다. 발렌시아, 로마, 나폴리에서 활동했으며 1652년 나폴리에서 세상을 떠났다. 스페인 태생이지만 생애 대부분을 이탈리아에서 보냈기 때문에 스페인 화가로도, 이탈리아 화가로도 분류된다. 이탈리아에서는 로 스파뇰레토라는 별칭으로 불렸다. 화가, 소묘가, 판화가, 에칭 작가, 역사화가로 일했고 궁정화가로도 이름을 올렸다.\n\n여기 실린 작품은 회화보다 소묘와 판화가 훨씬 많다. 에칭 판화는 1620년대 초에 몰려 있는데, 최후의 심판 나팔 소리를 듣는 성 히에로니무스, 성 바르톨로메오의 순교, 술 취한 실레노스 같은 주제가 여러 판본으로 남아 있다. 소묘는 붉은 분필이나 펜과 갈색 잉크로 그린 것이 많고, 사람 머리와 사티로스 머리 습작, 묶인 성인의 모습 같은 인체 연구가 눈에 띈다. 회화는 1610년대부터 1648년까지 이어지며 참회하는 성 베드로, 성 히에로니무스, 성가족 같은 종교 주제가 중심이다.\n\n클리블랜드 미술관은 그가 나폴리에서 카라바조 특유의 명암 대비와 자연스러운 모델 사용을 적극적으로 받아들였다고 설명한다. 또 그가 1652년 세상을 떠날 때까지 나폴리 미술계를 이끈 인물이었다고 소개한다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500008521",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "리베라",
+    "주세페 데 리베라",
+    "후세페 데 리베라",
+    "호세 데 리베라",
+    "로 스파뇰레토",
+    "Jusepe de Ribera",
+    "Ribera",
+    "Lo Spagnoletto"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-holy-family-with-saints-anne-and-catherine-of-alexandria": {
+      "title": "성 안나, 알렉산드리아의 성 카타리나와 함께 있는 성가족",
+      "description": null
+    },
+    "penitent-saint-peter": {
+      "title": "참회하는 성 베드로",
+      "description": null
+    },
+    "saint-jerome-ribera": {
+      "title": "성 히에로니무스",
+      "description": "성서를 라틴어로 옮긴 성 히에로니무스를 사막에서 고행하는 참회자로 그린 그림이다. 돌로 가슴을 치며 인간의 허무를 뜻하는 해골을 바라보며, 카라바조식 명암과 자연스러운 모델이 쓰였다."
+    },
+    "the-martyrdom-of-saint-bartholomew": {
+      "title": "성 바르톨로메오의 순교",
+      "description": null
+    },
+    "the-tears-of-saint-peter": {
+      "title": "성 베드로의 눈물",
+      "description": null
+    },
+    "st-sebastian-ribera": {
+      "title": "성 세바스티아누스",
+      "description": "신앙을 버리지 않아 화살을 맞기 직전의 로마 군인 세바스티아누스를 붉은 분필과 잉크로 그린 습작이다. 젊은 순교자는 신의 빛에 위로받듯 하늘을 바라본다."
+    },
+    "head-of-a-man": {
+      "title": "남자의 머리",
+      "description": null
+    },
+    "a-group-of-figures": {
+      "title": "인물 무리",
+      "description": null
+    },
+    "study-for-a-crucifixion-of-st-peter": {
+      "title": "성 베드로의 십자가형 습작",
+      "description": null
+    },
+    "head-of-a-satyr-facing-left": {
+      "title": "왼쪽을 향한 사티로스의 머리",
+      "description": null
+    },
+    "virgin-and-child-on-crescent-moon-with-putti": {
+      "title": "초승달 위의 성모자와 아기 천사들",
+      "description": null
+    },
+    "adoration-of-the-shepherds": {
+      "title": "목자들의 경배",
+      "description": null
+    },
+    "man-wearing-a-large-cloak-and-a-small-naked-man-on-his-head": {
+      "title": "큰 망토를 두르고 머리 위에 작은 벌거벗은 남자를 얹은 사람",
+      "description": null
+    },
+    "studies-of-two-ears-and-of-a-bat-below-the-motto-fulget-semper-virtus": {
+      "title": "두 귀와 박쥐 습작, 아래에 덕은 늘 빛난다는 표어",
+      "description": null
+    },
+    "unidentified-scene-figures-watching-a-fallen-giant-and-another-figure-levitating": {
+      "title": "알 수 없는 장면, 쓰러진 거인과 공중에 뜬 인물을 바라보는 사람들",
+      "description": null
+    },
+    "cupid-punishing-a-satyr": {
+      "title": "사티로스를 벌하는 큐피드",
+      "description": null
+    },
+    "silenus-at-the-wine-vat": {
+      "title": "포도주 통 앞의 실레노스",
+      "description": null
+    },
+    "silenus": {
+      "title": "실레노스",
+      "description": "술에 취해 누운 실레노스가 사티로스에게 포도주를 받으려 잔을 드는 장면을 담은 판화이다. 흉내 내는 두 아기와 우는 당나귀 같은 세부가 익살스러운 분위기를 만든다."
+    },
+    "saint-jerome-hearing-the-trumpet-of-the-last-judgment": {
+      "title": "최후의 심판 나팔 소리를 듣는 성 히에로니무스",
+      "description": null
+    },
+    "equestrian-portrait-of-don-juan-de-austria": {
+      "title": "돈 후안 데 아우스트리아의 기마 초상",
+      "description": null
+    },
+    "saint-jerome-reading": {
+      "title": "책 읽는 성 히에로니무스",
+      "description": null
+    },
+    "the-martyrdom-of-saint-bartholomew-ribera": {
+      "title": "성 바르톨로메오의 순교",
+      "description": null
+    },
+    "the-drunken-silenus": {
+      "title": "술 취한 실레노스",
+      "description": null
+    },
+    "the-poet": {
+      "title": "시인",
+      "description": null
+    },
+    "the-penitence-of-saint-peter": {
+      "title": "성 베드로의 참회",
+      "description": null
+    },
+    "small-grotesque-head": {
+      "title": "작은 그로테스크 머리",
+      "description": null
+    },
+    "saint-jerome-hearing-the-trumpet-of-the-last-judgement": {
+      "title": "최후의 심판 나팔 소리를 듣는 성 히에로니무스",
+      "description": null
+    },
+    "drunken-silenus": {
+      "title": "술 취한 실레노스",
+      "description": null
+    },
+    "st-jerome-hearing-the-trumpet-of-the-last-judgment": {
+      "title": "최후의 심판 나팔 소리를 듣는 성 히에로니무스",
+      "description": null
+    },
+    "saint-jerome-listening-to-the-trumpet-of-the-last-judgment": {
+      "title": "최후의 심판 나팔 소리에 귀 기울이는 성 히에로니무스",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "slug": "berthe-morisot",
+  "name": "베르트 모리조",
+  "name_en": "Berthe Morisot",
+  "nationality": "프랑스",
+  "birth_year": 1841,
+  "death_year": 1895,
+  "summary": "베르트 모리조(1841~1895)는 부르주에서 태어나 파리에서 세상을 떠난 프랑스 화가이다. 인상주의 전시회에 참여하며 인상주의 그룹의 중심 일원이 되었다. 유화와 함께 파스텔과 수채화를 그렸고 말년에는 석판화와 드라이포인트를 시도했다. 자매 에드마와 딸 쥘리를 자주 그렸다.",
+  "bio": {
+    "title": "베르트 모리조의 생애와 작품 세계",
+    "content": "베르트 모리조는 1841년 부르주에서 태어나 1895년 파리에서 세상을 떠난 프랑스 화가이다. 넉넉한 집안에서 자라 어려서부터 아마추어 화가가 되도록 권유받았고, 자매 에드마와 함께 신고전주의 전통을 익힌 화가 조프루아알퐁스 쇼카른에게 처음 배웠다. 1858년에는 앵그르와 들라크루아의 제자 조제프브누아 기샤르의 화실에 들어갔고, 그를 통해 1861년 코로를 만났다. 코로의 격려로 자매는 퐁투아즈 근처와 노르망디, 브르타뉴에서 야외 그림을 그리기 시작했다.\n\n모리조는 1864년부터 1873년까지 살롱에 출품했다. 1867년 무렵 팡탱라투르의 소개로 마네를 알게 되어 가까운 친구가 되었고 그의 그림에 여러 번 모델로 섰다. 1874년 마네의 동생 외젠과 결혼했고, 같은 해 인상주의 전시회에 참여하기 시작한 뒤로는 살롱에 다시 출품하지 않았다. 1878년 태어난 외동딸 쥘리는 그의 작품에 중요한 영감이 되었다.\n\n모리조의 집에는 르누아르, 드가, 메리 커샛, 스테판 말라르메 같은 화가와 작가들이 모였다. 1875년 드루오 경매에서 화가들이 크게 조롱받았지만 모리조의 그림은 르누아르, 모네, 시슬레의 작품보다 조금 높은 값에 팔렸다.\n\n여기 실린 작품은 유화 15점과 수채·파스텔·분필·색연필 소묘 15점으로, 자매 에드마와 그 딸 잔, 딸 쥘리, 정원과 실내의 여성을 그린 것이 많다. 클리블랜드 미술관은 마네 그림 속 여성들이 흔히 관람자를 마주 보는 것과 달리 모리조의 인물은 대개 일이나 생각에 몰두해 있다고 설명한다.",
+    "source_url": "https://clevelandart.org/art/1950.89",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "모리조",
+    "베르트 모리조",
+    "베르트 모리소",
+    "모리소",
+    "Berthe Morisot",
+    "Morisot"
+  ],
+  "confusable": [],
+  "artworks": {
+    "woman-at-her-toilette": {
+      "title": "화장하는 여인",
+      "description": null
+    },
+    "a-woman-seated-at-a-bench-on-the-avenue-du-bois": {
+      "title": "부아 대로의 벤치에 앉은 여인",
+      "description": null
+    },
+    "woman-in-a-garden": {
+      "title": "정원의 여인",
+      "description": null
+    },
+    "reading": {
+      "title": "독서",
+      "description": "화가의 자매 에드마가 들판에 숄을 깔고 앉아 책을 읽는 그림으로, 흰 드레스의 꽃무늬가 들판의 들꽃과 어우러진다. 엑스선 조사로 원래 관람자를 바로 보던 눈을 고쳐 그린 사실이 드러났다."
+    },
+    "the-artist-s-daughter-with-a-parakeet": {
+      "title": "잉꼬와 함께 있는 화가의 딸",
+      "description": null
+    },
+    "in-the-dining-room": {
+      "title": "식당에서",
+      "description": null
+    },
+    "the-mother-and-sister-of-the-artist": {
+      "title": "화가의 어머니와 자매",
+      "description": null
+    },
+    "the-artist-s-sister-at-a-window": {
+      "title": "창가에 있는 화가의 자매",
+      "description": null
+    },
+    "the-harbor-at-lorient": {
+      "title": "로리앙 항구",
+      "description": null
+    },
+    "young-woman-with-a-straw-hat": {
+      "title": "밀짚모자를 쓴 젊은 여인",
+      "description": null
+    },
+    "girl-in-a-boat-with-geese": {
+      "title": "거위와 함께 배에 탄 소녀",
+      "description": null
+    },
+    "hanging-the-laundry-out-to-dry": {
+      "title": "빨래 널기",
+      "description": null
+    },
+    "young-girl-with-hat": {
+      "title": "모자를 쓴 소녀",
+      "description": null
+    },
+    "foret-de-compiegne": {
+      "title": "콩피에뉴 숲",
+      "description": null
+    },
+    "young-woman-knitting": {
+      "title": "뜨개질하는 젊은 여인",
+      "description": null
+    },
+    "the-pink-dress-albertie-marguerite-carre-later-madame-ferdinand-henri-himmes-185": {
+      "title": "분홍 드레스, 알베르티마르그리트 카레의 초상",
+      "description": null
+    },
+    "mademoiselle-louise-riesener-in-a-hat": {
+      "title": "모자를 쓴 루이즈 리즈네르 양",
+      "description": "화가 레옹 리즈네르의 딸이자 모리조의 가까운 친구 루이즈 리즈네르를 옆모습 흉상으로 그린 파스텔이다. 외출할 때 쓰던 모자를 특히 공들여 그렸다."
+    },
+    "young-saint-john": {
+      "title": "어린 성 요한",
+      "description": "1890년 봄 센강이 내려다보이는 메지의 집에 머물 때 마을 소년을 모델로 그린 파스텔로, 십자가를 든 세례자 요한 전신 그림을 위한 습작 가운데 하나이다."
+    },
+    "sewing-near-the-window": {
+      "title": "창가에서 바느질하기",
+      "description": "딸 쥘리의 보모 파지가 아파트 창가에서 바느질하는 모습을 그린 수채화이다. 모리조는 이 구도를 바탕으로 쥘리를 더하고 화면을 더 좁힌 유화를 그렸다."
+    },
+    "the-artist-s-sister-edma-seated-on-a-bench": {
+      "title": "벤치에 앉은 화가의 자매 에드마",
+      "description": null
+    },
+    "the-artist-s-sister-edma-with-her-daughter-jeanne-recto-the-artist-s-sister-edma": {
+      "title": "딸 잔과 함께 있는 화가의 자매 에드마, 뒷면은 야외에 앉은 에드마",
+      "description": null
+    },
+    "girl-seated": {
+      "title": "앉아 있는 소녀",
+      "description": null
+    },
+    "landscape-morisot": {
+      "title": "풍경",
+      "description": null
+    },
+    "spring-landscape": {
+      "title": "봄 풍경",
+      "description": null
+    },
+    "peasant-girl": {
+      "title": "시골 소녀",
+      "description": null
+    },
+    "girl-picking-cherries": {
+      "title": "버찌 따는 소녀",
+      "description": null
+    },
+    "at-the-edge-of-the-forest-edma-and-jeanne": {
+      "title": "숲 가장자리에서, 에드마와 잔",
+      "description": null
+    },
+    "on-the-balcony": {
+      "title": "발코니에서",
+      "description": null
+    },
+    "jeanne-pontillon": {
+      "title": "잔 퐁티용",
+      "description": null
+    },
+    "girl-plaiting-her-hair-la-natte": {
+      "title": "머리를 땋는 소녀",
+      "description": null
+    }
+  }
+}

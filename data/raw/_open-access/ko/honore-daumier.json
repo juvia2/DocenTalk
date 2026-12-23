@@ -1,0 +1,146 @@
+{
+  "slug": "honore-daumier",
+  "name": "오노레 도미에",
+  "name_en": "Honoré Daumier",
+  "nationality": "프랑스",
+  "birth_year": 1808,
+  "death_year": 1879,
+  "summary": "오노레 도미에(1808~1879)는 프랑스의 석판화가이자 화가, 조각가이다. 정치 신문 라 카리카튀르와 르 샤리바리에 정부를 풍자하는 석판화를 실었고, 그 때문에 여섯 달 동안 갇히기도 했다. 300점이 넘는 유화와 수채화를 그렸지만 대부분 그가 죽은 뒤에야 세상에 알려졌다.",
+  "bio": {
+    "title": "오노레 도미에의 생애와 작품 세계",
+    "content": "오노레 도미에는 1808년에 태어나 1879년에 세상을 떠난 프랑스 미술가이다. 여덟 살 때, 시를 쓰겠다며 먼저 파리로 간 유리공이자 액자공 아버지의 부름을 받아 어머니, 형제들과 함께 마르세유를 떠났다. 파리에서 알렉상드르 르누아르에게 소묘를 배우고 아카데미 쉬스에서 공부했으며, 1825년 무렵부터 출판인이자 석판화가인 제페랭 벨리아르 밑에서 5년 동안 도제로 일했다.\n\n1830년 7월 혁명으로 루이 필리프가 입헌 군주가 되던 무렵, 도미에는 새 정부를 겨냥한 풍자 석판화를 만들기 시작했다. 같은 해 공화파 출판인 샤를 필리퐁이 세운 정치 신문 라 카리카튀르에 참여했는데, 반군주제 성향의 그림 때문에 신문은 검열을 받았고 그는 1832년 8월부터 1833년 2월까지 여섯 달 동안 갇히고 벌금 300프랑을 물었다. 투옥은 오히려 그의 분노를 키웠고 석판화의 주제는 더 공격적으로 바뀌었다. 1835년부터는 필리퐁의 두 번째 신문 르 샤리바리에 풍자화를 실었다.\n\n그는 조각으로도 캐리커처를 만들었고, 친구 발자크는 그 조각에서 미켈란젤로의 힘을 보았다. 1834년부터 유화와 수채화를 시도해 300점이 넘는 그림을 남겼지만, 1849년과 1850년 살롱 출품작을 빼면 대부분 자신을 위해 그린 것이어서 죽은 뒤에야 세상에 알려졌다. 여기 실린 30점에는 삼등 열차, 세탁부, 판화 수집가, 변호사, 떠돌이 곡예사, 돈키호테를 그린 유화 13점과 드로잉 16점이 있다.",
+    "source_url": "https://clevelandart.org/art/1958.23",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "도미에",
+    "오노레 도미에",
+    "오노레빅토랭 도미에",
+    "Honoré Daumier",
+    "Honore Daumier",
+    "Daumier"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-third-class-carriage": {
+      "title": "삼등 열차",
+      "description": null
+    },
+    "the-connoisseur": {
+      "title": "감식가",
+      "description": null
+    },
+    "the-troubadour": {
+      "title": "트루바두르",
+      "description": "중세의 떠돌이 시인이자 연예인인 트루바두르는 19세기 프랑스 미술에서 인기 있던 주제이다. 도미에는 18세기 와토의 트루바두르 그림에서 영감을 받았지만, 단순하고 근육질의 힘찬 형태로 그렸다."
+    },
+    "advice-to-a-young-artist": {
+      "title": "젊은 화가에게 주는 조언",
+      "description": null
+    },
+    "in-church": {
+      "title": "교회에서",
+      "description": null
+    },
+    "the-beggars": {
+      "title": "거지들",
+      "description": null
+    },
+    "french-theater": {
+      "title": "프랑스 극장",
+      "description": null
+    },
+    "wandering-saltimbanques": {
+      "title": "떠돌이 곡예사들",
+      "description": null
+    },
+    "the-print-collector": {
+      "title": "판화 수집가",
+      "description": null
+    },
+    "two-lawyers": {
+      "title": "두 변호사",
+      "description": null
+    },
+    "palette": {
+      "title": "팔레트",
+      "description": null
+    },
+    "the-laundress": {
+      "title": "세탁부",
+      "description": null
+    },
+    "don-quixote-and-the-dead-mule": {
+      "title": "돈키호테와 죽은 노새",
+      "description": null
+    },
+    "the-drinkers": {
+      "title": "술 마시는 사람들",
+      "description": null
+    },
+    "art-lovers": {
+      "title": "미술 애호가들",
+      "description": "미술품을 꼼꼼히 들여다보는 수집가들을 그린 연작의 한 점이다. 여기서는 진지해 보이지만, 도미에는 다른 많은 작품에서 이런 인물들의 탐욕과 자만, 무심함을 풍자했다."
+    },
+    "singing-guitarist-recto": {
+      "title": "노래하는 기타 연주자(앞면)",
+      "description": "거리의 가수와 유랑 연예인에 대한 관심을 보여 주는 드로잉이다. 펜과 잉크로 그은 가늘고 들뜬 선의 얽힘이 인물에 생기를 주어, 목소리와 악기가 감정으로 떨리는 듯하다."
+    },
+    "figure-of-a-man": {
+      "title": "남자 인물",
+      "description": null
+    },
+    "rest-in-the-country-sancho-panza": {
+      "title": "시골에서의 휴식, 산초 판사",
+      "description": null
+    },
+    "old-woman-seated": {
+      "title": "앉아 있는 노파",
+      "description": null
+    },
+    "bathers": {
+      "title": "목욕하는 사람들",
+      "description": null
+    },
+    "study-of-a-man": {
+      "title": "남자 습작",
+      "description": null
+    },
+    "scene-of-the-tribunal-the-verdict": {
+      "title": "법정 장면, 판결",
+      "description": null
+    },
+    "the-smoker": {
+      "title": "담배 피우는 사람",
+      "description": null
+    },
+    "sheet-of-studies-with-two-large-men-on-the-ground": {
+      "title": "땅 위의 커다란 두 남자를 그린 습작",
+      "description": null
+    },
+    "the-prodigal-son": {
+      "title": "돌아온 탕자",
+      "description": null
+    },
+    "centaur-carrying-off-a-woman": {
+      "title": "여인을 납치하는 켄타우로스",
+      "description": null
+    },
+    "don-quixote": {
+      "title": "돈키호테",
+      "description": null
+    },
+    "actor-posing-in-front-of-a-mirror": {
+      "title": "거울 앞에서 자세를 잡는 배우",
+      "description": null
+    },
+    "lawyer": {
+      "title": "변호사",
+      "description": null
+    },
+    "dancer": {
+      "title": "무용수",
+      "description": null
+    }
+  }
+}

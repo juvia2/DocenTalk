@@ -1,0 +1,147 @@
+{
+  "slug": "thomas-gainsborough",
+  "name": "토머스 게인즈버러",
+  "name_en": "Thomas Gainsborough",
+  "nationality": "영국",
+  "birth_year": 1727,
+  "death_year": 1788,
+  "summary": "토머스 게인즈버러(1727~1788)는 서드베리에서 태어나 런던에서 세상을 떠난 영국의 초상화가이자 풍경화가이다. 입스위치와 바스, 런던에서 활동하며 유화 초상을 천 점 가까이 그렸지만, 풍경화를 가장 사랑한다고 말했다. 생전에 가까운 친구에게 선물할 풍경 소묘 14점을 직접 고르기도 했다.",
+  "bio": {
+    "title": "토머스 게인즈버러의 생애와 작품 세계",
+    "content": "토머스 게인즈버러는 1727년 잉글랜드 서드베리에서 태어나 1788년 런던에서 세상을 떠났다. 입스위치와 바스, 런던에서 활동했고, 화가이자 소묘가였을 뿐 아니라 판화도 만들었으며 미술품을 모으고 옛 그림을 베끼기도 했다.\n\n그는 유화 초상을 천 점가량 남겼고, 클리블랜드 미술관은 그를 당대 가장 이름난 상류층 초상화가 가운데 한 사람으로 소개한다. 보통은 모델을 위한 준비 소묘 없이 캔버스에 곧바로 그렸기 때문에, 배우 세라 시돈스를 그린 완성작과 거의 같은 검은 분필 습작은 매우 드문 예이다. 한 연구자는 이 초상이 주문이 아니라 화실 전시를 위한 것이어서 모델과 마주 앉을 기회가 한 번뿐이었고, 그래서 소묘에 기대야 했을 것이라고 추정했다. 초대 리버스 남작 조지 피트의 초상에서는 군복의 짙은 진홍과 초록을 넓고 묽은 붓질로 그린 서늘한 숲 배경과 맞추었다.\n\n작업의 대부분은 초상화였지만 그는 풍경화가 자신의 첫사랑이라고 말했다. 평생 즐거움으로 풍경을 그렸고, 가까운 친구에게 선물하려고 풍경 소묘 14점을 직접 고르기도 했다. 고지대 연못가의 목동과 소 세 마리는 수채와 잉크, 유채, 분필을 겹쳐 시골 장면과 상상 속 웅장한 산을 한 화면에 섞었다.\n\n여기 실린 작품은 1750년대 숲 소묘부터 1787년 오두막 아이들과 고양이를 안은 소년까지 이어진다. 1770~1780년대 귀부인과 귀족의 유화 초상이 가장 많고, 바닷가와 산, 숲을 그린 풍경 유화와 분필 소묘가 함께 있다.",
+    "source_url": "https://clevelandart.org/art/2006.156",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "게인즈버러",
+    "토머스 게인즈버러",
+    "토마스 게인즈버러",
+    "게인즈버로",
+    "토머스 게인즈보로",
+    "Thomas Gainsborough",
+    "Gainsborough"
+  ],
+  "confusable": [],
+  "artworks": {
+    "cottage-children-the-wood-gatherers": {
+      "title": "오두막 아이들, 나무하는 아이들",
+      "description": null
+    },
+    "sarah-dupont": {
+      "title": "세라 듀폰",
+      "description": null
+    },
+    "portrait-of-george-pitt-first-baron-rivers": {
+      "title": "초대 리버스 남작 조지 피트의 초상",
+      "description": "방탕하고 아내에게 잔인했다는 조지 피트를 품위 있는 시골 영지의 영국 신사로 그린 초상이다. 군복의 진홍과 초록을 넓고 묽은 붓질로 그린 서늘한 숲 배경과 맞추었다."
+    },
+    "rocky-wooded-landscape-with-a-dell-and-weir": {
+      "title": "골짜기와 둑이 있는 바위 많은 숲 풍경",
+      "description": "초원과 바위, 나무를 색과 붓질만 조금씩 달리해 구별하면서도 화면 전체에 강한 통일감을 준 풍경화이다. 게인즈버러는 초상을 주로 그렸지만 풍경화가 첫사랑이라고 말했다."
+    },
+    "portrait-of-mary-wise": {
+      "title": "메리 와이즈의 초상",
+      "description": "금빛 꽃가지 자수와 레이스, 진주로 꾸민 화려한 옷차림과 달리 메리는 수수하고 생각에 잠긴 얼굴이다. 작은 타원형 화면과 편한 자세가 친밀한 분위기를 만든다."
+    },
+    "mrs-richard-brinsley-sheridan": {
+      "title": "리처드 브린즐리 셰리든 부인",
+      "description": null
+    },
+    "miss-catherine-tatton": {
+      "title": "캐서린 태턴 양",
+      "description": null
+    },
+    "mrs-john-taylor": {
+      "title": "존 테일러 부인",
+      "description": null
+    },
+    "mountain-landscape-with-bridge": {
+      "title": "다리가 있는 산 풍경",
+      "description": null
+    },
+    "mrs-paul-cobb-methuen": {
+      "title": "폴 콥 메수엔 부인",
+      "description": null
+    },
+    "the-hon-mrs-thomas-graham": {
+      "title": "토머스 그레이엄 부인",
+      "description": null
+    },
+    "john-4th-earl-of-darnley": {
+      "title": "제4대 단리 백작 존",
+      "description": null
+    },
+    "master-john-heathcote": {
+      "title": "존 히스코트 도련님",
+      "description": null
+    },
+    "william-yelverton-davenport": {
+      "title": "윌리엄 옐버턴 대븐포트",
+      "description": null
+    },
+    "seashore-with-fishermen": {
+      "title": "어부들이 있는 바닷가",
+      "description": null
+    },
+    "frances-susanna-lady-de-dunstanville": {
+      "title": "프랜시스 수재나, 더 던스턴빌 부인",
+      "description": null
+    },
+    "charles-rousseau-burney-1747-1819": {
+      "title": "찰스 루소 버니",
+      "description": null
+    },
+    "queen-charlotte": {
+      "title": "샬럿 왕비",
+      "description": null
+    },
+    "a-boy-with-a-cat-morning": {
+      "title": "고양이를 안은 소년, 아침",
+      "description": null
+    },
+    "lieutenant-colonel-paul-pechell-1724-1800": {
+      "title": "폴 페첼 중령",
+      "description": null
+    },
+    "mrs-grace-dalrymple-elliott-1754-1823": {
+      "title": "그레이스 댈림플 엘리엇 부인",
+      "description": null
+    },
+    "mrs-ralph-izard-alice-de-lancey-1746-47-1832": {
+      "title": "랠프 이저드 부인, 앨리스 디랜시",
+      "description": null
+    },
+    "portrait-of-a-young-woman-called-miss-sparrow": {
+      "title": "미스 스패로라 불리는 젊은 여인의 초상",
+      "description": null
+    },
+    "wooded-upland-landscape": {
+      "title": "숲이 우거진 고지 풍경",
+      "description": null
+    },
+    "a-sunlit-path-through-a-wood": {
+      "title": "햇살 비치는 숲길",
+      "description": null
+    },
+    "wooded-landscape-with-stream": {
+      "title": "개울이 있는 숲 풍경",
+      "description": null
+    },
+    "mrs-sarah-siddons": {
+      "title": "세라 시돈스 부인",
+      "description": "유명 배우 세라 시돈스의 완성 초상과 아주 가까운 습작이다. 게인즈버러는 보통 준비 소묘 없이 캔버스에 바로 그렸기 때문에 이런 소묘는 매우 드물다."
+    },
+    "a-herdsman-with-three-cows-by-an-upland-pool": {
+      "title": "고지대 연못가의 목동과 소 세 마리",
+      "description": "수채와 잉크, 유채, 분필을 겹겹이 써서 보석처럼 만든 종이 작품이다. 목동과 소의 시골 풍경에 상상 속 웅장한 산을 더했고, 친한 친구에게 선물한 풍경 소묘 14점 가운데 하나이다."
+    },
+    "drover-with-calves-in-a-country-cart": {
+      "title": "시골 수레에 송아지를 싣고 가는 소몰이꾼",
+      "description": null
+    },
+    "wooded-upland-landscape-with-a-bridge": {
+      "title": "다리가 있는 숲 우거진 고지 풍경",
+      "description": null
+    }
+  }
+}

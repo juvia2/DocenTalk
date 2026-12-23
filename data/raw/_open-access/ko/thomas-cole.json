@@ -1,0 +1,151 @@
+{
+ "slug": "thomas-cole",
+ "name": "토머스 콜",
+ "name_en": "Thomas Cole",
+ "nationality": "미국",
+ "birth_year": 1801,
+ "death_year": 1848,
+ "summary": "토머스 콜은 1820년대 중반부터 1840년대까지 캐츠킬산맥과 애디론댁산맥, 나이아가라 폭포 같은 미국의 자연을 그린 풍경화가이다. 1831년 이탈리아를 다녀와 구대륙 풍경도 그렸고, 네 점으로 된 인생의 항해 같은 우의적 연작도 남겼다. 그는 미국 풍경에 관한 글에서 우리는 아직 에덴에 있다고 써 미국의 황야를 옹호했다.",
+ "bio": {
+  "title": "토머스 콜의 생애와 작품 세계",
+  "content": "토머스 콜은 미국의 황야를 앞장서 옹호한 풍경화가이다. 그는 미국 풍경에 관한 글을 펴내 우리는 아직 에덴에 있다고 썼고, 가을이야말로 미국의 숲이 화려함에서 세상 어디보다 앞서는 계절이라고 말한 적도 있다. 애디론댁산맥의 스크룬산을 그릴 때도 초여름에 현장 스케치를 했지만, 뉴욕의 화실에서 완성하면서 화면을 불타는 듯한 가을빛으로 바꾸었다. 클리블랜드 미술관은 이런 선택에 민족주의적 뜻이 담겼을 것으로 본다.\n\n1831년에는 이탈리아를 여행하며 해 지기 직전의 피렌체를 연필로 작게 스케치했고, 여섯 해 뒤 이를 큰 유화로 옮기며 앞쪽에 사람과 염소를 더했다. 1837년 그는 이 피렌체 풍경을 뉴욕 캐츠킬산맥 그림과 나란히 전시했는데, 클리블랜드 미술관은 구대륙과 신대륙의 전혀 다른 풍경을 모두 다룰 수 있음을 보여 주려 한 것이라고 설명한다.\n\n여기 실린 작품은 1826년부터 1847년 사이에 제작되었다. 캐츠킬의 해돋이, 나이아가라 폭포, 홀리오크산에서 내려다본 옥스보, 화이트산맥의 크로퍼드 노치처럼 미국 동부의 산과 강을 그린 유화가 중심이다. 1842년에는 유년기, 청년기, 장년기, 노년기 네 점으로 된 인생의 항해를 그렸고, 같은 해 시칠리아 아그리젠토의 고대 신전을 소묘로 남겼다. 거인의 술잔 같은 상상 풍경, 선한 목자와 황야의 십자가 같은 종교적 주제의 소묘, 오하이오 주의사당 설계를 위한 스케치도 함께 있다. 소묘는 흑연과 펜, 색 종이 위 흰 분필을 쓴 것이 많다.",
+  "source_url": "https://clevelandart.org/art/1917.1335",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "토머스 콜",
+  "토마스 콜",
+  "Thomas Cole"
+ ],
+ "confusable": [],
+ "artworks": {
+  "distant-view-of-niagara-falls": {
+   "title": "멀리서 본 나이아가라 폭포",
+   "description": null
+  },
+  "view-from-mount-holyoke-northampton-massachusetts-after-a-thunderstorm-the-oxbow": {
+   "title": "뇌우가 지나간 뒤 매사추세츠주 노샘프턴 홀리오크산에서 본 풍경, 옥스보",
+   "description": null
+  },
+  "new-england-scenery": {
+   "title": "뉴잉글랜드 풍경",
+   "description": null
+  },
+  "view-of-schroon-mountain-essex-county-new-york-after-a-storm": {
+   "title": "폭풍이 지나간 뒤 뉴욕주 에식스 카운티의 스크룬산 풍경",
+   "description": "초여름에 스케치한 애디론댁산맥 풍경을 화실에서 불타는 듯한 가을빛으로 바꾸어 완성한 그림이다. 오른쪽 앞 수풀 속에 원주민 남자 두 사람을 그려 넣었다."
+  },
+  "view-of-florence": {
+   "title": "피렌체 풍경",
+   "description": "1831년 이탈리아에서 해 지기 직전 연필로 그린 작은 스케치를 여섯 해 뒤 뉴욕 화실에서 큰 유화로 옮기고, 앞쪽에 사람과 염소를 더한 그림이다."
+  },
+  "a-view-of-the-mountain-pass-called-the-notch-of-the-white-mountains-crawford-not": {
+   "title": "화이트산맥의 노치라 불리는 산길 풍경, 크로퍼드 노치",
+   "description": null
+  },
+  "sketch-for-ohio-state-capitol-design": {
+   "title": "오하이오 주의사당 설계 스케치",
+   "description": null
+  },
+  "the-voyage-of-life-childhood": {
+   "title": "유년기, 《인생의 항해》",
+   "description": null
+  },
+  "the-voyage-of-life-youth": {
+   "title": "청년기, 《인생의 항해》",
+   "description": null
+  },
+  "the-voyage-of-life-manhood": {
+   "title": "장년기, 《인생의 항해》",
+   "description": null
+  },
+  "the-voyage-of-life-old-age": {
+   "title": "노년기, 《인생의 항해》",
+   "description": null
+  },
+  "sunrise-in-the-catskills": {
+   "title": "캐츠킬산맥의 해돋이",
+   "description": null
+  },
+  "tornado-in-an-american-forest": {
+   "title": "미국 숲의 토네이도",
+   "description": null
+  },
+  "the-mountain-ford": {
+   "title": "산속 여울",
+   "description": null
+  },
+  "the-titan-s-goblet": {
+   "title": "거인의 술잔",
+   "description": null
+  },
+  "a-view-near-tivoli-morning": {
+   "title": "티볼리 근처 풍경, 아침",
+   "description": null
+  },
+  "view-on-the-catskill-early-autumn": {
+   "title": "캐츠킬 강가 풍경, 초가을",
+   "description": null
+  },
+  "sketch-for-view-from-mount-holyoke-northampton-massachusetts-after-a-thunderstor": {
+   "title": "뇌우가 지나간 뒤 매사추세츠주 노샘프턴 홀리오크산에서 본 풍경 스케치, 옥스보",
+   "description": null
+  },
+  "clouds": {
+   "title": "구름",
+   "description": null
+  },
+  "on-the-road-from-conway": {
+   "title": "콘웨이에서 오는 길",
+   "description": null
+  },
+  "temples-of-juno-lucina-and-concordia-agrigentum-sicily": {
+   "title": "유노, 루키나, 콘코르디아 신전, 시칠리아 아그리젠토",
+   "description": null
+  },
+  "the-bridge-of-fear": {
+   "title": "공포의 다리",
+   "description": null
+  },
+  "the-good-shepherd": {
+   "title": "선한 목자",
+   "description": null
+  },
+  "temple-of-juno-agrigentum": {
+   "title": "아그리젠토의 유노 신전",
+   "description": null
+  },
+  "the-cross-in-the-wilderness": {
+   "title": "황야의 십자가",
+   "description": null
+  },
+  "narcissus-recto": {
+   "title": "나르키소스(앞면)",
+   "description": null
+  },
+  "mountain-landscape-verso": {
+   "title": "산 풍경(뒷면)",
+   "description": null
+  },
+  "tree-trunks": {
+   "title": "나무줄기",
+   "description": null
+  },
+  "study-for-the-mountain-ford": {
+   "title": "산속 여울 습작",
+   "description": null
+  },
+  "the-fountain-no-1-the-wounded-indian-slaking-his-death-thirst": {
+   "title": "샘 1번, 죽기 전 마지막 갈증을 푸는 다친 원주민",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

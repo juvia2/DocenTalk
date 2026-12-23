@@ -1,0 +1,147 @@
+{
+  "slug": "pierre-puvis-de-chavannes",
+  "name": "피에르 퓌비 드 샤반",
+  "name_en": "Pierre Puvis de Chavannes",
+  "nationality": "프랑스",
+  "birth_year": 1824,
+  "death_year": 1898,
+  "summary": "피에르 퓌비 드 샤반(1824~1898)은 리옹에서 태어나 파리에서 세상을 떠난 프랑스의 화가이자 벽화가이다. 리옹 예술궁, 파리의 판테온과 시청, 보스턴 공공도서관 등의 벽화를 그렸다. 넓은 면을 차분한 색으로 칠한 단순하고 평평한 형태로 벽면을 살렸고, 상징주의 화가들에게 큰 영향을 주었다.",
+  "bio": {
+    "title": "피에르 퓌비 드 샤반의 생애와 작품 세계",
+    "content": "피에르 퓌비 드 샤반은 1824년 리옹의 부르주아 집안에서 태어나 1898년 파리에서 세상을 떠났다. 아버지는 아들이 파리의 에콜 폴리테크니크에 들어가기를 바랐지만, 오랜 병을 앓은 뒤 그는 법학부에 들어갔다. 1846년 이탈리아 여행에서 미술에 관심을 갖게 되었고, 이듬해 앙리 셰페르에게 배우기 시작했다. 1848년 다시 이탈리아에 가서 벽화에 흥미를 느꼈다. 들라크루아의 화실에는 두 주, 쿠튀르의 화실에는 석 달만 머물렀고, 주로 살아 있는 모델을 보며 혼자 공부했다.\n\n1850년 살롱에 입선했으나 1852년부터 1859년까지는 낙선을 거듭했다. 1854~1855년 형의 시골집 식당을 장식했고, 1861년 살롱에서 『콩코르디아』로 2등 메달을 받았으며 이 작품은 국가가 사들였다. 폼페이의 프레스코와 아레초에 있는 피에로 델라 프란체스카의 『성 십자가 전설』에서 영감을 받아 벽화에 힘을 쏟았고, 리옹 예술궁, 파리의 판테온과 시청, 보스턴 공공도서관 등의 주문을 받았다. 그는 벽화를 주변 건축과 어우러지게 하고, 넓은 면을 차분한 색으로 칠해 평평한 벽면을 살리려 했다.\n\n1890년에는 메소니에, 로댕과 함께 기존 살롱보다 진보적인 대안으로 국립미술협회를 세웠다. 클리블랜드 미술관은 그의 몽환적인 주제와 단순하고 평평한 형태의 반자연주의 양식이 쇠라, 고갱, 피카소 등 많은 근대 화가에게 영향을 주었고, 특히 상징주의 화가들에게 큰 자취를 남겼다고 설명한다. 이 데이터에는 1860년대의 『휴식』과 『노동』부터 1890년대의 『여름』, 『목자의 노래』, 『히스 덤불에서』까지의 유화와 함께, 『어부의 가족』과 『예술과 뮤즈들이 사랑하는 성스러운 숲』을 준비한 분필 습작들이 실려 있다.",
+    "source_url": "https://clevelandart.org/art/1916.1056",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "퓌비 드 샤반",
+    "피에르 퓌비 드 샤반",
+    "퓌비 드 샤반느",
+    "퓌비",
+    "샤반",
+    "Pierre Puvis de Chavannes",
+    "Puvis de Chavannes"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-shepherd-s-song": {
+      "title": "목자의 노래",
+      "description": null
+    },
+    "the-sacred-grove-beloved-of-the-arts-and-the-muses": {
+      "title": "예술과 뮤즈들이 사랑하는 성스러운 숲",
+      "description": null
+    },
+    "summer": {
+      "title": "여름",
+      "description": "파리 시청에 그린 같은 주제의 벽화를 작게 옮긴 그림으로, 그 벽화에는 『겨울』이라는 짝이 있다. 당대의 한 작가는 『여름』을 기쁨과 행복, 휴식, 삶의 찬미로 가득하다고 묘사했다."
+    },
+    "rest": {
+      "title": "휴식",
+      "description": null
+    },
+    "work": {
+      "title": "노동",
+      "description": null
+    },
+    "the-prodigal-son-chavannes": {
+      "title": "돌아온 탕자",
+      "description": null
+    },
+    "the-fisherman-s-family": {
+      "title": "어부의 가족",
+      "description": null
+    },
+    "in-the-heather": {
+      "title": "히스 덤불에서",
+      "description": null
+    },
+    "the-allegory-of-the-sorbonne": {
+      "title": "소르본의 알레고리",
+      "description": null
+    },
+    "cider": {
+      "title": "사과주",
+      "description": null
+    },
+    "inter-artes-et-naturam-between-art-and-nature": {
+      "title": "예술과 자연 사이",
+      "description": null
+    },
+    "ludus-pro-patria-patriotic-games": {
+      "title": "조국을 위한 놀이",
+      "description": null
+    },
+    "the-river": {
+      "title": "강",
+      "description": null
+    },
+    "sleep": {
+      "title": "잠",
+      "description": null
+    },
+    "tamaris": {
+      "title": "타마리스",
+      "description": null
+    },
+    "compositional-study-for-the-sacred-grove-beloved-of-the-arts-and-the-muses": {
+      "title": "예술과 뮤즈들이 사랑하는 성스러운 숲 구도 습작",
+      "description": null
+    },
+    "two-flying-figures-with-a-lyre-study-for-the-sacred-grove-beloved-of-the-arts-an": {
+      "title": "리라를 든 날아가는 두 인물, 예술과 뮤즈들이 사랑하는 성스러운 숲 습작",
+      "description": null
+    },
+    "study-for-the-mother-in-the-fisherman-s-family": {
+      "title": "어부의 가족 속 어머니 습작",
+      "description": "1875년 파리 살롱에 처음 선보인 『어부의 가족』의 어머니를 위한 습작으로, 습작에서는 완전한 누드지만 그림에서는 가슴과 어깨, 팔만 드러냈다. 뒤의 그림에서 매끄럽게 다듬어진 팔과 손, 쇄골과 광대뼈의 사실적 특징이 남아 있다."
+    },
+    "study-of-a-seated-nude-female-model-drawing": {
+      "title": "그림을 그리는 앉은 누드 여성 모델 습작",
+      "description": "누드 모델이 모델 역할을 버리고 직접 그림을 그리는 모습을 담은 소묘이다. 수동적이던 누드가 능동적인 존재가 되어 관람자에게서 돌아앉아 자신의 작업에 몰두한다."
+    },
+    "the-violinist": {
+      "title": "바이올린 연주자",
+      "description": null
+    },
+    "avalanche-in-an-alpine-landscape": {
+      "title": "알프스 풍경 속 눈사태",
+      "description": null
+    },
+    "a-standing-male-nude": {
+      "title": "서 있는 남성 누드",
+      "description": null
+    },
+    "reclining-male-nude": {
+      "title": "누워 있는 남성 누드",
+      "description": null
+    },
+    "study-of-a-sleeping-woman": {
+      "title": "잠든 여인 습작",
+      "description": null
+    },
+    "fisherman-s-family": {
+      "title": "어부의 가족",
+      "description": null
+    },
+    "head-of-a-woman": {
+      "title": "여인의 머리",
+      "description": null
+    },
+    "vanitas-of-venus-parisian-virtues": {
+      "title": "비너스의 허영, 파리의 미덕",
+      "description": null
+    },
+    "study-for-the-war": {
+      "title": "전쟁 습작",
+      "description": null
+    },
+    "male-nude": {
+      "title": "남성 누드",
+      "description": null
+    },
+    "carmen": {
+      "title": "카르멘",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+ "_comment": "공개 소장처 보충 작품(카드만). scripts.collect_open_access build 가 만든다.",
+ "collected_at": "2026-12-23",
+ "artworks": [
+  {
+   "slug": "water-lilies-agapanthus",
+   "artist_slug": "claude-monet",
+   "movement_slug": null,
+   "title": "수련(아가판투스)",
+   "title_en": "Water Lilies (Agapanthus)",
+   "year_label": "c. 1915–26",
+   "year_start": 1915,
+   "medium": "oil on canvas",
+   "dimensions": "201.3 x 425.6 cm (79 1/4 x 167 9/16 in.)",
+   "collection": "클리블랜드 미술관",
+   "description": "모네가 지베르니 집에 직접 설계하고 가꾼 정원의 수련 연못을 그린 대작이다. 수평선과 둑을 빼고 수면만 담아, 햇빛이 물속으로 스미고 반사되는 순간의 효과와 끝없이 펼쳐진 공간감을 드러낸다.",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1960.81",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "is_featured": false,
+   "object_number": "1960.81",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/136510",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "John L. Severance Fund and an anonymous gift",
+   "description_basis": {
+    "source_url": "https://clevelandart.org/art/1960.81",
+    "license": "CC0 1.0 · The Cleveland Museum of Art"
+   }
+  },
+  {
+   "slug": "the-red-kerchief",
+   "artist_slug": "claude-monet",
+   "movement_slug": null,
+   "title": "빨간 스카프",
+   "title_en": "The Red Kerchief",
+   "year_label": "c. 1868–73",
+   "year_start": 1868,
+   "medium": "oil on fabric",
+   "dimensions": "99 x 79.8 cm (39 x 31 7/16 in.)",
+   "collection": "클리블랜드 미술관",
+   "description": "눈 오는 날 아르장퇴유 집의 프랑스식 유리문 앞을 지나는 모네의 첫 아내 카미유를 그렸다. 얼굴은 재빨리 찍은 물감 자국으로, 눈과 나무는 순백과 초록의 굵고 끊긴 붓질로 나타냈다.",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1958.39/1958.39_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1958.39",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "is_featured": false,
+   "object_number": "1958.39",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/135382",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "Bequest of Leonard C. Hanna Jr.",
+   "description_basis": {
+    "source_url": "https://clevelandart.org/art/1958.39",
+    "license": "CC0 1.0 · The Cleveland Museum of Art"
+   }
+  },
+  {
+   "slug": "branch-of-the-seine-near-giverny-mist",
+   "artist_slug": "claude-monet",
+   "movement_slug": null,
+   "title": "지베르니 근처 센강의 지류(안개)",
+   "title_en": "Branch of the Seine near Giverny (Mist)",
+   "year_label": "1897",
+   "year_start": 1897,
+   "medium": "Oil on canvas",
+   "dimensions": "89.9 × 92.7 cm (35 3/8 × 36 1/2 in.); Framed: 112.4 × 115.6 × 11.5 cm (44 1/4 × 45 1/2 × 4 1/2 in.)",
+   "collection": "시카고 미술관",
+   "description": null,
+   "image_url": "https://www.artic.edu/iiif/2/838d8c33-a3b4-68ea-587b-87ceec2011af/full/843,/0/default.jpg",
+   "image_source_url": "https://www.artic.edu/artworks/16564",
+   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "is_featured": false,
+   "object_number": "1933.1156",
+   "image_api_url": "https://api.artic.edu/api/v1/artworks/16564",
+   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
+   "credit_line": "Mr. and Mrs. Martin A. Ryerson Collection",
+   "description_basis": null
+  }
+ ]
+}

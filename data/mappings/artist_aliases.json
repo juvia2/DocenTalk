@@ -3,61 +3,1305 @@
   "artists": {
     "rembrandt": {
       "name": "렘브란트 판 레인",
-      "aliases": ["렘브란트", "렘브란트 판 레인", "렘브란트 반 레인", "렘브란트 판레인", "렘브란트 하르먼손 판 레인", "렘브란트 반 라인",
-                  "Rembrandt", "Rembrandt van Rijn", "Rembrandt Harmenszoon van Rijn"],
+      "aliases": [
+        "렘브란트",
+        "렘브란트 판 레인",
+        "렘브란트 반 레인",
+        "렘브란트 판레인",
+        "렘브란트 하르먼손 판 레인",
+        "렘브란트 반 라인",
+        "Rembrandt",
+        "Rembrandt van Rijn",
+        "Rembrandt Harmenszoon van Rijn"
+      ],
       "confusable": []
     },
     "caravaggio": {
       "name": "카라바조",
-      "aliases": ["카라바조", "카라바지오", "미켈란젤로 메리시 다 카라바조", "미켈란젤로 메리시", "메리시",
-                  "Caravaggio", "Michelangelo Merisi da Caravaggio", "Michelangelo Merisi"],
-      "confusable": ["미켈란젤로 부오나로티 (르네상스 조각가, 다른 작가)"]
+      "aliases": [
+        "카라바조",
+        "카라바지오",
+        "미켈란젤로 메리시 다 카라바조",
+        "미켈란젤로 메리시",
+        "메리시",
+        "Caravaggio",
+        "Michelangelo Merisi da Caravaggio",
+        "Michelangelo Merisi"
+      ],
+      "confusable": [
+        "미켈란젤로 부오나로티 (르네상스 조각가, 다른 작가)"
+      ]
     },
     "claude-monet": {
       "name": "클로드 모네",
-      "aliases": ["모네", "클로드 모네", "클로드모네", "끌로드 모네", "오스카클로드 모네",
-                  "Monet", "Claude Monet", "Oscar-Claude Monet"],
-      "confusable": ["마네 (에두아르 마네, 다른 작가)"]
+      "aliases": [
+        "모네",
+        "클로드 모네",
+        "클로드모네",
+        "끌로드 모네",
+        "오스카클로드 모네",
+        "Monet",
+        "Claude Monet",
+        "Oscar-Claude Monet"
+      ],
+      "confusable": [
+        "마네 (에두아르 마네, 다른 작가)"
+      ]
     },
     "paul-cezanne": {
       "name": "폴 세잔",
-      "aliases": ["세잔", "폴 세잔", "폴세잔", "세잔느", "폴 세잔느",
-                  "Cézanne", "Cezanne", "Paul Cézanne", "Paul Cezanne"],
+      "aliases": [
+        "세잔",
+        "폴 세잔",
+        "폴세잔",
+        "세잔느",
+        "폴 세잔느",
+        "Cézanne",
+        "Cezanne",
+        "Paul Cézanne",
+        "Paul Cezanne"
+      ],
       "confusable": []
     },
     "vincent-van-gogh": {
       "name": "빈센트 반 고흐",
-      "aliases": ["고흐", "반 고흐", "반고흐", "빈센트 반 고흐", "빈센트 반고흐", "빈센트", "고호",
-                  "Van Gogh", "van Gogh", "Vincent van Gogh", "Vincent"],
-      "confusable": ["테오 반 고흐 (동생, 화가가 아님)"]
+      "aliases": [
+        "고흐",
+        "반 고흐",
+        "반고흐",
+        "빈센트 반 고흐",
+        "빈센트 반고흐",
+        "빈센트",
+        "고호",
+        "Van Gogh",
+        "van Gogh",
+        "Vincent van Gogh",
+        "Vincent"
+      ],
+      "confusable": [
+        "테오 반 고흐 (동생, 화가가 아님)"
+      ]
     },
     "paul-gauguin": {
       "name": "폴 고갱",
-      "aliases": ["고갱", "폴 고갱", "폴고갱", "고겡",
-                  "Gauguin", "Paul Gauguin"],
+      "aliases": [
+        "고갱",
+        "폴 고갱",
+        "폴고갱",
+        "고겡",
+        "Gauguin",
+        "Paul Gauguin"
+      ],
       "confusable": []
     },
     "gustav-klimt": {
       "name": "구스타프 클림트",
-      "aliases": ["클림트", "구스타프 클림트", "구스타브 클림트",
-                  "Klimt", "Gustav Klimt"],
+      "aliases": [
+        "클림트",
+        "구스타프 클림트",
+        "구스타브 클림트",
+        "Klimt",
+        "Gustav Klimt"
+      ],
       "confusable": []
     },
     "egon-schiele": {
       "name": "에곤 실레",
-      "aliases": ["실레", "에곤 실레", "쉴레", "에곤 쉴레", "에곤 시엘레",
-                  "Schiele", "Egon Schiele"],
+      "aliases": [
+        "실레",
+        "에곤 실레",
+        "쉴레",
+        "에곤 쉴레",
+        "에곤 시엘레",
+        "Schiele",
+        "Egon Schiele"
+      ],
       "confusable": []
     },
     "kim-hong-do": {
       "name": "김홍도",
-      "aliases": ["김홍도", "단원", "단원 김홍도", "Kim Hong-do", "Kim Hongdo", "Danwon"],
-      "confusable": ["단원고·안산 단원구 등 지명 (작가 아님)"]
+      "aliases": [
+        "김홍도",
+        "단원",
+        "단원 김홍도",
+        "Kim Hong-do",
+        "Kim Hongdo",
+        "Danwon"
+      ],
+      "confusable": [
+        "단원고·안산 단원구 등 지명 (작가 아님)"
+      ]
     },
     "jeong-seon": {
       "name": "정선",
-      "aliases": ["정선", "겸재", "겸재 정선", "Jeong Seon", "Gyeomjae"],
-      "confusable": ["강원도 정선 (지명, 작가 아님)"]
+      "aliases": [
+        "정선",
+        "겸재",
+        "겸재 정선",
+        "Jeong Seon",
+        "Gyeomjae"
+      ],
+      "confusable": [
+        "강원도 정선 (지명, 작가 아님)"
+      ]
+    },
+    "adolph-menzel": {
+      "name": "아돌프 멘첼",
+      "aliases": [
+        "멘첼",
+        "아돌프 멘첼",
+        "아돌프 폰 멘첼",
+        "아돌프 멘젤",
+        "Adolph Menzel",
+        "Adolph von Menzel",
+        "Menzel"
+      ],
+      "confusable": []
+    },
+    "adriaen-van-ostade": {
+      "name": "아드리안 판 오스타더",
+      "aliases": [
+        "아드리안 판 오스타더",
+        "아드리안 반 오스타데",
+        "아드리안 반 오스타드",
+        "아드리안 판 오스타데",
+        "Adriaen van Ostade"
+      ],
+      "confusable": []
+    },
+    "albert-bierstadt": {
+      "name": "앨버트 비어스타트",
+      "aliases": [
+        "비어스타트",
+        "앨버트 비어스타트",
+        "알버트 비어스타트",
+        "알베르트 비어슈타트",
+        "비어슈타트",
+        "Albert Bierstadt",
+        "Bierstadt"
+      ],
+      "confusable": []
+    },
+    "albrecht-altdorfer": {
+      "name": "알브레히트 알트도르퍼",
+      "aliases": [
+        "알트도르퍼",
+        "알브레히트 알트도르퍼",
+        "알브레크트 알트도르퍼",
+        "알트도르퍼 알브레히트",
+        "Albrecht Altdorfer",
+        "Altdorfer"
+      ],
+      "confusable": []
+    },
+    "albrecht-durer": {
+      "name": "알브레히트 뒤러",
+      "aliases": [
+        "뒤러",
+        "알브레히트 뒤러",
+        "알브레흐트 뒤러",
+        "알브레히트 듀러",
+        "듀러",
+        "Albrecht Dürer",
+        "Albrecht Durer",
+        "Dürer"
+      ],
+      "confusable": []
+    },
+    "alfred-sisley": {
+      "name": "알프레드 시슬레",
+      "aliases": [
+        "시슬레",
+        "알프레드 시슬레",
+        "알프레드 시슬리",
+        "시슬리",
+        "Alfred Sisley",
+        "Sisley"
+      ],
+      "confusable": []
+    },
+    "amedeo-modigliani": {
+      "name": "아메데오 모딜리아니",
+      "aliases": [
+        "모딜리아니",
+        "아메데오 모딜리아니",
+        "아메데오 모질리아니",
+        "모질리아니",
+        "Amedeo Modigliani",
+        "Modigliani"
+      ],
+      "confusable": []
+    },
+    "anders-zorn": {
+      "name": "안데르스 소른",
+      "aliases": [
+        "소른",
+        "안데르스 소른",
+        "안데르스 조른",
+        "조른",
+        "안더스 소른",
+        "Anders Zorn",
+        "Zorn"
+      ],
+      "confusable": []
+    },
+    "andrea-mantegna": {
+      "name": "안드레아 만테냐",
+      "aliases": [
+        "만테냐",
+        "안드레아 만테냐",
+        "만테그나",
+        "안드레아 만테그나",
+        "Andrea Mantegna",
+        "Mantegna"
+      ],
+      "confusable": []
+    },
+    "annibale-carracci": {
+      "name": "안니발레 카라치",
+      "aliases": [
+        "안니발레 카라치",
+        "아니발레 카라치",
+        "안니발레 까라치",
+        "Annibale Carracci"
+      ],
+      "confusable": [
+        "아고스티노 카라치 (형제, 다른 작가)",
+        "로도비코 카라치 (사촌, 다른 작가)"
+      ]
+    },
+    "anthony-van-dyck": {
+      "name": "안토니 반 다이크",
+      "aliases": [
+        "반 다이크",
+        "안토니 반 다이크",
+        "안톤 반 다이크",
+        "앤서니 반 다이크",
+        "반다이크",
+        "Anthony van Dyck",
+        "Van Dyck"
+      ],
+      "confusable": []
+    },
+    "antoine-watteau": {
+      "name": "앙투안 와토",
+      "aliases": [
+        "와토",
+        "앙투안 와토",
+        "장앙투안 와토",
+        "장 앙투안 와토",
+        "바토",
+        "Antoine Watteau",
+        "Jean-Antoine Watteau",
+        "Watteau"
+      ],
+      "confusable": []
+    },
+    "auguste-rodin": {
+      "name": "오귀스트 로댕",
+      "aliases": [
+        "로댕",
+        "오귀스트 로댕",
+        "로뎅",
+        "오귀스트 로뎅",
+        "Auguste Rodin",
+        "Rodin"
+      ],
+      "confusable": []
+    },
+    "berthe-morisot": {
+      "name": "베르트 모리조",
+      "aliases": [
+        "모리조",
+        "베르트 모리조",
+        "베르트 모리소",
+        "모리소",
+        "Berthe Morisot",
+        "Morisot"
+      ],
+      "confusable": []
+    },
+    "camille-corot": {
+      "name": "카미유 코로",
+      "aliases": [
+        "코로",
+        "카미유 코로",
+        "까미유 코로",
+        "장바티스트 카미유 코로",
+        "장 바티스트 카미유 코로",
+        "Camille Corot",
+        "Jean-Baptiste-Camille Corot",
+        "Corot"
+      ],
+      "confusable": [
+        "카미유 피사로 (같은 이름, 다른 작가)"
+      ]
+    },
+    "camille-pissarro": {
+      "name": "카미유 피사로",
+      "aliases": [
+        "카미유 피사로",
+        "까미유 피사로",
+        "카밀 피사로",
+        "Camille Pissarro"
+      ],
+      "confusable": [
+        "카미유 코로 (같은 이름, 다른 작가)"
+      ]
+    },
+    "canaletto": {
+      "name": "카날레토",
+      "aliases": [
+        "카날레토",
+        "카나레토",
+        "조반니 안토니오 카날",
+        "안토니오 카날",
+        "Canaletto",
+        "Giovanni Antonio Canal"
+      ],
+      "confusable": []
+    },
+    "charles-francois-daubigny": {
+      "name": "샤를프랑수아 도비니",
+      "aliases": [
+        "도비니",
+        "샤를프랑수아 도비니",
+        "샤를 프랑수아 도비니",
+        "샤를 도비니",
+        "Charles-François Daubigny",
+        "Daubigny"
+      ],
+      "confusable": []
+    },
+    "childe-hassam": {
+      "name": "차일드 해섬",
+      "aliases": [
+        "해섬",
+        "차일드 해섬",
+        "차일드 하삼",
+        "하삼",
+        "차일드 해쌈",
+        "Childe Hassam",
+        "Hassam"
+      ],
+      "confusable": []
+    },
+    "claude-lorrain": {
+      "name": "클로드 로랭",
+      "aliases": [
+        "로랭",
+        "클로드 로랭",
+        "클로드 로렝",
+        "클로드 젤레",
+        "Claude Lorrain",
+        "Claude Gellée",
+        "Lorrain"
+      ],
+      "confusable": []
+    },
+    "edgar-degas": {
+      "name": "에드가 드가",
+      "aliases": [
+        "드가",
+        "에드가 드가",
+        "에드가르 드가",
+        "일레르 제르맹 에드가 드가",
+        "Edgar Degas",
+        "Degas"
+      ],
+      "confusable": []
+    },
+    "edouard-manet": {
+      "name": "에두아르 마네",
+      "aliases": [
+        "마네",
+        "에두아르 마네",
+        "에두아르드 마네",
+        "Édouard Manet",
+        "Edouard Manet",
+        "Manet"
+      ],
+      "confusable": [
+        "클로드 모네 (이름이 비슷한 다른 작가)"
+      ]
+    },
+    "edouard-vuillard": {
+      "name": "에두아르 뷔야르",
+      "aliases": [
+        "뷔야르",
+        "에두아르 뷔야르",
+        "에두아르 뷰야르",
+        "뷰야르",
+        "Édouard Vuillard",
+        "Edouard Vuillard",
+        "Vuillard"
+      ],
+      "confusable": []
+    },
+    "edvard-munch": {
+      "name": "에드바르 뭉크",
+      "aliases": [
+        "뭉크",
+        "에드바르 뭉크",
+        "에드바르드 뭉크",
+        "에드워드 뭉크",
+        "Edvard Munch",
+        "Munch"
+      ],
+      "confusable": []
+    },
+    "edward-burne-jones": {
+      "name": "에드워드 번존스",
+      "aliases": [
+        "번존스",
+        "번 존스",
+        "에드워드 번존스",
+        "에드워드 번 존스",
+        "에드워드 콜리 번존스",
+        "Edward Burne-Jones",
+        "Burne-Jones"
+      ],
+      "confusable": []
+    },
+    "ernst-ludwig-kirchner": {
+      "name": "에른스트 루트비히 키르히너",
+      "aliases": [
+        "키르히너",
+        "에른스트 루트비히 키르히너",
+        "에른스트 루드비히 키르히너",
+        "에른스트 키르히너",
+        "키르쉬너",
+        "Ernst Ludwig Kirchner",
+        "Kirchner"
+      ],
+      "confusable": []
+    },
+    "eugene-boudin": {
+      "name": "외젠 부댕",
+      "aliases": [
+        "부댕",
+        "외젠 부댕",
+        "으젠 부댕",
+        "외젠 부딘",
+        "루이 외젠 부댕",
+        "Eugène Boudin",
+        "Eugene Boudin",
+        "Boudin"
+      ],
+      "confusable": []
+    },
+    "eugene-delacroix": {
+      "name": "외젠 들라크루아",
+      "aliases": [
+        "들라크루아",
+        "외젠 들라크루아",
+        "들라크로아",
+        "외젠 들라크로아",
+        "Eugène Delacroix",
+        "Eugene Delacroix",
+        "Delacroix"
+      ],
+      "confusable": []
+    },
+    "felix-vallotton": {
+      "name": "펠릭스 발로통",
+      "aliases": [
+        "발로통",
+        "펠릭스 발로통",
+        "펠릭스 발로동",
+        "Félix Vallotton",
+        "Felix Vallotton",
+        "Vallotton"
+      ],
+      "confusable": []
+    },
+    "francesco-guardi": {
+      "name": "프란체스코 과르디",
+      "aliases": [
+        "과르디",
+        "프란체스코 과르디",
+        "프란체스코 구아르디",
+        "구아르디",
+        "Francesco Guardi",
+        "Guardi"
+      ],
+      "confusable": []
+    },
+    "francisco-goya": {
+      "name": "프란시스코 고야",
+      "aliases": [
+        "고야",
+        "프란시스코 고야",
+        "프란시스코 데 고야",
+        "프란시스코 데 고야 이 루시엔테스",
+        "Francisco de Goya",
+        "Francisco de Goya y Lucientes",
+        "Goya"
+      ],
+      "confusable": []
+    },
+    "francois-boucher": {
+      "name": "프랑수아 부셰",
+      "aliases": [
+        "부셰",
+        "프랑수아 부셰",
+        "프랑소와 부셰",
+        "부쉐",
+        "프랑수아 부쉐",
+        "François Boucher",
+        "Francois Boucher",
+        "Boucher"
+      ],
+      "confusable": []
+    },
+    "george-bellows": {
+      "name": "조지 벨로스",
+      "aliases": [
+        "벨로스",
+        "조지 벨로스",
+        "조지 벨로우스",
+        "벨로우스",
+        "조지 웨슬리 벨로스",
+        "George Bellows",
+        "George Wesley Bellows",
+        "Bellows"
+      ],
+      "confusable": []
+    },
+    "george-inness": {
+      "name": "조지 이네스",
+      "aliases": [
+        "이네스",
+        "조지 이네스",
+        "조지 인니스",
+        "인니스",
+        "조지 이니스",
+        "George Inness",
+        "Inness"
+      ],
+      "confusable": [
+        "조지 이네스 2세 (다른 작가)"
+      ]
+    },
+    "georges-seurat": {
+      "name": "조르주 쇠라",
+      "aliases": [
+        "쇠라",
+        "조르주 쇠라",
+        "조르주피에르 쇠라",
+        "Georges Seurat",
+        "Georges-Pierre Seurat",
+        "Seurat"
+      ],
+      "confusable": []
+    },
+    "giovanni-battista-piranesi": {
+      "name": "조반니 바티스타 피라네시",
+      "aliases": [
+        "피라네시",
+        "조반니 바티스타 피라네시",
+        "지오반니 바티스타 피라네시",
+        "잠바티스타 피라네시",
+        "Giovanni Battista Piranesi",
+        "Piranesi"
+      ],
+      "confusable": []
+    },
+    "giovanni-battista-tiepolo": {
+      "name": "조반니 바티스타 티에폴로",
+      "aliases": [
+        "조반니 바티스타 티에폴로",
+        "잠바티스타 티에폴로",
+        "지오반니 바티스타 티에폴로",
+        "Giovanni Battista Tiepolo",
+        "Giambattista Tiepolo"
+      ],
+      "confusable": [
+        "조반니 도메니코 티에폴로 (아들, 다른 작가)",
+        "로렌초 티에폴로 (아들, 다른 작가)"
+      ]
+    },
+    "guercino": {
+      "name": "구에르치노",
+      "aliases": [
+        "구에르치노",
+        "게르치노",
+        "궤르치노",
+        "조반니 프란체스코 바르비에리",
+        "Guercino",
+        "Giovanni Francesco Barbieri",
+        "il Guercino"
+      ],
+      "confusable": []
+    },
+    "guido-reni": {
+      "name": "귀도 레니",
+      "aliases": [
+        "귀도 레니",
+        "구이도 레니",
+        "레니",
+        "Guido Reni",
+        "Reni"
+      ],
+      "confusable": []
+    },
+    "gustave-courbet": {
+      "name": "귀스타브 쿠르베",
+      "aliases": [
+        "쿠르베",
+        "귀스타브 쿠르베",
+        "구스타브 쿠르베",
+        "Gustave Courbet",
+        "Courbet"
+      ],
+      "confusable": []
+    },
+    "gustave-dore": {
+      "name": "귀스타브 도레",
+      "aliases": [
+        "도레",
+        "귀스타브 도레",
+        "구스타브 도레",
+        "Gustave Doré",
+        "Gustave Dore",
+        "Doré"
+      ],
+      "confusable": []
+    },
+    "hans-baldung": {
+      "name": "한스 발둥",
+      "aliases": [
+        "한스 발둥",
+        "한스 발둥 그린",
+        "발둥 그린",
+        "발둥",
+        "Hans Baldung",
+        "Hans Baldung Grien",
+        "Baldung"
+      ],
+      "confusable": []
+    },
+    "hans-holbein-the-younger": {
+      "name": "소 한스 홀바인",
+      "aliases": [
+        "소 한스 홀바인",
+        "한스 홀바인 2세",
+        "소 홀바인",
+        "홀바인 2세",
+        "한스 홀바인",
+        "Hans Holbein the Younger",
+        "Hans Holbein II"
+      ],
+      "confusable": [
+        "대 한스 홀바인 (같은 이름의 다른 작가)"
+      ]
+    },
+    "henri-de-toulouse-lautrec": {
+      "name": "앙리 드 툴루즈로트레크",
+      "aliases": [
+        "툴루즈로트레크",
+        "툴루즈 로트레크",
+        "로트레크",
+        "앙리 드 툴루즈 로트레크",
+        "Henri de Toulouse-Lautrec",
+        "Toulouse-Lautrec",
+        "Lautrec"
+      ],
+      "confusable": []
+    },
+    "honore-daumier": {
+      "name": "오노레 도미에",
+      "aliases": [
+        "도미에",
+        "오노레 도미에",
+        "오노레빅토랭 도미에",
+        "Honoré Daumier",
+        "Honore Daumier",
+        "Daumier"
+      ],
+      "confusable": []
+    },
+    "hubert-robert": {
+      "name": "위베르 로베르",
+      "aliases": [
+        "위베르 로베르",
+        "위베르 로벨",
+        "휴버트 로버트",
+        "폐허의 로베르",
+        "Hubert Robert"
+      ],
+      "confusable": []
+    },
+    "j-m-w-turner": {
+      "name": "윌리엄 터너",
+      "aliases": [
+        "터너",
+        "윌리엄 터너",
+        "조지프 맬러드 윌리엄 터너",
+        "J. M. W. 터너",
+        "조지프 말로드 윌리엄 터너",
+        "Joseph Mallord William Turner",
+        "J. M. W. Turner",
+        "William Turner"
+      ],
+      "confusable": []
+    },
+    "jacob-van-ruisdael": {
+      "name": "야코프 판 라위스달",
+      "aliases": [
+        "야코프 판 라위스달",
+        "야콥 반 로이스달",
+        "야곱 반 로이스달",
+        "야코프 반 라위스달",
+        "야코프 판 로이스달",
+        "Jacob van Ruisdael",
+        "Jacob Isaacksz. van Ruisdael"
+      ],
+      "confusable": [
+        "살로몬 판 라위스달 (삼촌, 다른 작가)"
+      ]
+    },
+    "jacques-callot": {
+      "name": "자크 칼로",
+      "aliases": [
+        "자크 칼로",
+        "쟈크 칼로",
+        "자끄 칼로",
+        "Jacques Callot",
+        "Callot"
+      ],
+      "confusable": [
+        "프리다 칼로 (다른 작가)"
+      ]
+    },
+    "jacques-louis-david": {
+      "name": "자크루이 다비드",
+      "aliases": [
+        "자크루이 다비드",
+        "자크 루이 다비드",
+        "쟈크 루이 다비드",
+        "자끄 루이 다비드",
+        "J. L. 다비드",
+        "Jacques-Louis David",
+        "Jacques Louis David"
+      ],
+      "confusable": []
+    },
+    "james-mcneill-whistler": {
+      "name": "제임스 맥닐 휘슬러",
+      "aliases": [
+        "휘슬러",
+        "제임스 휘슬러",
+        "제임스 맥닐 휘슬러",
+        "제임스 애벗 맥닐 휘슬러",
+        "제임스 맥닐 위슬러",
+        "James McNeill Whistler",
+        "James Abbott McNeill Whistler",
+        "Whistler"
+      ],
+      "confusable": []
+    },
+    "jean-auguste-dominique-ingres": {
+      "name": "장오귀스트도미니크 앵그르",
+      "aliases": [
+        "앵그르",
+        "장오귀스트도미니크 앵그르",
+        "장 오귀스트 도미니크 앵그르",
+        "도미니크 앵그르",
+        "J. A. D. 앵그르",
+        "Jean-Auguste-Dominique Ingres",
+        "Ingres"
+      ],
+      "confusable": []
+    },
+    "jean-baptiste-greuze": {
+      "name": "장바티스트 그뢰즈",
+      "aliases": [
+        "그뢰즈",
+        "장바티스트 그뢰즈",
+        "장 바티스트 그뢰즈",
+        "쟝 바티스트 그뢰즈",
+        "그르즈",
+        "Jean-Baptiste Greuze",
+        "Greuze"
+      ],
+      "confusable": []
+    },
+    "jean-francois-millet": {
+      "name": "장프랑수아 밀레",
+      "aliases": [
+        "밀레",
+        "장프랑수아 밀레",
+        "장 프랑수아 밀레",
+        "쟝 프랑소아 밀레",
+        "장 프랑소와 밀레",
+        "Jean-François Millet",
+        "Millet"
+      ],
+      "confusable": []
+    },
+    "jean-honore-fragonard": {
+      "name": "장오노레 프라고나르",
+      "aliases": [
+        "프라고나르",
+        "장오노레 프라고나르",
+        "장 오노레 프라고나르",
+        "쟝 오노레 프라고나르",
+        "장 오노레 프라고나드",
+        "Jean-Honoré Fragonard",
+        "Fragonard"
+      ],
+      "confusable": []
+    },
+    "johan-barthold-jongkind": {
+      "name": "요한 바르톨트 용킨트",
+      "aliases": [
+        "용킨트",
+        "욘킨트",
+        "종킨트",
+        "요한 용킨트",
+        "요한 바르톨트 용킨트",
+        "Johan Barthold Jongkind",
+        "Jongkind"
+      ],
+      "confusable": []
+    },
+    "john-singer-sargent": {
+      "name": "존 싱어 사전트",
+      "aliases": [
+        "사전트",
+        "존 싱어 사전트",
+        "존 사전트",
+        "존 싱어 서전트",
+        "서전트",
+        "John Singer Sargent",
+        "Sargent"
+      ],
+      "confusable": []
+    },
+    "jusepe-de-ribera": {
+      "name": "주세페 데 리베라",
+      "aliases": [
+        "리베라",
+        "주세페 데 리베라",
+        "후세페 데 리베라",
+        "호세 데 리베라",
+        "로 스파뇰레토",
+        "Jusepe de Ribera",
+        "Ribera",
+        "Lo Spagnoletto"
+      ],
+      "confusable": []
+    },
+    "katsushika-hokusai": {
+      "name": "가쓰시카 호쿠사이",
+      "aliases": [
+        "호쿠사이",
+        "가쓰시카 호쿠사이",
+        "카츠시카 호쿠사이",
+        "가츠시카 호쿠사이",
+        "갈식북재",
+        "Katsushika Hokusai",
+        "Hokusai"
+      ],
+      "confusable": []
+    },
+    "kitagawa-utamaro": {
+      "name": "기타가와 우타마로",
+      "aliases": [
+        "우타마로",
+        "기타가와 우타마로",
+        "키타가와 우타마로",
+        "기다가와 우타마로",
+        "Kitagawa Utamaro",
+        "Utamaro"
+      ],
+      "confusable": []
+    },
+    "lovis-corinth": {
+      "name": "로비스 코린트",
+      "aliases": [
+        "코린트",
+        "로비스 코린트",
+        "로비스 코린스",
+        "로비스 코린",
+        "Lovis Corinth",
+        "Corinth"
+      ],
+      "confusable": []
+    },
+    "lucas-cranach-the-elder": {
+      "name": "루카스 크라나흐 1세",
+      "aliases": [
+        "루카스 크라나흐",
+        "루카스 크라나흐 1세",
+        "대 루카스 크라나흐",
+        "크라나흐 1세",
+        "루카스 크라나흐 더 엘더",
+        "Lucas Cranach the Elder",
+        "Lucas Cranach"
+      ],
+      "confusable": [
+        "루카스 크라나흐 2세 (같은 이름, 다른 작가)"
+      ]
+    },
+    "lucas-van-leyden": {
+      "name": "루카스 판 레이던",
+      "aliases": [
+        "루카스 판 레이던",
+        "루카스 반 레이덴",
+        "루카스 판 레이덴",
+        "루카스 반 라이덴",
+        "레이던의 루카스",
+        "Lucas van Leyden"
+      ],
+      "confusable": []
+    },
+    "martin-schongauer": {
+      "name": "마르틴 숀가우어",
+      "aliases": [
+        "숀가우어",
+        "마르틴 숀가우어",
+        "마르틴 쇤가우어",
+        "쇤가우어",
+        "마틴 숀가우어",
+        "Martin Schongauer",
+        "Schongauer"
+      ],
+      "confusable": []
+    },
+    "mary-cassatt": {
+      "name": "메리 카사트",
+      "aliases": [
+        "카사트",
+        "메리 카사트",
+        "메리 커셋",
+        "메리 커샛",
+        "메리 캐삿",
+        "Mary Cassatt",
+        "Cassatt",
+        "Mary Stevenson Cassatt"
+      ],
+      "confusable": []
+    },
+    "max-liebermann": {
+      "name": "막스 리버만",
+      "aliases": [
+        "리버만",
+        "막스 리버만",
+        "막스 리베르만",
+        "막스 리이버만",
+        "Max Liebermann",
+        "Liebermann"
+      ],
+      "confusable": []
+    },
+    "odilon-redon": {
+      "name": "오딜롱 르동",
+      "aliases": [
+        "르동",
+        "오딜롱 르동",
+        "오딜롱 레동",
+        "레동",
+        "Odilon Redon",
+        "Redon"
+      ],
+      "confusable": []
+    },
+    "parmigianino": {
+      "name": "파르미자니노",
+      "aliases": [
+        "파르미자니노",
+        "파르미지아니노",
+        "파르메자니노",
+        "지롤라모 프란체스코 마리아 마촐라",
+        "프란체스코 마촐라",
+        "Parmigianino",
+        "Girolamo Francesco Maria Mazzola"
+      ],
+      "confusable": []
+    },
+    "paul-signac": {
+      "name": "폴 시냐크",
+      "aliases": [
+        "시냐크",
+        "폴 시냐크",
+        "폴 시냑",
+        "시냑",
+        "Paul Signac",
+        "Signac"
+      ],
+      "confusable": []
+    },
+    "peter-paul-rubens": {
+      "name": "페테르 파울 루벤스",
+      "aliases": [
+        "루벤스",
+        "페테르 파울 루벤스",
+        "피터 폴 루벤스",
+        "페터 파울 루벤스",
+        "Peter Paul Rubens",
+        "Rubens"
+      ],
+      "confusable": []
+    },
+    "pierre-auguste-renoir": {
+      "name": "피에르오귀스트 르누아르",
+      "aliases": [
+        "르누아르",
+        "오귀스트 르누아르",
+        "피에르오귀스트 르누아르",
+        "피에르 오귀스트 르누아르",
+        "르노아르",
+        "Pierre-Auguste Renoir",
+        "Auguste Renoir",
+        "Renoir"
+      ],
+      "confusable": []
+    },
+    "pierre-puvis-de-chavannes": {
+      "name": "피에르 퓌비 드 샤반",
+      "aliases": [
+        "퓌비 드 샤반",
+        "피에르 퓌비 드 샤반",
+        "퓌비 드 샤반느",
+        "퓌비",
+        "샤반",
+        "Pierre Puvis de Chavannes",
+        "Puvis de Chavannes"
+      ],
+      "confusable": []
+    },
+    "salvator-rosa": {
+      "name": "살바토르 로사",
+      "aliases": [
+        "살바토르 로사",
+        "살바토레 로사",
+        "살바토르 로자",
+        "Salvator Rosa",
+        "Salvatore Rosa"
+      ],
+      "confusable": []
+    },
+    "suzuki-harunobu": {
+      "name": "스즈키 하루노부",
+      "aliases": [
+        "하루노부",
+        "스즈키 하루노부",
+        "스즈끼 하루노부",
+        "Suzuki Harunobu",
+        "Harunobu"
+      ],
+      "confusable": []
+    },
+    "theodore-gericault": {
+      "name": "테오도르 제리코",
+      "aliases": [
+        "제리코",
+        "테오도르 제리코",
+        "제리꼬",
+        "테오도르 제리꼬",
+        "Théodore Géricault",
+        "Theodore Gericault",
+        "Géricault",
+        "Gericault"
+      ],
+      "confusable": []
+    },
+    "theodore-rousseau": {
+      "name": "테오도르 루소",
+      "aliases": [
+        "테오도르 루소",
+        "테오도르 루쏘",
+        "피에르 에티엔 테오도르 루소",
+        "Théodore Rousseau",
+        "Theodore Rousseau",
+        "Pierre Étienne Théodore Rousseau"
+      ],
+      "confusable": [
+        "앙리 루소 (다른 작가)"
+      ]
+    },
+    "thomas-cole": {
+      "name": "토머스 콜",
+      "aliases": [
+        "토머스 콜",
+        "토마스 콜",
+        "Thomas Cole"
+      ],
+      "confusable": []
+    },
+    "thomas-eakins": {
+      "name": "토머스 에이킨스",
+      "aliases": [
+        "에이킨스",
+        "토머스 에이킨스",
+        "토마스 에이킨스",
+        "토머스 이킨스",
+        "Thomas Eakins",
+        "Eakins"
+      ],
+      "confusable": []
+    },
+    "thomas-gainsborough": {
+      "name": "토머스 게인즈버러",
+      "aliases": [
+        "게인즈버러",
+        "토머스 게인즈버러",
+        "토마스 게인즈버러",
+        "게인즈버로",
+        "토머스 게인즈보로",
+        "Thomas Gainsborough",
+        "Gainsborough"
+      ],
+      "confusable": []
+    },
+    "torii-kiyonaga": {
+      "name": "도리이 기요나가",
+      "aliases": [
+        "기요나가",
+        "도리이 기요나가",
+        "토리이 기요나가",
+        "도리이 키요나가",
+        "토리이 키요나가",
+        "Torii Kiyonaga",
+        "Kiyonaga"
+      ],
+      "confusable": []
+    },
+    "toshusai-sharaku": {
+      "name": "도슈사이 샤라쿠",
+      "aliases": [
+        "샤라쿠",
+        "도슈사이 샤라쿠",
+        "토슈사이 샤라쿠",
+        "도슈사이 사라쿠",
+        "Tōshūsai Sharaku",
+        "Toshusai Sharaku",
+        "Sharaku"
+      ],
+      "confusable": []
+    },
+    "umberto-boccioni": {
+      "name": "움베르토 보초니",
+      "aliases": [
+        "보초니",
+        "움베르토 보초니",
+        "움베르토 보치오니",
+        "보치오니",
+        "Umberto Boccioni",
+        "Boccioni"
+      ],
+      "confusable": []
+    },
+    "utagawa-hiroshige": {
+      "name": "우타가와 히로시게",
+      "aliases": [
+        "히로시게",
+        "우타가와 히로시게",
+        "안도 히로시게",
+        "초대 우타가와 히로시게",
+        "우따가와 히로시게",
+        "Utagawa Hiroshige",
+        "Andō Hiroshige",
+        "Hiroshige"
+      ],
+      "confusable": [
+        "2대 우타가와 히로시게 (이름을 이은 다른 작가)"
+      ]
+    },
+    "utagawa-kunisada": {
+      "name": "우타가와 구니사다",
+      "aliases": [
+        "구니사다",
+        "우타가와 구니사다",
+        "우따가와 구니사다",
+        "우타가와 도요쿠니 3세",
+        "도요쿠니 3세",
+        "Utagawa Kunisada",
+        "Utagawa Toyokuni III",
+        "Kunisada"
+      ],
+      "confusable": [
+        "우타가와 구니요시 (다른 작가)",
+        "우타가와 히로시게 (다른 작가)"
+      ]
+    },
+    "utagawa-kuniyoshi": {
+      "name": "우타가와 구니요시",
+      "aliases": [
+        "구니요시",
+        "우타가와 구니요시",
+        "우따가와 구니요시",
+        "우타가와 쿠니요시",
+        "Utagawa Kuniyoshi",
+        "Kuniyoshi"
+      ],
+      "confusable": [
+        "우타가와 구니사다 (다른 작가)",
+        "우타가와 히로시게 (다른 작가)"
+      ]
+    },
+    "wenceslaus-hollar": {
+      "name": "벤체슬라우스 홀라르",
+      "aliases": [
+        "홀라르",
+        "벤체슬라우스 홀라르",
+        "벤첼 홀라르",
+        "바츨라프 홀라르",
+        "웬체슬라우스 홀라르",
+        "Wenceslaus Hollar",
+        "Hollar"
+      ],
+      "confusable": []
+    },
+    "william-blake": {
+      "name": "윌리엄 블레이크",
+      "aliases": [
+        "블레이크",
+        "윌리엄 블레이크",
+        "윌리엄 블레익",
+        "William Blake",
+        "Blake"
+      ],
+      "confusable": []
+    },
+    "william-hogarth": {
+      "name": "윌리엄 호가스",
+      "aliases": [
+        "호가스",
+        "윌리엄 호가스",
+        "윌리엄 호가드",
+        "호가드",
+        "William Hogarth",
+        "Hogarth"
+      ],
+      "confusable": []
+    },
+    "william-merritt-chase": {
+      "name": "윌리엄 메릿 체이스",
+      "aliases": [
+        "체이스",
+        "윌리엄 체이스",
+        "윌리엄 메릿 체이스",
+        "윌리엄 메리트 체이스",
+        "William Merritt Chase",
+        "William Chase",
+        "Chase"
+      ],
+      "confusable": []
+    },
+    "winslow-homer": {
+      "name": "윈슬로 호머",
+      "aliases": [
+        "호머",
+        "윈슬로 호머",
+        "윈즐로 호머",
+        "윈슬로우 호머",
+        "Winslow Homer",
+        "Homer"
+      ],
+      "confusable": []
     }
   }
 }

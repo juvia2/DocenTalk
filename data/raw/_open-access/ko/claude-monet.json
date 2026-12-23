@@ -1,0 +1,8 @@
+{
+  "slug": "claude-monet",
+  "artworks": {
+    "water-lilies-agapanthus": {"title": "수련(아가판투스)", "description": "모네가 지베르니 집에 직접 설계하고 가꾼 정원의 수련 연못을 그린 대작이다. 수평선과 둑을 빼고 수면만 담아, 햇빛이 물속으로 스미고 반사되는 순간의 효과와 끝없이 펼쳐진 공간감을 드러낸다."},
+    "the-red-kerchief": {"title": "빨간 스카프", "description": "눈 오는 날 아르장퇴유 집의 프랑스식 유리문 앞을 지나는 모네의 첫 아내 카미유를 그렸다. 얼굴은 재빨리 찍은 물감 자국으로, 눈과 나무는 순백과 초록의 굵고 끊긴 붓질로 나타냈다."},
+    "branch-of-the-seine-near-giverny-mist": {"title": "지베르니 근처 센강의 지류(안개)", "description": null}
+  }
+}

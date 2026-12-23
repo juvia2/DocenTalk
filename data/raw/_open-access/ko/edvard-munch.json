@@ -1,0 +1,146 @@
+{
+  "slug": "edvard-munch",
+  "name": "에드바르 뭉크",
+  "name_en": "Edvard Munch",
+  "nationality": "노르웨이",
+  "birth_year": 1863,
+  "death_year": 1944,
+  "summary": "에드바르 뭉크(1863~1944)는 노르웨이 뢰텐에서 태어나 오슬로에서 세상을 떠난 화가이자 판화가, 소묘가이다. 석판화, 목판화, 에칭 등 여러 판화 기법을 두루 다루며 사랑과 죽음, 불안을 주제로 삼았다. 그의 회화와 판화는 파리에서도 전시와 화상을 통해 널리 퍼졌다.",
+  "bio": {
+    "title": "에드바르 뭉크의 생애와 작품 세계",
+    "content": "에드바르 뭉크는 1863년 노르웨이 뢰텐에서 태어나 1944년 오슬로에서 세상을 떠났다. 화가이자 소묘가였고, 판화가로서 에칭, 석판화, 목판화를 모두 다뤘다. 클리블랜드 미술관은 그를 노르웨이의 상징주의 화가로 소개하며, 그의 회화와 판화가 파리에서 전시회와 화상, 동료 화가들을 통해 널리 유통되었다고 설명한다. 같은 미술관은 1900년대 초 피카소가 그린 치명적인 여인과 포옹하는 연인이 뭉크 판화의 같은 주제와 뚜렷이 닮았다고 보며, 치명적인 여인의 성적 매력을 상징하는 긴 머리카락이 뭉크 작품에 거듭 나온다고 짚는다.\n\n목판화 저녁, 우울 1은 오슬로 남쪽 어촌 오스가르스트란의 바닷가에 선 친구이자 미술 비평가 야페 닐센을 그렸다. 뭉크는 나뭇결이 굵은 판을 골라 결무늬가 화면에 질감을 더하게 했고 판을 거칠게 깎았으며, 찍을 때마다 수채와 과슈로 손수 색을 더해 한 장 한 장을 다르게 만들었다. 클리블랜드 미술관은 단순한 형태와 납작한 공간, 어두운 색이 인물의 깊은 우울과 시각적으로 맞물린다고 평한다.\n\n여기 실린 30점은 대부분 판화다. 유화는 창가의 소녀 한 점, 소묘는 두 점뿐이고 나머지 27점은 석판화, 목판화, 드라이포인트, 에칭, 애쿼틴트다. 판을 여러 조각으로 톱질해 나눈 뒤 색을 달리 칠해 한 번에 찍은 목판화와 여러 판석으로 색을 겹친 석판화가 눈에 띈다. 제작 연도는 1892년부터 1918년까지이며 1890년대 작품이 가장 많다. 주제는 절규, 마돈나, 병든 아이, 키스, 흡인처럼 사랑과 죽음, 불안을 다룬 장면과 해변의 여인, 목욕하는 소년들, 시인 스테판 말라르메의 초상 등이다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500032949",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "뭉크",
+    "에드바르 뭉크",
+    "에드바르드 뭉크",
+    "에드워드 뭉크",
+    "Edvard Munch",
+    "Munch"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-girl-by-the-window": {
+      "title": "창가의 소녀",
+      "description": null
+    },
+    "the-sick-child-i": {
+      "title": "병든 아이 1",
+      "description": null
+    },
+    "evening-melancholy-i": {
+      "title": "저녁, 우울 1",
+      "description": "오슬로 남쪽 어촌 오스가르스트란 바닷가에 선 친구 야페 닐센을 그린 손채색 목판화이다. 결이 굵은 판을 거칠게 깎고 찍을 때마다 수채와 과슈로 색을 더해 한 장마다 다르며, 어두운 색과 단순한 형태가 깊은 우울을 드러낸다."
+    },
+    "a-boat-tied-to-a-pier": {
+      "title": "부두에 매인 배",
+      "description": null
+    },
+    "self-portrait-munch": {
+      "title": "자화상",
+      "description": null
+    },
+    "two-women-on-the-shore": {
+      "title": "해변의 두 여인",
+      "description": null
+    },
+    "stephane-mallarme": {
+      "title": "스테판 말라르메",
+      "description": null
+    },
+    "woman-with-red-hair-and-green-eyes-the-sin": {
+      "title": "붉은 머리에 초록 눈의 여인(죄)",
+      "description": "치명적인 여인의 성적 매력을 상징하는 긴 머리카락을 다룬 컬러 석판화이다. 이 주제는 뭉크 작품에 거듭 나오며, 파리에 널리 퍼진 그의 판화는 1900년대 초 피카소 작품과 뚜렷이 닮았다."
+    },
+    "geschrei-the-scream": {
+      "title": "절규",
+      "description": null
+    },
+    "the-scream": {
+      "title": "절규",
+      "description": null
+    },
+    "consolation": {
+      "title": "위로",
+      "description": null
+    },
+    "madonna": {
+      "title": "마돈나",
+      "description": null
+    },
+    "the-dead-mother-and-her-child": {
+      "title": "죽은 어머니와 아이",
+      "description": null
+    },
+    "boys-bathing": {
+      "title": "목욕하는 소년들",
+      "description": null
+    },
+    "young-woman-on-the-beach": {
+      "title": "해변의 젊은 여인",
+      "description": null
+    },
+    "man-bathing": {
+      "title": "목욕하는 남자",
+      "description": null
+    },
+    "the-brooch-eva-mudocci": {
+      "title": "브로치, 에바 무도치",
+      "description": null
+    },
+    "attraction-i": {
+      "title": "흡인 1",
+      "description": null
+    },
+    "the-hands": {
+      "title": "손들",
+      "description": null
+    },
+    "harpy": {
+      "title": "하르피이아",
+      "description": null
+    },
+    "woman-s-head-against-the-shore": {
+      "title": "해변을 배경으로 한 여인의 머리",
+      "description": null
+    },
+    "the-kiss-iv": {
+      "title": "키스 4",
+      "description": null
+    },
+    "the-girl-at-the-window": {
+      "title": "창가의 소녀",
+      "description": null
+    },
+    "the-sick-child-munch": {
+      "title": "병든 아이",
+      "description": null
+    },
+    "moonlight-night-in-st-cloud": {
+      "title": "달빛, 생클루의 밤",
+      "description": null
+    },
+    "the-girls-on-the-bridge": {
+      "title": "다리 위의 소녀들",
+      "description": null
+    },
+    "boys-bathing-munch": {
+      "title": "목욕하는 소년들",
+      "description": null
+    },
+    "woman-with-red-hair-and-green-eyes-the-sin-munch": {
+      "title": "붉은 머리에 초록 눈의 여인, 죄",
+      "description": null
+    },
+    "alpha-and-omega": {
+      "title": "알파와 오메가",
+      "description": null
+    },
+    "the-fat-whore": {
+      "title": "뚱뚱한 매춘부",
+      "description": null
+    }
+  }
+}

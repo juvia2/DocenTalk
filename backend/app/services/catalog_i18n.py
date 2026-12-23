@@ -79,6 +79,16 @@ _NATIONALITY_EN = {
     "네덜란드": "Netherlands",
     "이탈리아": "Italy",
     "조선": "Joseon (Korea)",
+    "독일": "Germany",
+    "미국": "United States",
+    "영국": "United Kingdom",
+    "일본": "Japan",
+    "스페인": "Spain",
+    "스위스": "Switzerland",
+    "스웨덴": "Sweden",
+    "노르웨이": "Norway",
+    "플랑드르": "Flanders",
+    "보헤미아": "Bohemia",
 }
 
 

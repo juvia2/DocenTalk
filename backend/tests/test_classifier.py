@@ -16,7 +16,7 @@ QUESTIONS = Path(__file__).parent / "questions" / "rag-eval.json"
     ("rembrandt", "피카소의 대표작은?", "refuse", "unknown_artist"),
     ("rembrandt", "클림트의 키스는 언제 그렸어?", "other_artist", None),
     ("claude-monet", "에곤 쉴레는 어떤 화가야?", "other_artist", None),
-    ("claude-monet", "마네의 대표작은?", "refuse", "unknown_artist"),  # 모네와 헷갈리는 다른 화가
+    ("claude-monet", "피카소의 대표작은?", "refuse", "unknown_artist"),  # 서비스에 없는 화가 (마네는 2026-12-23 추가됨)
     ("claude-monet", "오늘 서울 날씨 알려줘", "refuse", "off_topic"),
     ("claude-monet", "이거 내 컬렉션에 추가해줘", "refuse", "off_topic"),
     ("claude-monet", "이 작품을 내 컬렉션에 담아 주세요", "refuse", "off_topic"),
@@ -115,12 +115,12 @@ def test_confusable_names(artist, question, kind, expect):
 
 
 def test_out_of_scope_name_found_in_scope_documents_goes_to_rag():
-    """세잔 『현대의 올랭피아』에서 "마네의 올랭피아를 패러디한 거야?" — 범위 밖 작가지만 세잔 문서에 마네가 나온다."""
-    question = "마네의 올랭피아를 패러디한 거야?"
+    """범위 밖 작가(피카소)지만 지금 작가 문서에 그 이름이 나오면 rag로 보낸다. 마네는 2026-12-23 서비스에 들어와 피카소로 바꿨다."""
+    question = "피카소의 그림을 패러디한 거야?"
     assert classify(question, "paul-cezanne").kind == "refuse"  # 문서 확인 없이 이름만 보면 거절
-    route = classify(question, "paul-cezanne", named_in_scope=lambda name: name == "마네")
-    assert route.kind == "rag" and route.names == ("마네",)
-    assert classify("마네의 대표작은?", "rembrandt", named_in_scope=lambda name: False).kind == "refuse"
+    route = classify(question, "paul-cezanne", named_in_scope=lambda name: name == "피카소")
+    assert route.kind == "rag" and route.names == ("피카소",)
+    assert classify("피카소의 대표작은?", "rembrandt", named_in_scope=lambda name: False).kind == "refuse"
     assert classify("클림트의 키스는?", "rembrandt", named_in_scope=lambda name: False).kind == "other_artist"
 def test_eval_set_never_refuses_answerable_questions():
     """E 평가셋 30문항: 답해야 할 질문은 하나도 막지 않고, 막은 질문은 모두 거절 기대 질문이어야 한다."""

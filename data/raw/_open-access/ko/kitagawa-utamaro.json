@@ -1,0 +1,154 @@
+{
+ "slug": "kitagawa-utamaro",
+ "name": "기타가와 우타마로",
+ "name_en": "Kitagawa Utamaro",
+ "nationality": "일본",
+ "birth_year": 1754,
+ "death_year": 1806,
+ "summary": "기타가와 우타마로는 아름다운 인물을 그리는 미인화, 곧 비진가 분야에서 얼굴을 가까이 잡은 초상으로 이름난 화가이다. 여기 실린 작품은 1788년 무렵부터 1805년 무렵까지 만든 채색 목판화와 판본 그림책이 대부분이다. 요시와라의 유녀와 이름난 찻집 여인, 집안일을 하는 여성들이 주로 등장한다.",
+ "bio": {
+  "title": "기타가와 우타마로의 생애와 작품 세계",
+  "content": "기타가와 우타마로는 미인화, 곧 비진가라 부르는 그림 갈래에서 인물을 가까이 잡은 초상으로 잘 알려졌다. 클리블랜드 미술관은 그의 연작이 여러 인물의 아름다움을 견주어 보게 하거나, 겉모습을 바탕으로 여성의 성격을 나누어 보이기도 한다고 설명한다. 그의 생애에 관한 자세한 사실은 이 자료에 들어 있지 않다.\n\n여기 실린 작품은 1788년 무렵부터 1805년 무렵 사이에 집중되어 있다. 걸개 그림 한 점을 빼면 모두 채색 목판화이며, 1789년의 《시오히노쓰토》와 1790년 무렵의 《모모치도리 교카아와세》 같은 판본 그림책, 축하용 판화인 스리모노도 있다. 판형은 오반이 가장 많고, 석 장이나 다섯 장을 이어 한 장면을 만드는 연속 판화도 여러 점이다.\n\n주제는 거의 여성이다. 오기야와 마쓰바야 같은 요시와라 유곽의 유녀, 다카시마 오히사와 나니와야 오키타처럼 당대에 이름난 찻집 여인, 게이샤가 자주 등장한다. 실 잇기, 식사 준비, 부엌일, 새해맞이 대청소처럼 집 안 일상을 그린 장면도 많다. 클리블랜드 미술관은 에도의 멋을 아는 여성들이 오늘날 패션 잡지를 사듯 이름난 미인의 판화를 사서 화장과 머리 모양의 유행을 익혔다고 전한다. 이 미술관은 또 관자놀이의 가는 머리카락을 양옆을 파내고 남긴 가느다란 나뭇결로 찍었다고 설명한다. 산속의 노파 야마우바와 아이 긴타로, 충신장을 다룬 장면처럼 이야기에서 따온 그림도 있다.",
+  "source_url": "https://clevelandart.org/art/1930.218",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "우타마로",
+  "기타가와 우타마로",
+  "키타가와 우타마로",
+  "기다가와 우타마로",
+  "Kitagawa Utamaro",
+  "Utamaro"
+ ],
+ "confusable": [],
+ "artworks": {
+  "woman-with-puppies": {
+   "title": "강아지와 여인",
+   "description": null
+  },
+  "myriad-birds-a-kyoka-competition-momo-chidori-kyoka-awase": {
+   "title": "온갖 새들, 교카 겨루기",
+   "description": null
+  },
+  "hanaogi-of-the-ogiya-from-the-series-renowned-beauties-likened-to-the-six-immort": {
+   "title": "오기야의 하나오기, 《육가선에 빗댄 이름난 미인들》",
+   "description": null
+  },
+  "takashima-ohisa": {
+   "title": "다카시마 오히사",
+   "description": null
+  },
+  "enjoying-the-cool-in-a-garden": {
+   "title": "정원에서 더위 식히기",
+   "description": null
+  },
+  "appearing-again-naniwaya-okita-from-the-series-renowned-beauties-likened-to-the": {
+   "title": "다시 나타난 나니와야 오키타, 《육가선에 빗댄 이름난 미인들》",
+   "description": null
+  },
+  "geisha-and-attendant-on-a-rainy-night": {
+   "title": "비 오는 밤의 게이샤와 시중꾼",
+   "description": null
+  },
+  "tying-thread-from-the-series-women-s-handicrafts-models-of-dexterity-fujin-tewaz": {
+   "title": "실 잇기, 《여인의 손재주, 솜씨의 본보기》",
+   "description": null
+  },
+  "yamauba-holding-chestnuts-while-kintaro-reaches-for-them": {
+   "title": "밤을 든 야마우바와 손을 뻗는 긴타로",
+   "description": null
+  },
+  "kitchen-scene": {
+   "title": "부엌 풍경",
+   "description": null
+  },
+  "house-cleaning-in-preparation-for-the-new-year": {
+   "title": "새해맞이 대청소",
+   "description": null
+  },
+  "husband-and-wife-caught-in-an-evening-shower-fufu-no-yudachi-from-the-series-thr": {
+   "title": "저녁 소나기를 만난 부부, 《우키요의 세 가지 저녁 즐거움》",
+   "description": null
+  },
+  "the-scoop-net": {
+   "title": "뜰채",
+   "description": null
+  },
+  "tomimoto-toyohina": {
+   "title": "도미모토 도요히나",
+   "description": null
+  },
+  "asazuma-bune-folding-fan-seller-utamakura-asazuma-bune-ogi-uri-utamakura-from-th": {
+   "title": "아사즈마 배, 쥘부채 장수, 우타마쿠라, 《요시와라 니와카 축제 여성 게이샤 편》",
+   "description": null
+  },
+  "the-widow-of-asahiya-asahiya-goke-from-the-series-renowned-beauties-likened-to-t": {
+   "title": "아사히야의 과부, 《육가선에 빗댄 이름난 미인들》",
+   "description": null
+  },
+  "preparing-a-meal": {
+   "title": "식사 준비",
+   "description": null
+  },
+  "naniwaya-okita": {
+   "title": "나니와야 오키타",
+   "description": null
+  },
+  "towing-a-barge-in-the-snow-from-the-album-the-silver-world": {
+   "title": "눈 속에서 거룻배 끌기, 화첩 《은세계》",
+   "description": null
+  },
+  "obvious-love-arawaruru-koi-from-the-series-anthology-of-poems-the-love-section-k": {
+   "title": "드러난 사랑, 《가선 사랑 편》",
+   "description": null
+  },
+  "set-of-three-sake-cups-for-the-first-month-taro-zuki-mitsu-gumi-sakazuki": {
+   "title": "정월의 술잔 세 벌",
+   "description": null
+  },
+  "the-style-of-a-feudal-lord-s-household-yashiki-fu-from-the-series-guide-to-conte": {
+   "title": "다이묘 저택의 풍속, 《당세 풍속 안내》",
+   "description": null
+  },
+  "a-standing-screen-depicting-narihira-s-journey-to-the-east": {
+   "title": "나리히라의 동쪽 여행을 그린 병풍",
+   "description": null
+  },
+  "kisegawa-of-the-matsubaya-whose-attendants-are-sasano-takeno-matsubaya-uchi-kise": {
+   "title": "마쓰바야의 기세가와와 시중꾼 사사노, 다케노, 《요시와라의 일곱 고마치》",
+   "description": null
+  },
+  "act-iv-from-treasury-of-the-loyal-retainers": {
+   "title": "제4막, 《충신장》",
+   "description": null
+  },
+  "gifts-from-the-ebb-tide-shiohi-no-tsuto": {
+   "title": "썰물의 선물",
+   "description": null
+  },
+  "kitchen-scene-utamaro": {
+   "title": "부엌 풍경",
+   "description": null
+  },
+  "the-flirtatious-type-from-ten-types-in-the-physiognomy-of-women": {
+   "title": "바람기 있는 유형, 《부녀 인상 십품》",
+   "description": "인물을 가까이 잡은 미인화의 한 점으로, 겉모습을 바탕으로 여성에게 성격을 매기며 여러 인물의 매력을 견주어 보게 하는 연작에 속한다."
+  },
+  "takigawa-of-the-ogiya-from-the-series-a-selection-of-eastern-beauties": {
+   "title": "오기야의 다키가와, 《동쪽 미인 선집》",
+   "description": "요시와라의 이름난 유곽 오기야의 유녀 다키가와가 당시 에도에서 유행하던 담배를 피우는 모습이다. 관자놀이의 가는 머리카락은 양옆을 파내고 남긴 가느다란 나뭇결로 찍었다."
+  },
+  "catching-fireflies-beneath-a-willow-tree-left": {
+   "title": "버드나무 아래 반딧불이 잡기, 왼쪽 장",
+   "description": "한 소년은 개울에 들어가 반딧불이를 쫓고, 어린아이는 부채를 휘두르는 젊은 여인을 지켜본다. 가운데에서는 소녀가 정교한 벌레 상자 속 반딧불이를 들여다본다."
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

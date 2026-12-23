@@ -1,0 +1,10 @@
+{
+  "slug": "paul-cezanne",
+  "artworks": {
+    "the-basket-of-apples": {"title": "사과 바구니", "description": null},
+    "the-bay-of-marseille-seen-from-l-estaque": {"title": "레스타크에서 본 마르세유만", "description": null},
+    "madame-cezanne-in-a-yellow-chair": {"title": "노란 의자에 앉은 세잔 부인", "description": null},
+    "madame-cezanne-hortense-fiquet-1850-1922-in-a-red-dress": {"title": "붉은 드레스를 입은 세잔 부인, 오르탕스 피케", "description": null},
+    "still-life-with-apples-and-a-pot-of-primroses": {"title": "사과와 앵초 화분이 있는 정물", "description": null}
+  }
+}

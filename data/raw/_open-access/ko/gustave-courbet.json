@@ -1,0 +1,145 @@
+{
+  "slug": "gustave-courbet",
+  "name": "귀스타브 쿠르베",
+  "name_en": "Gustave Courbet",
+  "nationality": "프랑스",
+  "birth_year": 1819,
+  "death_year": 1877,
+  "summary": "귀스타브 쿠르베(1819~1877)는 오르낭에서 태어나 스위스 라투르드펠즈에서 세상을 떠난 프랑스의 화가이다. 농민을 이상화하지 않고 본 그대로 그려 사실주의자로 불렸고, 풍경과 바다, 사냥 장면, 초상을 폭넓게 그렸다. 1871년 파리 코뮌에 참여했다가 유죄 판결을 받고 스위스로 망명했다.",
+  "bio": {
+    "title": "귀스타브 쿠르베의 생애와 작품 세계",
+    "content": "귀스타브 쿠르베는 1819년 오르낭의 부유한 농가에서 태어났다. 1831년 오르낭의 소신학교에서 공부를 시작했고, 아들이 법률가가 되기를 바란 아버지의 뜻으로 1837년 브장송의 왕립 학교에 들어갔지만 그곳 아카데미에서 미술을 배웠다. 1839년 무렵 파리로 간 뒤에는 에콜 데 보자르에 들어가지 않고 미술관에서 옛 거장의 그림을 모사하며 그림을 익혔고, 아카데미 쉬스에서 실물 모델을 그렸다.\n\n1846~1847년 네덜란드에서 렘브란트와 할스의 작품을 공부했고, 이듬해 살롱에 그림 열 점이 걸리면서 보들레르, 샹플뢰리, 뷔숑과 함께 사실주의자로 불리게 되었다. 1851년 살롱에 낸 돌 깨는 사람들과 오르낭의 매장은 농민을 이상화하지 않고 본 그대로 그려 비판을 받았다. 1855년에는 만국박람회 근처에 사실주의관을 자비로 열어 화가의 작업실을 선보였다. 이후 독일에서 사슴 사냥을, 노르망디 해안에서 바다 풍경을 그렸다.\n\n1870년 레지옹 도뇌르 훈장을 거절했고, 1871년 파리 코뮌에 적극 참여해 방돔 기둥 해체를 제안했다. 코뮌이 무너진 뒤 기둥을 쓰러뜨린 책임을 졌고, 유죄 판결을 받고 스위스로 피신했다. 1877년 12월 망명지에서 세상을 떠날 때도 1879년 파리 만국박람회에 낼 대형 풍경화를 그리고 있었다. 여기 실린 30점은 모두 유화로, 루 계곡의 퓌누아르 개울, 에트르타와 트루빌의 바다, 여인 초상이 많다.",
+    "source_url": "https://clevelandart.org/art/1964.420",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "쿠르베",
+    "귀스타브 쿠르베",
+    "구스타브 쿠르베",
+    "Gustave Courbet",
+    "Courbet"
+  ],
+  "confusable": [],
+  "artworks": {
+    "mere-gregoire": {
+      "title": "그레구아르 아주머니",
+      "description": null
+    },
+    "panoramic-view-of-the-alps-les-dents-du-midi": {
+      "title": "알프스 전경, 당뒤미디",
+      "description": "쿠르베가 1879년 파리 만국박람회에 내려고 그리다 1877년 12월 죽을 때까지 붙들고 있던 대형 풍경화이다. 파리 코뮌 일로 유죄 판결을 받고 피신한 스위스에서 그렸으며, 레만 호 너머 남쪽의 당뒤미디 산들을 바라본다."
+    },
+    "woman-with-a-parrot": {
+      "title": "앵무새와 여인",
+      "description": null
+    },
+    "young-ladies-of-the-village": {
+      "title": "마을의 아가씨들",
+      "description": null
+    },
+    "mme-l-laure-borreau": {
+      "title": "L 부인, 로르 보로",
+      "description": "쿠르베가 로르 보로 부인을 그린 초상 네 점 가운데 마지막이자 가장 완성도 높은 작품이다. 레이스로 장식한 검은 비단 드레스와 모자 차림이며, 그늘진 눈과 살집 있는 목까지 이상화하지 않고 그렸다."
+    },
+    "the-stream-le-ruisseau-du-puits-noir-vallee-de-la-loue": {
+      "title": "시냇물, 루 계곡의 퓌누아르 개울",
+      "description": null
+    },
+    "la-grotte-de-la-loue": {
+      "title": "루 강의 동굴",
+      "description": null
+    },
+    "beach-in-normandy": {
+      "title": "노르망디 해변",
+      "description": null
+    },
+    "portrait-of-a-young-girl-courbet": {
+      "title": "소녀의 초상",
+      "description": null
+    },
+    "a-young-woman-reading": {
+      "title": "책 읽는 젊은 여인",
+      "description": null
+    },
+    "boats-on-a-beach-etretat": {
+      "title": "에트르타 해변의 배들",
+      "description": null
+    },
+    "la-bretonnerie-in-the-department-of-indre": {
+      "title": "앵드르 주의 라 브르토느리",
+      "description": null
+    },
+    "calm-sea": {
+      "title": "잔잔한 바다",
+      "description": null
+    },
+    "the-black-rocks-at-trouville": {
+      "title": "트루빌의 검은 바위",
+      "description": null
+    },
+    "the-rock-of-hautepierre": {
+      "title": "오트피에르 바위",
+      "description": null
+    },
+    "an-alpine-scene": {
+      "title": "알프스 풍경",
+      "description": null
+    },
+    "the-valley-of-les-puits-noir": {
+      "title": "퓌누아르 계곡",
+      "description": null
+    },
+    "reverie-portrait-of-gabrielle-borreau": {
+      "title": "몽상, 가브리엘 보로의 초상",
+      "description": null
+    },
+    "cliffs-on-the-sea-coast-small-beach-sunrise-falaise-au-bord-de-la-mer-vu-petite": {
+      "title": "바닷가 절벽, 작은 해변의 해돋이",
+      "description": null
+    },
+    "the-brook-of-les-puits-noir": {
+      "title": "퓌누아르 개울",
+      "description": null
+    },
+    "wooded-landscape": {
+      "title": "숲 풍경",
+      "description": null
+    },
+    "madame-frederic-breyer-fanny-helene-van-bruyssel-1830-1894": {
+      "title": "프레데리크 브레이에 부인, 파니 엘렌 반 브뤼셀",
+      "description": null
+    },
+    "jo-la-belle-irlandaise": {
+      "title": "아름다운 아일랜드 여인 조",
+      "description": null
+    },
+    "the-young-bather": {
+      "title": "목욕하는 젊은 여인",
+      "description": null
+    },
+    "the-woman-in-the-waves": {
+      "title": "파도 속의 여인",
+      "description": null
+    },
+    "the-calm-sea": {
+      "title": "잔잔한 바다",
+      "description": null
+    },
+    "marine-the-waterspout": {
+      "title": "바다 풍경, 용오름",
+      "description": null
+    },
+    "after-the-hunt": {
+      "title": "사냥이 끝난 뒤",
+      "description": null
+    },
+    "alphonse-promayet-1822-1872": {
+      "title": "알퐁스 프로마예",
+      "description": null
+    },
+    "a-brook-in-a-clearing-possibly-brook-valley-of-fontcouverte-study": {
+      "title": "숲속 빈터의 개울, 퐁쿠베르트 계곡의 개울 습작으로 추정",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "slug": "lovis-corinth",
+  "name": "로비스 코린트",
+  "name_en": "Lovis Corinth",
+  "nationality": "독일",
+  "birth_year": 1858,
+  "death_year": 1925,
+  "summary": "로비스 코린트(1858~1925)는 화가이자 판화가, 소묘가로 일한 독일 미술가이다. 평생 2,000점이 넘는 소묘를 남겼고, 1911년 뇌졸중을 겪은 뒤에도 아내 샤를로테의 도움으로 작업을 이어 가며 자화상을 많이 그렸다. 1915년부터 1925년까지 베를린 분리파 회장을 지냈다.",
+  "bio": {
+    "title": "로비스 코린트의 생애와 작품 세계",
+    "content": "로비스 코린트는 1858년 지금의 러시아 그바르데이스크에서 태어나 1925년 네덜란드 잔드보르트에서 세상을 떠났다. 국적은 독일이며 프로이센 사람으로도 분류된다. 화가, 소묘가, 판화가, 석판화가, 삽화가, 수채화가, 초상화가, 풍경화가로 일했고 교수와 강사, 글쓴이로도 활동했다. 평생 2,000점이 넘는 소묘를 남겼다.\n\n1911년 목숨을 잃을 뻔한 뇌졸중을 겪은 뒤에는 자기 모습을 자주 그렸다. 클리블랜드 미술관은 그가 자화상으로 자신의 감정을 들여다보았고, 짙은 그림자와 정면을 향한 눈빛으로 죽음에 대한 의식과 긴장을 드러냈다고 설명한다. 아내 샤를로테의 도움으로 작업을 이어 갔으며, 가족의 삶이 주된 주제가 되었다. 1915년부터 1925년까지는 국가가 후원하는 미술에 맞서 독자적 전시를 연 베를린 분리파의 회장을 지냈다. 클리블랜드 미술관은 그의 힘차고 즉흥적인 화풍이 독일 모더니즘 회화의 발전에 영향을 주었다고 평가한다.\n\n여기 실린 작품은 회화 한 점을 빼면 소묘와 판화이다. 소묘는 1877년의 연필 스케치부터 1923년의 초상까지 걸쳐 있다. 판화는 대부분 1913년부터 1923년 사이에 만들었는데, 드라이포인트가 가장 많고 석판화와 목판화도 있다. 발헨제 호수 풍경, 쾨니히스베르크의 거리, 자화상, 그리고 1919년의 목판화 연작 속 인간의 타락과 낙원 추방, 카인과 아벨 같은 성서 주제가 눈에 띈다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500115384",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "코린트",
+    "로비스 코린트",
+    "로비스 코린스",
+    "로비스 코린",
+    "Lovis Corinth",
+    "Corinth"
+  ],
+  "confusable": [],
+  "artworks": {
+    "self-portrait-with-hat-and-coat": {
+      "title": "모자와 외투 차림의 자화상",
+      "description": "1911년 뇌졸중을 겪은 뒤 자기 감정을 드러내려고 자주 그린 자화상 가운데 한 점이다. 솔직하고 표현적인 그림으로, 말년 10년의 자화상 중 뛰어난 작품으로 꼽힌다."
+    },
+    "landscape-corinth": {
+      "title": "풍경",
+      "description": "촘촘하게 겹친 목탄 빗금으로 숲 풍경을 사실적으로 그린 소묘이다. 흰 과슈로 칠한 창백한 하늘이 춥고 흐린 날을 떠올리게 하고, 헛간 지붕만 주황색으로 선명하다."
+    },
+    "the-barn": {
+      "title": "헛간",
+      "description": null
+    },
+    "interior": {
+      "title": "실내",
+      "description": null
+    },
+    "sheet-of-sketches": {
+      "title": "스케치 낱장",
+      "description": null
+    },
+    "mrs-hedwig-berend": {
+      "title": "헤트비히 베렌트 부인",
+      "description": null
+    },
+    "fan-design-recto": {
+      "title": "부채 도안, 앞면",
+      "description": null
+    },
+    "fan-design-verso": {
+      "title": "부채 도안, 뒷면",
+      "description": null
+    },
+    "seated-young-woman-recto": {
+      "title": "앉아 있는 젊은 여인, 앞면",
+      "description": null
+    },
+    "hermann-struck-in-uniform": {
+      "title": "군복을 입은 헤르만 슈트루크",
+      "description": null
+    },
+    "woodland-path": {
+      "title": "숲길",
+      "description": null
+    },
+    "self-portrait-corinth": {
+      "title": "자화상",
+      "description": null
+    },
+    "in-the-studio": {
+      "title": "작업실에서",
+      "description": "말년에 만든 자화상으로, 작업실에 선 코린트 뒤에 아내 샤를로테가 그늘진 얼굴의 나체로 서 있다. 1911년 뇌졸중 뒤 그를 도운 후원자이자 뮤즈로서 아내의 자리를 보여 준다."
+    },
+    "self-portrait-corinth-cma-306960": {
+      "title": "자화상",
+      "description": "1911년 뇌졸중 뒤 죽음을 의식하며 만든 자화상 가운데 한 점이다. 짙은 그림자와 정면을 응시하는 눈, 부드러운 방식제 위에 남긴 신경질적인 선이 긴장과 불안을 자아낸다."
+    },
+    "bahnhof-tiergarten-court-with-trees": {
+      "title": "티어가르텐 역, 나무가 있는 마당",
+      "description": null
+    },
+    "grosse-walchenseelandschaft-large-walchen-sea-landscape": {
+      "title": "큰 발헨제 풍경",
+      "description": null
+    },
+    "ma-belle-mere-mother-in-law": {
+      "title": "장모",
+      "description": null
+    },
+    "der-walchensee-the-walchensee": {
+      "title": "발헨제",
+      "description": null
+    },
+    "frauenrauber-rape": {
+      "title": "여인 약탈",
+      "description": null
+    },
+    "selbstbildnis-im-strohhut-self-portrait-in-a-straw-hat": {
+      "title": "밀짚모자를 쓴 자화상",
+      "description": null
+    },
+    "strasse-in-konigsberg-street-in-konigsberg": {
+      "title": "쾨니히스베르크의 거리",
+      "description": null
+    },
+    "die-versuchung-des-heiligen-antonius-the-temptation-of-saint-anthony": {
+      "title": "성 안토니우스의 유혹",
+      "description": null
+    },
+    "selbstbildnis-self-portrait": {
+      "title": "자화상",
+      "description": null
+    },
+    "bildnis-joseph-schwarz-portrait-of-joseph-schwarz": {
+      "title": "요제프 슈바르츠의 초상",
+      "description": null
+    },
+    "the-fall-of-man-der-sundenfall": {
+      "title": "인간의 타락",
+      "description": null
+    },
+    "brudermord-cain-and-abel": {
+      "title": "형제 살해, 카인과 아벨",
+      "description": null
+    },
+    "christus-am-kreuz-the-crucifixion": {
+      "title": "십자가 위의 그리스도",
+      "description": null
+    },
+    "austreibung-aus-dem-paradies-the-expulsion-from-paradise": {
+      "title": "낙원 추방",
+      "description": null
+    },
+    "gotz-von-berlichingen": {
+      "title": "괴츠 폰 베를리힝겐",
+      "description": null
+    },
+    "egge-harrow": {
+      "title": "써레",
+      "description": null
+    }
+  }
+}

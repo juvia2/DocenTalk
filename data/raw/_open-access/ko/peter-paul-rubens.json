@@ -1,0 +1,146 @@
+{
+  "slug": "peter-paul-rubens",
+  "name": "페테르 파울 루벤스",
+  "name_en": "Peter Paul Rubens",
+  "nationality": "플랑드르",
+  "birth_year": 1577,
+  "death_year": 1640,
+  "summary": "페테르 파울 루벤스(1577~1640)는 바로크 시대 플랑드르의 화가이다. 지겐에서 태어나 안트베르펜에서 활동하고 세상을 떠났다. 8년 동안 이탈리아에 머물며 고대 미술과 베네치아 회화를 익혔고, 1608년부터 브뤼셀의 궁정 화가로 일하며 유럽 여러 궁정을 위해 종교화와 신화화, 초상화를 그리고 외교관으로도 활동했다.",
+  "bio": {
+    "title": "페테르 파울 루벤스의 생애와 작품 세계",
+    "content": "페테르 파울 루벤스는 1577년 지겐에서 태어나 1640년 안트베르펜에서 세상을 떠났다. 화가이자 소묘가, 판화가, 조각가, 궁정 화가였고 미술품 수집가, 저술가, 외교관으로도 활동했다. 평생 종교와 역사, 신화 장면과 초상화를 유럽에서 가장 명망 높은 후원자들을 위해 그렸고, 프랑스와 영국, 스페인 궁정을 위해 직물과 회화 장식을 디자인했다.\n\n초기 양식에는 8년 동안의 이탈리아 체류가 큰 영향을 주었다. 로마에서 고대 미술을 익혀 인물의 조각 같은 존재감과 극적인 구성을 다졌고, 베네치아에서 본 티치아노와 틴토레토의 작품에서 짙은 색조를 배웠다. 시카고 미술관은 고대 로마와 이탈리아 미술을 흡수한 그의 작품이 북유럽에서 비할 데 없는 형식적 장엄함을 지녔다고 설명한다.\n\n1608년부터 브뤼셀의 공식 궁정 화가로 왕실 주문을 수행하면서, 공방을 세운 안트베르펜에서는 중상류층 후원자를 위한 그림도 그렸다. 그가 감독한 판화 복제품이 그의 명성을 유럽 전역에 퍼뜨렸다. 태피스트리 연작의 밑그림인 유화 스케치 『성체 경배』에는 연작의 후원자인 이사벨 클라라 에우헤니아 공주 등 스페인 왕가 사람들이 등장하는데, 시카고 미술관은 이것이 복잡한 구성을 조화롭게 짜는 그의 솜씨와 권력 과시 장식에 대한 이해를 보여 준다고 본다.\n\n그는 크고 생산적인 공방을 이끌며 야코프 요르단스, 프란스 스네이데르스 같은 플랑드르 화가들을 가르치거나 함께 작업했다. 시카고 미술관은 그의 유산이 17세기 마지막 사반세기까지 안트베르펜의 회화 제작을 형성했다고 설명한다.",
+    "source_url": "https://www.artic.edu/artworks/25790",
+    "source_name": "시카고 미술관"
+  },
+  "aliases": [
+    "루벤스",
+    "페테르 파울 루벤스",
+    "피터 폴 루벤스",
+    "페터 파울 루벤스",
+    "Peter Paul Rubens",
+    "Rubens"
+  ],
+  "confusable": [],
+  "artworks": {
+    "the-holy-family-with-saints-elizabeth-and-john-the-baptist": {
+      "title": "성 엘리사벳, 세례자 요한과 함께 있는 성가족",
+      "description": null
+    },
+    "portrait-of-isabella-brant": {
+      "title": "이사벨라 브란트의 초상",
+      "description": "루벤스의 첫 아내 이사벨라 브란트를 그린 친밀한 초상화이다. 따뜻한 색조와 풍성한 붓질, 생기 있는 표정에 화가와 모델의 가까운 관계가 드러난다."
+    },
+    "rubens-helena-fourment-1614-1673-and-their-son-frans-1633-1678": {
+      "title": "루벤스와 엘레나 푸르망, 그리고 아들 프란스",
+      "description": null
+    },
+    "portrait-of-nicolas-trigault-in-chinese-costume": {
+      "title": "중국 옷을 입은 니콜라 트리고의 초상",
+      "description": null
+    },
+    "bust-of-pseudo-seneca": {
+      "title": "위세네카 흉상",
+      "description": null
+    },
+    "the-capture-of-samson": {
+      "title": "붙잡히는 삼손",
+      "description": null
+    },
+    "the-wedding-of-peleus-and-thetis": {
+      "title": "펠레우스와 테티스의 결혼",
+      "description": null
+    },
+    "saint-francis": {
+      "title": "성 프란치스코",
+      "description": null
+    },
+    "the-adoration-of-the-eucharist": {
+      "title": "성체 경배",
+      "description": null
+    },
+    "st-albert-of-louvain": {
+      "title": "루뱅의 성 알베르토",
+      "description": null
+    },
+    "diana-and-her-nymphs-departing-for-the-hunt": {
+      "title": "사냥을 떠나는 디아나와 님프들",
+      "description": "이마에 초승달을 단 사냥과 달의 여신 디아나와 님프들을 그린 그림으로, 왼쪽 님프가 음탕한 사티로스를 물리치는 모습으로 악덕과 미덕의 싸움을 암시한다. 오른쪽 님프는 화가의 아내 이사벨라 브란트의 얼굴을 하고 있다."
+    },
+    "study-for-the-bear-hunt-for-the-alcazar-madrid": {
+      "title": "곰 사냥 습작, 마드리드 알카사르 궁전용",
+      "description": "마드리드 알카사르 궁전에 걸 연작을 위해 루벤스가 생애 마지막 해에 그린 스케치로, 원래 열여덟 점 가운데 남은 일곱 점 중 하나이다. 곰이 사냥꾼을 덮치고 동료들이 또 다른 곰을 막는 장면이며, 연작 본화는 완성되지 못했다."
+    },
+    "decius-mus-addressing-the-legions": {
+      "title": "군단에게 연설하는 데키우스 무스",
+      "description": null
+    },
+    "the-meeting-of-abraham-and-melchizedek": {
+      "title": "아브라함과 멜기세덱의 만남",
+      "description": null
+    },
+    "marchesa-brigida-spinola-doria": {
+      "title": "브리지다 스피놀라 도리아 후작 부인",
+      "description": null
+    },
+    "agrippina-and-germanicus": {
+      "title": "아그리피나와 게르마니쿠스",
+      "description": null
+    },
+    "daniel-in-the-lions-den": {
+      "title": "사자 굴 속의 다니엘",
+      "description": null
+    },
+    "the-fall-of-phaeton": {
+      "title": "파에톤의 추락",
+      "description": null
+    },
+    "atalanta-and-meleager": {
+      "title": "아탈란테와 멜레아그로스",
+      "description": null
+    },
+    "the-coronation-of-the-virgin": {
+      "title": "성모 대관",
+      "description": null
+    },
+    "the-feast-of-achelous": {
+      "title": "아켈로오스의 연회",
+      "description": null
+    },
+    "a-forest-at-dawn-with-a-deer-hunt": {
+      "title": "사슴 사냥이 벌어지는 새벽 숲",
+      "description": null
+    },
+    "the-glorification-of-the-eucharist": {
+      "title": "성체 찬미",
+      "description": null
+    },
+    "the-holy-family-with-saints-francis-and-anne-and-the-infant-saint-john-the-bapti": {
+      "title": "성 프란치스코, 성 안나, 어린 세례자 요한과 함께 있는 성가족",
+      "description": null
+    },
+    "the-holy-family-with-saint-elizabeth-saint-john-and-a-dove": {
+      "title": "성 엘리사벳, 성 요한, 비둘기와 함께 있는 성가족",
+      "description": null
+    },
+    "portrait-of-a-man-possibly-an-architect-or-geographer": {
+      "title": "건축가 또는 지리학자로 추정되는 남자의 초상",
+      "description": null
+    },
+    "portrait-of-a-woman-probably-susanna-lunden-susanna-fourment-1599-1628": {
+      "title": "수산나 룬덴으로 추정되는 여인의 초상",
+      "description": null
+    },
+    "study-of-two-heads": {
+      "title": "두 머리 습작",
+      "description": null
+    },
+    "the-triumph-of-henry-iv": {
+      "title": "앙리 4세의 개선",
+      "description": null
+    },
+    "venus-and-adonis": {
+      "title": "비너스와 아도니스",
+      "description": null
+    }
+  }
+}

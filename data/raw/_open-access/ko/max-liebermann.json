@@ -1,0 +1,146 @@
+{
+  "slug": "max-liebermann",
+  "name": "막스 리버만",
+  "name_en": "Max Liebermann",
+  "nationality": "독일",
+  "birth_year": 1847,
+  "death_year": 1935,
+  "summary": "막스 리버만(1847~1935)은 베를린에서 나고 활동하다 베를린에서 세상을 떠난 독일 화가이자 판화가이다. 소묘, 에칭, 석판화, 파스텔, 삽화를 두루 다루었고 교수와 기관장, 수집가로도 일했다. 여기 실린 작품은 자화상과 초상, 로젠하임과 암스테르담 풍경, 일하는 사람들을 그린 소묘와 판화이다.",
+  "bio": {
+    "title": "막스 리버만의 생애와 작품 세계",
+    "content": "막스 리버만은 1847년 베를린에서 태어나 베를린을 무대로 활동했고, 1935년 같은 도시에서 세상을 떠났다. 국적은 독일이다. 화가이자 소묘가, 판화가로 일하며 에칭과 석판화를 만들었고 파스텔화가와 삽화가로도 활동했다. 미술 밖에서는 교수로 가르쳤고, 기관을 이끄는 책임자였으며, 수집가이기도 했다.\n\n여기 실린 작품 서른 점은 유화 없이 소묘와 판화로만 이루어져 있다. 소묘는 1881년 창가에서 바느질하는 노파부터 1893년 저녁을 먹는 동프리슬란트 농부들, 1890년대 중반 의자에서 책 읽는 딸 케테, 1896년 다마스쿠스로 가는 성 바울 습작까지 이어지며, 목탄과 검은 분필로 그린 것이 많다. 판화는 에칭, 드라이포인트, 석판화가 고루 섞여 있고 목판 인그레이빙도 한 점 있다.\n\n판화의 주제는 크게 세 갈래로 나뉜다. 첫째는 사람의 얼굴로, 1906년, 1921년, 1924년 등에 만든 자화상 여러 점과 1922년 석판화 알베르트 아인슈타인, 시장 부르하르트 박사, 카를 레기엔 같은 초상이 있다. 둘째는 도시와 야외 풍경으로, 1895년 로젠하임의 술집 정원, 1906년과 1908년 암스테르담 유대인 지구, 1916년 하펠강 카페, 1919년 카누 타기가 있다. 셋째는 일하는 사람들로, 1891년 나무 아래 양 떼와 1894년 그물 깁기가 여기에 든다. 날짜가 적히지 않은 판화도 열 점가량 된다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500115690",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "리버만",
+    "막스 리버만",
+    "막스 리베르만",
+    "막스 리이버만",
+    "Max Liebermann",
+    "Liebermann"
+  ],
+  "confusable": [],
+  "artworks": {
+    "east-frisian-peasants-eating-supper": {
+      "title": "저녁을 먹는 동프리슬란트 농부들",
+      "description": null
+    },
+    "the-artist-s-daughter-kathe-reading-in-a-chair": {
+      "title": "의자에서 책 읽는 화가의 딸 케테",
+      "description": null
+    },
+    "old-woman-mending-at-the-window": {
+      "title": "창가에서 바느질하는 노파",
+      "description": null
+    },
+    "studies-for-saint-paul-on-the-way-to-damascus": {
+      "title": "다마스쿠스로 가는 성 바울 습작",
+      "description": null
+    },
+    "self-portrait-liebermann": {
+      "title": "자화상",
+      "description": null
+    },
+    "karl-legien": {
+      "title": "카를 레기엔",
+      "description": null
+    },
+    "woman-and-child-in-garden": {
+      "title": "정원의 여인과 아이",
+      "description": null
+    },
+    "dr-burchard": {
+      "title": "부르하르트 박사",
+      "description": null
+    },
+    "cafe": {
+      "title": "카페",
+      "description": null
+    },
+    "canoeing": {
+      "title": "카누 타기",
+      "description": null
+    },
+    "portrait": {
+      "title": "초상",
+      "description": null
+    },
+    "portrait-of-a-man-liebermann": {
+      "title": "남자의 초상",
+      "description": null
+    },
+    "bathers-liebermann": {
+      "title": "멱 감는 사람들",
+      "description": null
+    },
+    "selbstbildnis-self-portrait-from-deutsche-graphiker-der-gegenwart-german-printma": {
+      "title": "자화상, 《오늘의 독일 판화가들》",
+      "description": null
+    },
+    "dr-c-hofstede-de-groot": {
+      "title": "C. 호프스테더 더흐로트 박사",
+      "description": null
+    },
+    "sigbert-marzynski": {
+      "title": "지크베르트 마르진스키",
+      "description": null
+    },
+    "hyman-marzynski": {
+      "title": "하이만 마르진스키",
+      "description": null
+    },
+    "herd-of-sheep-under-trees": {
+      "title": "나무 아래 양 떼",
+      "description": null
+    },
+    "albert-einstein": {
+      "title": "알베르트 아인슈타인",
+      "description": null
+    },
+    "a-tavern-garden-in-rosenheim": {
+      "title": "로젠하임의 술집 정원",
+      "description": null
+    },
+    "self-portrait-liebermann-nga-74995": {
+      "title": "자화상",
+      "description": null
+    },
+    "burgermeister-dr-burchard": {
+      "title": "시장 부르하르트 박사",
+      "description": null
+    },
+    "from-the-jewish-quarter-in-amsterdam-fishmarket-on-the-street-corner": {
+      "title": "길모퉁이 생선 시장, 《암스테르담 유대인 지구에서》",
+      "description": null
+    },
+    "self-portrait-liebermann-nga-131865": {
+      "title": "자화상",
+      "description": null
+    },
+    "the-jewish-quarter-in-amsterdam": {
+      "title": "암스테르담 유대인 지구",
+      "description": null
+    },
+    "mending-the-nets": {
+      "title": "그물 깁기",
+      "description": null
+    },
+    "das-mappenwerk-der-insel": {
+      "title": "인젤 판화집",
+      "description": null
+    },
+    "beer-garden-in-rosenheim": {
+      "title": "로젠하임의 맥주 정원",
+      "description": null
+    },
+    "self-portrait-liebermann-cma-140475": {
+      "title": "자화상",
+      "description": null
+    },
+    "cafe-on-the-havel": {
+      "title": "하펠강 가의 카페",
+      "description": null
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "slug": "lucas-cranach-the-elder",
+  "name": "루카스 크라나흐 1세",
+  "name_en": "Lucas Cranach the Elder",
+  "nationality": "독일",
+  "birth_year": 1472,
+  "death_year": 1553,
+  "summary": "루카스 크라나흐 1세(1472~1553)는 크로나흐에서 태어나 빈과 비텐베르크에서 활동한 독일 화가이자 판화가이다. 작센 통치자들을 위해 궁정화가와 초상화가로 일했다. 종교개혁가 마르틴 루터와 가까이 지내며 종교 미술은 성서를 이야기해야 한다는 그의 생각에 맞춰 기독교 도상을 다듬었다.",
+  "bio": {
+    "title": "루카스 크라나흐 1세의 생애와 작품 세계",
+    "content": "루카스 크라나흐 1세는 1472년 독일 크로나흐에서 태어나 1553년 바이마르에서 세상을 떠났다. 빈과 비텐베르크에서 활동했으며 화가, 소묘가, 궁정화가, 초상화가로 일했다. 동판화와 목판화를 만드는 판화가이자 디자이너이기도 했다.\n\n그는 개신교를 믿은 작센의 통치자들을 위해 일했다. 1540년 작 하르텐펠스성 근처의 사냥은 작센 선제후 요한 프리드리히와 선제후비 지빌레가 사슴 사냥을 벌이는 장면으로, 이들이 주문한 그림이다. 날개 달린 뱀이 그의 서명이다. 종교개혁가 마르틴 루터와 가까웠고, 클리블랜드 미술관은 그가 종교 미술은 성서를 이야기해야 한다는 루터의 믿음에 맞춰 기독교 도상을 바꾸었다고 설명한다. 그리스도의 세례에서는 복음서에 나오는 하늘의 목소리를 라틴어로 구름 위에 직접 적어 넣었다. 1521년에는 아우구스티누스회 수도사 모습의 루터를 동판화로 새겼다.\n\n여기 실린 작품은 1506년 무렵부터 1540년대까지 이어지며, 대부분 너도밤나무, 피나무, 참나무 판에 그린 유화이다. 작센의 제후와 제후비, 브란덴부르크 선제후비 막달레나 같은 궁정 초상, 아담과 이브, 파리스의 심판, 비너스와 큐피드, 유디트와 홀로페르네스, 삼손과 들릴라 같은 성서와 신화 주제가 중심이다. 1509년부터 1512년 무렵의 목판화와 동판화, 1510년의 비텐베르크 성유물 책도 있다.",
+    "source_url": "http://vocab.getty.edu/page/ulan/500115364",
+    "source_name": "게티 연구소 ULAN"
+  },
+  "aliases": [
+    "루카스 크라나흐",
+    "루카스 크라나흐 1세",
+    "대 루카스 크라나흐",
+    "크라나흐 1세",
+    "루카스 크라나흐 더 엘더",
+    "Lucas Cranach the Elder",
+    "Lucas Cranach"
+  ],
+  "confusable": [
+    "루카스 크라나흐 2세 (같은 이름, 다른 작가)"
+  ],
+  "artworks": {
+    "hunting-near-hartenfels-castle": {
+      "title": "하르텐펠스성 근처의 사냥",
+      "description": "작센의 개신교 통치자들이 주문한 사냥 그림으로, 하르텐펠스성이 배경에 보인다. 왼쪽 아래 선제후 요한 프리드리히가 석궁을 겨누고, 오른쪽의 선제후비 지빌레가 첫 의례 사격을 준비한다."
+    },
+    "the-judgment-of-paris": {
+      "title": "파리스의 심판",
+      "description": null
+    },
+    "eve": {
+      "title": "이브",
+      "description": null
+    },
+    "the-crucifixion": {
+      "title": "십자가 처형",
+      "description": null
+    },
+    "adam": {
+      "title": "아담",
+      "description": null
+    },
+    "portrait-of-magdalena-of-saxony-wife-of-elector-joachim-ii-of-brandenburg": {
+      "title": "브란덴부르크 선제후 요아힘 2세의 부인, 작센의 막달레나의 초상",
+      "description": null
+    },
+    "the-baptism-of-christ": {
+      "title": "그리스도의 세례",
+      "description": "울창한 숲과 언덕 위 도시, 먼 산을 세밀하게 그린 그리스도의 세례 장면이다. 복음서에 나오는 하늘의 목소리를 라틴어로 구름 위에 직접 적어 넣었다."
+    },
+    "a-prince-of-saxony": {
+      "title": "작센의 왕자",
+      "description": null
+    },
+    "a-princess-of-saxony": {
+      "title": "작센의 공주",
+      "description": null
+    },
+    "madonna-and-child": {
+      "title": "성모자",
+      "description": null
+    },
+    "the-nymph-of-the-spring": {
+      "title": "샘의 님프",
+      "description": null
+    },
+    "portrait-of-a-man-elder": {
+      "title": "남자의 초상",
+      "description": null
+    },
+    "portrait-of-a-woman": {
+      "title": "여자의 초상",
+      "description": null
+    },
+    "the-crucifixion-with-the-converted-centurion": {
+      "title": "개종한 백인대장이 있는 십자가 처형",
+      "description": null
+    },
+    "lukas-spielhausen": {
+      "title": "루카스 슈필하우젠",
+      "description": null
+    },
+    "johann-1498-1537-duke-of-saxony": {
+      "title": "작센 공작 요한",
+      "description": null
+    },
+    "judith-with-the-head-of-holofernes": {
+      "title": "홀로페르네스의 머리를 든 유디트",
+      "description": null
+    },
+    "the-martyrdom-of-saint-barbara": {
+      "title": "성 바르바라의 순교",
+      "description": null
+    },
+    "portrait-of-a-man-with-a-rosary": {
+      "title": "묵주를 든 남자의 초상",
+      "description": null
+    },
+    "samson-and-delilah": {
+      "title": "삼손과 들릴라",
+      "description": null
+    },
+    "venus-and-cupid": {
+      "title": "비너스와 큐피드",
+      "description": null
+    },
+    "hercules-relieving-atlas-of-the-globe": {
+      "title": "아틀라스 대신 천구를 짊어지는 헤라클레스",
+      "description": null
+    },
+    "saint-catherine": {
+      "title": "성 카타리나",
+      "description": null
+    },
+    "the-penitence-of-saint-john-chrysostom": {
+      "title": "성 요한 크리소스토무스의 참회",
+      "description": null
+    },
+    "wittenberg-reliquary-book-wittenberger-heiligthumsbuch": {
+      "title": "비텐베르크 성유물 책",
+      "description": null
+    },
+    "the-fall-of-man": {
+      "title": "인간의 타락",
+      "description": null
+    },
+    "the-stag-hunt": {
+      "title": "사슴 사냥",
+      "description": null
+    },
+    "luther-as-an-augustinian-friar-with-cap": {
+      "title": "모자를 쓴 아우구스티누스회 수도사 루터",
+      "description": null
+    },
+    "saint-matthias-from-the-martyrdom-of-the-apostles": {
+      "title": "성 마티아, 《사도들의 순교》",
+      "description": null
+    },
+    "book-plate-of-scheurl-and-tucher": {
+      "title": "쇼이를과 투허 가문의 장서표",
+      "description": null
+    }
+  }
+}

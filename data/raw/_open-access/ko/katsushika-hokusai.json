@@ -1,0 +1,154 @@
+{
+ "slug": "katsushika-hokusai",
+ "name": "가쓰시카 호쿠사이",
+ "name_en": "Katsushika Hokusai",
+ "nationality": "일본",
+ "birth_year": 1760,
+ "death_year": 1849,
+ "summary": "가쓰시카 호쿠사이는 에도에서 평생 대부분을 보내며 수만 점의 스케치와 판화, 삽화본, 회화를 남긴 일본 화가이다. 그의 연작 《후가쿠 36경》은 풍경 판화의 인기를 굳혔고, 그 속의 가나가와 앞바다의 큰 파도는 세계에서 가장 널리 알려진 미술품으로 꼽힌다. 작품에 쓰는 이름을 자주 바꾸었고, 바꿀 때마다 화풍도 달라졌다.",
+ "bio": {
+  "title": "가쓰시카 호쿠사이의 생애와 작품 세계",
+  "content": "가쓰시카 호쿠사이는 생애 대부분을 지금의 도쿄인 에도에서 보냈고, 이사를 무려 93번이나 다녔다. 그렇게 자주 옮겨 다니면서도 수만 점의 스케치, 판화, 삽화본, 회화를 남겼다. 작품에 쓰는 이름도 자주 바꾸었는데, 이름이 바뀔 때마다 화풍과 겨냥한 관객층도 달라졌다.\n\n열아홉 살에 배우 판화로 이름난 가쓰카와 슌쇼의 공방에 들어갔다. 처음에는 스승을 따라 인기 가부키 배우를 그렸지만, 세상을 보는 다른 방식에 대한 호기심으로 여러 화풍을 공부했다. 일본의 린파와 가노파는 물론, 네덜란드에서 들어온 유화와 동판화, 망원경 같은 광학 기구에서 비롯한 외래 방식까지 익혔다. 시카고 미술관은 이런 영향을 녹여 낸 완전히 새로운 화풍이 《후가쿠 36경》에서 가장 잘 드러난다고 설명한다. 이 미술관은 큰 파도를 세 점 소장하며, 그중 하나에는 다른 판본에서 거의 바랜 분홍빛 하늘이 남아 있다.\n\n시카고 미술관은 학자들이 그의 후지산 집착을 불멸을 향한 개인적 바람과 연결해 본다고 전한다. 그는 백열 살이 되면 점 하나, 획 하나가 살아 있는 듯할 것이라고 적었다. 실제로는 아흔 살 무렵까지 살았다. 여기 실린 작품은 1830년대 채색 목판화가 대부분으로, 《후가쿠 36경》과 괴담을 그린 《햐쿠모노가타리》, 유모의 눈으로 고전 시를 풀어낸 백인일수 연작이 중심이다.",
+  "source_url": "https://www.artic.edu/artworks/89503",
+  "source_name": "시카고 미술관"
+ },
+ "aliases": [
+  "호쿠사이",
+  "가쓰시카 호쿠사이",
+  "카츠시카 호쿠사이",
+  "가츠시카 호쿠사이",
+  "갈식북재",
+  "Katsushika Hokusai",
+  "Hokusai"
+ ],
+ "confusable": [],
+ "artworks": {
+  "under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-also-known-as-the-great-wave-f": {
+   "title": "가나가와 앞바다의 큰 파도, 《후가쿠 36경》",
+   "description": null
+  },
+  "under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-or-the-great-wave-from-the-se": {
+   "title": "가나가와 앞바다의 큰 파도, 《후가쿠 36경》",
+   "description": null
+  },
+  "monk-selling-ceremonial-tea-whisks": {
+   "title": "다선을 파는 승려",
+   "description": null
+  },
+  "moon-pine-and-maple": {
+   "title": "달과 소나무와 단풍나무",
+   "description": null
+  },
+  "beauty-bijin": {
+   "title": "미인",
+   "description": null
+  },
+  "risshi-by-the-sea-watching-birds": {
+   "title": "바닷가에서 새를 바라보는 율사",
+   "description": null
+  },
+  "album-of-sketches-by-katsushika-hokusai-and-his-disciples": {
+   "title": "가쓰시카 호쿠사이와 제자들의 스케치 화첩",
+   "description": null
+  },
+  "gamecocks": {
+   "title": "싸움닭",
+   "description": null
+  },
+  "red-zhong-kui-the-demon-queller": {
+   "title": "붉은 종규, 귀신을 쫓는 이",
+   "description": null
+  },
+  "black-shoki-the-demon-queller": {
+   "title": "검은 쇼키, 귀신을 쫓는 이",
+   "description": null
+  },
+  "under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-also-known-as-the-great-wave-f-hokusai": {
+   "title": "가나가와 앞바다의 큰 파도, 《후가쿠 36경》",
+   "description": null
+  },
+  "shower-below-the-summit-sanka-hakuu-from-the-series-thirty-six-views-of-mount-fu": {
+   "title": "산 아래 소나기, 《후가쿠 36경》",
+   "description": null
+  },
+  "kohada-koheiji-from-the-series-one-hundred-ghost-tales-hyaku-monogatari": {
+   "title": "고하다 고헤이지, 《햐쿠모노가타리》",
+   "description": null
+  },
+  "a-peasant-crossing-a-bridge-from-the-series-a-true-mirror-of-chinese-and-japanes": {
+   "title": "다리를 건너는 농부, 《시가 사진경》",
+   "description": null
+  },
+  "the-mansion-of-the-plates-sara-yashiki-from-the-series-one-hundred-ghost-tales-h": {
+   "title": "접시 저택, 《햐쿠모노가타리》",
+   "description": null
+  },
+  "tenji-tenno-the-emperor-tenji-first-poet-in-the-series-one-hundred-poems-by-one": {
+   "title": "덴지 천황, 첫 번째 시인, 《유모가 풀이한 백인일수》",
+   "description": null
+  },
+  "memorial-anniversary-shunen-from-the-series-one-hundred-ghost-tales-hyaku-monoga": {
+   "title": "기일, 《햐쿠모노가타리》",
+   "description": null
+  },
+  "abe-no-nakamaro-from-the-series-a-true-mirror-of-chinese-and-japanese-poems": {
+   "title": "아베노 나카마로, 《시가 사진경》",
+   "description": null
+  },
+  "sojo-henjo-twelfth-poet-in-the-series-one-hundred-poems-by-one-hundred-poets-exp": {
+   "title": "소조 헨조, 열두 번째 시인, 《유모가 풀이한 백인일수》",
+   "description": null
+  },
+  "ariwara-no-narihira-from-the-series-a-true-mirror-of-chinese-and-japanese-poems": {
+   "title": "아리와라노 나리히라, 《시가 사진경》",
+   "description": null
+  },
+  "the-poetess-ono-no-komachi-from-the-series-six-immortal-poets": {
+   "title": "여류 시인 오노노 고마치, 《육가선》",
+   "description": null
+  },
+  "oiwa-oiwa-san-from-the-series-one-hundred-ghost-tales-hyaku-monogatari": {
+   "title": "오이와, 《햐쿠모노가타리》",
+   "description": null
+  },
+  "the-eastern-journey-of-the-celebrated-poet-ariwara-no-narihira": {
+   "title": "이름난 시인 아리와라노 나리히라의 동쪽 여행",
+   "description": null
+  },
+  "the-laughing-demoness-warai-hannya-from-the-series-one-hundred-ghost-tales-hyaku": {
+   "title": "웃는 반야, 《햐쿠모노가타리》",
+   "description": null
+  },
+  "harumichi-no-tsuraki-thirty-second-poet-in-the-series-one-hundred-poems-by-one-h": {
+   "title": "하루미치노 쓰라키, 서른두 번째 시인, 《유모가 풀이한 백인일수》",
+   "description": null
+  },
+  "abe-no-nakamaro-seventh-poet-in-the-series-one-hundred-poems-by-one-hundred-poet": {
+   "title": "아베노 나카마로, 일곱 번째 시인, 《유모가 풀이한 백인일수》",
+   "description": null
+  },
+  "poem-by-minamoto-no-muneyuki-from-the-series-one-hundred-poems-by-one-hundred-po": {
+   "title": "미나모토노 무네유키의 시, 《유모가 풀이한 백인일수》",
+   "description": "고전 시의 숨은 뜻을 놓친 유모의 눈으로 그린 연작의 한 점이다. 무네유키는 겨울 산골의 말라 가는 풀과 끊긴 발길을 노래했지만, 그림에는 모닥불을 쬐는 사냥꾼들의 활기찬 장면이 담겼다."
+  },
+  "south-wind-clear-sky-from-thirty-six-views-of-mount-fuji": {
+   "title": "개풍쾌청, 《후가쿠 36경》",
+   "description": "1829년부터 1833년 사이에 만든 후지산 연작의 한 점으로, 붉은 후지라고도 불린다. 여름 끝에서 초가을 사이 산이 붉은빛을 띠는 때를 그렸다."
+  },
+  "poem-by-emperor-sanjo-from-the-series-one-hundred-poems-by-one-hundred-poets-exp": {
+   "title": "산조 천황의 시, 《유모가 풀이한 백인일수》",
+   "description": "달밤의 의식에서 승려가 흰 종이 띠를 단 고헤이를 들어 올리고, 둘레의 사람들이 산조 천황을 기리며 공손히 절하는 장면이다."
+  },
+  "poem-by-kakinomoto-no-hitomaro-from-one-hundred-poems-by-one-hundred-poets-expla": {
+   "title": "가키노모토노 히토마로의 시, 《유모가 풀이한 백인일수》",
+   "description": "히토마로는 홀로 지새는 긴 가을밤의 마음을 노래했지만, 유모는 강 위로 그물을 끌어올리는 어부들의 고된 노동을 떠올렸다. 시와 그림이 어긋나는 데서 웃음이 생기는 연작이다."
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}

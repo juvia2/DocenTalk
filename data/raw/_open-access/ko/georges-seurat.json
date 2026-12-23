@@ -1,0 +1,146 @@
+{
+  "slug": "georges-seurat",
+  "name": "조르주 쇠라",
+  "name_en": "Georges Seurat",
+  "nationality": "프랑스",
+  "birth_year": 1859,
+  "death_year": 1891,
+  "summary": "조르주 쇠라(1859~1891)는 파리에서 나고 죽은 프랑스 화가이다. 슈브뢸 등의 색채 이론을 연구해 작은 색점을 나란히 찍어 눈에서 섞이게 하는 점묘법을 만들었다. 1884~1886년에 그린 그랑드자트섬의 일요일 오후로 인상주의와 결별한 신인상주의를 이끄는 화가가 되었다.",
+  "bio": {
+    "title": "조르주 쇠라의 생애와 작품 세계",
+    "content": "조르주 쇠라는 1859년 파리에서 태어나 1891년 파리에서 세상을 떠났다. 열다섯 살에 파리 시립 조각·소묘 학교에 들어가 조각가 쥐스탱 르퀴앵에게 배웠고 그곳에서 아망장을 만났다. 3년 뒤 에콜 데 보자르에서 앵그르의 제자였던 앙리 레만에게 배웠다. 색을 떼어 놓거나 나란히 두면 지각이 달라진다는 미셸외젠 슈브뢸의 색채 이론에 관심을 가졌고, 루브르에서 루벤스와 들라크루아의 작품을 연구했다. 1879년 제4회 인상주의 전시를 보았으며, 뒤에 모네와 피사로의 작품에 특히 충격을 받았다고 털어놓았다.\n\n브르타뉴 해안에서 1년간 군 복무를 마친 뒤에는 콩테 크레용과 결이 거친 앵그르지로 윤곽선 없이 명암만으로 인물을 쌓는 소묘를 시도했다. 1884년 앵데팡당전에 아스니에르의 물놀이를 내놓았고 그곳에서 폴 시냐크를 만났다. 1884~1886년의 그랑드자트섬의 일요일 오후로 신인상주의를 이끄는 자리에 올랐다. 시카고 미술관은 처음 전시되었을 때 이 그림이 소동, 추문 같은 말을 들었으나 지금은 인상주의와 결별한 새 회화의 선언으로 여겨진다고 설명한다. 또 쇠라가 이집트·그리스 조각과 르네상스 프레스코를 떠올리게 해 영속성을 불러내려 했다고 본다.\n\n여름에는 노르망디 해안에서 큰 그림을 시작해 겨울에 파리 작업실에서 마무리하곤 했다. 여기 실린 작품은 1878년부터 1890년까지의 유화와 콩테 크레용 소묘로, 아스니에르의 물놀이와 그랑드자트섬의 일요일 오후를 위한 습작, 1882년 무렵 농부와 건초 더미를 그린 작은 패널화, 노르망디와 그라블린의 바다 풍경이 많다.",
+    "source_url": "https://clevelandart.org/art/1958.51",
+    "source_name": "클리블랜드 미술관"
+  },
+  "aliases": [
+    "쇠라",
+    "조르주 쇠라",
+    "조르주피에르 쇠라",
+    "Georges Seurat",
+    "Georges-Pierre Seurat",
+    "Seurat"
+  ],
+  "confusable": [],
+  "artworks": {
+    "a-sunday-on-la-grande-jatte-1884": {
+      "title": "그랑드자트섬의 일요일 오후, 1884",
+      "description": null
+    },
+    "circus-sideshow-parade-de-cirque": {
+      "title": "서커스 호객 행렬",
+      "description": null
+    },
+    "study-for-a-sunday-on-la-grande-jatte": {
+      "title": "그랑드자트섬의 일요일 오후를 위한 습작",
+      "description": null
+    },
+    "at-the-concert-parisien": {
+      "title": "콩세르 파리지앵에서",
+      "description": "쇠라가 카페 콩세르를 그린 소묘 여덟 점 가운데 하나로, 남자 관객들의 중절모 사이로 무대 위 여가수를 엿보는 새로운 시점을 썼다. 밀랍 성분의 콩테 크레용으로 종이 결을 살렸다."
+    },
+    "aman-jean-portrait-of-edmond-francois-aman-jean": {
+      "title": "아망장, 에드몽 프랑수아 아망장의 초상",
+      "description": null
+    },
+    "study-for-poseuses": {
+      "title": "모델들을 위한 습작",
+      "description": null
+    },
+    "oil-sketch-for-a-sunday-on-la-grande-jatte-1884": {
+      "title": "그랑드자트섬의 일요일 오후, 1884를 위한 유화 스케치",
+      "description": null
+    },
+    "final-study-for-bathers-at-asnieres": {
+      "title": "아스니에르의 물놀이를 위한 마지막 습작",
+      "description": null
+    },
+    "study-for-bathers-at-asnieres": {
+      "title": "아스니에르의 물놀이를 위한 습작",
+      "description": "파리 근교 공업 지역 가까운 센강에서 쉬며 물놀이하는 남자들을 그린 대작 아스니에르의 물놀이를 위한 유화 습작이다. 인상주의의 밝은 색으로 야외의 빛을 나타내면서 기하학적 형태와 뚜렷한 윤곽으로 구조를 더했다."
+    },
+    "study-for-la-grande-jatte": {
+      "title": "그랑드자트섬을 위한 습작",
+      "description": null
+    },
+    "seascape-at-port-en-bessin-normandy": {
+      "title": "노르망디 포르앙베생의 바다 풍경",
+      "description": null
+    },
+    "the-lighthouse-at-honfleur": {
+      "title": "옹플뢰르의 등대",
+      "description": null
+    },
+    "seascape-gravelines": {
+      "title": "그라블린의 바다 풍경",
+      "description": null
+    },
+    "haymakers-at-montfermeil": {
+      "title": "몽페르메유의 건초 만드는 사람들",
+      "description": null
+    },
+    "peasant-with-a-hoe": {
+      "title": "괭이를 든 농부",
+      "description": null
+    },
+    "the-stone-breaker": {
+      "title": "돌 깨는 사람",
+      "description": null
+    },
+    "the-watering-can-garden-at-le-raincy": {
+      "title": "물뿌리개, 르랭시의 정원",
+      "description": null
+    },
+    "a-summer-landscape": {
+      "title": "여름 풍경",
+      "description": null
+    },
+    "figures-in-a-landscape": {
+      "title": "풍경 속 인물들",
+      "description": null
+    },
+    "bathers-study-for-bathers-at-asnieres": {
+      "title": "물놀이하는 사람들, 아스니에르의 물놀이를 위한 습작",
+      "description": null
+    },
+    "horse-and-boats-study-for-bathers-at-asnieres": {
+      "title": "말과 배, 아스니에르의 물놀이를 위한 습작",
+      "description": null
+    },
+    "the-seine-with-clothing-on-the-bank-study-for-bathers-at-asnieres": {
+      "title": "강둑에 옷이 놓인 센강, 아스니에르의 물놀이를 위한 습작",
+      "description": null
+    },
+    "study-of-figures-for-la-grande-jatte": {
+      "title": "그랑드자트섬을 위한 인물 습작",
+      "description": null
+    },
+    "haystacks": {
+      "title": "건초 더미",
+      "description": null
+    },
+    "man-with-a-hoe": {
+      "title": "괭이를 든 남자",
+      "description": null
+    },
+    "the-forest-at-pontaubert": {
+      "title": "퐁토베르의 숲",
+      "description": null
+    },
+    "the-gardener-seurat": {
+      "title": "정원사",
+      "description": null
+    },
+    "landscape-at-saint-ouen": {
+      "title": "생투앙의 풍경",
+      "description": null
+    },
+    "view-of-the-seine": {
+      "title": "센강 풍경",
+      "description": null
+    },
+    "gray-weather-grande-jatte": {
+      "title": "흐린 날, 그랑드자트섬",
+      "description": null
+    }
+  }
+}

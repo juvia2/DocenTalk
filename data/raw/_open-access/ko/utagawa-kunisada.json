@@ -1,0 +1,159 @@
+{
+ "slug": "utagawa-kunisada",
+ "name": "우타가와 구니사다",
+ "name_en": "Utagawa Kunisada",
+ "nationality": "일본",
+ "birth_year": 1786,
+ "death_year": 1864,
+ "summary": "우타가와 구니사다는 가부키 배우 그림과 미인화, 풍경을 채색 목판화로 많이 남긴 판화가이다. 소장처 기록에는 우타가와 도요쿠니 3세라는 이름으로도 올라 있고, 고토테이라는 다른 호를 썼다. 여기 실린 작품은 1814년부터 1860년대까지에 걸쳐 있으며, 1858년에는 우타가와 히로시게의 추모 초상도 판화로 남겼다.",
+ "bio": {
+  "title": "우타가와 구니사다의 생애와 작품 세계",
+  "content": "우타가와 구니사다는 채색 목판화를 중심으로 활동한 화가로, 소장처 기록에는 우타가와 도요쿠니 3세라는 이름으로도 올라 있다. 클리블랜드 미술관은 그를 작품을 매우 많이 만든 판화가로 소개하며, 한 미인화에서 여인의 속옷 깃에 그려 넣은 고토테이라는 서명이 구니사다의 다른 호라고 설명한다.\n\n여기 실린 작품 30점은 1814년부터 1860년대까지 만든 것으로, 비단에 그린 족자 그림 두 점을 빼면 모두 채색 목판화이다. 가장 많은 주제는 가부키 배우 그림이다. 7대 이치카와 단주로, 2대 이와이 구메사부로, 5대 세가와 기쿠노조 같은 배우를 특정 연극의 배역으로 그렸고, 1827년 가와라자키 극장이나 1850년 나카무라 극장 공연처럼 무대와 시기를 밝힌 작품도 있다. 1814년 작인 간쇼조 역의 단주로 그림에 대해 클리블랜드 미술관은 붉은색과 흰색의 구마도리 화장, 사팔뜨기 눈과 다문 입으로 이루어진 미에 자세가 극의 절정을 보여 준다고 설명한다.\n\n시키시판 크기의 스리모노도 여러 점 있으며, 관우·유비·장비 같은 중국 고사와 웅크린 호랑이도 이 형식으로 찍었다. 1830년대 초에는 제목 없는 풍경 연작을 만들어 이세 앞바다에서 전복을 따는 해녀, 안개 속 산수, 아사즈마 배의 시라뵤시 무희를 그렸다. 미인화로는 불을 끄는 여인, 목욕탕을 나서는 여인, 일본 여인의 모습 등이 있다. 1858년에는 우타가와 히로시게의 추모 초상을, 1859년에는 관음영험기 연작을, 1860년대에는 오이와의 망령을 판화로 남겼다.",
+  "source_url": "https://clevelandart.org/art/1916.944",
+  "source_name": "클리블랜드 미술관"
+ },
+ "aliases": [
+  "구니사다",
+  "우타가와 구니사다",
+  "우따가와 구니사다",
+  "우타가와 도요쿠니 3세",
+  "도요쿠니 3세",
+  "Utagawa Kunisada",
+  "Utagawa Toyokuni III",
+  "Kunisada"
+ ],
+ "confusable": [
+  "우타가와 구니요시 (다른 작가)",
+  "우타가와 히로시게 (다른 작가)"
+ ],
+ "artworks": {
+  "portrait-of-iwai-kumesaburo-ii": {
+   "title": "2대 이와이 구메사부로의 초상",
+   "description": null
+  },
+  "seated-courtesan": {
+   "title": "앉아 있는 유녀",
+   "description": null
+  },
+  "memorial-portrait-of-utagawa-hiroshige": {
+   "title": "우타가와 히로시게 추모 초상",
+   "description": null
+  },
+  "woman-putting-out-a-light-from-the-series-modern-customs-frost-beneath-the-stars": {
+   "title": "불을 끄는 여인, 《요즘 풍속: 별 아래 서리》",
+   "description": "불을 끄는 여인을 그린 판화로, 여인의 속옷 깃에 고토테이라는 서명이 그려져 있다. 고토테이는 구니사다의 다른 호이다."
+  },
+  "ichikawa-danjuro-vii-as-kan-shojo-in-the-mt-tenpai-scene-from-the-series-famous": {
+   "title": "덴파이산 장면의 간쇼조 역 7대 이치카와 단주로, 《유명 가부키 연극》",
+   "description": "유배된 정치가가 복수의 뇌신으로 변하는 역을 연기하는 배우를 그린 판화이다. 붉은색과 흰색의 구마도리 화장, 사팔뜨기 눈과 다문 입의 미에 자세가 극의 절정을 나타낸다."
+  },
+  "abalone-divers-off-the-coast-of-ise-from-an-untitled-landscape-series": {
+   "title": "이세 앞바다의 전복 따는 해녀, 《무제 풍경 연작》",
+   "description": "덴포 연간 초에 만든 무제 풍경 연작의 한 점이다. 이세 해안의 해녀들이 물에 뛰어들고, 바위에서 전복을 떼어 내고, 배 위의 어부에게 건네는 수확의 세 단계를 담았다."
+  },
+  "woman-leaving-a-bath-house-from-the-series-pictures-from-otsu": {
+   "title": "목욕탕을 나서는 여인, 《오쓰 그림》",
+   "description": "오른쪽 위 구석에 표주박에서 말이 나오는 그림이 있는데, 도교 신선 장과로의 이야기를 가리킨다. 이 소재는 오쓰에 민화에서 인기가 높았다."
+  },
+  "first-bonito-of-the-year": {
+   "title": "그해 첫 가다랑어",
+   "description": "그해 처음 잡힌 가다랑어를 다룬 판화이다. 예로부터 첫 가다랑어는 음력 4월, 지금의 달력으로 5월 무렵에 시장에 나왔다."
+  },
+  "kabuki-actor-with-a-fan": {
+   "title": "부채를 든 가부키 배우",
+   "description": null
+  },
+  "viewing-maple-trees": {
+   "title": "단풍 구경",
+   "description": null
+  },
+  "oiwa-s-ghost-oiwa-no-borei": {
+   "title": "오이와의 망령",
+   "description": null
+  },
+  "guan-yu-liu-bei-and-zhang-fei": {
+   "title": "관우, 유비, 장비",
+   "description": null
+  },
+  "crouching-tiger": {
+   "title": "웅크린 호랑이",
+   "description": null
+  },
+  "bando-mitsugoro-iii-as-minamoto-no-yorimasa-right-segawa-kikunojo-v-as-ayame-no": {
+   "title": "미나모토노 요리마사 역의 3대 반도 미쓰고로, 아야메노마에 역의 5대 세가와 기쿠노조, 이노 하야타 역의 7대 이치카와 단주로",
+   "description": null
+  },
+  "the-actors-ichikawa-danjuro-vii-as-sukeroku-r-and-onoe-kikugoro-iii-as-the-white": {
+   "title": "유카리노 에도자쿠라의 스케로쿠 역 7대 이치카와 단주로와 흰 술 장수 신베에 역 3대 오노에 기쿠고로",
+   "description": null
+  },
+  "shirabyoshi-dancer-in-asazuma-boat-asazuma-bune-from-an-untitled-series-of-lands": {
+   "title": "아사즈마 배의 시라뵤시 무희, 《무제 풍경 연작》",
+   "description": null
+  },
+  "landscape-in-mist-muchu-no-sansui-from-an-untitled-series-of-landscapes": {
+   "title": "안개 속 산수, 《무제 풍경 연작》",
+   "description": null
+  },
+  "parody-of-liu-bei-j-gentoku-visiting-zhuge-liang-j-komei-in-wind-and-snow-gentok": {
+   "title": "눈보라 속에 제갈량을 찾아가는 유비 패러디",
+   "description": null
+  },
+  "image-of-a-japanese-woman-fujo-yamato-sugata": {
+   "title": "일본 여인의 모습",
+   "description": null
+  },
+  "mountain-landscape-in-the-mist-muchu-no-sansui": {
+   "title": "안개 속 산 풍경",
+   "description": null
+  },
+  "flourishing-of-edo-pictures-depicting-dances-odori-keiyo-edo-e-no-sakae": {
+   "title": "춤을 그린 에도 그림의 번성",
+   "description": null
+  },
+  "second-illustration-of-calligraphy-and-painting-party-on-the-upper-floor-of-the": {
+   "title": "만파치로 요릿집 2층의 서화회 그림, 두 번째",
+   "description": null
+  },
+  "portrait-of-the-sumo-wrestler-ikezuki-geitazaemon": {
+   "title": "스모 선수 이케즈키 게이타자에몬의 초상",
+   "description": null
+  },
+  "the-actors-onoe-kikugoro-iii-r-as-nagoya-sanza-and-iwai-kumesaburo-ii-l-as-the-c": {
+   "title": "1827년 정월 가와라자키 극장 오이치자 소가노 시마다이의 나고야 산자 역 3대 오노에 기쿠고로와 유녀 가쓰라기 역 2대 이와이 구메사부로",
+   "description": null
+  },
+  "ichikawa-danjuro-vii-as-watanabe-no-tsuna-and-segawa-kikunojo-v-as-the-female-de": {
+   "title": "모도리바시의 와타나베노 쓰나 역 7대 이치카와 단주로와 여자 귀신 역 5대 세가와 기쿠노조",
+   "description": null
+  },
+  "the-actors-ichikawa-danjuro-vii-as-mongaku-and-matsumoto-koshiro-v-as-fudo-myoo": {
+   "title": "몬가쿠 역의 7대 이치카와 단주로와 부동명왕 역의 5대 마쓰모토 고시로",
+   "description": null
+  },
+  "the-actors-ichikawa-ebizo-v-as-goshogun-kanki-and-ichikawa-danjuro-viii-as-waton": {
+   "title": "1850년 5월 나카무라 극장 고쿠센야 갓센의 고쇼군 간키 역 5대 이치카와 에비조와 와토나이 산칸 역 8대 이치카와 단주로",
+   "description": null
+  },
+  "chikubu-island-in-omi-province-no-30-on-the-saikoku-pilgrimage-route-saikoku-jun": {
+   "title": "사이고쿠 순례 제30번 오미 지쿠부섬, 《관음영험기》",
+   "description": null
+  },
+  "the-actor-nakamura-utaemon-iv-as-taira-shinno-masakado": {
+   "title": "다이라노 신노 마사카도 역의 4대 나카무라 우타에몬",
+   "description": null
+  },
+  "the-actor-iwai-kumesaburo-ii-as-the-courtesan-katsuragi-in-the-play-oichiza-soga": {
+   "title": "1827년 정월 가와라자키 극장 오이치자 소가노 시마다이의 유녀 가쓰라기 역 2대 이와이 구메사부로",
+   "description": null
+  }
+ },
+ "_life_source": {
+  "fields": [
+   "birth_year",
+   "death_year",
+   "nationality"
+  ],
+  "source": "Met Open Access (MetObjects.csv, CC0)"
+ }
+}
