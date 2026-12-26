@@ -27,6 +27,7 @@ from scripts.check_images import USER_AGENT
 from scripts.preprocess import OUT, ROOT, strip_query
 
 THUMBNAILS = ROOT / "data" / "mappings" / "image_thumbnails.json"
+AIC_COMMONS = ROOT / "data" / "mappings" / "aic_commons.json"  # scripts/find_aic_commons.py
 API = "https://commons.wikimedia.org/w/api.php"
 WIDTH = 1280
 BATCH = 10  # iiurlwidth 는 한 번에 많이 물으면 일부 썸네일 주소를 빼고 돌려준다
@@ -57,6 +58,7 @@ def processed_targets() -> dict[tuple[str, str], tuple[str, str]]:
     """(종류, slug) → (원래 주소, Commons 파일 이름). 산출물이 아닌 원래 주소가 필요하므로
     이미 매핑이 적용된 행은 매핑에 적힌 원래 주소를 쓴다."""
     previous = load_thumbnails()
+    aic = aic_files()
     targets = {}
     for kind, name, field in (("artworks", "artworks.jsonl", "image_url"), ("artists", "artists.jsonl", "portrait_url")):
         for line in (OUT / name).read_text(encoding="utf-8").splitlines():
@@ -65,9 +67,23 @@ def processed_targets() -> dict[tuple[str, str], tuple[str, str]]:
             entry = previous.get(kind, {}).get(row["slug"])
             if entry and url == entry["thumb"]:
                 url = entry["source"]
-            if file := commons_file(url):
+            if file := commons_file(url) or aic_file(url, row.get("image_source_url"), aic):
                 targets[(kind, row["slug"])] = (url, file)
     return targets
+
+
+def aic_files() -> dict[str, str]:
+    if not AIC_COMMONS.exists():
+        return {}
+    return {i: e["file"] for i, e in json.loads(AIC_COMMONS.read_text(encoding="utf-8"))["artworks"].items()}
+
+
+def aic_file(url: str | None, page: str | None, aic: dict[str, str]) -> str | None:
+    """AIC 이미지는 외부 사이트에서 막혀(find_aic_commons 참고) 같은 작품 번호의 Commons 파일을 쓴다."""
+    if "//www.artic.edu/iiif/" not in (url or ""):
+        return None
+    m = re.match(r"^https://www\.artic\.edu/artworks/(\d+)", page or "")
+    return aic.get(m.group(1)) if m else None
 
 
 def is_thumb(url: str) -> bool:

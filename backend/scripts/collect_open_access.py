@@ -572,7 +572,8 @@ def select(args: argparse.Namespace) -> int:
         if not path.exists() or (only and c["slug"] not in only):
             continue
         d = json.loads(path.read_text(encoding="utf-8"))
-        uniq = dedupe([w for w in d["works"] if usable(w)
+        # AIC 이미지는 외부 사이트에서 막혀 고르지 않는다. 이미 고른 AIC 작품은 find_aic_commons 로 Commons 파일을 쓴다
+        uniq = dedupe([w for w in d["works"] if usable(w) and w["source"] != "aic"
                        and not (c.get("no_prints") and w["kind"] == "print")
                        and not COPY_TITLE.search(w.get("title") or "")])
         # 조선 화가(nmk)는 모두 1920년 이전에 죽었다. 정확한 생몰년은 한국민족문화대백과 근거로 따로 넣는다

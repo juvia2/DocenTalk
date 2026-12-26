@@ -56,7 +56,8 @@ def targets() -> dict[str, str]:
             url = previous[w["slug"]]["source"]
         if "변경금지" in (w.get("image_license") or ""):
             continue
-        if any(f"//{h}/" in url for h in HOSTS):
+        # 메트 web-large 는 이미 줄인 사본이고 CORS 가 열려 있어 그대로 링크한다
+        if any(f"//{h}/" in url for h in HOSTS) and "/web-large/" not in url:
             found[w["slug"]] = url
     return found
 

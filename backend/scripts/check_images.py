@@ -26,7 +26,7 @@ import httpx
 
 from scripts.preprocess import ROOT, load_processed
 
-USER_AGENT = "DocentalkImageCheck/1.0 (image URL audit)"
+USER_AGENT = "DocentalkImageCheck/1.0 (https://www.mediawiki.org/wiki/API:Etiquette) httpx"  # 위키미디어는 URL 없는 UA 를 403 으로 막는다
 MAX_BYTES = 20 * 1024 * 1024  # 이보다 크면 모바일·웹에서 로딩 실패 위험
 RETRIES = 3
 MAX_WAIT = 20  # Retry-After 가 길게 와도 이 이상은 기다리지 않음
