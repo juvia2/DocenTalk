@@ -1,6 +1,6 @@
 {
  "_comment": "공개 소장처 보충 작품(카드만). scripts.collect_open_access build 가 만든다.",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "artworks": [
   {
    "slug": "water-lilies-agapanthus",
@@ -53,25 +53,25 @@
    }
   },
   {
-   "slug": "branch-of-the-seine-near-giverny-mist",
+   "slug": "low-tide-at-pourville-near-dieppe-1882",
    "artist_slug": "claude-monet",
    "movement_slug": null,
-   "title": "지베르니 근처 센강의 지류(안개)",
-   "title_en": "Branch of the Seine near Giverny (Mist)",
-   "year_label": "1897",
-   "year_start": 1897,
-   "medium": "Oil on canvas",
-   "dimensions": "89.9 × 92.7 cm (35 3/8 × 36 1/2 in.); Framed: 112.4 × 115.6 × 11.5 cm (44 1/4 × 45 1/2 × 4 1/2 in.)",
-   "collection": "시카고 미술관",
+   "title": "디에프 근처 푸르빌의 썰물",
+   "title_en": "Low Tide at Pourville, near Dieppe, 1882",
+   "year_label": "1882",
+   "year_start": 1882,
+   "medium": "oil on fabric",
+   "dimensions": "59.9 x 81.3 cm (23 9/16 x 32 in.)",
+   "collection": "클리블랜드 미술관",
    "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/838d8c33-a3b4-68ea-587b-87ceec2011af/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/16564",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1947.196/1947.196_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1947.196",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
    "is_featured": false,
-   "object_number": "1933.1156",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/16564",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Mr. and Mrs. Martin A. Ryerson Collection",
+   "object_number": "1947.196",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/125234",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "Gift of Mrs. Henry White Cannon",
    "description_basis": null
   }
  ]

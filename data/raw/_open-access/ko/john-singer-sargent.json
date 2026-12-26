@@ -123,10 +123,6 @@
       "title": "나일강의 물 긷는 사람들",
       "description": null
     },
-    "under-the-cypress-trees-at-corfu": {
-      "title": "코르푸의 사이프러스나무 아래",
-      "description": null
-    },
     "alpine-pool": {
       "title": "알프스의 웅덩이",
       "description": null
@@ -141,6 +137,10 @@
     },
     "bringing-down-marble-from-the-quarries-to-carrara": {
       "title": "채석장에서 카라라로 대리석 운반하기",
+      "description": null
+    },
+    "cliffs-at-deir-el-bahri-egypt": {
+      "title": "이집트 데이르엘바흐리의 절벽",
       "description": null
     }
   }

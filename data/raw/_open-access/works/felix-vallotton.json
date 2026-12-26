@@ -291,27 +291,6 @@
    "slug": "study-for-les-cinq-peintres-the-five-painters"
   },
   {
-   "source": "aic",
-   "id": "60694",
-   "title": "Laziness",
-   "date": "1896",
-   "year": 1896,
-   "medium": "Woodcut printed in black on ivory wove paper",
-   "dimensions": "Image: 17.8 × 22.2 cm (7 × 8 3/4 in.); Sheet: 25.3 × 32.6 cm (10 × 12 7/8 in.)",
-   "kind": "print",
-   "classification": "Print",
-   "credit": "Joseph Brooks Fair Memorial Collection",
-   "accession": "1947.454",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/60694",
-   "api_url": "https://api.artic.edu/api/v1/artworks/60694",
-   "image_url": "https://www.artic.edu/iiif/2/e5a039ba-e562-cd56-1159-bce326771378/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": "In his lifetime Félix Vallotton was perhaps best known for his elegant woodcuts, which he designed, carved, and used to print inventive compositions of both exterior and interior Parisian life. The woodcut, the oldest printmaking technique in Europe, fell out of favor as an artistic practice by the mid-19th century. However, Vallotton revived the method, welcoming the woodcut’s potential to create pure, simplified forms using contrasts of only black and white to suggest pattern, depth, and shape.",
-   "description_license": "CC BY 4.0 · Art Institute of Chicago",
-   "slug": "laziness"
-  },
-  {
    "source": "cma",
    "id": "670094",
    "title": "Young Girl in Profile",
@@ -688,6 +667,27 @@
    "description_en": null,
    "description_license": null,
    "slug": "le-gagnant-the-winner"
+  },
+  {
+   "source": "nga",
+   "id": "42209",
+   "title": "Le Bain (The Bath)",
+   "date": "1894",
+   "year": 1894,
+   "medium": "woodcut",
+   "dimensions": "",
+   "kind": "print",
+   "classification": "Print",
+   "credit": "Rosenwald Collection",
+   "accession": "1952.8.474",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.42209.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/51121257-0a13-4f82-8c56-679d9cafe378/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "le-bain-the-bath"
   }
  ]
 }

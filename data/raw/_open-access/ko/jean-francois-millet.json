@@ -35,7 +35,6 @@
     "shepherdess-seated-on-a-rock": {"title": "바위에 앉은 양치기 소녀", "description": null},
     "woman-with-a-rake": {"title": "갈퀴를 든 여인", "description": null},
     "retreat-from-the-storm": {"title": "폭풍을 피해", "description": null},
-    "landscape-hillside-in-gruchy-normandy": {"title": "노르망디 그뤼시의 언덕 풍경", "description": null},
     "first-steps": {"title": "첫걸음", "description": "집 뒤 울타리 친 정원에서 부모가 아이의 첫걸음을 북돋는 장면을 검은 분필과 파스텔로 그렸다. 밀레는 1860년대 단색 드로잉에 파스텔을 더하기 시작했고, 여기서는 파랑, 초록, 노랑, 빨강이 화면에 생기를 준다."},
     "liberty": {"title": "자유", "description": "1848년 제2공화국을 상징하는 공식 인물화 공모전에 참가한 경험에서 나온 드로잉이다. 밀레는 공모에서 떨어졌고 그 그림은 남아 있지 않지만, 공화주의의 다른 두 이념인 평등과 박애의 우의화도 그렸다."},
     "the-sick-child": {"title": "아픈 아이", "description": "밀레가 공공 전시용 대작을 그리던 시기에 만든 작은 드로잉으로, 값이 싸 수요가 많던 드로잉 시장을 위해 검은 크레용으로 완성한 작품이다."},
@@ -44,6 +43,7 @@
     "the-newborn": {"title": "갓난아기", "description": null},
     "costume-studies": {"title": "옷차림 습작", "description": null},
     "calling-home-the-cows": {"title": "소를 불러들이기", "description": null},
-    "shepherd-returning-with-his-flock": {"title": "양 떼를 몰고 돌아오는 목동", "description": null}
+    "shepherd-returning-with-his-flock": {"title": "양 떼를 몰고 돌아오는 목동", "description": null},
+    "falling-leaves": {"title": "낙엽", "description": null}
   }
 }

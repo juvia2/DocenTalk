@@ -1,23 +1,159 @@
 {
   "_note": "scripts/build_image_thumbnails.py 가 만든다. 원천 이미지 주소(source)가 그대로일 때만 전처리가 Commons API 썸네일(thumb)로 바꾼다.",
   "width": 1280,
-  "generated": "2026-10-14",
+  "generated": "2026-12-26",
   "artworks": {
+    "a-city-park": {
+      "source": "https://www.artic.edu/iiif/2/72a76270-d6f4-e744-d47b-307873a8e8ff/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/William_Merritt_Chase_-_A_City_Park_-_1968.88_-_Art_Institute_of_Chicago.jpg/1280px-William_Merritt_Chase_-_A_City_Park_-_1968.88_-_Art_Institute_of_Chicago.jpg"
+    },
+    "a-farm-in-brittany": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/A_Farm_in_Brittany_%28ca._1894%29_by_Paul_Gauguin._Original_from_The_MET_Museum._Digitally_enhanced_by_rawpixel._%2850622982028%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/A_Farm_in_Brittany_%28ca._1894%29_by_Paul_Gauguin._Original_from_The_MET_Museum._Digitally_enhanced_by_rawpixel._%2850622982028%29.jpg/1280px-A_Farm_in_Brittany_%28ca._1894%29_by_Paul_Gauguin._Original_from_The_MET_Museum._Digitally_enhanced_by_rawpixel._%2850622982028%29.jpg"
+    },
+    "a-marine": {
+      "source": "https://www.artic.edu/iiif/2/3d2d0842-312e-8d48-708b-d6adde0777bf/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/George_Inness_-_A_Marine_-_1913.90_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_A_Marine_-_1913.90_-_Art_Institute_of_Chicago.jpg"
+    },
     "a-morning-by-the-pond": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg/1280px-Gustav_Klimt_-_Tranquil_Pond_%28Egelsee_near_Golling%2C_Salzburg%29_-_Google_Art_Project.jpg"
+    },
+    "a-roadside-tavern": {
+      "source": "https://www.artic.edu/iiif/2/2a0cc79d-9f16-29fe-3ff8-98a56e54345f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Johan_Barthold_Jongkind_-_A_Roadside_Tavern_-_1963.836_-_Art_Institute_of_Chicago.jpg/1280px-Johan_Barthold_Jongkind_-_A_Roadside_Tavern_-_1963.836_-_Art_Institute_of_Chicago.jpg"
+    },
+    "a-rocky-hillside": {
+      "source": "https://www.artic.edu/iiif/2/289792d8-e556-0482-c5ea-3f271803c829/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/A_Rocky_Hillside_-_Claude_Lorrain.jpg/1280px-A_Rocky_Hillside_-_Claude_Lorrain.jpg"
+    },
+    "a-silver-morning": {
+      "source": "https://www.artic.edu/iiif/2/faeeb5d7-0366-f3c4-5251-63cd5fdc9148/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/George_Inness_-_A_Silver_Morning_-_1925.38_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_A_Silver_Morning_-_1925.38_-_Art_Institute_of_Chicago.jpg"
+    },
+    "a-sunday-on-la-grande-jatte-1884": {
+      "source": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1280px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg"
+    },
+    "a-turn-in-the-road": {
+      "source": "https://www.artic.edu/iiif/2/0f076222-52b2-9bb4-4409-72fdf485d895/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Alfred_Sisley_-_A_Turn_in_the_Road_-_1947.112_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_A_Turn_in_the_Road_-_1947.112_-_Art_Institute_of_Chicago.jpg"
+    },
+    "a-woman-bathing-in-a-stream": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Woman_Bathing_in_a_Stream_by_Rembrandt.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/A_Woman_Bathing_in_a_Stream_by_Rembrandt.jpg/500px-A_Woman_Bathing_in_a_Stream_by_Rembrandt.jpg"
+    },
+    "academic-study-of-a-reclining-male-nude": {
+      "source": "https://www.artic.edu/iiif/2/1c1373ab-b2fa-704c-87ca-93e71cd01d39/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Fran%C3%A7ois_Boucher_-_Academic_Study_of_a_Reclining_Male_Nude%2C_c1750_-Art_Institute_of_Chicago_2009.42.jpg/1280px-Fran%C3%A7ois_Boucher_-_Academic_Study_of_a_Reclining_Male_Nude%2C_c1750_-Art_Institute_of_Chicago_2009.42.jpg"
+    },
+    "acrobats-at-the-cirque-fernando-francisca-and-angelina-wartenberg": {
+      "source": "https://www.artic.edu/iiif/2/321c45f5-22a3-84a2-44cc-cf66642d4cf2/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Pierre-Auguste_Renoir_-_Acrobats_at_the_Cirque_Fernando_%28Francisca_and_Angelina_Wartenberg%29_-_Google_Art_Project.jpg/1280px-Pierre-Auguste_Renoir_-_Acrobats_at_the_Cirque_Fernando_%28Francisca_and_Angelina_Wartenberg%29_-_Google_Art_Project.jpg"
+    },
+    "adam": {
+      "source": "https://www.artic.edu/iiif/2/0356e981-edc5-56ad-1a64-9ebdae3c5aab/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Lucas_Cranach_the_Elder_-_Adam_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_Adam_-_Google_Art_Project.jpg"
     },
     "adam-and-eve-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_001.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gustav_Klimt_001.jpg/500px-Gustav_Klimt_001.jpg"
     },
+    "adam-rodin": {
+      "source": "https://www.artic.edu/iiif/2/c5dbb973-a2fd-755a-c1be-cd2660ccf5af/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Rodin_-_Adam.jpg/1280px-Rodin_-_Adam.jpg"
+    },
+    "after-a-summer-shower": {
+      "source": "https://www.artic.edu/iiif/2/a9546ba5-6191-4e04-e209-d22a10e7d0d7/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/George_Inness_-_After_a_Summer_Shower_-_1911.29_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_After_a_Summer_Shower_-_1911.29_-_Art_Institute_of_Chicago.jpg"
+    },
+    "after-the-bullfight": {
+      "source": "https://www.artic.edu/iiif/2/7a314af6-336f-b6a4-809c-15659313a757/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mary_Cassatt_-_After_the_Bullfight_-_1969.332_-_Art_Institute_of_Chicago.jpg/1280px-Mary_Cassatt_-_After_the_Bullfight_-_1969.332_-_Art_Institute_of_Chicago.jpg"
+    },
+    "after-the-hurricane-bahamas": {
+      "source": "https://www.artic.edu/iiif/2/b34de958-1cbe-065f-4941-c34f64d2b366/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Winslow_Homer_-_After_the_Hurricane%2C_Bahamas_%281899%29.jpg/1280px-Winslow_Homer_-_After_the_Hurricane%2C_Bahamas_%281899%29.jpg"
+    },
     "after-the-rain-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_033.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Gustav_Klimt_033.jpg/960px-Gustav_Klimt_033.jpg"
     },
+    "afterglow": {
+      "source": "https://www.artic.edu/iiif/2/1cdde17f-3a93-7d76-4c3a-0dee432f86f8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/George_Inness_-_Afterglow_-_1911.441_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Afterglow_-_1911.441_-_Art_Institute_of_Chicago.jpg"
+    },
+    "alice": {
+      "source": "https://www.artic.edu/iiif/2/91fcc71a-50eb-f418-85f5-d11fc81e8d83/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/William_Merritt_Chase_-_Alice_-_1893.107_-_Art_Institute_of_Chicago.jpg/1280px-William_Merritt_Chase_-_Alice_-_1893.107_-_Art_Institute_of_Chicago.jpg"
+    },
     "allegory-of-sacred-music": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Orgelspielerin.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Klimt_-_Orgelspielerin.jpg/1280px-Klimt_-_Orgelspielerin.jpg"
+    },
+    "alpine-scene": {
+      "source": "https://www.artic.edu/iiif/2/07bdc94a-7d44-fde8-c0e1-f19fefce359d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Gustave_Dor%C3%A9_-_Alpine_Scene_-_1967.588_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Dor%C3%A9_-_Alpine_Scene_-_1967.588_-_Art_Institute_of_Chicago.jpg"
+    },
+    "amedee-david-the-comte-de-pastoret": {
+      "source": "https://www.artic.edu/iiif/2/8d119fd0-2f57-f20e-a3f5-a573904001e9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Jean_Auguste_Dominique_Ingres_-_Am%C3%A9d%C3%A9e-David%2C_the_Comte_de_Pastoret_-_1971.452_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Auguste_Dominique_Ingres_-_Am%C3%A9d%C3%A9e-David%2C_the_Comte_de_Pastoret_-_1971.452_-_Art_Institute_of_Chicago.jpg"
+    },
+    "amor-vincit-omnia": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Cupid_as_Victor_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Caravaggio_-_Cupid_as_Victor_-_Google_Art_Project.jpg/1280px-Caravaggio_-_Cupid_as_Victor_-_Google_Art_Project.jpg"
+    },
+    "an-alpine-scene": {
+      "source": "https://www.artic.edu/iiif/2/54b7fd5e-3467-f777-45e7-0719400ecfc0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Gustave_Courbet_-_An_Alpine_Scene_-_1901.456_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Courbet_-_An_Alpine_Scene_-_1901.456_-_Art_Institute_of_Chicago.jpg"
+    },
+    "an-old-woman-with-a-rosary": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Cezanne_la_Vieille_au_chapelet.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Paul_Cezanne_la_Vieille_au_chapelet.jpg/960px-Paul_Cezanne_la_Vieille_au_chapelet.jpg"
+    },
+    "apples": {
+      "source": "https://www.artic.edu/iiif/2/b2bc0fc2-8d17-1fcd-8cae-8626421c11ef/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Les_Pommes%2C_par_Henri_Matisse.jpg/500px-Les_Pommes%2C_par_Henri_Matisse.jpg"
+    },
+    "apples-and-cloth": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Apples_and_Cloth_(Pommes_et_tapis)_-_BF152_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Paul_C%C3%A9zanne_-_Apples_and_Cloth_%28Pommes_et_tapis%29_-_BF152_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Apples_and_Cloth_%28Pommes_et_tapis%29_-_BF152_-_Barnes_Foundation.jpg"
+    },
+    "arab-horseman-attacked-by-a-lion": {
+      "source": "https://www.artic.edu/iiif/2/c4b0d9da-e89a-df7f-904a-9550697c11f5/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Eug%C3%A8ne_Delacroix_-_Arab_Horseman_Attacked_by_a_Lion_-_1922.403_-_Art_Institute_of_Chicago.jpg/1280px-Eug%C3%A8ne_Delacroix_-_Arab_Horseman_Attacked_by_a_Lion_-_1922.403_-_Art_Institute_of_Chicago.jpg"
+    },
+    "are-they-thinking-about-the-grape-pensent-ils-au-raisin": {
+      "source": "https://www.artic.edu/iiif/2/12662645-5164-4bb1-cfec-3517a4c9779c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Fran%C3%A7ois_Boucher_-_Are_They_Thinking_about_the_Grape%3F_%28Pensent-ils_au_raisin%3F%29_-_Google_Art_Project.jpg/1280px-Fran%C3%A7ois_Boucher_-_Are_They_Thinking_about_the_Grape%3F_%28Pensent-ils_au_raisin%3F%29_-_Google_Art_Project.jpg"
+    },
+    "arearea": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Arearea%2C_by_Paul_Gauguin.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Arearea%2C_by_Paul_Gauguin.jpg/1280px-Arearea%2C_by_Paul_Gauguin.jpg"
+    },
+    "arlesiennes-mistral": {
+      "source": "https://www.artic.edu/iiif/2/ae6ac285-6887-dd76-4570-d379c786dfae/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Paul_Gauguin_-_Arl%C3%A9siennes_%28Mistral%29_-_1934.391_-_Art_Institute_of_Chicago.jpg/1280px-Paul_Gauguin_-_Arl%C3%A9siennes_%28Mistral%29_-_1934.391_-_Art_Institute_of_Chicago.jpg"
+    },
+    "armida-abandoned-by-rinaldo": {
+      "source": "https://www.artic.edu/iiif/2/4d2eeeeb-817c-2b00-68e8-4f4c75f7f061/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Giambattista_Tiepolo_-_Armida_Abandoned_by_Rinaldo_-_1925.701_-_Art_Institute_of_Chicago.jpg/1280px-Giambattista_Tiepolo_-_Armida_Abandoned_by_Rinaldo_-_1925.701_-_Art_Institute_of_Chicago.jpg"
+    },
+    "armida-encounters-the-sleeping-rinaldo": {
+      "source": "https://www.artic.edu/iiif/2/633f464c-203f-f7b9-a251-7a2073f4b05d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Giambattista_Tiepolo_-_Armida_Encounters_the_Sleeping_Rinaldo_-_1925.700_-_Art_Institute_of_Chicago.jpg/1280px-Giambattista_Tiepolo_-_Armida_Encounters_the_Sleeping_Rinaldo_-_1925.700_-_Art_Institute_of_Chicago.jpg"
+    },
+    "arrangement-in-flesh-color-and-brown-portrait-of-arthur-jerome-eddy": {
+      "source": "https://www.artic.edu/iiif/2/43165650-0212-8897-0605-dc3fdda88c13/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/James_McNeill_Whistler_-_Arrangement_in_Flesh_Color_and_Brown%2C_Portrait_of_Arthur_Jerome_Eddy_-_1931.501_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Arrangement_in_Flesh_Color_and_Brown%2C_Portrait_of_Arthur_Jerome_Eddy_-_1931.501_-_Art_Institute_of_Chicago.jpg"
+    },
+    "arrival-of-the-normandy-train-gare-saint-lazare": {
+      "source": "https://www.artic.edu/iiif/2/0f1cc0e0-e42e-be16-3f71-2022da38cb93/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Claude_Monet_-_Arrival_of_the_Normandy_Train%2C_Gare_Saint-Lazare_-_Google_Art_Project.jpg/1280px-Claude_Monet_-_Arrival_of_the_Normandy_Train%2C_Gare_Saint-Lazare_-_Google_Art_Project.jpg"
+    },
+    "at-the-moulin-rouge": {
+      "source": "https://www.artic.edu/iiif/2/defb4004-b500-218d-3d9b-9a02423f097d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_1928.610_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_1928.610_-_Art_Institute_of_Chicago.jpg"
     },
     "autumn-tree-in-stirred-air": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Autumn_Tree_in_Stirred_Air_%28Winter_Tree%29_-_Google_Art_Project.jpg",
@@ -27,21 +163,145 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Allee_vor_Schloss_Kammer.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Klimt_-_Allee_vor_Schloss_Kammer.jpeg/1280px-Klimt_-_Allee_vor_Schloss_Kammer.jpeg"
     },
+    "bacchus": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Bacchus-Caravaggio_(1598).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Bacchus-Caravaggio_%281598%29.jpg/1280px-Bacchus-Caravaggio_%281598%29.jpg"
+    },
+    "bailey-s-beach-newport-r-i": {
+      "source": "https://www.artic.edu/iiif/2/16facedd-c8c3-fbfc-a854-23c2d710a889/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Childe_Hassam_-_Bailey%27s_Beach%2C_Newport%2C_R.I._-_1936.243_-_Art_Institute_of_Chicago.jpg/1280px-Childe_Hassam_-_Bailey%27s_Beach%2C_Newport%2C_R.I._-_1936.243_-_Art_Institute_of_Chicago.jpg"
+    },
+    "ballet-at-the-paris-opera": {
+      "source": "https://www.artic.edu/iiif/2/cb34b0a8-bc51-d063-aab1-47c7debf3a7b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Edgar_Degas_-_Ballet_at_the_Paris_Op%C3%A9ra_-_Google_Art_Project.jpg/1280px-Edgar_Degas_-_Ballet_at_the_Paris_Op%C3%A9ra_-_Google_Art_Project.jpg"
+    },
+    "ballet-dancers": {
+      "source": "https://www.artic.edu/iiif/2/43249182-2ef0-8d18-3d32-0b9af3606ed3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Henri_de_Toulouse-Lautrec_-_Ballet_Dancers_-_1931.571_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Ballet_Dancers_-_1931.571_-_Art_Institute_of_Chicago.jpg"
+    },
+    "basket-of-fruit": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Canestra_di_frutta_(Caravaggio).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Canestra_di_frutta_%28Caravaggio%29.jpg/1280px-Canestra_di_frutta_%28Caravaggio%29.jpg"
+    },
+    "bathers-at-la-grenouillere": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Claude_Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg/1280px-Claude_Monet_-_Bathers_at_La_Grenouill%C3%A8re.jpg"
+    },
+    "bathers-at-rest": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Bathers_at_Rest_(Baigneurs_au_repos)_-_BF906_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Paul_C%C3%A9zanne_-_Bathers_at_Rest_%28Baigneurs_au_repos%29_-_BF906_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Bathers_at_Rest_%28Baigneurs_au_repos%29_-_BF906_-_Barnes_Foundation.jpg"
+    },
+    "bathers-les-grandes-baigneuses": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Bathers_(Les_Grandes_Baigneuses)_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Paul_C%C3%A9zanne_-_Bathers_%28Les_Grandes_Baigneuses%29_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_Bathers_%28Les_Grandes_Baigneuses%29_-_Google_Art_Project.jpg"
+    },
+    "bathing-nymph": {
+      "source": "https://www.artic.edu/iiif/2/08b2ede5-bf33-602a-f1eb-2e7510c1b3cd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Fran%C3%A7ois_Boucher_-_Bathing_Nymph_-_1931.938_-_Art_Institute_of_Chicago.jpg/1280px-Fran%C3%A7ois_Boucher_-_Bathing_Nymph_-_1931.938_-_Art_Institute_of_Chicago.jpg"
+    },
+    "be-careful-with-that-step": {
+      "source": "https://www.artic.edu/iiif/2/626bcfe3-6a1b-281f-5cc6-2cce7e93c1ae/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Goya_-_Be_Careful_with_that_Step%21%2C_1958.542R.jpg/1280px-Goya_-_Be_Careful_with_that_Step%21%2C_1958.542R.jpg"
+    },
+    "beauty-under-an-umbrella-in-the-snow": {
+      "source": "https://www.artic.edu/iiif/2/dadabea0-c07e-b5b7-f39e-f877d31bb1b4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Suzuki_Harunobu%2C_Beauty_Under_an_Umbrella_in_the_Snow%281764%E2%80%931770%29.png/250px-Suzuki_Harunobu%2C_Beauty_Under_an_Umbrella_in_the_Snow%281764%E2%80%931770%29.png"
+    },
     "beethoven-frieze": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg/1280px-Gustav-Klimt-The-Beethoven-Frieze-The-Hostile-Powers.-Far-Wall.jpg"
+    },
+    "beggar-with-a-duffle-coat-philosopher": {
+      "source": "https://www.artic.edu/iiif/2/1a087ef7-8455-e5d0-0b2b-9738cd33058c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%C3%89douard_Manet_-_Beggar_with_a_Duffle_Coat_%28Philosopher%29_-_1910.304_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Beggar_with_a_Duffle_Coat_%28Philosopher%29_-_1910.304_-_Art_Institute_of_Chicago.jpg"
+    },
+    "beggar-with-oysters-philosopher": {
+      "source": "https://www.artic.edu/iiif/2/4e074d70-4424-331b-ec89-0776a45d6825/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/%C3%89douard_Manet_-_Beggar_with_Oysters_%28Philosopher%29_-_1931.504_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Beggar_with_Oysters_%28Philosopher%29_-_1931.504_-_Art_Institute_of_Chicago.jpg"
+    },
+    "belshazzars-feast": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Belshazzar's_Feast_-_WGA19123.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rembrandt_-_Belshazzar%27s_Feast_-_WGA19123.jpg/960px-Rembrandt_-_Belshazzar%27s_Feast_-_WGA19123.jpg"
     },
     "blind-mother-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Die_blinde_Mutter.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Egon_Schiele_-_Die_blinde_Mutter.jpg/1280px-Egon_Schiele_-_Die_blinde_Mutter.jpg"
     },
+    "bordighera": {
+      "source": "https://www.artic.edu/iiif/2/4d1b3ad0-14db-0d21-ad9f-17abb8bdfbb5/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Bordighera.jpg/1280px-Bordighera.jpg"
+    },
+    "boy-bitten-by-a-lizard": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Boy_Bitten_by_a_Lizard-Caravaggio_(National_Gallery_London).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Boy_Bitten_by_a_Lizard-Caravaggio_%28National_Gallery_London%29.jpg/1280px-Boy_Bitten_by_a_Lizard-Caravaggio_%28National_Gallery_London%29.jpg"
+    },
+    "boy-on-a-ram": {
+      "source": "https://www.artic.edu/iiif/2/e54a695c-16df-cf45-9dd4-b517e8c32cc3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Boy_on_a_Ram_-_1979.479_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Boy_on_a_Ram_-_1979.479_-_Art_Institute_of_Chicago.jpg"
+    },
+    "boy-with-a-basket-of-fruit": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Boy_with_a_Basket_of_Fruit-Caravaggio_(1593).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Boy_with_a_Basket_of_Fruit-Caravaggio_%281593%29.jpg/1280px-Boy_with_a_Basket_of_Fruit-Caravaggio_%281593%29.jpg"
+    },
+    "boy-with-pitcher-la-regalade": {
+      "source": "https://www.artic.edu/iiif/2/db370ca6-29bc-af9e-bc57-1d3126076d0e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%C3%89douard_Manet_-_Boy_with_Pitcher_%28La_R%C3%A9galade%29_-_1968.303_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Boy_with_Pitcher_%28La_R%C3%A9galade%29_-_1968.303_-_Art_Institute_of_Chicago.jpg"
+    },
+    "breton-girls-dancing-pont-aven": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin%2C_Breton_Girls_Dancing%2C_Pont-Aven%2C_1888%2C_NGA_61369.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Paul_Gauguin%2C_Breton_Girls_Dancing%2C_Pont-Aven%2C_1888%2C_NGA_61369.jpg/1280px-Paul_Gauguin%2C_Breton_Girls_Dancing%2C_Pont-Aven%2C_1888%2C_NGA_61369.jpg"
+    },
+    "bullfight": {
+      "source": "https://www.artic.edu/iiif/2/38636be8-f1bc-c451-ae65-c441919bd0c3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%C3%89douard_Manet_-_Bullfight_-_1937.1019_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Bullfight_-_1937.1019_-_Art_Institute_of_Chicago.jpg"
+    },
+    "calf-s-head-and-ox-tongue": {
+      "source": "https://www.artic.edu/iiif/2/0274aa9e-95d1-2a8e-12e3-2b09d7749b4f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Gustave_Caillebotte_-_Calf%27s_Head_and_Ox_Tongue_-_1999.561_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Caillebotte_-_Calf%27s_Head_and_Ox_Tongue_-_1999.561_-_Art_Institute_of_Chicago.jpg"
+    },
     "calvary-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg/1280px-Schiele_-_Kalvarienberg_%28Calvary%29_%281912%29.jpg"
     },
+    "capriccio-the-lagoon": {
+      "source": "https://www.artic.edu/iiif/2/7321b007-adde-0acb-9d5b-0f57c8f3fcf1/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Francesco_Guardi_-_Capriccio%2C_The_Lagoon_-_1964.242_-_Art_Institute_of_Chicago.jpg/1280px-Francesco_Guardi_-_Capriccio%2C_The_Lagoon_-_1964.242_-_Art_Institute_of_Chicago.jpg"
+    },
     "caress-cardinal-and-nun": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Cardinal_and_Nun_%28Caress%29_-_Google_Art_Project.jpg"
+    },
+    "catskill-mountains": {
+      "source": "https://www.artic.edu/iiif/2/842d212c-c755-f372-d73f-7d0581051c46/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/George_Inness_-_Catskill_Mountains_-_1912.1623_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Catskill_Mountains_-_1912.1623_-_Art_Institute_of_Chicago.jpg"
+    },
+    "cheongpunggye-gansong": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-Cheongpunggye.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jeong_Seon-Cheongpunggye.jpg/330px-Jeong_Seon-Cheongpunggye.jpg"
+    },
+    "cheongpunggye-jigak": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/정선_필_청풍계지각.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%EC%A0%95%EC%84%A0_%ED%95%84_%EC%B2%AD%ED%92%8D%EA%B3%84%EC%A7%80%EA%B0%81.jpg/1280px-%EC%A0%95%EC%84%A0_%ED%95%84_%EC%B2%AD%ED%92%8D%EA%B3%84%EC%A7%80%EA%B0%81.jpg"
+    },
+    "chrysanthemums": {
+      "source": "https://www.artic.edu/iiif/2/479aff61-784e-e833-fd82-50ba8c819514/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Pierre-Auguste_Renoir_-_Chrysanthemums_-_1933.1173_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_Chrysanthemums_-_1933.1173_-_Art_Institute_of_Chicago.jpg"
+    },
+    "cliffs-on-the-sea-coast-small-beach-sunrise-falaise-au-bord-de-la-mer-vu-petite": {
+      "source": "https://www.artic.edu/iiif/2/29d3c6bc-7b53-d13f-a625-0490141c6f10/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Gustave_Courbet_-_Falaise_au_bord_de_la_mer_%281865%29.jpg/1280px-Gustave_Courbet_-_Falaise_au_bord_de_la_mer_%281865%29.jpg"
+    },
+    "coast-of-maine": {
+      "source": "https://www.artic.edu/iiif/2/de060306-b5a3-5139-cad9-57e9c274d7c3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Winslow_Homer_-_Coast_of_Maine_-_1931.505_-_Art_Institute_of_Chicago.jpg/1280px-Winslow_Homer_-_Coast_of_Maine_-_1931.505_-_Art_Institute_of_Chicago.jpg"
+    },
+    "coast-scene-bathers": {
+      "source": "https://www.artic.edu/iiif/2/5888c23a-635f-396a-117b-2223032c0201/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/James_McNeill_Whistler_-_Coast_Scene%2C_Bathers_-_1933.208_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Coast_Scene%2C_Bathers_-_1933.208_-_Art_Institute_of_Chicago.jpg"
+    },
+    "composition-no-1-gray-red": {
+      "source": "https://www.artic.edu/iiif/2/254c654f-354a-0f4f-28b5-8eb01a02e95c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Mondrian%2C_Compositie_met_rood_en_grijs.jpg/500px-Mondrian%2C_Compositie_met_rood_en_grijs.jpg"
     },
     "cottage-garden-with-sunflowers": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Bauerngarten_mit_Sonnenblumen_-_ca1907.jpeg",
@@ -50,6 +310,22 @@
     "crescent-of-houses-ii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Crescent_of_Houses_II_%28Island_Town%29_-_Google_Art_Project.jpg"
+    },
+    "croquet-scene": {
+      "source": "https://www.artic.edu/iiif/2/f7b2db45-f393-653c-07ef-84319b0cdb92/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Winslow_Homer_-_Croquet_Scene_-_Google_Art_Project.jpg/1280px-Winslow_Homer_-_Croquet_Scene_-_Google_Art_Project.jpg"
+    },
+    "crossing-the-ford": {
+      "source": "https://www.artic.edu/iiif/2/74688577-011f-6b8f-bab7-ac459cb9c889/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/George_Inness_-_Crossing_the_Ford_-_1977.487_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Crossing_the_Ford_-_1977.487_-_Art_Institute_of_Chicago.jpg"
+    },
+    "crouching-woman": {
+      "source": "https://www.artic.edu/iiif/2/a339eaf5-b726-26a9-2ef4-147c45f8ff02/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Delacroix_-_Crouching_Woman%2C_1990.226%2C_1827.jpg/1280px-Delacroix_-_Crouching_Woman%2C_1990.226%2C_1827.jpg"
+    },
+    "david-with-the-head-of-goliath": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg/1280px-David_with_the_Head_of_Goliath-Caravaggio_%281610%29.jpg"
     },
     "dead-city-iii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Dead_City_III_(City_on_the_Blue_River_III)_-_Google_Art_Project.jpg",
@@ -67,17 +343,141 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg/1280px-Egon_Schiele_-_Der_Tod_und_das_M%C3%A4dchen.jpg"
     },
+    "death-of-the-virgin": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Death_of_the_Virgin-Caravaggio_(1606).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Death_of_the_Virgin-Caravaggio_%281606%29.jpg/1280px-Death_of_the_Virgin-Caravaggio_%281606%29.jpg"
+    },
+    "distant-view-of-niagara-falls": {
+      "source": "https://www.artic.edu/iiif/2/18092196-50ae-3ff1-9205-1b3110e966c3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Distant_View_of_Niagara_Falls_1830_Thomas_Cole.jpg/1280px-Distant_View_of_Niagara_Falls_1830_Thomas_Cole.jpg"
+    },
+    "dream-of-flogging": {
+      "source": "https://www.artic.edu/iiif/2/cf72dbf4-72ab-d229-ac8d-3cea300d99b2/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Goya_-_Dream_of_Flogging%2C_1961.785.jpg/1280px-Goya_-_Dream_of_Flogging%2C_1961.785.jpg"
+    },
     "dusk-lady-at-fireplace": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "early-morning-tarpon-springs": {
+      "source": "https://www.artic.edu/iiif/2/ef96e79b-f481-8114-0804-4bd39c101983/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/George_Inness_-_Early_Morning%2C_Tarpon_Springs_-_1911.32_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Early_Morning%2C_Tarpon_Springs_-_1911.32_-_Art_Institute_of_Chicago.jpg"
+    },
+    "el-maragato-threatens-friar-pedro-de-zaldivia-with-his-gun": {
+      "source": "https://www.artic.edu/iiif/2/0de694b1-0faf-f35f-440a-4de463e068b5/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_El_Maragato_Threatens_Friar_Pedro_de_Zaldivia_with_His_Gun_-_1933.1071_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_El_Maragato_Threatens_Friar_Pedro_de_Zaldivia_with_His_Gun_-_1933.1071_-_Art_Institute_of_Chicago.jpg"
+    },
+    "el-zocodover-toledo-spain": {
+      "source": "https://www.artic.edu/iiif/2/80b95c4e-8bed-3e21-1573-b339c6cda0f4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Art_Institute_of_Chicago-1141.jpg/1280px-Art_Institute_of_Chicago-1141.jpg"
+    },
+    "entrance-to-the-port-of-honfleur": {
+      "source": "https://www.artic.edu/iiif/2/d1549113-7586-2193-de9f-80c1ce58ed64/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Johan_Barthold_Jongkind_-_Entrance_to_the_Port_of_Honfleur_-_1968.614_-_Art_Institute_of_Chicago.jpg/1280px-Johan_Barthold_Jongkind_-_Entrance_to_the_Port_of_Honfleur_-_1968.614_-_Art_Institute_of_Chicago.jpg"
+    },
+    "equestrienne-at-the-cirque-fernando": {
+      "source": "https://www.artic.edu/iiif/2/65db9e21-83c3-1cc6-7240-1e1996d87f52/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Equestrienne_%28At_the_Cirque_Fernando%29_-_1925.523_-_Art_Institute_of_Chicago.jpg"
+    },
+    "etretat-the-beach-and-the-falaise-d-amont": {
+      "source": "https://www.artic.edu/iiif/2/350b7e7f-e1d8-e58b-8890-0ef6b04afe18/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Claude_Monet_-_%C3%89tretat%2C_The_Beach_and_the_Falaise_d%27Amont_-_1964.204_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_%C3%89tretat%2C_The_Beach_and_the_Falaise_d%27Amont_-_1964.204_-_Art_Institute_of_Chicago.jpg"
+    },
+    "eve": {
+      "source": "https://www.artic.edu/iiif/2/b07c2b88-f2a2-4d0a-e401-ebf8d7928373/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Lucas_Cranach_the_Elder_-_Eve_-_Google_Art_Project.jpg/1280px-Lucas_Cranach_the_Elder_-_Eve_-_Google_Art_Project.jpg"
+    },
+    "false-glory": {
+      "source": "https://www.artic.edu/iiif/2/99cf1082-2610-3ddd-a9e4-2fb286ff63a0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Redon_-_False_Glory%2C_c._1885.jpg/1280px-Redon_-_False_Glory%2C_c._1885.jpg"
+    },
+    "farm-near-duivendrecht": {
+      "source": "https://www.artic.edu/iiif/2/b8ca5039-1d0c-648d-ad46-838ecea3e14c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Piet_Mondrian_-_Farm_near_Duivendrecht_-_2001.479_-_Art_Institute_of_Chicago.jpg/1280px-Piet_Mondrian_-_Farm_near_Duivendrecht_-_2001.479_-_Art_Institute_of_Chicago.jpg"
+    },
+    "fatata-te-miti": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin%2C_Fatata_te_Miti_%28By_the_Sea%29%2C_1892%2C_NGA_46624.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Paul_Gauguin%2C_Fatata_te_Miti_%28By_the_Sea%29%2C_1892%2C_NGA_46624.jpg/1280px-Paul_Gauguin%2C_Fatata_te_Miti_%28By_the_Sea%29%2C_1892%2C_NGA_46624.jpg"
+    },
+    "fete-champetre-pastoral-gathering": {
+      "source": "https://www.artic.edu/iiif/2/f6eddea6-5789-b6f9-315c-50a08a7c4adc/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Jean_Antoine_Watteau_-_F%C3%AAte_champ%C3%AAtre_%28Pastoral_Gathering%29_-_1954.295_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Antoine_Watteau_-_F%C3%AAte_champ%C3%AAtre_%28Pastoral_Gathering%29_-_1954.295_-_Art_Institute_of_Chicago.jpg"
+    },
+    "final-study-for-bathers-at-asnieres": {
+      "source": "https://www.artic.edu/iiif/2/1db67905-d421-95bf-1e91-4b60dd776886/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Georges_Seurat_-_Final_Study_for_%22Bathers_at_Asni%C3%A8res%22_-_1962.578_-_Art_Institute_of_Chicago.jpg/1280px-Georges_Seurat_-_Final_Study_for_%22Bathers_at_Asni%C3%A8res%22_-_1962.578_-_Art_Institute_of_Chicago.jpg"
+    },
+    "fish-still-life": {
+      "source": "https://www.artic.edu/iiif/2/0cbe27e8-2fec-3445-bc48-ce40a8f2dc25/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%C3%89douard_Manet_-_Fish_%28Still_Life%29_-_1942.311_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Fish_%28Still_Life%29_-_1942.311_-_Art_Institute_of_Chicago.jpg"
+    },
+    "fishing-boats-with-hucksters-bargaining-for-fish": {
+      "source": "https://www.artic.edu/iiif/2/8641479e-c93e-f1a8-9925-19be061706da/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Joseph_Mallord_William_Turner_-_Fishing_Boats_with_Hucksters_Bargaining_for_Fish_-_1922.4472_-_Art_Institute_of_Chicago.jpg/1280px-Joseph_Mallord_William_Turner_-_Fishing_Boats_with_Hucksters_Bargaining_for_Fish_-_1922.4472_-_Art_Institute_of_Chicago.jpg"
+    },
+    "flower-clouds": {
+      "source": "https://www.artic.edu/iiif/2/fb2077d9-82cc-ca7e-f450-5471d7f78c9a/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg/1280px-Odilon_Redon_-_Flower_Clouds_-_Google_Art_Project.jpg"
     },
     "flowering-poppies": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_043.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gustav_Klimt_043.jpg/1280px-Gustav_Klimt_043.jpg"
     },
+    "flowers-poppies-and-daisies": {
+      "source": "https://www.artic.edu/iiif/2/d424c734-f5c1-5f89-3bb8-d83e4e0287e3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Odilon_Redon_-_Flowers%2C_Poppies_and_Daisies_-_1977.605_-_Art_Institute_of_Chicago.jpg/1280px-Odilon_Redon_-_Flowers%2C_Poppies_and_Daisies_-_1977.605_-_Art_Institute_of_Chicago.jpg"
+    },
     "forest-floor-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg/960px-Klimt_-_Waldboden%2C_1881-82%2C_Natter_2012_10.jpg"
+    },
+    "foret-de-compiegne": {
+      "source": "https://www.artic.edu/iiif/2/bfc9b17a-cc18-7bd3-4d78-e925bb1a8b27/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Berthe_Morisot_-_For%C3%AAt_de_Compi%C3%A8gne_-_1885.jpg/1280px-Berthe_Morisot_-_For%C3%AAt_de_Compi%C3%A8gne_-_1885.jpg"
+    },
+    "friar-pedro-binds-el-maragato-with-a-rope": {
+      "source": "https://www.artic.edu/iiif/2/13e89aac-382a-ae03-aa87-48ed1740c28d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Binds_El_Maragato_with_a_Rope_-_1933.1076_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Binds_El_Maragato_with_a_Rope_-_1933.1076_-_Art_Institute_of_Chicago.jpg"
+    },
+    "friar-pedro-clubs-el-maragato-with-the-butt-of-the-gun": {
+      "source": "https://www.artic.edu/iiif/2/7325a7b0-a9f4-6c24-2505-1ee84daa27da/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Clubs_El_Maragato_with_the_Butt_of_the_Gun_-_1933.1074_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Clubs_El_Maragato_with_the_Butt_of_the_Gun_-_1933.1074_-_Art_Institute_of_Chicago.jpg"
+    },
+    "friar-pedro-offers-shoes-to-el-maragato-and-prepares-to-push-aside-his-gun": {
+      "source": "https://www.artic.edu/iiif/2/8bc334c3-fa52-3d39-deb6-f89ed609010e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Offers_Shoes_to_El_Maragato_and_Prepares_to_Push_Aside_His_Gun_-_1933.1072_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Offers_Shoes_to_El_Maragato_and_Prepares_to_Push_Aside_His_Gun_-_1933.1072_-_Art_Institute_of_Chicago.jpg"
+    },
+    "friar-pedro-shoots-el-maragato-as-his-horse-runs-off": {
+      "source": "https://www.artic.edu/iiif/2/622998f1-73f9-4c96-08cf-60bda7c9ce4b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Shoots_El_Maragato_as_His_Horse_Runs_Off_-_1933.1075_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Shoots_El_Maragato_as_His_Horse_Runs_Off_-_1933.1075_-_Art_Institute_of_Chicago.jpg"
+    },
+    "friar-pedro-wrests-the-gun-from-el-maragato": {
+      "source": "https://www.artic.edu/iiif/2/806514aa-f6bd-ace9-be56-47206943871c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Wrests_the_Gun_from_El_Maragato_-_1933.1073_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Friar_Pedro_Wrests_the_Gun_from_El_Maragato_-_1933.1073_-_Art_Institute_of_Chicago.jpg"
+    },
+    "geumgang-jeondo": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Geumgangjeondo.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Geumgangjeondo.jpg/1280px-Geumgangjeondo.jpg"
+    },
+    "grey-and-silver-old-battersea-reach": {
+      "source": "https://www.artic.edu/iiif/2/f0b3ff64-d68e-3fd2-ffc9-5470eb9fea6e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/James_McNeill_Whistler_-_Grey_and_Silver-_Old_Battersea_Reach_-_Google_Art_Project.jpg/1280px-James_McNeill_Whistler_-_Grey_and_Silver-_Old_Battersea_Reach_-_Google_Art_Project.jpg"
+    },
+    "gunseondo": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea-National.Treasure-139-Gunseondobyeong-Joseon-Leeum.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Korea-National.Treasure-139-Gunseondobyeong-Joseon-Leeum.jpg/500px-Korea-National.Treasure-139-Gunseondobyeong-Joseon-Leeum.jpg"
+    },
+    "haymaking-at-eragny": {
+      "source": "https://www.artic.edu/iiif/2/b84a9755-ca8d-8bd5-5a59-e910b20e3ba5/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg/1280px-Camille_Pissarro%2C_Haymaking_at_%C3%89ragny%2C_1892%2C_1961.791%2C_Art_Institute_of_Chicago.jpg"
+    },
+    "henri-degas-and-his-niece-lucie-degas-the-artist-s-uncle-and-cousin": {
+      "source": "https://www.artic.edu/iiif/2/ba4d7ead-bd10-e02d-6f5f-613050d7062e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Hilaire_Germain_Edgar_Degas_-_Henri_Degas_and_His_Niece_Lucie_Degas_%28The_Artist%27s_Uncle_and_Cousin%29_-_1933.429_-_Art_Institute_of_Chicago.jpg/1280px-Hilaire_Germain_Edgar_Degas_-_Henri_Degas_and_His_Niece_Lucie_Degas_%28The_Artist%27s_Uncle_and_Cousin%29_-_1933.429_-_Art_Institute_of_Chicago.jpg"
+    },
+    "house-of-mere-bazot": {
+      "source": "https://www.artic.edu/iiif/2/68e24e96-1f25-75cd-bb2c-232713f131a9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Charles_Fran%C3%A7ois_Daubigny_-_House_of_M%C3%A8re_Bazot_-_1922.405_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_House_of_M%C3%A8re_Bazot_-_1922.405_-_Art_Institute_of_Chicago.jpg"
     },
     "house-wall-on-the-river": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_House_Wall_on_the_River_-_Google_Art_Project.jpg",
@@ -87,37 +487,233 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/House_with_Shingles_Egon_Schiele_1915.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/House_with_Shingles_Egon_Schiele_1915.jpeg/500px-House_with_Shingles_Egon_Schiele_1915.jpeg"
     },
+    "houses-at-murnau": {
+      "source": "https://www.artic.edu/iiif/2/3f732b69-0ae7-7d1e-ad53-e20b0cc2de72/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Vasily_Kandinsky_-_Houses_at_Murnau_-_1994.33_-_Art_Institute_of_Chicago.jpg/1280px-Vasily_Kandinsky_-_Houses_at_Murnau_-_1994.33_-_Art_Institute_of_Chicago.jpg"
+    },
     "houses-by-the-sea": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg/1280px-Egon_Schiele_-_Die_H%C3%A4user_am_Meer_%281914%29.jpg"
+    },
+    "houses-in-optevoz-france": {
+      "source": "https://www.artic.edu/iiif/2/314637b6-22f5-5c2d-5b33-cd6ef4218748/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Charles_Fran%C3%A7ois_Daubigny_-_Houses_in_Optevoz%2C_France_-_1894.1045_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_Houses_in_Optevoz%2C_France_-_1894.1045_-_Art_Institute_of_Chicago.jpg"
+    },
+    "impression-sunrise": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg"
+    },
+    "improvisation-no-30-cannons": {
+      "source": "https://www.artic.edu/iiif/2/b5bc6b66-9e6e-fe57-dcec-fc49e820e904/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Vasily_Kandinsky%2C_Improvisation_No._30_%28Cannons%29%2C_1913%2C_1931.511%2C_Art_Institute_of_Chicago.jpg/1280px-Vasily_Kandinsky%2C_Improvisation_No._30_%28Cannons%29%2C_1913%2C_1931.511%2C_Art_Institute_of_Chicago.jpg"
+    },
+    "in-the-auvergne": {
+      "source": "https://www.artic.edu/iiif/2/7a313db7-2369-1c7b-b4f7-a1d29218f778/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Jean_Fran%C3%A7ois_Millet_-_In_the_Auvergne_-_1922.414_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_In_the_Auvergne_-_1922.414_-_Art_Institute_of_Chicago.jpg"
+    },
+    "in-the-heather": {
+      "source": "https://www.artic.edu/iiif/2/33883e44-383d-3da8-6464-e4053e0e5613/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Pierre_Puvis_de_Chavannes_-_In_the_Heather_-_1968.304_-_Art_Institute_of_Chicago.jpg/1280px-Pierre_Puvis_de_Chavannes_-_In_the_Heather_-_1968.304_-_Art_Institute_of_Chicago.jpg"
+    },
+    "interrupted-reading": {
+      "source": "https://www.artic.edu/iiif/2/1c2d32a7-790c-501a-e124-00f28cf5052d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jean_Baptiste_Camille_Corot_-_Interrupted_Reading_-_1922.410_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Baptiste_Camille_Corot_-_Interrupted_Reading_-_1922.410_-_Art_Institute_of_Chicago.jpg"
+    },
+    "jacques-and-berthe-lipchitz": {
+      "source": "https://www.artic.edu/iiif/2/7e649536-b186-c3f5-3e6d-0d22d5d798ef/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Amedeo_Modigliani_-_Jacques_and_Berthe_Lipchitz_-_Google_Art_Project.jpg/1280px-Amedeo_Modigliani_-_Jacques_and_Berthe_Lipchitz_-_Google_Art_Project.jpg"
+    },
+    "jean-renoir-sewing": {
+      "source": "https://www.artic.edu/iiif/2/41728a11-a073-6efa-387c-a40384477ad2/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pierre-Auguste_Renoir_-_Jean_Renoir_Sewing_-_1937.1027_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_Jean_Renoir_Sewing_-_1937.1027_-_Art_Institute_of_Chicago.jpg"
+    },
+    "jesus-mocked-by-the-soldiers": {
+      "source": "https://www.artic.edu/iiif/2/4d03ba14-a01a-d003-404a-cf3f9fb40ede/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/%C3%89douard_Manet_-_Jesus_Mocked_by_the_Soldiers_-_Google_Art_Project.jpg/1280px-%C3%89douard_Manet_-_Jesus_Mocked_by_the_Soldiers_-_Google_Art_Project.jpg"
     },
     "josef-lewinsky-as-carlos": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg/1280px-Klimt_-_Der_Hofschauspieler_josef_Lewinsky_als_Carlos_in_%E2%80%9EClavigo%E2%80%9C.jpeg"
     },
+    "judith-beheading-holofernes": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Judith_Beheading_Holofernes-Caravaggio_(c.1598-9).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Judith_Beheading_Holofernes-Caravaggio_%28c.1598-9%29.jpg/1280px-Judith_Beheading_Holofernes-Caravaggio_%28c.1598-9%29.jpg"
+    },
     "judith-i": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Judith_1_(cropped).jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Judith_1_%28cropped%29.jpg/1280px-Judith_1_%28cropped%29.jpg"
+    },
+    "kinokuniya-tosshi-the-actor-sawamura-sojuro-iii-as-kujaku-saburo-narihira": {
+      "source": "https://www.artic.edu/iiif/2/81744a1f-9159-3487-72c3-d2c078d42987/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sharaku_%281794%29_Sawamura_S%C5%8Dj%C5%ABr%C5%8D_III_as_Kujaku_Sabur%C5%8D_Narihira_%28Kinokuniya_Tosshi%29.jpg/500px-Sharaku_%281794%29_Sawamura_S%C5%8Dj%C5%ABr%C5%8D_III_as_Kujaku_Sabur%C5%8D_Narihira_%28Kinokuniya_Tosshi%29.jpg"
+    },
+    "kitchen-scene-velazquez": {
+      "source": "https://www.artic.edu/iiif/2/68452725-eba5-06e3-46d2-50c678a5d672/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Diego_Vel%C3%A1zquez_-_Kitchen_Scene_-_1935.380_-_Art_Institute_of_Chicago.jpg/1280px-Diego_Vel%C3%A1zquez_-_Kitchen_Scene_-_1935.380_-_Art_Institute_of_Chicago.jpg"
     },
     "krumau-on-the-vltava": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg/1280px-Krumau_on_the_Moldova_%28Small_town_IV%29_Egon_Schiele_1914.jpg"
     },
+    "la-belle-angele": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_La_Belle_Ang%C3%A8le_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Paul_Gauguin_-_La_Belle_Ang%C3%A8le_-_Google_Art_Project.jpg/1280px-Paul_Gauguin_-_La_Belle_Ang%C3%A8le_-_Google_Art_Project.jpg"
+    },
     "lady-in-white-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Dame_in_Wei%C3%9F_-_4286_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "landscape-along-the-seine-with-the-institut-de-france-and-the-pont-des-arts": {
+      "source": "https://www.artic.edu/iiif/2/2bcffdac-951e-569f-8f05-f4c8e4228302/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Alfred_Sisley_-_Landscape_along_the_Seine_with_the_Institut_de_France_and_the_Pont_des_Arts_-_1979.1030_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_Landscape_along_the_Seine_with_the_Institut_de_France_and_the_Pont_des_Arts_-_1979.1030_-_Art_Institute_of_Chicago.jpg"
+    },
+    "landscape-rousseau": {
+      "source": "https://www.artic.edu/iiif/2/3527f037-a9b2-9253-1a92-dcd281b54340/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Th%C3%A9odore_Rousseau_-_Landscape_-_1894.1065_-_Art_Institute_of_Chicago.jpg/1280px-Th%C3%A9odore_Rousseau_-_Landscape_-_1894.1065_-_Art_Institute_of_Chicago.jpg"
+    },
+    "landscape-rousseau-aic-49661": {
+      "source": "https://www.artic.edu/iiif/2/10c31086-2515-1348-2c37-ed41aaa7dc88/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Th%C3%A9odore_Rousseau_-_Landscape_-_1975.668_-_Art_Institute_of_Chicago.jpg/1280px-Th%C3%A9odore_Rousseau_-_Landscape_-_1975.668_-_Art_Institute_of_Chicago.jpg"
+    },
+    "landscape-rousseau-aic-94239": {
+      "source": "https://www.artic.edu/iiif/2/43228273-29dd-c5d7-b75c-536109504fc0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Th%C3%A9odore_Rousseau_-_Landscape_-_1977.604_-_Art_Institute_of_Chicago.jpg/1280px-Th%C3%A9odore_Rousseau_-_Landscape_-_1977.604_-_Art_Institute_of_Chicago.jpg"
+    },
+    "landscape-sunset": {
+      "source": "https://www.artic.edu/iiif/2/0b66bb30-3170-f7d1-543a-93e02ffe194f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/George_Inness_-_Landscape%2C_Sunset_-_1911.35_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Landscape%2C_Sunset_-_1911.35_-_Art_Institute_of_Chicago.jpg"
+    },
+    "landscape-with-cottages": {
+      "source": "https://www.artic.edu/iiif/2/a414da01-a3bf-85e0-53a6-9dd1918bf4c2/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/John_Constable_-_Landscape_with_Cottages_-_1944.1_-_Art_Institute_of_Chicago.jpg/1280px-John_Constable_-_Landscape_with_Cottages_-_1944.1_-_Art_Institute_of_Chicago.jpg"
     },
     "landscape-with-ravens": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Landscape_with_Ravens_-_Google_Art_Project.jpg"
     },
+    "landscape-with-the-ruins-of-the-castle-of-egmond": {
+      "source": "https://www.artic.edu/iiif/2/12086520-2e48-cc75-df86-916bb801e61f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Jacob_van_Ruisdael_-_Landscape_with_the_Ruins_of_the_Castle_of_Egmond.jpg/1280px-Jacob_van_Ruisdael_-_Landscape_with_the_Ruins_of_the_Castle_of_Egmond.jpg"
+    },
+    "landscape-with-two-poplars": {
+      "source": "https://www.artic.edu/iiif/2/9694ca0c-c4c4-e48d-566f-4d248990cff4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Vasily_Kandinsky_-_Landscape_with_Two_Poplars_-_1931.508_-_Art_Institute_of_Chicago.jpg/1280px-Vasily_Kandinsky_-_Landscape_with_Two_Poplars_-_1931.508_-_Art_Institute_of_Chicago.jpg"
+    },
+    "les-andelys-cote-d-aval": {
+      "source": "https://www.artic.edu/iiif/2/43fcfad0-8256-4923-9f9c-03ca90417907/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Paul_Signac_-_Les_Andelys%2C_C%C3%B4te_d%27Aval_-_1993.208_-_Art_Institute_of_Chicago.jpg/1280px-Paul_Signac_-_Les_Andelys%2C_C%C3%B4te_d%27Aval_-_1993.208_-_Art_Institute_of_Chicago.jpg"
+    },
+    "life-study-study-of-an-egyptian-girl": {
+      "source": "https://www.artic.edu/iiif/2/e6dd6199-c245-d1b4-a997-ce89eafb48ca/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Sargent_-_Life_Study_%28Study_of_an_Egyptian_Girl%29.jpg/1280px-Sargent_-_Life_Study_%28Study_of_an_Egyptian_Girl%29.jpg"
+    },
+    "lion-hunt": {
+      "source": "https://www.artic.edu/iiif/2/1299b0e5-6a3d-8039-087b-35bf03caea1a/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Eug%C3%A8ne_Delacroix_-_Lion_Hunt_-_1922.404_-_Art_Institute_of_Chicago.jpg/1280px-Eug%C3%A8ne_Delacroix_-_Lion_Hunt_-_1922.404_-_Art_Institute_of_Chicago.jpg"
+    },
+    "london-parliament-reflections-on-the-thames": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet,_Londres,_Le_Parlement,_Reflets_sur_la_Tamise,_1905,_huile_sur_toile,_Mus%C3%A9e_Marmottan_Monet,_Paris.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Claude_Monet%2C_Londres%2C_Le_Parlement%2C_Reflets_sur_la_Tamise%2C_1905%2C_huile_sur_toile%2C_Mus%C3%A9e_Marmottan_Monet%2C_Paris.jpg/1280px-Claude_Monet%2C_Londres%2C_Le_Parlement%2C_Reflets_sur_la_Tamise%2C_1905%2C_huile_sur_toile%2C_Mus%C3%A9e_Marmottan_Monet%2C_Paris.jpg"
+    },
+    "love-of-winter": {
+      "source": "https://www.artic.edu/iiif/2/18ab0c35-e35c-0216-9afd-f93357920db1/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/George_Bellows_-_Love_of_Winter%2C_1914.jpg/1280px-George_Bellows_-_Love_of_Winter%2C_1914.jpg"
+    },
+    "lozenge-composition-with-yellow-black-blue-red-and-gray": {
+      "source": "https://www.artic.edu/iiif/2/25f660ee-f1db-d13b-42a5-56df97c98ba7/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg/1280px-Piet_Mondrian_-_Lozenge_Composition_with_Yellow%2C_Black%2C_Blue%2C_Red%2C_and_Gray_-_1957.307_-_Art_Institute_of_Chicago.jpg"
+    },
+    "lucie-berard-child-in-white": {
+      "source": "https://www.artic.edu/iiif/2/0e94a829-b3b7-8317-b609-d1826f0369f0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pierre-Auguste_Renoir_-_Lucie_Berard_%28Child_in_White%29_-_1933.1172_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_Lucie_Berard_%28Child_in_White%29_-_1933.1172_-_Art_Institute_of_Chicago.jpg"
+    },
     "lyricist-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_The_Lyricist_-_Google_Art_Project.jpg"
     },
+    "madam-pompadour": {
+      "source": "https://www.artic.edu/iiif/2/fdc1a755-ff86-487d-f16b-f03c40a30bee/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Amedeo_Modigliani_004.jpg/1280px-Amedeo_Modigliani_004.jpg"
+    },
+    "madame-cezanne-in-a-yellow-chair": {
+      "source": "https://www.artic.edu/iiif/2/4822cd01-44ac-041a-36b8-c0542377b750/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_in_a_Yellow_Chair_-_1948.54_-_Art_Institute_of_Chicago.jpg/1280px-Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_in_a_Yellow_Chair_-_1948.54_-_Art_Institute_of_Chicago.jpg"
+    },
+    "madame-cezanne-with-green-hat": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_with_Green_Hat_(Madame_C%C3%A9zanne_au_chapeau_vert)_-_BF141_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_with_Green_Hat_%28Madame_C%C3%A9zanne_au_chapeau_vert%29_-_BF141_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Madame_C%C3%A9zanne_with_Green_Hat_%28Madame_C%C3%A9zanne_au_chapeau_vert%29_-_BF141_-_Barnes_Foundation.jpg"
+    },
+    "madame-de-pastoret-and-her-son": {
+      "source": "https://www.artic.edu/iiif/2/72227c9e-413c-8930-477d-5a90e0a2123c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Jacques_Louis_David_-_Madame_de_Pastoret_and_Her_Son_-_1967.228_-_Art_Institute_of_Chicago.jpg/1280px-Jacques_Louis_David_-_Madame_de_Pastoret_and_Her_Son_-_1967.228_-_Art_Institute_of_Chicago.jpg"
+    },
+    "madame-francois-buron": {
+      "source": "https://www.artic.edu/iiif/2/77f1c8e3-16c6-1147-f4aa-4cfc8bd3eb8b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Jacques_Louis_David_-_Madame_Fran%C3%A7ois_Buron_-_1963.205_-_Art_Institute_of_Chicago.jpg/1280px-Jacques_Louis_David_-_Madame_Fran%C3%A7ois_Buron_-_1963.205_-_Art_Institute_of_Chicago.jpg"
+    },
+    "madame-paul-escudier-louise-lefevre": {
+      "source": "https://www.artic.edu/iiif/2/c6da9f8c-643b-f331-0f8f-a9b6a844caf6/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Sargent_-_Madame_Paul_Escudier_%28Louise_Lefevre%29%2C_1882%2C_2007.391.jpg/1280px-Sargent_-_Madame_Paul_Escudier_%28Louise_Lefevre%29%2C_1882%2C_2007.391.jpg"
+    },
+    "madonna-dei-palafrenieri": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Madonna_and_Child_with_St._Anne-Caravaggio_(c._1605-6).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Madonna_and_Child_with_St._Anne-Caravaggio_%28c._1605-6%29.jpg/1280px-Madonna_and_Child_with_St._Anne-Caravaggio_%28c._1605-6%29.jpg"
+    },
+    "maehaepahaengdo-ewha": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/김홍도_필_매해파행도.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%EA%B9%80%ED%99%8D%EB%8F%84_%ED%95%84_%EB%A7%A4%ED%95%B4%ED%8C%8C%ED%96%89%EB%8F%84.jpg/330px-%EA%B9%80%ED%99%8D%EB%8F%84_%ED%95%84_%EB%A7%A4%ED%95%B4%ED%8C%8C%ED%96%89%EB%8F%84.jpg"
+    },
+    "mahana-no-atua": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_gauguin%2C_giorno_del_dio_%28mahana_no_atua%29%2C_1894%2C_01.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Paul_gauguin%2C_giorno_del_dio_%28mahana_no_atua%29%2C_1894%2C_01.jpg/1280px-Paul_gauguin%2C_giorno_del_dio_%28mahana_no_atua%29%2C_1894%2C_01.jpg"
+    },
     "male-nude-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_M%C3%A4nnlicher_Akt_-_5992_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "man-with-a-pipe": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Homme_%C3%A0_la_pipe,_par_Paul_C%C3%A9zanne,_Institut_Courtauld.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Homme_%C3%A0_la_pipe%2C_par_Paul_C%C3%A9zanne%2C_Institut_Courtauld.jpg/960px-Homme_%C3%A0_la_pipe%2C_par_Paul_C%C3%A9zanne%2C_Institut_Courtauld.jpg"
+    },
+    "maria-sheldon-scammon": {
+      "source": "https://www.artic.edu/iiif/2/8b49881c-2e3d-be54-bf70-c131d60c1c93/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Anders_Zorn_-_Maria_Sheldon_Scammon_-_1902.39_-_Art_Institute_of_Chicago.jpg/1280px-Anders_Zorn_-_Maria_Sheldon_Scammon_-_1902.39_-_Art_Institute_of_Chicago.jpg"
+    },
+    "matsuchiyama-on-the-sumida-river": {
+      "source": "https://www.artic.edu/iiif/2/d3898014-9a2d-7fb9-1eac-e76a8d25acdb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Utagawa_Hiroshige_-_Matsuchiyama_on_the_Sumida_River_-_1939.1863_-_Art_Institute_of_Chicago.jpg/1280px-Utagawa_Hiroshige_-_Matsuchiyama_on_the_Sumida_River_-_1939.1863_-_Art_Institute_of_Chicago.jpg"
+    },
+    "medusa": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Medusa_by_Caravaggio_2.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Medusa_by_Caravaggio_2.jpg/500px-Medusa_by_Caravaggio_2.jpg"
+    },
+    "merahi-metua-no-tehamana-tehamana-has-many-parents-or-the-ancestors-of-tehamana": {
+      "source": "https://www.artic.edu/iiif/2/48268fc7-2eb4-ded6-1293-e91f27b66478/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Paul_Gauguin_-_The_Ancestors_of_Tehamana_OR_Tehamana_Has_Many_Parents_%28Merahi_metua_no_Tehamana%29_-_Google_Art_Project.jpg/1280px-Paul_Gauguin_-_The_Ancestors_of_Tehamana_OR_Tehamana_Has_Many_Parents_%28Merahi_metua_no_Tehamana%29_-_Google_Art_Project.jpg"
+    },
+    "mere-gregoire": {
+      "source": "https://www.artic.edu/iiif/2/2e6d08c8-dac0-4f1c-3e56-de3539ceb905/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Gustave_Courbet_-_M%C3%A8re_Gr%C3%A9goire_-_1930.78_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Courbet_-_M%C3%A8re_Gr%C3%A9goire_-_1930.78_-_Art_Institute_of_Chicago.jpg"
+    },
+    "merrymakers-in-an-inn": {
+      "source": "https://www.artic.edu/iiif/2/747149cf-b1eb-4877-52cb-49ba2341a72b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Adriaen_van_Ostade_-_Merrymakers_in_an_Inn_-_1894.1028_-_Art_Institute_of_Chicago.jpg/1280px-Adriaen_van_Ostade_-_Merrymakers_in_an_Inn_-_1894.1028_-_Art_Institute_of_Chicago.jpg"
+    },
+    "mme-lili-grenier-recto-landscape-with-church-verso": {
+      "source": "https://www.artic.edu/iiif/2/0aa56043-38e7-ae28-2855-59791c2963ee/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Toulouse-Lautrec_-_Landscape_with_Church_%28verso%29%2C_1885-88%2C_1935.309.jpg/1280px-Toulouse-Lautrec_-_Landscape_with_Church_%28verso%29%2C_1885-88%2C_1935.309.jpg"
+    },
+    "mont-sainte-victoire-barnes": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_(La_Montagne_Sainte-Victoire)_-_BF13_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_%28La_Montagne_Sainte-Victoire%29_-_BF13_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_%28La_Montagne_Sainte-Victoire%29_-_BF13_-_Barnes_Foundation.jpg"
+    },
+    "mont-sainte-victoire-with-large-pine": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_-_Mont_Sainte-Victoire,_Courtauld.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Cezanne_-_Mont_Sainte-Victoire%2C_Courtauld.jpg/1280px-Cezanne_-_Mont_Sainte-Victoire%2C_Courtauld.jpg"
+    },
+    "moonrise": {
+      "source": "https://www.artic.edu/iiif/2/4425984b-e241-6413-1404-cdac0fb06518/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Moonrise_-_1911.39_-_Art_Institute_of_Chicago.jpg"
     },
     "mother-and-child-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Schiele_-_Mutter_und_Kind_%28Mother_and_Child%29_%281912%29.jpg",
@@ -131,33 +727,205 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Mutter_mit_zwei_Kindern_%28Familie%29_-_10501_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
     },
+    "moulin-de-la-galette": {
+      "source": "https://www.artic.edu/iiif/2/156aaed6-fe3c-a13c-f39e-55f381205929/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Henri_de_Toulouse-Lautrec_-_Moulin_de_la_Galette_-_1933.458_-_Art_Institute_of_Chicago.jpg/1280px-Henri_de_Toulouse-Lautrec_-_Moulin_de_la_Galette_-_1933.458_-_Art_Institute_of_Chicago.jpg"
+    },
+    "mount-washington": {
+      "source": "https://www.artic.edu/iiif/2/ad02b33a-4aac-03cc-88e4-7db2cc03b854/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mount_Washington%2C_by_Winslow_Homer_%28Chicago_Art_Institute_1951.313%29_B.jpg/1280px-Mount_Washington%2C_by_Winslow_Homer_%28Chicago_Art_Institute_1951.313%29_B.jpg"
+    },
+    "mountain-brook": {
+      "source": "https://www.artic.edu/iiif/2/d55b0cfc-0716-d6cd-3b38-5742903ce046/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Albert_Bierstadt_-_Mountain_Brook_-_1997.365_-_Art_Institute_of_Chicago.jpg/1280px-Albert_Bierstadt_-_Mountain_Brook_-_1997.365_-_Art_Institute_of_Chicago.jpg"
+    },
     "mourning-woman": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Mourning_Woman_-_Google_Art_Project.jpg"
+    },
+    "mrs-charles-deering-marion-denison-whipple": {
+      "source": "https://www.artic.edu/iiif/2/60d5826b-aaa0-68ba-9d6c-fc0bc55c2227/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/John_Singer_Sargent_-_Mrs._Charles_Deering_%28Marion_Denison_Whipple%29_-_9.2002_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Mrs._Charles_Deering_%28Marion_Denison_Whipple%29_-_9.2002_-_Art_Institute_of_Chicago.jpg"
+    },
+    "mrs-charles-gifford-dyer-mary-anthony": {
+      "source": "https://www.artic.edu/iiif/2/59221fa2-45f9-5674-4fbd-9da3eb648d68/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Chicago_art_inst_singer_sargent_m_dyer.JPG/1280px-Chicago_art_inst_singer_sargent_m_dyer.JPG"
+    },
+    "mrs-george-swinton-elizabeth-ebsworth": {
+      "source": "https://www.artic.edu/iiif/2/074c1b1b-fe92-01ce-9e62-cc99369142dd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/John_Singer_Sargent_-_Mrs._George_Swinton_%28Elizabeth_Ebsworth%29_-_1922.4450_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Mrs._George_Swinton_%28Elizabeth_Ebsworth%29_-_1922.4450_-_Art_Institute_of_Chicago.jpg"
+    },
+    "mrs-potter-palmer": {
+      "source": "https://www.artic.edu/iiif/2/6f3dc71a-683d-7ad6-e24a-a97c4877f30d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Anders_Zorn_-_Mrs._Potter_Palmer_-_1922.450_-_Art_Institute_of_Chicago.jpg/960px-Anders_Zorn_-_Mrs._Potter_Palmer_-_1922.450_-_Art_Institute_of_Chicago.jpg"
+    },
+    "nevermore": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_091.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Paul_Gauguin_091.jpg/1280px-Paul_Gauguin_091.jpg"
+    },
+    "new-england-headlands": {
+      "source": "https://www.artic.edu/iiif/2/f72dbf42-8655-8788-d899-9e87a0466d28/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Childe_Hassam_-_New_England_Headlands_-_1930.349_-_Art_Institute_of_Chicago.jpg/1280px-Childe_Hassam_-_New_England_Headlands_-_1930.349_-_Art_Institute_of_Chicago.jpg"
+    },
+    "new-england-scenery": {
+      "source": "https://www.artic.edu/iiif/2/99e276fd-f076-f396-b5c1-b22c3ce62b45/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Thomas_Cole_-_New_England_Scenery_-_1900.558_-_Art_Institute_of_Chicago.jpg/1280px-Thomas_Cole_-_New_England_Scenery_-_1900.558_-_Art_Institute_of_Chicago.jpg"
+    },
+    "new-york-street": {
+      "source": "https://www.artic.edu/iiif/2/8ed7e389-dbe7-ed35-ade2-fe7743943479/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Chicago_art_inst_hassam_new_york_street.JPG/1280px-Chicago_art_inst_hassam_new_york_street.JPG"
+    },
+    "nocturne-blue-and-gold-southampton-water": {
+      "source": "https://www.artic.edu/iiif/2/50034c7f-ce51-00f1-430e-a6f7efc233fc/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/James_McNeill_Whistler_-_Nocturne%2C_Blue_and_Gold%E2%80%94Southampton_Water_-_1900.52_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Nocturne%2C_Blue_and_Gold%E2%80%94Southampton_Water_-_1900.52_-_Art_Institute_of_Chicago.jpg"
+    },
+    "nude-girl-in-doorway": {
+      "source": "https://www.artic.edu/iiif/2/0f9304d9-e93d-7169-e1ab-48d3cc664dde/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Anders_Zorn_-_Nude_Girl_in_Doorway_-_1945.176_-_Art_Institute_of_Chicago.jpg/1280px-Anders_Zorn_-_Nude_Girl_in_Doorway_-_1945.176_-_Art_Institute_of_Chicago.jpg"
+    },
+    "oil-sketch-for-a-sunday-on-la-grande-jatte-1884": {
+      "source": "https://www.artic.edu/iiif/2/081be15c-8812-c174-eeb2-cf318a2e67cf/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Georges_Seurat_-_Oil_Sketch_for_%22La_Grande_Jatte%22_-_1981.15_-_Art_Institute_of_Chicago.jpg/1280px-Georges_Seurat_-_Oil_Sketch_for_%22La_Grande_Jatte%22_-_1981.15_-_Art_Institute_of_Chicago.jpg"
     },
     "old-man-on-deathbed": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg/1280px-Klimt_-_Alter_Mann_auf_dem_Totenbett.jpeg"
     },
+    "old-man-with-a-gold-chain": {
+      "source": "https://www.artic.edu/iiif/2/3eaab3a3-2b47-9fdd-121c-050f6b8d9ccb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Rembrandt_Harmensz._van_Rijn_-_Old_Man_with_a_Gold_Chain_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz._van_Rijn_-_Old_Man_with_a_Gold_Chain_-_Google_Art_Project.jpg"
+    },
+    "on-a-balcony": {
+      "source": "https://www.artic.edu/iiif/2/f0150d21-33ab-f6ea-0d4d-32d459f091fe/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Mary_Cassatt_-_On_a_Balcony_-_1938.18_-_Art_Institute_of_Chicago.jpg/1280px-Mary_Cassatt_-_On_a_Balcony_-_1938.18_-_Art_Institute_of_Chicago.jpg"
+    },
     "on-lake-attersee": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg/1280px-Gustav_Klimt_-_Insel_im_Attersee_%28c._1901-02%29.jpg"
+    },
+    "on-the-bank-of-the-seine-at-portejoie": {
+      "source": "https://www.artic.edu/iiif/2/70d375a0-25bd-7fe1-c586-0e8919aaf395/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Charles_Fran%C3%A7ois_Daubigny_-_On_the_Bank_of_the_Seine_at_Portejoie_-_1979.1281_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_On_the_Bank_of_the_Seine_at_Portejoie_-_1979.1281_-_Art_Institute_of_Chicago.jpg"
+    },
+    "on-the-bank-of-the-seine-bennecourt": {
+      "source": "https://www.artic.edu/iiif/2/66f95ea3-a11a-1cf4-6599-d0a49bb25744/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Claude_Monet_-_On_the_Bank_of_the_Seine%2C_Bennecourt_-_1922.427_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_On_the_Bank_of_the_Seine%2C_Bennecourt_-_1922.427_-_Art_Institute_of_Chicago.jpg"
+    },
+    "on-the-beach-at-trouville": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_paris_marmottan_strand_trouville.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Monet_paris_marmottan_strand_trouville.jpg/1280px-Monet_paris_marmottan_strand_trouville.jpg"
     },
     "orchard-in-the-evening": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Orchard_in_the_Evening_Klimt.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Orchard_in_the_Evening_Klimt.jpg/960px-Orchard_in_the_Evening_Klimt.jpg"
     },
+    "painting-with-green-center": {
+      "source": "https://www.artic.edu/iiif/2/c68f33ec-feb1-5277-334b-b71ac15ae394/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Vasily_Kandinsky_-_Painting_with_Green_Center_-_1931.510_-_Art_Institute_of_Chicago.jpg/1280px-Vasily_Kandinsky_-_Painting_with_Green_Center_-_1931.510_-_Art_Institute_of_Chicago.jpg"
+    },
+    "painting-with-troika": {
+      "source": "https://www.artic.edu/iiif/2/a45e5f55-d02b-ce98-8bab-3af549684f58/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Vasily_Kandinsky_-_Painting_with_Troika_-_1931.509_-_Art_Institute_of_Chicago.jpg/1280px-Vasily_Kandinsky_-_Painting_with_Troika_-_1931.509_-_Art_Institute_of_Chicago.jpg"
+    },
+    "panorama-from-the-sasso": {
+      "source": "https://www.artic.edu/iiif/2/b2228199-cf8f-41a1-9482-b32e654b9011/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Claude_Lorrain_-_Panorama_from_the_Sasso_-_Google_Art_Project.jpg/1280px-Claude_Lorrain_-_Panorama_from_the_Sasso_-_Google_Art_Project.jpg"
+    },
+    "paris-street-rainy-day": {
+      "source": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Gustave_Caillebotte_-_Paris_Street%2C_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Caillebotte_-_Paris_Street%2C_Rainy_Day_-_1964.336_-_Art_Institute_of_Chicago.jpg"
+    },
+    "peach-blossoms": {
+      "source": "https://www.artic.edu/iiif/2/6efc1bea-c900-28c5-e02a-c14189b10fb3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Winslow_Homer_-_Peach_Blossoms%2C_1878.jpg/1280px-Winslow_Homer_-_Peach_Blossoms%2C_1878.jpg"
+    },
+    "peasant-standing-with-arms-crossed": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Peasant_Standing_with_Arms_Crossed_(Paysan_debout,_les_bras_crois%C3%A9s)_-_BF209_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Paul_C%C3%A9zanne_-_Peasant_Standing_with_Arms_Crossed_%28Paysan_debout%2C_les_bras_crois%C3%A9s%29_-_BF209_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Peasant_Standing_with_Arms_Crossed_%28Paysan_debout%2C_les_bras_crois%C3%A9s%29_-_BF209_-_Barnes_Foundation.jpg"
+    },
+    "peasants-bringing-home-a-calf-born-in-the-fields": {
+      "source": "https://www.artic.edu/iiif/2/7b0ea6ca-9424-050e-7e0e-3b67d2289480/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Jean_Fran%C3%A7ois_Millet_-_Peasants_Bringing_Home_a_Calf_Born_in_the_Fields_-_1894.1063_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_Peasants_Bringing_Home_a_Calf_Born_in_the_Fields_-_1894.1063_-_Art_Institute_of_Chicago.jpg"
+    },
+    "penitent-saint-peter": {
+      "source": "https://www.artic.edu/iiif/2/d51eb11c-da63-0888-0a59-6a5ef0631142/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Jusepe_de_Ribera_-_Penitent_Saint_Peter_-_1993.60_-_Art_Institute_of_Chicago.jpg/1280px-Jusepe_de_Ribera_-_Penitent_Saint_Peter_-_1993.60_-_Art_Institute_of_Chicago.jpg"
+    },
+    "polycrates-and-the-fisherman": {
+      "source": "https://www.artic.edu/iiif/2/26ec4ba5-0571-aded-9bbb-601973682b07/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Salvator_Rosa_-_Polycrates_and_the_Fisherman_-_1942.291_-_Art_Institute_of_Chicago.jpg/1280px-Salvator_Rosa_-_Polycrates_and_the_Fisherman_-_1942.291_-_Art_Institute_of_Chicago.jpg"
+    },
+    "polycrates-crucifixion": {
+      "source": "https://www.artic.edu/iiif/2/118eacd7-3e92-a96d-7b0e-160eb0c0bf20/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Salvator_Rosa_-_Polycrates%27_Crucifixion_-_1942.292_-_Art_Institute_of_Chicago.jpg/1280px-Salvator_Rosa_-_Polycrates%27_Crucifixion_-_1942.292_-_Art_Institute_of_Chicago.jpg"
+    },
+    "poppy-field-giverny": {
+      "source": "https://www.artic.edu/iiif/2/db94c894-a24c-c2e0-9db9-0506567a0152/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Claude_Monet_-_Poppy_Field_%28Giverny%29_-_1922.4465_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_Poppy_Field_%28Giverny%29_-_1922.4465_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-after-a-costume-ball-portrait-of-madame-dietz-monnin": {
+      "source": "https://www.artic.edu/iiif/2/a56877d3-f08c-e469-2b4c-81823ea30e40/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hilaire_Germain_Edgar_Degas_-_Portrait_after_a_Costume_Ball_%28Portrait_of_Madame_Dietz-Monnin%29_-_1954.325_-_Art_Institute_of_Chicago.jpg/1280px-Hilaire_Germain_Edgar_Degas_-_Portrait_after_a_Costume_Ball_%28Portrait_of_Madame_Dietz-Monnin%29_-_1954.325_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-a-lady-hals": {
+      "source": "https://www.artic.edu/iiif/2/730ab90f-45c3-ca32-77d0-a43858cdbbab/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Frans_Hals_-_Portrait_of_a_Lady_-_1954.287_-_Art_Institute_of_Chicago.jpg/1280px-Frans_Hals_-_Portrait_of_a_Lady_-_1954.287_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-a-man-in-costume": {
+      "source": "https://www.artic.edu/iiif/2/9b1c3d61-5f9b-c7a2-a5ea-f48248836160/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Jean_Honor%C3%A9_Fragonard_-_Portrait_of_a_Man_in_Spanish_Costume_-_1977.123_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Honor%C3%A9_Fragonard_-_Portrait_of_a_Man_in_Spanish_Costume_-_1977.123_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-a-woman-modigliani-aic-80586": {
+      "source": "https://www.artic.edu/iiif/2/e458fc80-cb2e-f5c0-3c81-8c24b0bdc15b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_of_a_Woman_c1917-19_Amedeo_Modigliani.jpg/500px-Portrait_of_a_Woman_c1917-19_Amedeo_Modigliani.jpg"
+    },
+    "portrait-of-a-woman-with-a-black-fichu": {
+      "source": "https://www.artic.edu/iiif/2/23c6c5c9-b8bf-8664-f547-4ddc932733f8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%C3%89douard_Manet_-_Portrait_of_a_Woman_with_a_Black_Fichu_-_1933.436_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Portrait_of_a_Woman_with_a_Black_Fichu_-_1933.436_-_Art_Institute_of_Chicago.jpg"
+    },
     "portrait-of-amalie-zuckerkandl": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_070.JPG",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Gustav_Klimt_070.JPG/330px-Gustav_Klimt_070.JPG"
+    },
+    "portrait-of-dr-william-mcneill-whistler": {
+      "source": "https://www.artic.edu/iiif/2/f9aacbc6-191c-3725-85bf-198612a51d25/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/James_McNeill_Whistler_-_Portrait_of_Dr._William_McNeill_Whistler_-_1977.235_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Portrait_of_Dr._William_McNeill_Whistler_-_1977.235_-_Art_Institute_of_Chicago.jpg"
     },
     "portrait-of-fritza-riedler": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_052.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Gustav_Klimt_052.jpg/1280px-Gustav_Klimt_052.jpg"
     },
+    "portrait-of-general-jose-manuel-romero": {
+      "source": "https://www.artic.edu/iiif/2/5553b728-cc59-1d08-7505-f9b3826334b8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Portrait_of_General_Jos%C3%A9_Manuel_Romero_-_1970.1036_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Portrait_of_General_Jos%C3%A9_Manuel_Romero_-_1970.1036_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-isidoro-maiquez": {
+      "source": "https://www.artic.edu/iiif/2/10fccebf-c9ee-4c52-1bbc-88112a78d695/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Portrait_of_Isidoro_Maiquez_-_1933.1077_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Portrait_of_Isidoro_Maiquez_-_1933.1077_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-jeanbon-saint-andre": {
+      "source": "https://www.artic.edu/iiif/2/5d7f22f6-e511-642f-ed96-5e4390c17031/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Jeanbon_St._Andr%C3%A9_1795_portrait_by_Jacques-Louis_David.jpeg/500px-Jeanbon_St._Andr%C3%A9_1795_portrait_by_Jacques-Louis_David.jpeg"
+    },
+    "portrait-of-jeanne-wenz": {
+      "source": "https://www.artic.edu/iiif/2/c2a4b60c-bf43-6a37-e001-a91cba741168/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Lautrec_jeanne_wenz_1886.jpg/1280px-Lautrec_jeanne_wenz_1886.jpg"
+    },
     "portrait-of-johanna-staude": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Gustav_Klimt_-_Johanna_Staude_-_5551_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "portrait-of-magdalena-of-saxony-wife-of-elector-joachim-ii-of-brandenburg": {
+      "source": "https://www.artic.edu/iiif/2/c210a649-8de9-866e-2a5f-0a506a02b19b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Lucas_Cranach_d.%C3%84._-_Bildnis_der_Magdalene_von_Sachsen_%28Art_Institute_of_Chicago%29.jpg/1280px-Lucas_Cranach_d.%C3%84._-_Bildnis_der_Magdalene_von_Sachsen_%28Art_Institute_of_Chicago%29.jpg"
+    },
+    "portrait-of-mary-adeline-williams": {
+      "source": "https://www.artic.edu/iiif/2/8cb9f5ea-c955-96fd-c2d6-c720b0dbf7d4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Thomas_Eakins_-_Portrait_of_Mary_Adeline_Williams_-_1939.548_-_Art_Institute_of_Chicago.jpg/1280px-Thomas_Eakins_-_Portrait_of_Mary_Adeline_Williams_-_1939.548_-_Art_Institute_of_Chicago.jpg"
+    },
+    "portrait-of-mme-lisle-and-mme-loubens": {
+      "source": "https://www.artic.edu/iiif/2/8bcc9188-1d3d-14be-6ae7-ed211e089c0f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hilaire_Germain_Edgar_Degas_-_Portrait_of_Mme._Lisle_and_Mme_Loubens_-_1953.335_-_Art_Institute_of_Chicago.jpg/1280px-Hilaire_Germain_Edgar_Degas_-_Portrait_of_Mme._Lisle_and_Mme_Loubens_-_1953.335_-_Art_Institute_of_Chicago.jpg"
     },
     "portrait-of-sonja-knips": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Bildnis_Sonja_Knips.jpeg",
@@ -167,21 +935,133 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg"
     },
+    "portrait-study-of-a-man": {
+      "source": "https://www.artic.edu/iiif/2/d6075ccc-174f-8015-7dcd-d3c90cf794a6/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Anders_Zorn_-_Portrait_Study_of_a_Man_-_1951.316_-_Art_Institute_of_Chicago.jpg/1280px-Anders_Zorn_-_Portrait_Study_of_a_Man_-_1951.316_-_Art_Institute_of_Chicago.jpg"
+    },
+    "pungak-naesan-chongramdo": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-PungakNaesanChongramDo.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Jeong_Seon-PungakNaesanChongramDo.jpg/500px-Jeong_Seon-PungakNaesanChongramDo.jpg"
+    },
+    "rabbit-warren-at-pontoise-snow": {
+      "source": "https://www.artic.edu/iiif/2/053f9be8-3617-c4ef-36cd-1deb5e13b288/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/The_Rabbit-Warren%2C_C%C3%B4te_Saint-Denis_at_Pontoise%2C_Effect_of_Snow.jpg/1280px-The_Rabbit-Warren%2C_C%C3%B4te_Saint-Denis_at_Pontoise%2C_Effect_of_Snow.jpg"
+    },
     "reclining-woman-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Reclining_Woman_-_Google_Art_Project.jpg"
+    },
+    "rehearsal-of-the-pasdeloup-orchestra-at-the-cirque-d-hiver": {
+      "source": "https://www.artic.edu/iiif/2/f7ef1f0f-c5c9-6794-9283-2e7ebcde95cd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/John_Singer_Sargent_-_Rehearsal_of_the_Pasdeloup_Orchestra_at_the_Cirque_d%27Hiver_-_81.1972_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Rehearsal_of_the_Pasdeloup_Orchestra_at_the_Cirque_d%27Hiver_-_81.1972_-_Art_Institute_of_Chicago.jpg"
+    },
+    "reverie-portrait-of-gabrielle-borreau": {
+      "source": "https://www.artic.edu/iiif/2/40d69445-feb4-d6d5-bcad-bb142856f0a6/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Gustave_Courbet_-_R%C3%AAverie_%281862%29.jpg/1280px-Gustave_Courbet_-_R%C3%AAverie_%281862%29.jpg"
+    },
+    "rideau-cruchon-et-compotier": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A9zanne_-_Rideau,_Cruchon_et_Compotier_(Curtain,_Pitcher,_and_a_Fruit_Bowl)_1893-94_FWN_854.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/C%C3%A9zanne_-_Rideau%2C_Cruchon_et_Compotier_%28Curtain%2C_Pitcher%2C_and_a_Fruit_Bowl%29_1893-94_FWN_854.jpg/1280px-C%C3%A9zanne_-_Rideau%2C_Cruchon_et_Compotier_%28Curtain%2C_Pitcher%2C_and_a_Fruit_Bowl%29_1893-94_FWN_854.jpg"
+    },
+    "rinaldo-and-armida-in-her-garden": {
+      "source": "https://www.artic.edu/iiif/2/1623c4af-9ac2-fd80-9e73-05f7d402c6bd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Giambattista_Tiepolo_-_Rinaldo_and_Armida_in_Her_Garden_-_1925.699_-_Art_Institute_of_Chicago.jpg/1280px-Giambattista_Tiepolo_-_Rinaldo_and_Armida_in_Her_Garden_-_1925.699_-_Art_Institute_of_Chicago.jpg"
+    },
+    "rinaldo-and-the-magus-of-ascalon": {
+      "source": "https://www.artic.edu/iiif/2/bd2dd3d8-14f3-7acc-baf7-1033694d3740/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Giambattista_Tiepolo_-_Rinaldo_and_the_Magus_of_Ascalon_-_1925.702_-_Art_Institute_of_Chicago.jpg/1280px-Giambattista_Tiepolo_-_Rinaldo_and_the_Magus_of_Ascalon_-_1925.702_-_Art_Institute_of_Chicago.jpg"
+    },
+    "riter-fitzgerald": {
+      "source": "https://www.artic.edu/iiif/2/0ba00909-2927-68ce-5c4d-a7534d18c4f4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Thomas_Eakins_-_Riter_Fitzgerald_-_1950.1511_-_Art_Institute_of_Chicago.jpg/1280px-Thomas_Eakins_-_Riter_Fitzgerald_-_1950.1511_-_Art_Institute_of_Chicago.jpg"
+    },
+    "river-boat": {
+      "source": "https://www.artic.edu/iiif/2/24f5a9ff-fe25-e1be-65f5-d65f2d509ad4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Charles_Fran%C3%A7ois_Daubigny_-_River_Boat_-_1968.89_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_River_Boat_-_1968.89_-_Art_Institute_of_Chicago.jpg"
+    },
+    "rouen-cathedral-sunlight-effect-end-of-day": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rouen_Cathedral,_Sunlight_Effect,_End_of_the_Day.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rouen_Cathedral%2C_Sunlight_Effect%2C_End_of_the_Day.jpg/1280px-Rouen_Cathedral%2C_Sunlight_Effect%2C_End_of_the_Day.jpg"
+    },
+    "ruined-archway": {
+      "source": "https://www.artic.edu/iiif/2/5070bb97-208f-6aa5-777b-e58d8e0c8802/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Francesco_Guardi_-_Ruined_Archway_-_1933.1080_-_Art_Institute_of_Chicago.jpg/1280px-Francesco_Guardi_-_Ruined_Archway_-_1933.1080_-_Art_Institute_of_Chicago.jpg"
+    },
+    "saint-catherine-of-alexandria": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Saint_Catherine_of_Alexandria_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Caravaggio_-_Saint_Catherine_of_Alexandria_-_Google_Art_Project.jpg/1280px-Caravaggio_-_Saint_Catherine_of_Alexandria_-_Google_Art_Project.jpg"
+    },
+    "saint-francis": {
+      "source": "https://www.artic.edu/iiif/2/fa4dd0f2-382c-076c-ff20-c59a2774400c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Peter_Paul_Rubens_-_Saint_Francis_-_1983.372_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_Saint_Francis_-_1983.372_-_Art_Institute_of_Chicago.jpg"
+    },
+    "saint-jerome-writing": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Saint_Jerome_Writing-Caravaggio_%281605-6%29.jpg/1280px-Saint_Jerome_Writing-Caravaggio_%281605-6%29.jpg"
+    },
+    "saint-john-the-baptist-in-the-wilderness": {
+      "source": "https://www.artic.edu/iiif/2/da3e9da7-09ed-412c-16b0-8ceedd38571f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Diego_Vel%C3%A1zquez_-_Saint_John_the_Baptist_in_the_Wilderness_-_1957.563_-_Art_Institute_of_Chicago.jpg/1280px-Diego_Vel%C3%A1zquez_-_Saint_John_the_Baptist_in_the_Wilderness_-_1957.563_-_Art_Institute_of_Chicago.jpg"
+    },
+    "salome-receives-the-head-of-saint-john-the-baptist": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Salome_with_the_Head_of_John_the_Baptist-Caravaggio_(1610).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Salome_with_the_Head_of_John_the_Baptist-Caravaggio_%281610%29.jpg/1280px-Salome_with_the_Head_of_John_the_Baptist-Caravaggio_%281610%29.jpg"
+    },
+    "salome-with-the-head-of-saint-john-the-baptist": {
+      "source": "https://www.artic.edu/iiif/2/8eccb189-92f3-353a-3337-c0778c2680d9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Guido_Reni_-_Salome_with_the_Head_of_Saint_John_the_Baptist_-_1960.3_-_Art_Institute_of_Chicago.jpg/1280px-Guido_Reni_-_Salome_with_the_Head_of_Saint_John_the_Baptist_-_1960.3_-_Art_Institute_of_Chicago.jpg"
+    },
+    "samgongbulhwando": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/김홍도_필_삼공불환도.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%EA%B9%80%ED%99%8D%EB%8F%84_%ED%95%84_%EC%82%BC%EA%B3%B5%EB%B6%88%ED%99%98%EB%8F%84.jpg/960px-%EA%B9%80%ED%99%8D%EB%8F%84_%ED%95%84_%EC%82%BC%EA%B3%B5%EB%B6%88%ED%99%98%EB%8F%84.jpg"
+    },
+    "sarah-dupont": {
+      "source": "https://www.artic.edu/iiif/2/d763c113-194b-62a5-3e39-e2b479c5df47/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mrs._Philip_Dupont%2C_c._1778%2C_by_Thomas_Gainsborough_-_Art_Institute_of_Chicago_-_DSC09480.JPG/1280px-Mrs._Philip_Dupont%2C_c._1778%2C_by_Thomas_Gainsborough_-_Art_Institute_of_Chicago_-_DSC09480.JPG"
+    },
+    "saskia-as-flora": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_Saskia_van_Uylenburgh_in_Arcadian_Costume_-_WGA19164.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Rembrandt_-_Saskia_van_Uylenburgh_in_Arcadian_Costume_-_WGA19164.jpg/500px-Rembrandt_-_Saskia_van_Uylenburgh_in_Arcadian_Costume_-_WGA19164.jpg"
+    },
+    "sawmill-outskirts-of-paris": {
+      "source": "https://www.artic.edu/iiif/2/3826e366-e82a-e853-12e4-b303a1618103/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Henri_Rousseau_-_Sawmill%2C_Outskirts_of_Paris_-_1950.133_-_Art_Institute_of_Chicago.jpg/1280px-Henri_Rousseau_-_Sawmill%2C_Outskirts_of_Paris_-_1950.133_-_Art_Institute_of_Chicago.jpg"
     },
     "schloss-kammer-at-attersee-iii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_065.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Gustav_Klimt_065.jpg/1280px-Gustav_Klimt_065.jpg"
     },
+    "sea-view-calm-weather-vue-de-mer-temps-calme": {
+      "source": "https://www.artic.edu/iiif/2/8be90e71-83c3-3f98-a972-4acb9ce0e773/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/%C3%89douard_Manet_-_Steamboat_Leaving_Boulogne_-_1922.425_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Steamboat_Leaving_Boulogne_-_1922.425_-_Art_Institute_of_Chicago.jpg"
+    },
     "seated-male-nude-self-portrait": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Seated_Male_Nude_%28Self-Portrait%29_-_Google_Art_Project.jpg"
     },
+    "self-portrait-at-the-age-of-34": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Rembrandt%2C_Self_Portrait_at_the_Age_of_34.jpg/1280px-Rembrandt%2C_Self_Portrait_at_the_Age_of_34.jpg"
+    },
+    "self-portrait-at-the-age-of-63": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt,_Self_Portrait_at_the_Age_of_63.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Rembrandt%2C_Self_Portrait_at_the_Age_of_63.jpg/1280px-Rembrandt%2C_Self_Portrait_at_the_Age_of_63.jpg"
+    },
+    "self-portrait-cezanne": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-portrait_by_Paul_C%C3%A9zanne.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Self-portrait_by_Paul_C%C3%A9zanne.jpg/1280px-Self-portrait_by_Paul_C%C3%A9zanne.jpg"
+    },
+    "self-portrait-les-miserables": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_Self-portrait_with_portrait_of_Bernard%2C_%27Les_Mis%C3%A9rables%27_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Paul_Gauguin_-_Self-portrait_with_portrait_of_Bernard%2C_%27Les_Mis%C3%A9rables%27_-_Google_Art_Project.jpg/1280px-Paul_Gauguin_-_Self-portrait_with_portrait_of_Bernard%2C_%27Les_Mis%C3%A9rables%27_-_Google_Art_Project.jpg"
+    },
     "self-portrait-with-chinese-lantern-plant": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg"
+    },
+    "self-portrait-with-halo-and-snake": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_Self-Portrait_with_Halo_and_Snake.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Paul_Gauguin_-_Self-Portrait_with_Halo_and_Snake.jpg/1280px-Paul_Gauguin_-_Self-Portrait_with_Halo_and_Snake.jpg"
     },
     "self-portrait-with-lowered-head": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Selbstportr%C3%A4t_mit_gesenktem_Kopf%2C_1912.jpg",
@@ -195,44 +1075,716 @@
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Setting_Sun_-_Google_Art_Project.jpg"
     },
+    "shirabyoshi-dancer-in-asazuma-boat-asazuma-bune-from-an-untitled-series-of-lands": {
+      "source": "https://www.artic.edu/iiif/2/3aaad0a3-080c-34cb-3019-7ecf9a969372/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Shirabyoshi_Dancer_in_Asazuma_Boat.png/500px-Shirabyoshi_Dancer_in_Asazuma_Boat.png"
+    },
+    "shower-below-the-summit-sanka-hakuu-from-the-series-thirty-six-views-of-mount-fu": {
+      "source": "https://www.artic.edu/iiif/2/bbb6d024-f931-2e2f-eb95-750991834b1c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Katsushika_Hokusai_-_Shower_Below_the_Summit_%28Sanka_hakuu%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanjur..._-_Google_Art_Project.jpg/1280px-Katsushika_Hokusai_-_Shower_Below_the_Summit_%28Sanka_hakuu%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanjur..._-_Google_Art_Project.jpg"
+    },
+    "sita": {
+      "source": "https://www.artic.edu/iiif/2/ae9d2067-2193-3566-80eb-6ec288e6a872/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Redon_-_Sita%2C_c._1893.jpg/1280px-Redon_-_Sita%2C_c._1893.jpg"
+    },
+    "snow-at-argenteuil": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_Snow_at_Argenteuil_1875.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Monet_Snow_at_Argenteuil_1875.jpg/1280px-Monet_Snow_at_Argenteuil_1875.jpg"
+    },
+    "snow-at-louveciennes": {
+      "source": "https://www.artic.edu/iiif/2/d4e43d76-594b-ce65-c1a3-45c865624f70/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grounds_of_the_Ch%C3%A2teau_du_Pont_under_Snow%2C_Louveciennes.jpg/1280px-Grounds_of_the_Ch%C3%A2teau_du_Pont_under_Snow%2C_Louveciennes.jpg"
+    },
+    "souvenir-of-the-environs-of-lake-nemi": {
+      "source": "https://www.artic.edu/iiif/2/25cae01d-82c7-7060-0070-643727437126/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Jean_Baptiste_Camille_Corot_-_Souvenir_of_the_Environs_of_Lake_Nemi_-_1979.1280_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Baptiste_Camille_Corot_-_Souvenir_of_the_Environs_of_Lake_Nemi_-_1979.1280_-_Art_Institute_of_Chicago.jpg"
+    },
+    "spirit-of-the-dead-watching": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin-_Manao_tupapau_%28The_Spirit_of_the_Dead_Keep_Watch%29.JPG",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Paul_Gauguin-_Manao_tupapau_%28The_Spirit_of_the_Dead_Keep_Watch%29.JPG/1280px-Paul_Gauguin-_Manao_tupapau_%28The_Spirit_of_the_Dead_Keep_Watch%29.JPG"
+    },
+    "springtime": {
+      "source": "https://www.artic.edu/iiif/2/f5731565-80bd-6d4c-8790-d0c252d92bd4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Th%C3%A9odore_Rousseau_-_Springtime_-_1894.1066_-_Art_Institute_of_Chicago.jpg/1280px-Th%C3%A9odore_Rousseau_-_Springtime_-_1894.1066_-_Art_Institute_of_Chicago.jpg"
+    },
+    "st-albert-of-louvain": {
+      "source": "https://www.artic.edu/iiif/2/f1e31021-7718-f0a4-8894-5c0fe4eadd92/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Peter_Paul_Rubens_-_St._Albert_of_Louvain_-_1968.96_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_St._Albert_of_Louvain_-_1968.96_-_Art_Institute_of_Chicago.jpg"
+    },
+    "stacks-of-wheat-end-of-summer": {
+      "source": "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg"
+    },
+    "stacks-of-wheat-sunset-snow-effect": {
+      "source": "https://www.artic.edu/iiif/2/be0d3e50-a600-6f33-ea8f-16a34d892442/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Claude_Monet_-_Stacks_of_Wheat_%28Sunset%2C_Snow_Effect%29_-_1922.431_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_Stacks_of_Wheat_%28Sunset%2C_Snow_Effect%29_-_1922.431_-_Art_Institute_of_Chicago.jpg"
+    },
+    "statue-of-the-madonna-in-the-mountains": {
+      "source": "https://www.artic.edu/iiif/2/444f3e95-b21f-c821-e6af-00fe9560fb95/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Caspar_David_Friedrich_-_Statue_of_the_Madonna_in_the_Mountains_-_Google_Art_Project.jpg/1280px-Caspar_David_Friedrich_-_Statue_of_the_Madonna_in_the_Mountains_-_Google_Art_Project.jpg"
+    },
     "stein-on-the-danube-ii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg/1280px-Egon_Schiele%2C_Stein_on_the_Danube_II%2C_1913%3B_Leopold_Museum%2C_Vienna.jpg"
+    },
+    "still-life-with-flowers": {
+      "source": "https://www.artic.edu/iiif/2/bdb9f780-83be-dd12-191d-54a77c5444ab/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Odilon_Redon_-_Still_Life_with_Flowers_-_1988.141.22_-_Art_Institute_of_Chicago.jpg/1280px-Odilon_Redon_-_Still_Life_with_Flowers_-_1988.141.22_-_Art_Institute_of_Chicago.jpg"
+    },
+    "still-life-with-skull": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Still_Life_with_Skull_(Nature_morte_au_cr%C3%A2ne)_-_BF329_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Paul_C%C3%A9zanne_-_Still_Life_with_Skull_%28Nature_morte_au_cr%C3%A2ne%29_-_BF329_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Still_Life_with_Skull_%28Nature_morte_au_cr%C3%A2ne%29_-_BF329_-_Barnes_Foundation.jpg"
+    },
+    "still-life-with-water-jug": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_Still_Life_With_Water_Jug,_c._1892-3.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Paul_C%C3%A9zanne%2C_Still_Life_With_Water_Jug%2C_c._1892-3.jpg/500px-Paul_C%C3%A9zanne%2C_Still_Life_With_Water_Jug%2C_c._1892-3.jpg"
+    },
+    "stoke-by-nayland": {
+      "source": "https://www.artic.edu/iiif/2/400ce9e8-2f67-44e2-dd68-e6c98880d27f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/John_Constable_-_Stoke-by-Nayland_-_1922.4453_-_Art_Institute_of_Chicago.jpg/1280px-John_Constable_-_Stoke-by-Nayland_-_1922.4453_-_Art_Institute_of_Chicago.jpg"
+    },
+    "street-in-moret": {
+      "source": "https://www.artic.edu/iiif/2/c233d88b-fe56-6b9e-d5c2-47b9a7386756/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Alfred_Sisley_-_Street_in_Moret_-_1922.441_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_Street_in_Moret_-_1922.441_-_Art_Institute_of_Chicago.jpg"
+    },
+    "study-for-arrangement-in-grey-and-black-no-2-portrait-of-thomas-carlyle": {
+      "source": "https://www.artic.edu/iiif/2/b7637e1b-47d7-123c-fe43-46981a93550e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/James_McNeill_Whistler_-_Study_for_%22Arrangement_in_Grey_and_Black%2C_No._2%2C_Thomas_Carlyle%22_-_1956.763_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Study_for_%22Arrangement_in_Grey_and_Black%2C_No._2%2C_Thomas_Carlyle%22_-_1956.763_-_Art_Institute_of_Chicago.jpg"
+    },
+    "study-for-william-rush-carving-his-allegorical-figure-of-the-schuylkill-river": {
+      "source": "https://www.artic.edu/iiif/2/bb08408a-0650-380f-4f0f-c3f012d1113e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Thomas_Eakins_-_Study_for_%22William_Rush_Carving_His_Allegorical_Figure_of_the_Schuylkill_River%22_-_1968.91_-_Art_Institute_of_Chicago.jpg/1280px-Thomas_Eakins_-_Study_for_%22William_Rush_Carving_His_Allegorical_Figure_of_the_Schuylkill_River%22_-_1968.91_-_Art_Institute_of_Chicago.jpg"
+    },
+    "study-of-a-girl-s-head-and-shoulders": {
+      "source": "https://www.artic.edu/iiif/2/f59015ec-07d0-ebbf-6d57-647af5ef4a41/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/James_McNeill_Whistler_-_Study_of_a_Young_Girl%27s_Head_and_Shoulders_%28Baroness_de_Meyer%29_-_1933.212_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Study_of_a_Young_Girl%27s_Head_and_Shoulders_%28Baroness_de_Meyer%29_-_1933.212_-_Art_Institute_of_Chicago.jpg"
+    },
+    "study-of-a-triton": {
+      "source": "https://www.artic.edu/iiif/2/14034324-d772-46f3-e736-3adea64e4beb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Boucher_-_Study_of_a_Triton%2C_1748-53.jpg/1280px-Boucher_-_Study_of_a_Triton%2C_1748-53.jpg"
+    },
+    "study-of-two-bedouins": {
+      "source": "https://www.artic.edu/iiif/2/8bc3f527-bd34-f951-5618-3500dd2ac665/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Sargent_-_Study_of_Two_Bedouins%2C_1905-6%2C_1996.447.jpg/1280px-Sargent_-_Study_of_Two_Bedouins%2C_1905-6%2C_1996.447.jpg"
+    },
+    "summer-in-the-catskills": {
+      "source": "https://www.artic.edu/iiif/2/8c63372e-dfd6-ab25-cfc8-a6569f25f0c8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/George_Inness_-_Summer_in_the_Catskills_-_1912.1837_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_Summer_in_the_Catskills_-_1912.1837_-_Art_Institute_of_Chicago.jpg"
     },
     "sunflower-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunflower_-_Gustav_Klimt.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sunflower_-_Gustav_Klimt.jpg/1280px-Sunflower_-_Gustav_Klimt.jpg"
     },
+    "supper-at-emmaus": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg/1280px-1602-3_Caravaggio%2CSupper_at_Emmaus_National_Gallery%2C_London.jpg"
+    },
+    "supper-at-emmaus-brera": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Supper_at_Emmaus-Caravaggio_(1606).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Supper_at_Emmaus-Caravaggio_%281606%29.jpg/1280px-Supper_at_Emmaus-Caravaggio_%281606%29.jpg"
+    },
+    "taking-a-walk-near-argenteuil": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/'En_promenade_pr%C3%A8s_d'Argenteuil'_by_Claude_Monet,_1875.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%27En_promenade_pr%C3%A8s_d%27Argenteuil%27_by_Claude_Monet%2C_1875.jpg/1280px-%27En_promenade_pr%C3%A8s_d%27Argenteuil%27_by_Claude_Monet%2C_1875.jpg"
+    },
+    "tehamana-has-many-parents": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/1980.613_-_Merahi_metua_no_Tehamana_%28Tehamana_Has_Many_Parents_or_The_Ancestors_of_Tehamana%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/1980.613_-_Merahi_metua_no_Tehamana_%28Tehamana_Has_Many_Parents_or_The_Ancestors_of_Tehamana%29.jpg/1280px-1980.613_-_Merahi_metua_no_Tehamana_%28Tehamana_Has_Many_Parents_or_The_Ancestors_of_Tehamana%29.jpg"
+    },
+    "the-adoration-of-the-eucharist": {
+      "source": "https://www.artic.edu/iiif/2/eea14a1a-92f2-0485-6a08-dc44851c1a01/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Peter_Paul_Rubens_-_The_Adoration_of_the_Eucharist_-_1937.1012_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_The_Adoration_of_the_Eucharist_-_1937.1012_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-andelys": {
+      "source": "https://www.artic.edu/iiif/2/5efd3a91-21c9-3a00-aa7d-566a2d9550cd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Signac_-_1956.704_-_The_Andelys.jpg/1280px-Signac_-_1956.704_-_The_Andelys.jpg"
+    },
+    "the-artist-in-his-studio": {
+      "source": "https://www.artic.edu/iiif/2/e01a4f76-d089-8e22-8431-3488db37a293/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/James_McNeill_Whistler_-_The_Artist_in_His_Studio_-_1912.141_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_The_Artist_in_His_Studio_-_1912.141_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-artists-house-at-argenteuil": {
+      "source": "https://www.artic.edu/iiif/2/7d533ed4-ff54-fa2c-64f4-2b16bfbb5880/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Claude_Monet_-_The_Artist%27s_House_at_Argenteuil_-_1933.1153_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_The_Artist%27s_House_at_Argenteuil_-_1933.1153_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-avenue-at-the-jas-de-bouffan": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_-_Allee_im_Jas_de_Bouffan.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cezanne_-_Allee_im_Jas_de_Bouffan.jpg/1280px-Cezanne_-_Allee_im_Jas_de_Bouffan.jpg"
+    },
+    "the-banks-of-the-marne-in-winter": {
+      "source": "https://www.artic.edu/iiif/2/3d950ecc-73f4-c28a-f216-0940b23fa5e8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Camille_Pissarro_-_Bords_de_la_Marne_en_Hiver.jpg/1280px-Camille_Pissarro_-_Bords_de_la_Marne_en_Hiver.jpg"
+    },
+    "the-basket-of-apples": {
+      "source": "https://www.artic.edu/iiif/2/52ac8996-3460-cf71-cb42-5c4d0aa29b74/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg/1280px-Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-bathers": {
+      "source": "https://www.artic.edu/iiif/2/31f0a9a3-8a0d-44ed-6de8-66142b75c4c0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/William_Adolphe_Bouguereau_-_The_Bathers_-_1901.458_-_Art_Institute_of_Chicago.jpg/1280px-William_Adolphe_Bouguereau_-_The_Bathers_-_1901.458_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-bathers-gauguin": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Bathers_%281897%29_by_Paul_Gauguin._Original_from_The_National_Gallery_of_Art._Digitally_enhanced_by_rawpixel._%2850623697671%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/The_Bathers_%281897%29_by_Paul_Gauguin._Original_from_The_National_Gallery_of_Art._Digitally_enhanced_by_rawpixel._%2850623697671%29.jpg/1280px-The_Bathers_%281897%29_by_Paul_Gauguin._Original_from_The_National_Gallery_of_Art._Digitally_enhanced_by_rawpixel._%2850623697671%29.jpg"
+    },
+    "the-bay-of-marseille-seen-from-l-estaque": {
+      "source": "https://www.artic.edu/iiif/2/d4ca6321-8656-3d3f-a362-2ee297b2b813/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Paul_C%C3%A9zanne_-_The_Bay_of_Marseilles%2C_Seen_from_L%27Estaque_-_Google_Art_Project.jpg/1280px-Paul_C%C3%A9zanne_-_The_Bay_of_Marseilles%2C_Seen_from_L%27Estaque_-_Google_Art_Project.jpg"
+    },
+    "the-beach-at-sainte-adresse": {
+      "source": "https://www.artic.edu/iiif/2/95be2572-b53d-8e7b-abc9-10eb48d4fa5d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Claude_Monet_-_The_Beach_at_Sainte-Adresse_-_Google_Art_Project.jpg/1280px-Claude_Monet_-_The_Beach_at_Sainte-Adresse_-_Google_Art_Project.jpg"
+    },
+    "the-beheading-of-saint-john-the-baptist": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Beheading_of_Saint_John-Caravaggio_(1608).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Beheading_of_Saint_John-Caravaggio_%281608%29.jpg/1280px-The_Beheading_of_Saint_John-Caravaggio_%281608%29.jpg"
+    },
+    "the-boat": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet-Barque-Marmottan.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Monet-Barque-Marmottan.jpg/1280px-Monet-Barque-Marmottan.jpg"
+    },
+    "the-brook-of-les-puits-noir": {
+      "source": "https://www.artic.edu/iiif/2/6575c354-8a4f-60d3-ad6f-06fa8d7f9ded/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Gustave_Courbet_-_The_Brook_of_Les_Puits-Noir_-_1933.1117_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Courbet_-_The_Brook_of_Les_Puits-Noir_-_1933.1117_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-calling-of-saint-matthew": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg/1280px-The_Calling_of_Saint_Matthew-Caravaggo_%281599-1600%29.jpg"
+    },
+    "the-capture-of-samson": {
+      "source": "https://www.artic.edu/iiif/2/a8fd8a92-d5fd-bb98-5d70-f970ab1788b8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Peter_Paul_Rubens_-_The_Capture_of_Samson_-_1923.551_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_The_Capture_of_Samson_-_1923.551_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-card-players": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_1892-95,_Les_joueurs_de_carte_(The_Card_Players),_60_x_73_cm,_oil_on_canvas,_Courtauld_Institute_of_Art,_London.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Paul_C%C3%A9zanne%2C_1892-95%2C_Les_joueurs_de_carte_%28The_Card_Players%29%2C_60_x_73_cm%2C_oil_on_canvas%2C_Courtauld_Institute_of_Art%2C_London.jpg/1280px-Paul_C%C3%A9zanne%2C_1892-95%2C_Les_joueurs_de_carte_%28The_Card_Players%29%2C_60_x_73_cm%2C_oil_on_canvas%2C_Courtauld_Institute_of_Art%2C_London.jpg"
+    },
+    "the-card-players-barnes": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_The_Card_Players_Barnes.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Cezanne_The_Card_Players_Barnes.jpg/500px-Cezanne_The_Card_Players_Barnes.jpg"
+    },
+    "the-child-s-bath": {
+      "source": "https://www.artic.edu/iiif/2/3b885ae0-4d46-5fe4-d70a-00474827f02c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg/1280px-Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg"
+    },
+    "the-church-of-overschie": {
+      "source": "https://www.artic.edu/iiif/2/a05ed5e5-eb97-451a-9bc0-50108ab9dbe3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Johan_Barthold_Jongkind_-_The_Church_of_Overschie_-_1933.1129_-_Art_Institute_of_Chicago.jpg/1280px-Johan_Barthold_Jongkind_-_The_Church_of_Overschie_-_1933.1129_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-cliff-walk-at-pourville": {
+      "source": "https://www.artic.edu/iiif/2/b0effb1c-ff23-bbaa-f809-9fd94e31c1a0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg/1280px-Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg"
+    },
+    "the-combat-of-the-giaour-and-hassan": {
+      "source": "https://www.artic.edu/iiif/2/ae0793ac-8ace-6c4a-84d4-a33162ae6832/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Eug%C3%A8ne_Delacroix_-_Combat_du_Giaour_et_Hassan_%281826%29.jpg/1280px-Eug%C3%A8ne_Delacroix_-_Combat_du_Giaour_et_Hassan_%281826%29.jpg"
+    },
+    "the-conversion-of-saint-paul": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Conversion_on_the_Way_to_Damascus-Caravaggio_(c.1600-1).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg/1280px-Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg"
+    },
+    "the-crucifixion": {
+      "source": "https://www.artic.edu/iiif/2/f5eb11a2-945f-f7cb-9994-ab54e8f24804/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Lucas_Cranach_%28I%29_-_Crucifixion%2C_1538_%28Chicago%29.jpg/1280px-Lucas_Cranach_%28I%29_-_Crucifixion%2C_1538_%28Chicago%29.jpg"
+    },
+    "the-crystal-palace": {
+      "source": "https://www.artic.edu/iiif/2/4eb368b5-3b66-ae2c-bd4a-2643015e05fc/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Camille_Pissarro_-_Le_Crystal_Palace%2C_Londres.jpg/1280px-Camille_Pissarro_-_Le_Crystal_Palace%2C_Londres.jpg"
+    },
+    "the-departure-of-marcus-attilius-regulus-for-carthage": {
+      "source": "https://www.artic.edu/iiif/2/bfb1e6b9-00c5-e174-54cb-21b74a7b03ee/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/David_-_The_Departure_of_Marcus_Attilius_Regulus_for_Carthage%2C_1976.58%2C_1785-86.jpg/1280px-David_-_The_Departure_of_Marcus_Attilius_Regulus_for_Carthage%2C_1976.58%2C_1785-86.jpg"
+    },
+    "the-dreamer-la-reveuse": {
+      "source": "https://www.artic.edu/iiif/2/40bf35ab-2898-650e-9e27-d38c4cf39a30/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Jean_Antoine_Watteau_-_The_Dreamer_%28La_R%C3%AAveuse%29_-_1960.305_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Antoine_Watteau_-_The_Dreamer_%28La_R%C3%AAveuse%29_-_1960.305_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-entombment-guercino": {
+      "source": "https://www.artic.edu/iiif/2/b30b708a-be47-c3cc-f3af-2a6798b7b088/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Guercino_-_The_Entombment_-_1956.128_-_Art_Institute_of_Chicago.jpg/1280px-Guercino_-_The_Entombment_-_1956.128_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-entombment-of-christ": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/The_Entombment_of_Christ-Caravaggio_%28c.1602-3%29.jpg/1280px-The_Entombment_of_Christ-Caravaggio_%28c.1602-3%29.jpg"
+    },
     "the-family-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg/1280px-Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg"
+    },
+    "the-fisherman-s-family": {
+      "source": "https://www.artic.edu/iiif/2/ce26526c-dcc1-8967-05f8-bf74fa8d7eb8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pierre_Puvis_de_Chavannes_-_The_Fisherman%27s_Family_-_1915.227_-_Art_Institute_of_Chicago.jpg/1280px-Pierre_Puvis_de_Chavannes_-_The_Fisherman%27s_Family_-_1915.227_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-fortune-teller": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Fortune_Teller-Caravaggio_(Louvre).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/The_Fortune_Teller-Caravaggio_%28Louvre%29.jpg/1280px-The_Fortune_Teller-Caravaggio_%28Louvre%29.jpg"
+    },
+    "the-fountain-villa-torlonia-frascati-italy": {
+      "source": "https://www.artic.edu/iiif/2/3f9aa9db-61e1-7060-fdb0-bfd7e41ddd08/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/John_Singer_Sargent_-_The_Fountain%2C_Villa_Torlonia%2C_Frascati%2C_Italy_-_Google_Art_Project.jpg/1280px-John_Singer_Sargent_-_The_Fountain%2C_Villa_Torlonia%2C_Frascati%2C_Italy_-_Google_Art_Project.jpg"
+    },
+    "the-fountains": {
+      "source": "https://www.artic.edu/iiif/2/62fd0e14-d7fe-0d01-ab00-1eed84b4f294/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Hubert_Robert_-_The_Fountains_-_1900.385_-_Art_Institute_of_Chicago.jpg/1280px-Hubert_Robert_-_The_Fountains_-_1900.385_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-garden-of-palazzo-contarini-dal-zaffo": {
+      "source": "https://www.artic.edu/iiif/2/b553d1fe-da1f-dd9e-ff0f-c36fc22aac0e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Francesco_Guardi_-_The_Garden_of_Palazzo_Contarini_dal_Zaffo_-_1991.112_-_Art_Institute_of_Chicago.jpg/1280px-Francesco_Guardi_-_The_Garden_of_Palazzo_Contarini_dal_Zaffo_-_1991.112_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-gardener": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_Gardener_(Le_Jardinier)_-_BF534_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Paul_C%C3%A9zanne_-_Gardener_%28Le_Jardinier%29_-_BF534_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_Gardener_%28Le_Jardinier%29_-_BF534_-_Barnes_Foundation.jpg"
+    },
+    "the-girl-by-the-window": {
+      "source": "https://www.artic.edu/iiif/2/d7df2633-3b40-f570-c906-211503a37cde/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Edvard_Munch_-_The_Girl_by_the_Window_-_2000.50_-_Art_Institute_of_Chicago.jpg/1280px-Edvard_Munch_-_The_Girl_by_the_Window_-_2000.50_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-grand-canal-venice": {
+      "source": "https://www.artic.edu/iiif/2/f23f8a3b-66b8-9061-811c-c65dd0a32ebd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Francesco_Guardi_-_The_Grand_Canal%2C_Venice_-_1951.21_-_Art_Institute_of_Chicago.jpg/1280px-Francesco_Guardi_-_The_Grand_Canal%2C_Venice_-_1951.21_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-hanged-monk": {
+      "source": "https://www.artic.edu/iiif/2/27b32b73-c08f-149e-e41d-a97185f062e3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_Hanged_Monk_-_1936.225_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_The_Hanged_Monk_-_1936.225_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-hare-hunters": {
+      "source": "https://www.artic.edu/iiif/2/329b85e4-2865-1281-feeb-5c0ab47e500e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/The_Hare_Hunters_by_Pieter_Bruegel_the_Elder_1566.jpg/500px-The_Hare_Hunters_by_Pieter_Bruegel_the_Elder_1566.jpg"
     },
     "the-hermits-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg"
     },
+    "the-herring-net": {
+      "source": "https://www.artic.edu/iiif/2/5dca7347-c6dc-24dd-d073-d705b9cdc575/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Winslow_Homer_-_The_Herring_Net_-_Google_Art_Project.jpg/1280px-Winslow_Homer_-_The_Herring_Net_-_Google_Art_Project.jpg"
+    },
+    "the-holy-family-with-saints-elizabeth-and-john-the-baptist": {
+      "source": "https://www.artic.edu/iiif/2/caac7478-b78f-a94d-a36c-fc5dde17e7c9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Peter_Paul_Rubens_-_The_Holy_Family_with_Saints_Elizabeth_and_John_the_Baptist_-_1967.229_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_The_Holy_Family_with_Saints_Elizabeth_and_John_the_Baptist_-_1967.229_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-home-of-the-heron": {
+      "source": "https://www.artic.edu/iiif/2/0f2d999d-0173-2935-a6d0-0175bb97b2a9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/George_Inness_-_The_Home_of_the_Heron_-_Google_Art_Project.jpg/1280px-George_Inness_-_The_Home_of_the_Heron_-_Google_Art_Project.jpg"
+    },
+    "the-incredulity-of-saint-thomas": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Incredulity_of_Saint_Thomas-Caravaggio_(1601-2).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/The_Incredulity_of_Saint_Thomas-Caravaggio_%281601-2%29.jpg/1280px-The_Incredulity_of_Saint_Thomas-Caravaggio_%281601-2%29.jpg"
+    },
+    "the-japanese-bridge": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Le_Pont_japonais_W1933_-_Mus%C3%A9e_Marmottan-Monet.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Claude_Monet_-_Le_Pont_japonais_W1933_-_Mus%C3%A9e_Marmottan-Monet.jpg/1280px-Claude_Monet_-_Le_Pont_japonais_W1933_-_Mus%C3%A9e_Marmottan-Monet.jpg"
+    },
+    "the-keeper-of-the-flock": {
+      "source": "https://www.artic.edu/iiif/2/0ace29f2-7bc1-714a-c364-12b57bcf8a93/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Jean_Fran%C3%A7ois_Millet_-_The_Keeper_of_the_Herd_-_1922.4462_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_The_Keeper_of_the_Herd_-_1922.4462_-_Art_Institute_of_Chicago.jpg"
+    },
     "the-kiss": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/1280px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
+    },
+    "the-landing-place": {
+      "source": "https://www.artic.edu/iiif/2/83092988-7180-21d1-b8a3-cf39ddf39a68/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hubert_Robert_-_The_Landing_Place_-_1900.384_-_Art_Institute_of_Chicago.jpg/1280px-Hubert_Robert_-_The_Landing_Place_-_1900.384_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-large-bathers-barnes": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne_-_The_Large_Bathers_(Les_Grandes_baigneuses)_-_BF934_-_Barnes_Foundation.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Paul_C%C3%A9zanne_-_The_Large_Bathers_%28Les_Grandes_baigneuses%29_-_BF934_-_Barnes_Foundation.jpg/1280px-Paul_C%C3%A9zanne_-_The_Large_Bathers_%28Les_Grandes_baigneuses%29_-_BF934_-_Barnes_Foundation.jpg"
     },
     "the-large-poplar-ii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_022.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gustav_Klimt_022.jpg/1280px-Gustav_Klimt_022.jpg"
     },
+    "the-laundress-renoir": {
+      "source": "https://www.artic.edu/iiif/2/98d3c331-a4ef-f4a5-53a4-b9632a0b727c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Pierre-Auguste_Renoir_-_The_Laundress_-_1947.102_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_The_Laundress_-_1947.102_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-letter-or-the-spanish-conversation": {
+      "source": "https://www.artic.edu/iiif/2/e1cd114a-18c7-f501-af90-4852b47facf1/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Jean_Honor%C3%A9_Fragonard_-_The_Letter_or_The_Spanish_Conversation_-_Google_Art_Project.jpg/1280px-Jean_Honor%C3%A9_Fragonard_-_The_Letter_or_The_Spanish_Conversation_-_Google_Art_Project.jpg"
+    },
+    "the-little-pond-appledore": {
+      "source": "https://www.artic.edu/iiif/2/b4ee4891-5d7b-11ad-93df-2b64e34de991/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Childe_Hassam_-_The_Little_Pond%2C_Appledore_-_1986.421_-_Art_Institute_of_Chicago.jpg/1280px-Childe_Hassam_-_The_Little_Pond%2C_Appledore_-_1986.421_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-little-shepherdess": {
+      "source": "https://www.artic.edu/iiif/2/f2bc893e-3b1a-62c9-0862-035f19cf405a/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Jean_Fran%C3%A7ois_Millet_-_The_Little_Shepherdess_-_1922.413_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_The_Little_Shepherdess_-_1922.413_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-loire": {
+      "source": "https://www.artic.edu/iiif/2/bcc9c3a7-f5b0-41af-210a-bd17797d77d9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Alfred_Sisley_-_The_Loire_-_1988.504_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_The_Loire_-_1988.504_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-lonely-farm-nantucket": {
+      "source": "https://www.artic.edu/iiif/2/f4269701-8862-2c0e-efb3-e5cd97fc7c09/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/George_Inness_-_The_Lonely_Farm%2C_Nantucket_-_1914.189_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_The_Lonely_Farm%2C_Nantucket_-_1914.189_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-marsh": {
+      "source": "https://www.artic.edu/iiif/2/0faa1fea-aaaa-83bf-8324-8b7f90266dd2/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Charles_Fran%C3%A7ois_Daubigny_-_The_Marsh_-_1894.1044_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_The_Marsh_-_1894.1044_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-martyrdom-of-saint-ursula": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Martyrdom_of_Saint_Ursula-Caravaggio_(1610).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Martyrdom_of_Saint_Ursula-Caravaggio_%281610%29.jpg/1280px-The_Martyrdom_of_Saint_Ursula-Caravaggio_%281610%29.jpg"
+    },
+    "the-mill-pond": {
+      "source": "https://www.artic.edu/iiif/2/f837e639-5a6c-3043-3c2c-a4d5ece3bf1d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/George_Inness_-_The_Mill_Pond_-_1911.30_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_The_Mill_Pond_-_1911.30_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-millinery-shop": {
+      "source": "https://www.artic.edu/iiif/2/6f513908-03cc-b974-633b-adfce56b7936/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Edgar_Degas_-_The_Millinery_Shop_-_Google_Art_Project.jpg/1280px-Edgar_Degas_-_The_Millinery_Shop_-_Google_Art_Project.jpg"
+    },
+    "the-obelisk": {
+      "source": "https://www.artic.edu/iiif/2/3b8084b4-5fb4-700a-bc0a-16e6fa4698b8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Hubert_Robert_-_The_Obelisk_-_1900.383_-_Art_Institute_of_Chicago.jpg/1280px-Hubert_Robert_-_The_Obelisk_-_1900.383_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-old-mill": {
+      "source": "https://www.artic.edu/iiif/2/9c2e39ad-fc3f-356e-cd98-db0038cfe8da/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/George_Inness_-_The_old_mill%2C_1849.jpg/1280px-George_Inness_-_The_old_mill%2C_1849.jpg"
+    },
+    "the-old-savoyard": {
+      "source": "https://www.artic.edu/iiif/2/19ccb5bc-1bee-e0d0-f5cc-9e7cd4134af4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jean_Antoine_Watteau_-_The_Old_Savoyard_-_Google_Art_Project.jpg/1280px-Jean_Antoine_Watteau_-_The_Old_Savoyard_-_Google_Art_Project.jpg"
+    },
+    "the-old-temple": {
+      "source": "https://www.artic.edu/iiif/2/00fdacbb-872a-1091-3272-39967374ec07/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Hubert_Robert_-_The_Old_Temple_-_1900.382_-_Art_Institute_of_Chicago.jpg/1280px-Hubert_Robert_-_The_Old_Temple_-_1900.382_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-painters-father": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Louis-Auguste_C%C3%A9zanne,_p%C3%A8re_de_l'artiste,_par_Paul_C%C3%A9zanne.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Portrait_de_Louis-Auguste_C%C3%A9zanne%2C_p%C3%A8re_de_l%27artiste%2C_par_Paul_C%C3%A9zanne.jpg/1280px-Portrait_de_Louis-Auguste_C%C3%A9zanne%2C_p%C3%A8re_de_l%27artiste%2C_par_Paul_C%C3%A9zanne.jpg"
+    },
+    "the-place-du-havre-paris": {
+      "source": "https://www.artic.edu/iiif/2/0ff20364-c795-c2ca-c1e8-e5a848f09554/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Camille_Pissarro_-_La_Place_du_Havre_et_la_rue_d%E2%80%99Amsterdam%2C_matin%2C_soleil_-_Art_Institute_Chicago_%28PD_986%29.jpg/1280px-Camille_Pissarro_-_La_Place_du_Havre_et_la_rue_d%E2%80%99Amsterdam%2C_matin%2C_soleil_-_Art_Institute_Chicago_%28PD_986%29.jpg"
+    },
+    "the-poetess-ono-no-komachi": {
+      "source": "https://www.artic.edu/iiif/2/3cfe2f71-c14b-4101-d9e4-6604d4048317/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Suzuki_Harunobu_-_The_Poetess_Ono_no_Komachi_-_1925.2046_-_Art_Institute_of_Chicago.jpg/1280px-Suzuki_Harunobu_-_The_Poetess_Ono_no_Komachi_-_1925.2046_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-pont-de-l-europe-gare-saint-lazare": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet-Le_Pont_de_l'Europe-Gare_Saint-Lazare-1877.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Claude_Monet-Le_Pont_de_l%27Europe-Gare_Saint-Lazare-1877.jpg/960px-Claude_Monet-Le_Pont_de_l%27Europe-Gare_Saint-Lazare-1877.jpg"
+    },
+    "the-print-collector": {
+      "source": "https://www.artic.edu/iiif/2/f1dce916-58a3-db57-d5cd-be0994dc98c7/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Honor%C3%A9-Victorin_Daumier_-_The_Print_Collector_-_1957.305_-_Art_Institute_of_Chicago.jpg/1280px-Honor%C3%A9-Victorin_Daumier_-_The_Print_Collector_-_1957.305_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-races-at-longchamp": {
+      "source": "https://www.artic.edu/iiif/2/e9ce5aca-4c34-c8dd-b8a1-91b3e3197211/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%C3%89douard_Manet_-_The_Races_at_Longchamp_-_1922.424_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_The_Races_at_Longchamp_-_1922.424_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-raising-of-lazarus": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_Harmensz._van_Rijn_-_The_Raising_of_Lazarus_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rembrandt_Harmensz._van_Rijn_-_The_Raising_of_Lazarus_-_Google_Art_Project.jpg/1280px-Rembrandt_Harmensz._van_Rijn_-_The_Raising_of_Lazarus_-_Google_Art_Project.jpg"
+    },
+    "the-red-room-etretat": {
+      "source": "https://www.artic.edu/iiif/2/e4df4d4a-4cfb-5be8-3728-0d0bf1b44751/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/F%C3%A9lix_Edouard_Vallotton_-_Madame_Vallotton_and_her_Niece%2C_Germaine_Aghion_-_1977.606_-_Art_Institute_of_Chicago.jpg/1280px-F%C3%A9lix_Edouard_Vallotton_-_Madame_Vallotton_and_her_Niece%2C_Germaine_Aghion_-_1977.606_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-rock-of-hautepierre": {
+      "source": "https://www.artic.edu/iiif/2/e0f47937-a1ee-76b4-6505-35a33119a634/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Gustave_Courbet_-_Les_Roches_de_Hautepierre_%28ca._1869%29.jpg/1280px-Gustave_Courbet_-_Les_Roches_de_Hautepierre_%28ca._1869%29.jpg"
+    },
+    "the-round-passion-christ-carrying-the-cross": {
+      "source": "https://www.artic.edu/iiif/2/1951de95-82f3-2fd0-4d40-dc2559464fc3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Lucas_van_Leyden_040.jpg/500px-Lucas_van_Leyden_040.jpg"
+    },
+    "the-sacred-grove-beloved-of-the-arts-and-the-muses": {
+      "source": "https://www.artic.edu/iiif/2/94bfb508-31cc-7c9f-63a9-5478c826129a/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Pierre_Puvis_de_Chavannes_-_The_Sacred_Grove%2C_Beloved_of_the_Arts_and_the_Muses_-_1922.445_-_Art_Institute_of_Chicago.jpg/1280px-Pierre_Puvis_de_Chavannes_-_The_Sacred_Grove%2C_Beloved_of_the_Arts_and_the_Muses_-_1922.445_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-sacrifice-of-isaac": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sacrifice_of_Isaac-Caravaggio_%28Uffizi%29.jpg/1280px-Sacrifice_of_Isaac-Caravaggio_%28Uffizi%29.jpg"
+    },
+    "the-seed-of-the-areoi": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/WLA_moma_The_Seed_of_the_Areoi_by_Paul_Gauguin_1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/WLA_moma_The_Seed_of_the_Areoi_by_Paul_Gauguin_1.jpg/1280px-WLA_moma_The_Seed_of_the_Areoi_by_Paul_Gauguin_1.jpg"
+    },
+    "the-seine-at-port-marly-piles-of-sand": {
+      "source": "https://www.artic.edu/iiif/2/c4425cb6-d8b5-6390-603d-7f802406d05d/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Alfred_Sisley_-_The_Seine_at_Port-Marly%2C_Piles_of_Sand_-_1933.1177_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_The_Seine_at_Port-Marly%2C_Piles_of_Sand_-_1933.1177_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-seven-works-of-mercy": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Sette_opere_di_Misericordia.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Caravaggio_-_Sette_opere_di_Misericordia.jpg/1280px-Caravaggio_-_Sette_opere_di_Misericordia.jpg"
+    },
+    "the-sheepshearers": {
+      "source": "https://www.artic.edu/iiif/2/bd921daa-25ba-3a48-5b30-ad03d8a8bacb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Jean_Fran%C3%A7ois_Millet_-_The_Sheepshearers_-_1922.417_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_The_Sheepshearers_-_1922.417_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-sisters": {
+      "source": "https://www.artic.edu/iiif/2/27a32fa4-9517-3ba2-fe0c-3ffcf44df04f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/George_Inness_-_The_Sisters_-_1926.132_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_The_Sisters_-_1926.132_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-storm": {
+      "source": "https://www.artic.edu/iiif/2/05dcffe0-97a9-cd59-df71-73731a5dbd9f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/George_Inness_-_The_Storm_-_1912.1_-_Art_Institute_of_Chicago.jpg/1280px-George_Inness_-_The_Storm_-_1912.1_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-stove-in-the-studio": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_C%C3%A9zanne,_The_Stove_in_the_Studio,_ca._1865.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Paul_C%C3%A9zanne%2C_The_Stove_in_the_Studio%2C_ca._1865.jpg/1280px-Paul_C%C3%A9zanne%2C_The_Stove_in_the_Studio%2C_ca._1865.jpg"
+    },
+    "the-taking-of-christ": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Taking_of_Christ-Caravaggio_(c.1602).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/The_Taking_of_Christ-Caravaggio_%28c.1602%29.jpg/1280px-The_Taking_of_Christ-Caravaggio_%28c.1602%29.jpg"
+    },
+    "the-thames-below-westminster": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_The_Thames_below_Westminster.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Claude_Monet_-_The_Thames_below_Westminster.jpg/1280px-Claude_Monet_-_The_Thames_below_Westminster.jpg"
+    },
+    "the-train-in-the-snow": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet,_1875,_Train_in_the_Snow,_oil_on_canvas,_59_%C3%97_78_cm,_Mus%C3%A9e_Marmottan_Monet.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Claude_Monet%2C_1875%2C_Train_in_the_Snow%2C_oil_on_canvas%2C_59_%C3%97_78_cm%2C_Mus%C3%A9e_Marmottan_Monet.jpg/1280px-Claude_Monet%2C_1875%2C_Train_in_the_Snow%2C_oil_on_canvas%2C_59_%C3%97_78_cm%2C_Mus%C3%A9e_Marmottan_Monet.jpg"
+    },
+    "the-tuileries": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet-Tuileries-Marmottan.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Monet-Tuileries-Marmottan.jpg/960px-Monet-Tuileries-Marmottan.jpg"
+    },
+    "the-valley-of-les-puits-noir": {
+      "source": "https://www.artic.edu/iiif/2/2a2163db-9351-018a-0d65-47be9c84dce8/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Gustave_Courbet_-_The_Valley_of_Les_Puits-Noir_%281868%29.jpg/1280px-Gustave_Courbet_-_The_Valley_of_Les_Puits-Noir_%281868%29.jpg"
+    },
+    "the-wedding-of-peleus-and-thetis": {
+      "source": "https://www.artic.edu/iiif/2/35797043-49c5-71b5-d87a-566168399215/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Peter_Paul_Rubens_-_The_Wedding_of_Peleus_and_Thetis_-_1947.108_-_Art_Institute_of_Chicago.jpg/1280px-Peter_Paul_Rubens_-_The_Wedding_of_Peleus_and_Thetis_-_1947.108_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-woman-taken-in-adultery": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Rembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg/1280px-Rembrandt_Christ_and_the_Woman_Taken_in_Adultery.jpg"
+    },
+    "the-woodchopper": {
+      "source": "https://www.artic.edu/iiif/2/e7928f74-f52e-e7d5-77ab-8b3d93b8b727/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Jean_Fran%C3%A7ois_Millet_-_The_Woodchopper_-_1922.416_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_The_Woodchopper_-_1922.416_-_Art_Institute_of_Chicago.jpg"
+    },
+    "the-yellow-christ": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg/1280px-Paul_Gauguin_-_The_Yellow_Christ_%28Le_Christ_jaune%29_1889.jpg"
+    },
+    "the-young-mother": {
+      "source": "https://www.artic.edu/iiif/2/e8f0db76-8596-65f2-4945-1b5c82eca5e9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/John_Everett_Millais_-_The_Young_Mother%2C_1856_%28The_Etching_Club%2C_1857%29.jpg/330px-John_Everett_Millais_-_The_Young_Mother%2C_1856_%28The_Etching_Club%2C_1857%29.jpg"
+    },
+    "thistles": {
+      "source": "https://www.artic.edu/iiif/2/79b94ddd-e208-1993-01ab-98f75174fe88/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/John_Singer_Sargent_-_Thistles_-_1996.446_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Thistles_-_1996.446_-_Art_Institute_of_Chicago.jpg"
+    },
+    "three-men-carrying-a-wounded-soldier-from-the-images-of-spain-album-f": {
+      "source": "https://www.artic.edu/iiif/2/81d8f94e-96f6-5ebd-7201-1b666c55cca9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Goya_-_Three_Men_Carrying_a_Wounded_Soldier%2C_from_the_Images_of_Spain%2C_Album_F%2C_1960.313.jpg/1280px-Goya_-_Three_Men_Carrying_a_Wounded_Soldier%2C_from_the_Images_of_Spain%2C_Album_F%2C_1960.313.jpg"
+    },
     "transfiguration-the-blind-ii": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg/1280px-Egon_Schiele_-_Levitation_%28The_Blind_II%29_-_Google_Art_Project.jpg"
+    },
+    "trouville-grey-and-green-the-silver-sea": {
+      "source": "https://www.artic.edu/iiif/2/37f802ca-7831-14d6-82c6-060d825baabd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/James_McNeill_Whistler_-_Trouville_%28Grey_and_Green%2C_the_Silver_Sea%29_-_1922.448_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Trouville_%28Grey_and_Green%2C_the_Silver_Sea%29_-_1922.448_-_Art_Institute_of_Chicago.jpg"
+    },
+    "two-lawyers": {
+      "source": "https://www.artic.edu/iiif/2/069a0bb0-8a91-b4be-4ce7-6bf49552ef69/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Honor%C3%A9-Victorin_Daumier_-_Two_Lawyers_-_1933.425_-_Art_Institute_of_Chicago.jpg/1280px-Honor%C3%A9-Victorin_Daumier_-_Two_Lawyers_-_1933.425_-_Art_Institute_of_Chicago.jpg"
+    },
+    "two-sisters-on-the-terrace": {
+      "source": "https://www.artic.edu/iiif/2/3a608f55-d76e-fa96-d0b1-0789fbc48f1e/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_1933.455_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_1933.455_-_Art_Institute_of_Chicago.jpg"
+    },
+    "under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-also-known-as-the-great-wave-f-hokusai": {
+      "source": "https://www.artic.edu/iiif/2/b3974542-b9b4-7568-fc4b-966738f61d78/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/1280px-Great_Wave_off_Kanagawa2.jpg"
     },
     "upper-austrian-farmhouse": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg/1280px-Klimt_-_Ober%C3%B6sterreichisches_Bauernhaus.jpeg"
     },
+    "valley-of-aosta-snowstorm-avalanche-and-thunderstorm": {
+      "source": "https://www.artic.edu/iiif/2/564e2e3f-eb93-88a7-d265-8fea006facff/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Joseph_Mallord_William_Turner_-_Valley_of_Aosta%2C_Snowstorm%2C_Avalanche%2C_and_Thunderstorm_-_1947.513_-_Art_Institute_of_Chicago.jpg/1280px-Joseph_Mallord_William_Turner_-_Valley_of_Aosta%2C_Snowstorm%2C_Avalanche%2C_and_Thunderstorm_-_1947.513_-_Art_Institute_of_Chicago.jpg"
+    },
+    "venetian-glass-workers": {
+      "source": "https://www.artic.edu/iiif/2/8cdc812d-5db0-63a1-8579-eb64fc6884ca/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/John_Singer_Sargent_-_Venetian_Glass_Workers_-_1933.1217_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Venetian_Glass_Workers_-_1933.1217_-_Art_Institute_of_Chicago.jpg"
+    },
+    "view-of-delphi-with-a-procession": {
+      "source": "https://www.artic.edu/iiif/2/2e7e28aa-a77b-c7f8-852b-708c1171f928/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Claude_Lorrain_-_View_of_Delphi_with_a_Procession_-_1941.1020_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Lorrain_-_View_of_Delphi_with_a_Procession_-_1941.1020_-_Art_Institute_of_Chicago.jpg"
+    },
+    "view-of-saleve-near-geneva": {
+      "source": "https://www.artic.edu/iiif/2/b7e9650f-fe31-1206-ec54-8b2f019b8621/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Th%C3%A9odore_Rousseau_-_View_of_Saleve%2C_near_Geneva_-_2008.399_-_Art_Institute_of_Chicago.jpg/1280px-Th%C3%A9odore_Rousseau_-_View_of_Saleve%2C_near_Geneva_-_2008.399_-_Art_Institute_of_Chicago.jpg"
+    },
+    "village-in-brittany": {
+      "source": "https://www.artic.edu/iiif/2/43642ffb-2bd7-3f70-d6e6-3c0bee12d83c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Charles_Fran%C3%A7ois_Daubigny_-_Village_in_Brittany_-_1957.71_-_Art_Institute_of_Chicago.jpg/1280px-Charles_Fran%C3%A7ois_Daubigny_-_Village_in_Brittany_-_1957.71_-_Art_Institute_of_Chicago.jpg"
+    },
+    "vincent-van-gogh-painting-sunflowers": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_Vincent_van_Gogh_painting_sunflowers_-_Google_Art_Project.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Paul_Gauguin_-_Vincent_van_Gogh_painting_sunflowers_-_Google_Art_Project.jpg/1280px-Paul_Gauguin_-_Vincent_van_Gogh_painting_sunflowers_-_Google_Art_Project.jpg"
+    },
+    "violet-and-silver-the-deep-sea": {
+      "source": "https://www.artic.edu/iiif/2/5f663d6c-0121-a8ca-e875-896d9857a3f3/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/James_McNeill_Whistler_-_Violet_and_Silver_-_The_Deep_Sea_-_1955.743_-_Art_Institute_of_Chicago.jpg/1280px-James_McNeill_Whistler_-_Violet_and_Silver_-_The_Deep_Sea_-_1955.743_-_Art_Institute_of_Chicago.jpg"
+    },
+    "virgin-and-child-with-an-angel": {
+      "source": "https://www.artic.edu/iiif/2/b59cc3e9-a7c0-5aa1-1a22-bb472bb2e6d4/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sandro_Botticelli_-_Virgin_and_Child_with_an_Angel_-_1954.283_-_Art_Institute_of_Chicago.jpg/1280px-Sandro_Botticelli_-_Virgin_and_Child_with_an_Angel_-_1954.283_-_Art_Institute_of_Chicago.jpg"
+    },
+    "virgin-and-child-with-saints-dominic-and-hyacinth": {
+      "source": "https://www.artic.edu/iiif/2/19f0e672-2924-b42b-70af-d28ff46f23cc/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Giambattista_Tiepolo_-_Virgin_and_Child_with_Saints_Dominic_and_Hyacinth_-_1933.1099_-_Art_Institute_of_Chicago.jpg/1280px-Giambattista_Tiepolo_-_Virgin_and_Child_with_Saints_Dominic_and_Hyacinth_-_1933.1099_-_Art_Institute_of_Chicago.jpg"
+    },
+    "virgin-and-child-with-two-angels": {
+      "source": "https://www.artic.edu/iiif/2/eb49ab17-f2d9-275a-ee71-e8f0016b34aa/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Sandro_Botticelli_-_Virgin_and_Child_with_Two_Angels_-_1954.282_-_Art_Institute_of_Chicago.jpg/1280px-Sandro_Botticelli_-_Virgin_and_Child_with_Two_Angels_-_1954.282_-_Art_Institute_of_Chicago.jpg"
+    },
+    "vision-after-the-sermon": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin_-_Vision_of_the_Sermon_%28Jacob_Wrestling_with_the_Angel%29_-_NG_1643_-_National_Galleries_of_Scotland.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Paul_Gauguin_-_Vision_of_the_Sermon_%28Jacob_Wrestling_with_the_Angel%29_-_NG_1643_-_National_Galleries_of_Scotland.jpg/500px-Paul_Gauguin_-_Vision_of_the_Sermon_%28Jacob_Wrestling_with_the_Angel%29_-_NG_1643_-_National_Galleries_of_Scotland.jpg"
+    },
+    "water-carriers-on-the-nile": {
+      "source": "https://www.artic.edu/iiif/2/ffcef98d-6d38-dc75-65e6-cdff009f883c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/John_Singer_Sargent_-_Water_Carriers_on_the_Nile_-_1935.445_-_Art_Institute_of_Chicago.jpg/1280px-John_Singer_Sargent_-_Water_Carriers_on_the_Nile_-_1935.445_-_Art_Institute_of_Chicago.jpg"
+    },
+    "water-lilies-1906": {
+      "source": "https://www.artic.edu/iiif/2/3c27b499-af56-f0d5-93b5-a7f2f1ad5813/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1280px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg"
+    },
+    "water-lilies-setting-sun": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Water-Lilies,_Setting_Sun.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Monet_-_Water-Lilies%2C_Setting_Sun.jpg/1280px-Monet_-_Water-Lilies%2C_Setting_Sun.jpg"
+    },
+    "water-lily-pond": {
+      "source": "https://www.artic.edu/iiif/2/8534685d-1102-e1e3-e194-94f6e925e8b0/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Claude_Monet_-_Water_Lily_Pond_-_1933.441_-_Art_Institute_of_Chicago.jpg/1280px-Claude_Monet_-_Water_Lily_Pond_-_1933.441_-_Art_Institute_of_Chicago.jpg"
+    },
     "water-serpents-i": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg/1280px-Klimt_-_Wasserschlangen_I_%28Freundinnen%29.jpeg"
+    },
+    "watering-place-at-marly": {
+      "source": "https://www.artic.edu/iiif/2/ed7aa098-e5c9-04dd-b09c-3416d1c56854/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Alfred_Sisley_-_Watering_Place_at_Marly_-_1971.875_-_Art_Institute_of_Chicago.jpg/1280px-Alfred_Sisley_-_Watering_Place_at_Marly_-_1971.875_-_Art_Institute_of_Chicago.jpg"
+    },
+    "when-will-you-marry": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Paul_Gauguin%2C_Nafea_Faa_Ipoipo%3F_1892%2C_oil_on_canvas%2C_101_x_77_cm.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Paul_Gauguin%2C_Nafea_Faa_Ipoipo%3F_1892%2C_oil_on_canvas%2C_101_x_77_cm.jpg/1280px-Paul_Gauguin%2C_Nafea_Faa_Ipoipo%3F_1892%2C_oil_on_canvas%2C_101_x_77_cm.jpg"
+    },
+    "where-do-we-come-from": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_%281897-98%29.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_%281897-98%29.jpg/1280px-Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_%281897-98%29.jpg"
+    },
+    "wind-swept-sands": {
+      "source": "https://www.artic.edu/iiif/2/ff5e49d3-448f-2aba-4461-6e36c1dc7dfa/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/William_Merritt_Chase_-_Wind-Swept_Sands_-_1991.249_-_Art_Institute_of_Chicago.jpg/1280px-William_Merritt_Chase_-_Wind-Swept_Sands_-_1991.249_-_Art_Institute_of_Chicago.jpg"
+    },
+    "winter-scene": {
+      "source": "https://www.artic.edu/iiif/2/61c3e72f-b453-1ada-62a5-9539afbe0641/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Winter_Scene_-_1990.558_-_Art_Institute_of_Chicago.jpg/1280px-Francisco_Jos%C3%A9_de_Goya_y_Lucientes_-_Winter_Scene_-_1990.558_-_Art_Institute_of_Chicago.jpg"
+    },
+    "woman-and-child-at-the-well": {
+      "source": "https://www.artic.edu/iiif/2/a2ddbd89-d864-8877-37bc-cd3dce12c37c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Young-woman-and-child-at-the-well-1882.jpg/1280px-Young-woman-and-child-at-the-well-1882.jpg"
+    },
+    "woman-at-her-toilette": {
+      "source": "https://www.artic.edu/iiif/2/78c80988-6524-cec7-c661-a4c0a706d06f/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Berthe_Morisot_-_Woman_at_Her_Toilette_-_1924.127_-_Art_Institute_of_Chicago.jpg/1280px-Berthe_Morisot_-_Woman_at_Her_Toilette_-_1924.127_-_Art_Institute_of_Chicago.jpg"
+    },
+    "woman-bathing-her-feet-in-a-brook": {
+      "source": "https://www.artic.edu/iiif/2/5ccaee46-a1a0-5035-821c-0547aa35c070/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Fodbad.jpg/1280px-Fodbad.jpg"
+    },
+    "woman-before-an-aquarium": {
+      "source": "https://www.artic.edu/iiif/2/d0e36029-27fc-bf4e-357a-55cfbaf7bdfd/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Femme_devant_un_aquarium%2C_par_Henri_Matisse.jpg/500px-Femme_devant_un_aquarium%2C_par_Henri_Matisse.jpg"
+    },
+    "woman-feeding-chickens": {
+      "source": "https://www.artic.edu/iiif/2/82224b5e-42bd-cb6e-67c6-ff42e858cac9/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Jean_Fran%C3%A7ois_Millet_-_Woman_Feeding_Chickens_-_1894.1064_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_Woman_Feeding_Chickens_-_1894.1064_-_Art_Institute_of_Chicago.jpg"
+    },
+    "woman-in-a-garden": {
+      "source": "https://www.artic.edu/iiif/2/5edb357d-2e8f-8673-d9e8-4b1150af3895/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg/1280px-Berthe_Morisot_-_Woman_in_a_Garden_-_1999.363_-_Art_Institute_of_Chicago.jpg"
+    },
+    "woman-mending": {
+      "source": "https://www.artic.edu/iiif/2/132b782d-54e6-70e1-18f9-211468c09099/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Kvinde_der_lapper.jpg/1280px-Kvinde_der_lapper.jpg"
+    },
+    "woman-on-rose-divan": {
+      "source": "https://www.artic.edu/iiif/2/65e58fc4-4dd1-7149-b76b-94547745bece/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Femme_au_divan_rose%2C_par_Henri_Matisse.jpg/500px-Femme_au_divan_rose%2C_par_Henri_Matisse.jpg"
+    },
+    "woman-reading": {
+      "source": "https://www.artic.edu/iiif/2/fd991fea-0c13-8444-7879-aba467f1d9db/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/%C3%89douard_Manet_-_Woman_Reading_-_1933.435_-_Art_Institute_of_Chicago.jpg/1280px-%C3%89douard_Manet_-_Woman_Reading_-_1933.435_-_Art_Institute_of_Chicago.jpg"
+    },
+    "wooded-landscape": {
+      "source": "https://www.artic.edu/iiif/2/97fe1136-e38d-70b2-336b-ba81cd6b044c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Gustave_Courbet_-_Wooded_Landscape_-_1968.306_-_Art_Institute_of_Chicago.jpg/1280px-Gustave_Courbet_-_Wooded_Landscape_-_1968.306_-_Art_Institute_of_Chicago.jpg"
+    },
+    "words-of-the-devil": {
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Words_of_the_Devil.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Words_of_the_Devil.jpg/500px-Words_of_the_Devil.jpg"
+    },
+    "yellow-dancers-in-the-wings": {
+      "source": "https://www.artic.edu/iiif/2/8fe022ba-e358-5cda-aa70-d96edd0b4f20/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Hilaire_Germain_Edgar_Degas_-_Yellow_Dancers_%28In_the_Wings%29_-_1963.923_-_Art_Institute_of_Chicago.jpg/1280px-Hilaire_Germain_Edgar_Degas_-_Yellow_Dancers_%28In_the_Wings%29_-_1963.923_-_Art_Institute_of_Chicago.jpg"
+    },
+    "yeosan-chodangdo": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/정선_필_여산초당도.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/%EC%A0%95%EC%84%A0_%ED%95%84_%EC%97%AC%EC%82%B0%EC%B4%88%EB%8B%B9%EB%8F%84.jpg/500px-%EC%A0%95%EC%84%A0_%ED%95%84_%EC%97%AC%EC%82%B0%EC%B4%88%EB%8B%B9%EB%8F%84.jpg"
+    },
+    "young-bull": {
+      "source": "https://www.artic.edu/iiif/2/982b219e-8c76-6870-23a1-292dcbb4347a/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Albrecht_D%C3%BCrer%2C_Young_Bull_%28Artic_1965.408%29.jpg/1280px-Albrecht_D%C3%BCrer%2C_Young_Bull_%28Artic_1965.408%29.jpg"
+    },
+    "young-girl-with-hat": {
+      "source": "https://www.artic.edu/iiif/2/12731595-67a3-dc3c-efa8-29d75b9cd315/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Berthe_Morisot_-_Young_Girl_with_Hat_-_1964.214_-_Art_Institute_of_Chicago.jpg/1280px-Berthe_Morisot_-_Young_Girl_with_Hat_-_1964.214_-_Art_Institute_of_Chicago.jpg"
+    },
+    "young-man-lying-on-a-grave": {
+      "source": "https://www.artic.edu/iiif/2/0817d485-f600-6ef8-5bcb-a26ef7ecdadb/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Caspar_David_Friedrich_-_Knabe_auf_einem_Grab_schlafend.jpg/960px-Caspar_David_Friedrich_-_Knabe_auf_einem_Grab_schlafend.jpg"
+    },
+    "young-peasant-having-her-coffee": {
+      "source": "https://www.artic.edu/iiif/2/335a59a4-3f5b-b9db-b8e8-861467d211ef/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Young_Peasant_Having_Her_Coffee.jpg/1280px-Young_Peasant_Having_Her_Coffee.jpg"
+    },
+    "young-sick-bacchus": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Young_Sick_Bacchus-Caravaggio_(1593).jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Young_Sick_Bacchus-Caravaggio_%281593%29.jpg/1280px-Young_Sick_Bacchus-Caravaggio_%281593%29.jpg"
+    },
+    "young-spartan-girls-challenging-boys": {
+      "source": "https://www.artic.edu/iiif/2/ca2932b4-6c0c-5482-2ae5-8b74926d7b73/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hilaire_Germain_Edgar_Degas_-_Young_Spartan_Girls_Challenging_Boys_-_1961.334_-_Art_Institute_of_Chicago.jpg/1280px-Hilaire_Germain_Edgar_Degas_-_Young_Spartan_Girls_Challenging_Boys_-_1961.334_-_Art_Institute_of_Chicago.jpg"
+    },
+    "young-woman": {
+      "source": "https://www.artic.edu/iiif/2/681c9b51-6682-3f8c-dac8-ad250ed82240/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Jean_Fran%C3%A7ois_Millet_-_Young_Woman_-_1922.415_-_Art_Institute_of_Chicago.jpg/1280px-Jean_Fran%C3%A7ois_Millet_-_Young_Woman_-_1922.415_-_Art_Institute_of_Chicago.jpg"
+    },
+    "young-woman-on-the-beach": {
+      "source": "https://www.artic.edu/iiif/2/525b5016-d00c-8d4e-ae8a-de45ca076f17/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Edvard_Munch_-_Girl_at_the_Beach.jpg/500px-Edvard_Munch_-_Girl_at_the_Beach.jpg"
+    },
+    "young-woman-sewing": {
+      "source": "https://www.artic.edu/iiif/2/147e3ce7-1c08-fa84-57f7-f59d4ec90d3c/full/843,/0/default.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pierre-Auguste_Renoir_-_Young_Woman_Sewing_-_1933.452_-_Art_Institute_of_Chicago.jpg/1280px-Pierre-Auguste_Renoir_-_Young_Woman_Sewing_-_1933.452_-_Art_Institute_of_Chicago.jpg"
+    },
+    "yuksangmyodo": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/육상묘도.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%EC%9C%A1%EC%83%81%EB%AC%98%EB%8F%84.jpg/500px-%EC%9C%A1%EC%83%81%EB%AC%98%EB%8F%84.jpg"
     }
   },
   "artists": {
+    "caravaggio": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild-Ottavio_Leoni,_Caravaggio.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bild-Ottavio_Leoni%2C_Caravaggio.jpg/960px-Bild-Ottavio_Leoni%2C_Caravaggio.jpg"
+    },
+    "claude-monet": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_1899_Nadar_crop.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_1899_Nadar_crop.jpg/1280px-Claude_Monet_1899_Nadar_crop.jpg"
+    },
     "egon-schiele": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Egon_Schiele_photo.jpg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Egon_Schiele_photo.jpg/960px-Egon_Schiele_photo.jpg"
@@ -240,6 +1792,22 @@
     "gustav-klimt": {
       "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg",
       "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg/250px-Gustav_Klimt_portrait_by_Moritz_N%C3%A4hr.jpeg"
+    },
+    "jeong-seon": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Seon-Taking_a_reast_after_reading_books-1.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Jeong_Seon-Taking_a_reast_after_reading_books-1.jpg/1280px-Jeong_Seon-Taking_a_reast_after_reading_books-1.jpg"
+    },
+    "kim-hong-do": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Hongdo.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kim_Hongdo.jpg/500px-Kim_Hongdo.jpg"
+    },
+    "paul-cezanne": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-portrait_by_Paul_C%C3%A9zanne.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Self-portrait_by_Paul_C%C3%A9zanne.jpg/1280px-Self-portrait_by_Paul_C%C3%A9zanne.jpg"
+    },
+    "paul-gauguin": {
+      "source": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Gauguin_1891.png",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Paul_Gauguin_1891.png/1280px-Paul_Gauguin_1891.png"
     }
   }
 }

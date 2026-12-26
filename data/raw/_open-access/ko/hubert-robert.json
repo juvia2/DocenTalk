@@ -101,10 +101,6 @@
       "title": "떠돌이 악사들",
       "description": null
     },
-    "the-nest-robber": {
-      "title": "둥지 도둑",
-      "description": null
-    },
     "vaulted-staircase": {
       "title": "둥근 천장의 계단",
       "description": "아치형 문 위 판의 글귀는 1770~1779년 파리에 머물며 로베르에게 기념비적인 그림 연작을 주문한 러시아 후원자 알렉산드르 세르게예비치 스트로가노프 백작을 가리키는 것으로 보인다."
@@ -139,6 +135,10 @@
     },
     "statue-of-abundance-recto": {
       "title": "풍요의 여신상(앞면)",
+      "description": null
+    },
+    "a-decorative-sculpture-with-a-woman-seen-from-behind": {
+      "title": "뒤에서 본 여인이 있는 장식 조각",
       "description": null
     }
   }

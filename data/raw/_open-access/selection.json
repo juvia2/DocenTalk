@@ -2347,9 +2347,10 @@
    "print": 0,
    "other": 1,
    "highlights": 0,
-   "eligible": true,
-   "status": "master",
-   "picked": 1
+   "eligible": false,
+   "status": "not-eligible",
+   "picked": 0,
+   "note": "2026-12-25 유일한 작품이 AIC 이미지(외부 차단)이고 Commons 사본도 없어 제외"
   },
   {
    "slug": "gian-lorenzo-bernini",

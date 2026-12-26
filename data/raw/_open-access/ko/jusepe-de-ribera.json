@@ -52,10 +52,6 @@
       "title": "남자의 머리",
       "description": null
     },
-    "a-group-of-figures": {
-      "title": "인물 무리",
-      "description": null
-    },
     "study-for-a-crucifixion-of-st-peter": {
       "title": "성 베드로의 십자가형 습작",
       "description": null
@@ -82,14 +78,6 @@
     },
     "unidentified-scene-figures-watching-a-fallen-giant-and-another-figure-levitating": {
       "title": "알 수 없는 장면, 쓰러진 거인과 공중에 뜬 인물을 바라보는 사람들",
-      "description": null
-    },
-    "cupid-punishing-a-satyr": {
-      "title": "사티로스를 벌하는 큐피드",
-      "description": null
-    },
-    "silenus-at-the-wine-vat": {
-      "title": "포도주 통 앞의 실레노스",
       "description": null
     },
     "silenus": {
@@ -132,16 +120,28 @@
       "title": "최후의 심판 나팔 소리를 듣는 성 히에로니무스",
       "description": null
     },
-    "drunken-silenus": {
-      "title": "술 취한 실레노스",
+    "the-martyrdom-of-st-bartholomew": {
+      "title": "성 바르톨로메오의 순교",
       "description": null
     },
-    "st-jerome-hearing-the-trumpet-of-the-last-judgment": {
-      "title": "최후의 심판 나팔 소리를 듣는 성 히에로니무스",
+    "the-penitent-st-peter": {
+      "title": "참회하는 성 베드로",
       "description": null
     },
-    "saint-jerome-listening-to-the-trumpet-of-the-last-judgment": {
-      "title": "최후의 심판 나팔 소리에 귀 기울이는 성 히에로니무스",
+    "virgil": {
+      "title": "베르길리우스",
+      "description": null
+    },
+    "drunken-silenus-holding-a-cup-aloft-into-which-a-satyr-pours-wine": {
+      "title": "잔을 높이 든 술 취한 실레노스와 포도주를 따르는 사티로스",
+      "description": null
+    },
+    "large-grotesque-head": {
+      "title": "큰 그로테스크 머리",
+      "description": null
+    },
+    "the-poet-standing-crowned-with-laurel-leaning-on-a-stone": {
+      "title": "월계관을 쓰고 돌에 기대어 선 시인",
       "description": null
     }
   }

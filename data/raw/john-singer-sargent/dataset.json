@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2-draft",
  "record_status": "draft_requires_human_review",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
  "default_content_rights": {
   "applies_to": [
@@ -585,28 +585,6 @@
    "description_basis": null
   },
   {
-   "slug": "under-the-cypress-trees-at-corfu",
-   "artist_slug": "john-singer-sargent",
-   "movement_slug": "realism",
-   "title": "코르푸의 사이프러스나무 아래",
-   "title_en": "Under the Cypress Trees at Corfu",
-   "year_label": "1909",
-   "year_start": 1909,
-   "medium": "Oil on canvas",
-   "dimensions": "74.9 × 94 cm (29 1/2 × 37 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/0ecffa20-c6fd-84be-7ac6-3bf5e4373f2e/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/234960",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "2020.318",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/234960",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Gift of Jamee J. and Marshall Field",
-   "description_basis": null
-  },
-  {
    "slug": "alpine-pool",
    "artist_slug": "john-singer-sargent",
    "movement_slug": "realism",
@@ -692,6 +670,28 @@
    "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/12052",
    "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
    "credit_line": "Harris Brisbane Dick Fund, 1917",
+   "description_basis": null
+  },
+  {
+   "slug": "cliffs-at-deir-el-bahri-egypt",
+   "artist_slug": "john-singer-sargent",
+   "movement_slug": "realism",
+   "title": "이집트 데이르엘바흐리의 절벽",
+   "title_en": "Cliffs at Deir el Bahri, Egypt",
+   "year_label": "1890–91",
+   "year_start": 1890,
+   "medium": "Oil on canvas",
+   "dimensions": "34.9 x 62.9 cm",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "description": null,
+   "image_url": "https://images.metmuseum.org/CRDImages/ad/web-large/DT212014.jpg",
+   "image_source_url": "http://www.metmuseum.org/art/collection/search/12061",
+   "image_license": "CC0 1.0 · The Metropolitan Museum of Art",
+   "is_featured": false,
+   "object_number": "50.130.24",
+   "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/12061",
+   "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
+   "credit_line": "Gift of Mrs. Francis Ormond, 1950",
    "description_basis": null
   }
  ],

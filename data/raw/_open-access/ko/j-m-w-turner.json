@@ -12,7 +12,7 @@
     "source_url": "https://clevelandart.org/art/1942.647",
     "source_name": "클리블랜드 미술관"
   },
-  "aliases": ["터너", "윌리엄 터너", "조지프 맬러드 윌리엄 터너", "J. M. W. 터너", "조지프 말로드 윌리엄 터너","Joseph Mallord William Turner", "J. M. W. Turner", "William Turner"],
+  "aliases": ["터너", "윌리엄 터너", "조지프 맬러드 윌리엄 터너", "J. M. W. 터너", "조지프 말로드 윌리엄 터너", "Joseph Mallord William Turner", "J. M. W. Turner", "William Turner"],
   "confusable": [],
   "artworks": {
     "fishing-boats-with-hucksters-bargaining-for-fish": {"title": "생선을 흥정하는 행상인과 어선", "description": null},
@@ -37,13 +37,13 @@
     "tewkesbury-abbey-no-2": {"title": "튜크스베리 수도원 2", "description": null},
     "oberwesel": {"title": "오버베젤", "description": null},
     "a-waterfall": {"title": "폭포", "description": null},
-    "view-of-lucerne": {"title": "루체른 풍경", "description": null},
-    "sunset-and-moonrise": {"title": "해넘이와 달돋이", "description": null},
-    "view-in-the-st-gotthard-pass-switzerland": {"title": "스위스 장크트고트하르트 고개 풍경", "description": null},
-    "st-peter-s-seen-through-the-porta-angelica": {"title": "포르타 안젤리카 너머로 본 성 베드로 대성당", "description": null},
-    "scenes-on-the-kibble-near-little-milton-hall-lancashire": {"title": "랭커셔 리틀 밀턴 홀 근처 키블강 풍경", "description": null},
-    "gurnet-s-head": {"title": "거닛스 헤드", "description": null},
     "hereford-cathedral": {"title": "헤리퍼드 대성당", "description": null},
-    "chatel-argent-and-the-val-d-aosta-from-above-villeneuve": {"title": "빌뇌브 위에서 본 샤텔아르장과 아오스타 계곡", "description": null}
+    "chatel-argent-and-the-val-d-aosta-from-above-villeneuve": {"title": "빌뇌브 위에서 본 샤텔아르장과 아오스타 계곡", "description": null},
+    "the-fort-of-l-esseillon-val-de-la-maurienne-france": {"title": "프랑스 모리엔 계곡의 레세용 요새", "description": null},
+    "view-of-london-from-greenwich": {"title": "그리니치에서 본 런던", "description": null},
+    "dark-prison-carcere-oscura": {"title": "어두운 감옥", "description": null},
+    "jason": {"title": "이아손", "description": null},
+    "the-bridge-in-middle-distance": {"title": "중경의 다리", "description": null},
+    "junction-of-severn-and-wye": {"title": "세번강과 와이강이 만나는 곳", "description": null}
   }
 }

@@ -8,7 +8,7 @@
   "summary": "귀스타브 도레(1832~1883)는 스트라스부르에서 태어나 파리에서 세상을 떠난 프랑스의 삽화가이자 화가, 판화가, 조각가이다. 단테, 세르반테스, 위고, 밀턴의 서사 문학에 붙인 삽화로 가장 잘 알려졌다. 1872년부터는 런던 빈민가의 가혹한 모습을 판화로 기록했고, 라퐁텐 우화 삽화로도 이름을 높였다.",
   "bio": {
     "title": "귀스타브 도레의 생애와 작품 세계",
-    "content": "귀스타브 도레는 1832년 스트라스부르에서 태어나 1883년 파리에서 세상을 떠난 프랑스 미술가이다. 삽화가이자 화가, 판화가, 수채화가, 조각가로 활동했고 풍경도 그렸다. 단테, 세르반테스, 위고, 밀턴의 서사 문학과 발자크 같은 당대 작가의 글에 붙인 삽화로 가장 잘 알려졌다. 1872년부터는 런던 빈민가의 형편을 기록하기 시작했는데, 극적인 세부가 가득한 이 판화들은 가혹하고 악몽 같은 세계를 보여 준다. 클리블랜드 미술관은 그의 작품이 반 고흐와 이후 상징주의자들에게 영향을 주었다고 설명한다.\n\n그는 여러 책과 정기간행물에 그림을 실은 다작의 삽화가였다. 1863년판 돈키호테를 위해 많은 삽화를 그렸고, 스페인 곳곳을 오래 돌아본 뒤 프랑스 여행 잡지 르 투르 뒤 몽드에 스페인 문화를 담은 그림을 약 10년에 걸쳐 연재했다. 1867년 프랑스에서 처음 나온 라퐁텐 우화 삽화도 그의 명성을 높였다. 클리블랜드 미술관은 도레를 1800년대 중반에 가장 성공하고 다재다능했던 삽화가 가운데 한 사람으로 꼽는다.\n\n여기 실린 30점 가운데 유화는 알프스 풍경과 돈키호테 장면 두 점이고, 1855년의 석판화 한 점을 빼면 나머지 27점은 드로잉이다. 1848~1849년 무렵의 거리 풍경부터 1881년의 수채화 요정의 나라까지, 연필과 펜, 담채, 흰 구아슈를 쓴 그림이 많다. 주제는 알프스와 스코틀랜드 풍경, 런던 뒷골목, 성경 장면과 랜슬롯 경 이야기, 보불전쟁과 관련된 자유의 우의까지 넓다.",
+    "content": "귀스타브 도레는 1832년 스트라스부르에서 태어나 1883년 파리에서 세상을 떠난 프랑스 미술가이다. 삽화가이자 화가, 판화가, 수채화가, 조각가로 활동했고 풍경도 그렸다. 단테, 세르반테스, 위고, 밀턴의 서사 문학과 발자크 같은 당대 작가의 글에 붙인 삽화로 가장 잘 알려졌다. 1872년부터는 런던 빈민가의 형편을 기록하기 시작했는데, 극적인 세부가 가득한 이 판화들은 가혹하고 악몽 같은 세계를 보여 준다. 클리블랜드 미술관은 그의 작품이 반 고흐와 이후 상징주의자들에게 영향을 주었다고 설명한다.\n\n그는 여러 책과 정기간행물에 그림을 실은 다작의 삽화가였다. 1863년판 돈키호테를 위해 많은 삽화를 그렸고, 스페인 곳곳을 오래 돌아본 뒤 프랑스 여행 잡지 르 투르 뒤 몽드에 스페인 문화를 담은 그림을 약 10년에 걸쳐 연재했다. 1867년 프랑스에서 처음 나온 라퐁텐 우화 삽화도 그의 명성을 높였다. 클리블랜드 미술관은 도레를 1800년대 중반에 가장 성공하고 다재다능했던 삽화가 가운데 한 사람으로 꼽는다.\n\n여기 실린 30점 가운데 유화는 알프스 풍경과 돈키호테 장면 두 점이고, 석판화 다섯 점과 목판에 그린 그림 한 점을 빼면 나머지 22점은 드로잉이다. 1848~1849년 무렵의 거리 풍경부터 1876년의 수채화 나무와 바위가 있는 알프스 계곡까지, 연필과 펜, 담채, 흰 구아슈를 쓴 그림이 많다. 주제는 알프스 풍경, 런던 뒷골목, 성경 장면과 돈키호테 이야기, 보불전쟁과 관련된 자유의 우의까지 넓다.",
     "source_url": "https://clevelandart.org/art/2018.1066",
     "source_name": "클리블랜드 미술관"
   },
@@ -28,10 +28,6 @@
     },
     "don-quixote-and-sancho-panza-entertained-by-basil-and-quiteria": {
       "title": "바실리오와 키테리아의 환대를 받는 돈키호테와 산초 판사",
-      "description": null
-    },
-    "scottish-landscape": {
-      "title": "스코틀랜드 풍경",
       "description": null
     },
     "sancho-panza": {
@@ -78,30 +74,6 @@
       "title": "기절하는 여인이 있는 극적인 장면",
       "description": null
     },
-    "fairy-land": {
-      "title": "요정의 나라",
-      "description": null
-    },
-    "sir-lancelot-approaching-the-castle-of-astolat": {
-      "title": "애스톨랏 성에 다가가는 랜슬롯 경",
-      "description": null
-    },
-    "the-calling-of-samuel": {
-      "title": "사무엘을 부르심",
-      "description": null
-    },
-    "the-princess-is-held-captive": {
-      "title": "사로잡힌 공주",
-      "description": null
-    },
-    "soldiers-under-a-tree": {
-      "title": "나무 아래의 병사들",
-      "description": null
-    },
-    "the-giants-are-captured": {
-      "title": "붙잡힌 거인들",
-      "description": null
-    },
     "sketch-for-the-wolf-turned-shepherd-recto-sketch-of-hunting-scene-verso": {
       "title": "양치기가 된 늑대를 위한 스케치(앞면), 사냥 장면 스케치(뒷면)",
       "description": null
@@ -138,8 +110,36 @@
       "title": "바덴바덴에서 도박하는 폴린 비아르도",
       "description": null
     },
-    "la-rue-de-la-vieille-lanterne-the-suicide-of-gerard-de-nerval": {
+    "bijeenkomst-van-oorspronkelijke-amerikanen-in-een-bos": {
+      "title": "숲속에 모인 아메리카 원주민들",
+      "description": null
+    },
+    "gevecht-tussen-ridders-en-reuzen": {
+      "title": "기사와 거인의 싸움",
+      "description": null
+    },
+    "street-scene": {
+      "title": "거리 풍경",
+      "description": null
+    },
+    "rue-de-la-vieille-lanterne-the-suicide-of-gerard-de-nerval": {
       "title": "비에유 랑테른 거리, 제라르 드 네르발의 자살",
+      "description": null
+    },
+    "musical-works-of-ernest-dore-souvenir-of-alsace-alsatian-dance-title-page": {
+      "title": "에르네스트 도레 음악 작품집 알자스의 추억 중 알자스 춤 표지",
+      "description": null
+    },
+    "sardinian-officer": {
+      "title": "사르데냐 장교",
+      "description": null
+    },
+    "the-breaking-ice-souvenir-of-norway": {
+      "title": "깨지는 얼음, 노르웨이의 추억",
+      "description": null
+    },
+    "a-rider-and-a-dead-horse-in-a-landscape": {
+      "title": "풍경 속 기수와 죽은 말",
       "description": null
     }
   }

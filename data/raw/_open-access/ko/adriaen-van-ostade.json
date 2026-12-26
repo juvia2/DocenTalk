@@ -8,7 +8,7 @@
   "summary": "아드리안 판 오스타더(1610~1685)는 하를럼에서 태어나 하를럼에서 세상을 떠난 네덜란드 화가이자 판화가이다. 풍속화와 초상화를 그렸고 에칭과 수채 소묘도 남겼으며 판화 출판인으로도 일했다. 여기 실린 작품은 여관과 오두막, 문간의 농부들을 그린 그림과 에칭이 대부분이다.",
   "bio": {
     "title": "아드리안 판 오스타더의 생애와 작품 세계",
-    "content": "아드리안 판 오스타더는 1610년 네덜란드 하를럼에서 태어나 1685년 같은 도시에서 세상을 떠났다. 게티 연구소의 기록 가운데 일부는 몰년을 1684년으로 적고 있다. 그는 유화를 그린 화가이자 소묘가, 에칭 판화가였고 풍속화와 초상화를 그렸으며 수채화가로도 기록되어 있다. 직접 판화를 펴내는 출판인으로도 일했다.\n\n여기 실린 30점은 유화 4점, 소묘 9점, 판화 17점이다. 유화는 1650년대부터 1674년 사이의 작품으로, 여관에서 흥겨워하는 사람들, 선술집 풍경, 오두막 앞뜰, 창가에서 맥주잔을 든 남자처럼 술집과 시골집을 무대로 한다. 판화는 모두 에칭이며 많은 경우 드라이포인트로 손질했고, 1647년 무렵부터 1679년 사이에 만들어졌다. 실 잣는 여인, 돼지 잡는 사람들, 나팔을 부는 빵장수, 칼싸움하는 농부들, 문간에 선 농부 부부처럼 마을 사람들의 일과 놀이, 다툼을 한 장면씩 담았다.\n\n소묘는 펜과 갈색 잉크에 담채를 더한 것이 많고, 붉은 분필이나 검은 분필, 파스텔을 쓴 습작도 있다. 1673년 작 직조공의 오두막에서 소식 읽기는 펜 소묘에 수채와 흰색 하이라이트를 더하고 금색 테두리 선까지 그은 완성작이다. 여관에서 싸우는 농부들, 구두장이, 인형을 든 어머니와 아이처럼 판화와 같은 주제를 다룬 소묘도 함께 실려 있어, 그림과 판화 모두에서 농촌 사람들의 일상을 꾸준히 다룬 것을 볼 수 있다.",
+    "content": "아드리안 판 오스타더는 1610년 네덜란드 하를럼에서 태어나 1685년 같은 도시에서 세상을 떠났다. 게티 연구소의 기록 가운데 일부는 몰년을 1684년으로 적고 있다. 그는 유화를 그린 화가이자 소묘가, 에칭 판화가였고 풍속화와 초상화를 그렸으며 수채화가로도 기록되어 있다. 직접 판화를 펴내는 출판인으로도 일했다.\n\n여기 실린 30점은 유화 3점, 소묘 8점, 판화 19점이다. 유화는 1660년대 초부터 1674년 사이의 작품으로, 여관에서 흥겨워하는 사람들, 선술집 풍경, 오두막 앞뜰처럼 술집과 시골집을 무대로 한다. 판화는 모두 에칭이며 많은 경우 드라이포인트로 손질했고, 1647년 무렵부터 1679년 사이에 만들어졌다. 농가 앞문 밖에서 실 잣는 여인, 문간에서 안경을 파는 행상, 나팔을 부는 빵장수, 칼싸움하는 농부들, 문간에 선 농부 부부처럼 마을 사람들의 일과 놀이, 다툼을 한 장면씩 담았다.\n\n소묘는 펜과 갈색 잉크에 담채를 더한 것이 많고, 붉은 분필이나 검은 분필, 파스텔을 쓴 습작도 있다. 1673년 작 직조공의 오두막에서 소식 읽기는 펜 소묘에 수채와 흰색 하이라이트를 더하고 금색 테두리 선까지 그은 완성작이다. 여관에서 싸우는 농부들, 구두장이, 인형을 든 어머니와 아이처럼 판화와 같은 주제를 다룬 소묘도 함께 실려 있어, 그림과 판화 모두에서 농촌 사람들의 일상을 꾸준히 다룬 것을 볼 수 있다.",
     "source_url": "http://vocab.getty.edu/page/ulan/500021654",
     "source_name": "게티 연구소 ULAN"
   },
@@ -17,20 +17,15 @@
   "artworks": {
     "reading-the-news-at-the-weavers-cottage": {"title": "직조공의 오두막에서 소식 읽기", "description": null},
     "merrymakers-in-an-inn": {"title": "여관에서 흥겨워하는 사람들", "description": null},
-    "man-with-a-tankard-at-a-window": {"title": "창가에서 맥주잔을 든 남자", "description": null},
     "the-cottage-dooryard": {"title": "오두막 앞뜰", "description": null},
     "tavern-scene": {"title": "선술집 풍경", "description": null},
     "two-peasants-drinking": {"title": "술 마시는 두 농부", "description": null},
-    "sketches-of-peasants-playing-dice-and-skating-sketch-of-boy-on-sled": {"title": "주사위 놀이와 스케이트를 하는 농부들, 썰매 탄 소년 스케치", "description": null},
     "mother-and-child-with-a-doll": {"title": "인형을 든 어머니와 아이", "description": null},
     "study-of-a-standing-peasant": {"title": "서 있는 농부 습작", "description": null},
     "the-cobbler": {"title": "구두장이", "description": null},
     "interior-with-peasants": {"title": "농부들이 있는 실내", "description": null},
     "head-of-a-bearded-man-in-a-hat": {"title": "모자 쓴 수염 난 남자의 머리", "description": null},
     "peasants-fighting-in-an-inn": {"title": "여관에서 싸우는 농부들", "description": null},
-    "the-woman-spinning": {"title": "실 잣는 여인", "description": null},
-    "village-romance": {"title": "시골의 연애", "description": null},
-    "the-pigkillers": {"title": "돼지 잡는 사람들", "description": null},
     "baker-sounding-his-horn": {"title": "나팔을 부는 빵장수", "description": null},
     "bust-of-a-peasant-in-a-pointed-fur-cap": {"title": "뾰족한 털모자를 쓴 농부의 흉상", "description": null},
     "peasant-at-a-window-holding-a-pipe-and-a-jug": {"title": "파이프와 주전자를 들고 창가에 선 농부", "description": null},
@@ -44,6 +39,11 @@
     "interior-of-a-barn-with-a-peasant-woman-at-work": {"title": "일하는 농부 여인이 있는 헛간 내부", "description": null},
     "peasant-couple-walking": {"title": "걷는 농부 부부", "description": null},
     "two-peasants-outside-a-house-the-woman-winding-wool": {"title": "집 밖의 두 농부, 털실을 감는 여인", "description": null},
-    "landscape-with-a-bridge-and-two-fishermen": {"title": "다리와 두 어부가 있는 풍경", "description": null}
+    "landscape-with-a-bridge-and-two-fishermen": {"title": "다리와 두 어부가 있는 풍경", "description": null},
+    "street-vendor-selling-spectacles-at-the-door": {"title": "문간에서 안경을 파는 행상", "description": null},
+    "smoker-on-a-stool-conversing-with-a-cobbler-at-work": {"title": "일하는 구두장이와 이야기하는 걸상 위의 담배 피우는 남자", "description": null},
+    "farmstead-wtih-a-peasant-family-outside-the-front-door-the-woman-spinning": {"title": "농가 앞문 밖의 농부 가족, 실 잣는 여인", "description": null},
+    "painter-in-his-studio": {"title": "작업실의 화가", "description": null},
+    "peasant-family-in-an-interior-wtih-the-father-feeding-a-child": {"title": "아이에게 음식을 먹이는 아버지가 있는 농부 가족의 실내", "description": null}
   }
 }

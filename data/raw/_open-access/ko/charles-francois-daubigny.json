@@ -106,10 +106,6 @@
       "title": "오리가 있는 풍경",
       "description": null
     },
-    "marsh-and-screen-of-trees": {
-      "title": "늪과 늘어선 나무들",
-      "description": null
-    },
     "the-oak-tree-and-the-reed": {
       "title": "떡갈나무와 갈대",
       "description": "라퐁텐의 우화 떡갈나무와 갈대를 그린 소묘로, 거센 북풍에 뿌리째 뽑힌 떡갈나무에 초점을 맞추었다. 왼쪽에서 밀려오는 짙푸른 구름과 회색 담채의 사선이 몰아치는 비를 나타낸다."
@@ -122,24 +118,28 @@
       "title": "숲속 연못",
       "description": null
     },
-    "landscape-with-a-rainbow": {
-      "title": "무지개가 있는 풍경",
+    "the-search-for-an-inn": {
+      "title": "여관 찾기",
       "description": null
     },
-    "two-sketches-of-oxen-hauling-a-log": {
-      "title": "통나무를 끄는 소 스케치 두 점",
+    "moonlight": {
+      "title": "달빛",
       "description": null
     },
-    "two-sketches-of-an-ox-cart": {
-      "title": "소달구지 스케치 두 점",
+    "rocky-landscape": {
+      "title": "바위 풍경",
       "description": null
     },
-    "path-in-the-woods": {
-      "title": "숲속 오솔길",
+    "landscape-in-a-storm": {
+      "title": "폭풍 속 풍경",
       "description": null
     },
-    "sketches-the-hotel-de-ville-tours-and-a-girl-playing-recto-stork-verso": {
-      "title": "투르 시청과 노는 소녀 스케치, 뒷면은 황새",
+    "country-road-landscape-with-trees-recto-landscape-with-trees-verso": {
+      "title": "나무가 있는 시골길 풍경, 뒷면은 나무가 있는 풍경",
+      "description": null
+    },
+    "landscape-along-a-river": {
+      "title": "강을 따라 펼쳐진 풍경",
       "description": null
     }
   }

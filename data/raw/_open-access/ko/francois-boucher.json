@@ -100,20 +100,12 @@
       "title": "군주를 위한 기념비 습작",
       "description": null
     },
-    "boy-with-a-carrot": {
-      "title": "당근을 든 소년",
-      "description": null
-    },
     "study-of-a-triton": {
       "title": "트리톤 습작",
       "description": null
     },
     "academic-study-of-a-reclining-male-nude": {
       "title": "누워 있는 남성 누드 아카데미 습작",
-      "description": null
-    },
-    "study-of-a-draped-woman-leaning-on-a-pedestal": {
-      "title": "받침대에 기댄 옷 입은 여인 습작",
       "description": null
     },
     "fountain-with-two-tritons-blowing-conch-shells": {
@@ -142,6 +134,14 @@
     },
     "tete-a-tete": {
       "title": "단둘이",
+      "description": null
+    },
+    "aurora-and-cephalus": {
+      "title": "아우로라와 케팔로스",
+      "description": null
+    },
+    "venus-appuyee-sur-son-cher-adonis": {
+      "title": "사랑하는 아도니스에게 기댄 비너스",
       "description": null
     }
   }

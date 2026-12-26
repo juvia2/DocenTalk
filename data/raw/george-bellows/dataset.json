@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2-draft",
  "record_status": "draft_requires_human_review",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
  "default_content_rights": {
   "applies_to": [
@@ -144,28 +144,6 @@
    "image_api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/480553",
    "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
    "credit_line": "Gift of Hugo Reisinger, 1911",
-   "description_basis": null
-  },
-  {
-   "slug": "dance-at-insane-asylum",
-   "artist_slug": "george-bellows",
-   "movement_slug": "ashcan-school",
-   "title": "정신병원의 춤",
-   "title_en": "Dance at Insane Asylum",
-   "year_label": "1907",
-   "year_start": 1907,
-   "medium": "Charcoal, with stumping, pen and black ink, brown crayon, and touches of white chalk on ivory wove paper",
-   "dimensions": "48 × 63 cm (18 15/16 × 24 13/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/5f13adfe-6944-5963-f114-b69aa21dfeef/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/22800",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1936.223",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/22800",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Charles H. and Mary F. S. Worcester Collection",
    "description_basis": null
   },
   {
@@ -697,6 +675,28 @@
    "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/116960",
    "usage_terms_url": "https://www.clevelandart.org/open-access",
    "credit_line": "Gift of Leonard C. Hanna Jr.",
+   "description_basis": null
+  },
+  {
+   "slug": "two-dogs",
+   "artist_slug": "george-bellows",
+   "movement_slug": "ashcan-school",
+   "title": "개 두 마리",
+   "title_en": "Two Dogs",
+   "year_label": "c. 1900–1923",
+   "year_start": 1895,
+   "medium": "conté crayon",
+   "dimensions": "21.6 x 23.5 cm (8 1/2 x 9 1/4 in.)",
+   "collection": "클리블랜드 미술관",
+   "description": null,
+   "image_url": "https://openaccess-cdn.clevelandart.org/1923.1058/1923.1058_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1923.1058",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "is_featured": false,
+   "object_number": "1923.1058",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/104700",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "Dudley P. Allen Fund",
    "description_basis": null
   }
  ],

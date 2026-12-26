@@ -1,0 +1,1470 @@
+{
+  "_note": "scripts/find_aic_commons.py 가 만든다. AIC 작품 번호 → 같은 작품의 Commons 파일 (번호로만 맞춤).",
+  "generated": "2026-12-26",
+  "artworks": {
+    "663": {
+      "file": "William Merritt Chase - Alice - 1893.107 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "880": {
+      "file": "Charles François Daubigny - The Marsh - 1894.1044 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "893": {
+      "file": "Théodore Rousseau - Landscape - 1894.1065 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "894": {
+      "file": "Théodore Rousseau - Springtime - 1894.1066 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "3389": {
+      "file": "Signac - 1956.704 - The Andelys.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "3546": {
+      "file": "Gustave Courbet - The Valley of Les Puits-Noir (1868).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "3551": {
+      "file": "James McNeill Whistler - Study for \"Arrangement in Grey and Black, No. 2, Thomas Carlyle\" - 1956.763 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4428": {
+      "file": "Gustave Courbet - Mère Grégoire - 1930.78 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4749": {
+      "file": "John Singer Sargent - Mrs. George Swinton (Elizabeth Ebsworth) - 1922.4450 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4758": {
+      "file": "John Constable - Stoke-by-Nayland - 1922.4453 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4776": {
+      "file": "Jean François Millet - The Keeper of the Herd - 1922.4462 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4783": {
+      "file": "Claude Monet - Poppy Field (Giverny) - 1922.4465 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "4796": {
+      "file": "Joseph Mallord William Turner - Fishing Boats with Hucksters Bargaining for Fish - 1922.4472 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "5349": {
+      "file": "Childe Hassam - New England Headlands - 1930.349 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "5355": {
+      "file": "Charles François Daubigny - Village in Brittany - 1957.71 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "6002": {
+      "file": "Honoré-Victorin Daumier - The Print Collector - 1957.305 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "6005": {
+      "file": "Camille Pissarro - Bords de la Marne en Hiver.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "6087": {
+      "file": "Caspar David Friedrich - Knabe auf einem Grab schlafend.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "6831": {
+      "file": "Diego Velázquez - Saint John the Baptist in the Wilderness - 1957.563 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8953": {
+      "file": "Peter Paul Rubens - The Capture of Samson - 1923.551 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8958": {
+      "file": "James McNeill Whistler - Arrangement in Flesh Color and Brown, Portrait of Arthur Jerome Eddy - 1931.501 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8969": {
+      "file": "Édouard Manet - Beggar with Oysters (Philosopher) - 1931.504 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8971": {
+      "file": "Winslow Homer - Coast of Maine - 1931.505 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8980": {
+      "file": "Vasily Kandinsky - Landscape with Two Poplars - 1931.508 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8983": {
+      "file": "Vasily Kandinsky - Painting with Troika - 1931.509 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8987": {
+      "file": "Vasily Kandinsky - Painting with Green Center - 1931.510 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "8991": {
+      "file": "Vasily Kandinsky, Improvisation No. 30 (Cannons), 1913, 1931.511, Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "9148": {
+      "file": "Henri de Toulouse-Lautrec - Ballet Dancers - 1931.571 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "10287": {
+      "file": "François Boucher - Bathing Nymph - 1931.938 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "11312": {
+      "file": "Kvinde der lapper.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "11320": {
+      "file": "Rodin - Adam.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "11434": {
+      "file": "Guido Reni - Salome with the Head of Saint John the Baptist - 1960.3 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "11723": {
+      "file": "Berthe Morisot - Woman at Her Toilette - 1924.127 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "12007": {
+      "file": "Jean Antoine Watteau - The Dreamer (La Rêveuse) - 1960.305 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "12030": {
+      "file": "Goya - Three Men Carrying a Wounded Soldier, from the Images of Spain, Album F, 1960.313.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "13487": {
+      "file": "Hilaire Germain Edgar Degas - Young Spartan Girls Challenging Boys - 1961.334 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14309": {
+      "file": "James McNeill Whistler - Coast Scene, Bathers - 1933.208 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14317": {
+      "file": "James McNeill Whistler - Study of a Young Girl's Head and Shoulders (Baroness de Meyer) - 1933.212 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14569": {
+      "file": "Honoré-Victorin Daumier - Two Lawyers - 1933.425 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14572": {
+      "file": "Edgar Degas - The Millinery Shop - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14574": {
+      "file": "Hilaire Germain Edgar Degas - Henri Degas and His Niece Lucie Degas (The Artist's Uncle and Cousin) - 1933.429 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14591": {
+      "file": "Édouard Manet - Woman Reading - 1933.435 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14594": {
+      "file": "Édouard Manet - Portrait of a Woman with a Black Fichu - 1933.436 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14598": {
+      "file": "Claude Monet - The Beach at Sainte-Adresse - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14620": {
+      "file": "Claude Monet - Cliff Walk at Pourville - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14647": {
+      "file": "Pierre-Auguste Renoir - Young Woman Sewing - 1933.452 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14655": {
+      "file": "Pierre-Auguste Renoir - Two Sisters (On the Terrace) - 1933.455 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "14664": {
+      "file": "Henri de Toulouse-Lautrec - Moulin de la Galette - 1933.458 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16146": {
+      "file": "Henri de Toulouse-Lautrec - Equestrienne (At the Cirque Fernando) - 1925.523 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16354": {
+      "file": "Francisco José de Goya y Lucientes - Friar Pedro Offers Shoes to El Maragato and Prepares to Push Aside His Gun - 1933.1072 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16355": {
+      "file": "Francisco José de Goya y Lucientes - Friar Pedro Wrests the Gun from El Maragato - 1933.1073 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16359": {
+      "file": "Francisco José de Goya y Lucientes - Friar Pedro Clubs El Maragato with the Butt of the Gun - 1933.1074 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16362": {
+      "file": "Francisco José de Goya y Lucientes - Friar Pedro Shoots El Maragato as His Horse Runs Off - 1933.1075 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16365": {
+      "file": "Francisco José de Goya y Lucientes - Friar Pedro Binds El Maragato with a Rope - 1933.1076 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16367": {
+      "file": "Francisco José de Goya y Lucientes - Portrait of Isidoro Maiquez - 1933.1077 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16376": {
+      "file": "Francesco Guardi - Ruined Archway - 1933.1080 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16434": {
+      "file": "Giambattista Tiepolo - Virgin and Child with Saints Dominic and Hyacinth - 1933.1099 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16485": {
+      "file": "Giambattista Tiepolo - Rinaldo and Armida in Her Garden - 1925.699 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16487": {
+      "file": "Paul Cézanne - The Bay of Marseilles, Seen from L'Estaque - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16488": {
+      "file": "Giambattista Tiepolo - Armida Encounters the Sleeping Rinaldo - 1925.700 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16490": {
+      "file": "Gustave Courbet - The Brook of Les Puits-Noir - 1933.1117 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16492": {
+      "file": "Giambattista Tiepolo - Armida Abandoned by Rinaldo - 1925.701 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16495": {
+      "file": "Giambattista Tiepolo - Rinaldo and the Magus of Ascalon - 1925.702 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16499": {
+      "file": "Édouard Manet - Jesus Mocked by the Soldiers - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16554": {
+      "file": "Claude Monet - The Artist's House at Argenteuil - 1933.1153 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16568": {
+      "file": "Claude Monet - Water Lilies - 1906, Ryerson.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16571": {
+      "file": "Claude Monet - Arrival of the Normandy Train, Gare Saint-Lazare - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16600": {
+      "file": "Pierre-Auguste Renoir - Lucie Berard (Child in White) - 1933.1172 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16617": {
+      "file": "Pierre-Auguste Renoir - Chrysanthemums - 1933.1173 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16633": {
+      "file": "Alfred Sisley - The Seine at Port-Marly, Piles of Sand - 1933.1177 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "16776": {
+      "file": "Winslow Homer - After the Hurricane, Bahamas (1899).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "18743": {
+      "file": "Johan Barthold Jongkind - A Roadside Tavern - 1963.836 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "18822": {
+      "file": "Sharaku (1794) Sawamura Sōjūrō III as Kujaku Saburō Narihira (Kinokuniya Tosshi).jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "18951": {
+      "file": "Hilaire Germain Edgar Degas - Yellow Dancers (In the Wings) - 1963.923 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "19339": {
+      "file": "Paul Gauguin - Arlésiennes (Mistral) - 1934.391 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20199": {
+      "file": "Georges Seurat - Final Study for \"Bathers at Asnières\" - 1962.578 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20432": {
+      "file": "Jean Antoine Watteau - The Old Savoyard - Google Art Project.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "20530": {
+      "file": "The Rabbit-Warren, Côte Saint-Denis at Pontoise, Effect of Snow.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "20535": {
+      "file": "Claude Monet - Étretat, The Beach and the Falaise d'Amont - 1964.204 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20556": {
+      "file": "Berthe Morisot - Young Girl with Hat - 1964.214 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20597": {
+      "file": "Francesco Guardi - Capriccio, The Lagoon - 1964.242 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20684": {
+      "file": "Gustave Caillebotte - Paris Street, Rainy Day - 1964.336 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20692": {
+      "file": "Francisco José de Goya y Lucientes - El Maragato Threatens Friar Pedro de Zaldivia with His Gun - 1933.1071 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "20825": {
+      "file": "Suzuki Harunobu - The Poetess Ono no Komachi - 1925.2046 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "21668": {
+      "file": "Lucas Cranach the Elder - Eve - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "21934": {
+      "file": "Diego Velázquez - Kitchen Scene - 1935.380 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "22153": {
+      "file": "John Singer Sargent - Water Carriers on the Nile - 1935.445 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "22808": {
+      "file": "Francisco José de Goya y Lucientes - The Hanged Monk - 1936.225 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "22935": {
+      "file": "Suzuki Harunobu, Beauty Under an Umbrella in the Snow(1764–1770).png",
+      "via": "commons source link",
+      "license": "CC0"
+    },
+    "23506": {
+      "file": "Albrecht Dürer, Young Bull (Artic 1965.408).jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "24645": {
+      "file": "Great Wave off Kanagawa2.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "25374": {
+      "file": "The Hare Hunters by Pieter Bruegel the Elder 1566.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "25790": {
+      "file": "Peter Paul Rubens - The Adoration of the Eucharist - 1937.1012 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "25812": {
+      "file": "Édouard Manet - Bullfight - 1937.1019 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "25832": {
+      "file": "Pierre-Auguste Renoir - Jean Renoir Sewing - 1937.1027 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "25865": {
+      "file": "Winslow Homer - The Herring Net - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "26650": {
+      "file": "Mary Cassatt - On a Balcony - 1938.18 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27027": {
+      "file": "Gustave Courbet - Les Roches de Hautepierre (ca. 1869).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27281": {
+      "file": "Amedeo Modigliani 004.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27307": {
+      "file": "Jacques Louis David - Madame de Pastoret and Her Son - 1967.228 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27310": {
+      "file": "Peter Paul Rubens - The Holy Family with Saints Elizabeth and John the Baptist - 1967.229 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27777": {
+      "file": "George Inness - The Sisters - 1926.132 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27980": {
+      "file": "Femme au divan rose, par Henri Matisse.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27984": {
+      "file": "Femme devant un aquarium, par Henri Matisse.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27987": {
+      "file": "Amedeo Modigliani - Jacques and Berthe Lipchitz - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "27992": {
+      "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "28146": {
+      "file": "Gustave Doré - Alpine Scene - 1967.588 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "28849": {
+      "file": "William Merritt Chase - A City Park - 1968.88 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "28853": {
+      "file": "Charles François Daubigny - River Boat - 1968.89 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "28860": {
+      "file": "Thomas Eakins - Study for \"William Rush Carving His Allegorical Figure of the Schuylkill River\" - 1968.91 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "28874": {
+      "file": "Peter Paul Rubens - St. Albert of Louvain - 1968.96 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "29392": {
+      "file": "Édouard Manet - Boy with Pitcher (La Régalade) - 1968.303 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "29395": {
+      "file": "Pierre Puvis de Chavannes - In the Heather - 1968.304 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "29401": {
+      "file": "Gustave Courbet - Wooded Landscape - 1968.306 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "30361": {
+      "file": "Johan Barthold Jongkind - Entrance to the Port of Honfleur - 1968.614 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "30701": {
+      "file": "George Inness - The old mill, 1849.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "31285": {
+      "file": "Thomas Eakins - Portrait of Mary Adeline Williams - 1939.548 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "31613": {
+      "file": "Edvard Munch - Girl at the Beach.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "31816": {
+      "file": "Mary Cassatt - After the Bullfight - 1969.332 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "35427": {
+      "file": "Utagawa Hiroshige - Matsuchiyama on the Sumida River - 1939.1863 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "37741": {
+      "file": "Alfred Sisley - Watering Place at Marly - 1971.875 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "39554": {
+      "file": "Gustave Courbet - An Alpine Scene - 1901.456 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "39560": {
+      "file": "William Adolphe Bouguereau - The Bathers - 1901.458 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "39652": {
+      "file": "Anders Zorn - Maria Sheldon Scammon - 1902.39 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "42949": {
+      "file": "Lautrec jeanne wenz 1886.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "43145": {
+      "file": "Claude Lorrain - View of Delphi with a Procession - 1941.1020 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "44018": {
+      "file": "Winslow Homer - Croquet Scene - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "44262": {
+      "file": "Jeanbon St. André 1795 portrait by Jacques-Louis David.jpeg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "44742": {
+      "file": "François Boucher - Are They Thinking about the Grape? (Pensent-ils au raisin?) - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "44826": {
+      "file": "Salvator Rosa - Polycrates and the Fisherman - 1942.291 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "44829": {
+      "file": "Salvator Rosa - Polycrates' Crucifixion - 1942.292 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "44892": {
+      "file": "Édouard Manet - Fish (Still Life) - 1942.311 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "45838": {
+      "file": "Grounds of the Château du Pont under Snow, Louveciennes.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "49651": {
+      "file": "John Constable - Landscape with Cottages - 1944.1 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "49661": {
+      "file": "Théodore Rousseau - Landscape - 1975.668 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "50276": {
+      "file": "Caspar David Friedrich - Statue of the Madonna in the Mountains - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "50397": {
+      "file": "David - The Departure of Marcus Attilius Regulus for Carthage, 1976.58, 1785-86.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "52736": {
+      "file": "Jean Honoré Fragonard - The Letter or The Spanish Conversation - Google Art Project.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "53058": {
+      "file": "Berthe Morisot - Forêt de Compiègne - 1885.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "53213": {
+      "file": "Anders Zorn - Nude Girl in Doorway - 1945.176 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "55494": {
+      "file": "Winslow Homer - Peach Blossoms, 1878.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "56905": {
+      "file": "James McNeill Whistler - Nocturne, Blue and Gold—Southampton Water - 1900.52 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "57048": {
+      "file": "Hubert Robert - The Old Temple - 1900.382 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "57049": {
+      "file": "Hubert Robert - The Obelisk - 1900.383 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "57050": {
+      "file": "Hubert Robert - The Landing Place - 1900.384 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "57051": {
+      "file": "Hubert Robert - The Fountains - 1900.385 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "57163": {
+      "file": "Thomas Cole - New England Scenery - 1900.558 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "58984": {
+      "file": "Alfred Sisley - Landscape along the Seine with the Institut de France and the Pont des Arts - 1979.1030 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "59002": {
+      "file": "Jean Baptiste Camille Corot - Souvenir of the Environs of Lake Nemi - 1979.1280 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "59004": {
+      "file": "Charles François Daubigny - On the Bank of the Seine at Portejoie - 1979.1281 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "59856": {
+      "file": "Lucas Cranach (I) - Crucifixion, 1538 (Chicago).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "59944": {
+      "file": "Pierre-Auguste Renoir - The Laundress - 1947.102 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "59956": {
+      "file": "Peter Paul Rubens - The Wedding of Peleus and Thetis - 1947.108 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "60031": {
+      "file": "Claude Lorrain - Panorama from the Sasso - Google Art Project.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "60294": {
+      "file": "Chicago art inst hassam new york street.JPG",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "60755": {
+      "file": "Jacob van Ruisdael - Landscape with the Ruins of the Castle of Egmond.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "60812": {
+      "file": "Paul Gauguin - The Ancestors of Tehamana OR Tehamana Has Many Parents (Merahi metua no Tehamana) - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "61128": {
+      "file": "Henri de Toulouse-Lautrec - At the Moulin Rouge - 1928.610 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "61603": {
+      "file": "Edgar Degas - Ballet at the Paris Opéra - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "61616": {
+      "file": "Georges Seurat - Oil Sketch for \"La Grande Jatte\" - 1981.15 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "62371": {
+      "file": "Paul Cézanne - Madame Cézanne in a Yellow Chair - 1948.54 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64001": {
+      "file": "Les Pommes, par Henri Matisse.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "64715": {
+      "file": "George Inness - After a Summer Shower - 1911.29 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64724": {
+      "file": "George Inness - The Home of the Heron - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64729": {
+      "file": "George Inness - Early Morning, Tarpon Springs - 1911.32 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64740": {
+      "file": "George Inness - Landscape, Sunset - 1911.35 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64754": {
+      "file": "George Inness - Moonrise - 1911.39 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "64818": {
+      "file": "Claude Monet - Stacks of Wheat (End of Summer) - 1985.1103 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "65170": {
+      "file": "George Inness - Afterglow - 1911.441 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "65353": {
+      "file": "George Inness - The Storm - 1912.1 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "65709": {
+      "file": "James McNeill Whistler - The Artist in His Studio - 1912.141 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "65821": {
+      "file": "Mondrian, Compositie met rood en grijs.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "68388": {
+      "file": "George Inness - Catskill Mountains - 1912.1623 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "68433": {
+      "file": "Henri Rousseau - Sawmill, Outskirts of Paris - 1950.133 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "68784": {
+      "file": "George Inness - Summer in the Catskills - 1912.1837 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "68792": {
+      "file": "George Inness - A Marine - 1913.90 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "69780": {
+      "file": "John Singer Sargent - The Fountain, Villa Torlonia, Frascati, Italy - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "69844": {
+      "file": "George Inness - The Lonely Farm, Nantucket - 1914.189 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "71191": {
+      "file": "Pierre Puvis de Chavannes - The Fisherman's Family - 1915.227 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "72864": {
+      "file": "Thomas Eakins - Riter Fitzgerald - 1950.1511 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "73054": {
+      "file": "Alfred Sisley - The Loire - 1988.504 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "74186": {
+      "file": "A Rocky Hillside - Claude Lorrain.jpg",
+      "via": "commons source link",
+      "license": "CC0"
+    },
+    "75957": {
+      "file": "Mount Washington, by Winslow Homer (Chicago Art Institute 1951.313) B.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "75980": {
+      "file": "Anders Zorn - Portrait Study of a Man - 1951.316 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "76395": {
+      "file": "Odilon Redon - Flower Clouds - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "76779": {
+      "file": "Delacroix - Crouching Woman, 1990.226, 1827.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "79586": {
+      "file": "Hilaire Germain Edgar Degas - Portrait of Mme. Lisle and Mme Loubens - 1953.335 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "80526": {
+      "file": "Sandro Botticelli - Virgin and Child with Two Angels - 1954.282 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "80530": {
+      "file": "Sandro Botticelli - Virgin and Child with an Angel - 1954.283 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "80586": {
+      "file": "Portrait of a Woman c1917-19 Amedeo Modigliani.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "80594": {
+      "file": "Redon - Sita, c. 1893.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "80604": {
+      "file": "Hilaire Germain Edgar Degas - Portrait after a Costume Ball (Portrait of Madame Dietz-Monnin) - 1954.325 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81503": {
+      "file": "Eugène Delacroix - Arab Horseman Attacked by a Lion - 1922.403 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81505": {
+      "file": "Eugène Delacroix - Lion Hunt - 1922.404 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81507": {
+      "file": "Charles François Daubigny - House of Mère Bazot - 1922.405 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81512": {
+      "file": "Jean Baptiste Camille Corot - Interrupted Reading - 1922.410 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81515": {
+      "file": "Jean François Millet - The Little Shepherdess - 1922.413 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81516": {
+      "file": "Jean François Millet - In the Auvergne - 1922.414 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81519": {
+      "file": "Jean François Millet - Young Woman - 1922.415 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81521": {
+      "file": "Jean François Millet - The Woodchopper - 1922.416 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81522": {
+      "file": "Jean François Millet - The Sheepshearers - 1922.417 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81533": {
+      "file": "Édouard Manet - The Races at Longchamp - 1922.424 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81535": {
+      "file": "Édouard Manet - Steamboat Leaving Boulogne - 1922.425 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81537": {
+      "file": "Bordighera.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81539": {
+      "file": "Claude Monet - On the Bank of the Seine, Bennecourt - 1922.427 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81545": {
+      "file": "Claude Monet - Stacks of Wheat (Sunset, Snow Effect) - 1922.431 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81548": {
+      "file": "Young Peasant Having Her Coffee.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "81551": {
+      "file": "Camille Pissarro - La Place du Havre et la rue d’Amsterdam, matin, soleil - Art Institute Chicago (PD 986).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81552": {
+      "file": "Young-woman-and-child-at-the-well-1882.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "81558": {
+      "file": "Pierre-Auguste Renoir - Acrobats at the Cirque Fernando (Francisca and Angelina Wartenberg) - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81561": {
+      "file": "Alfred Sisley - Street in Moret - 1922.441 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81566": {
+      "file": "Pierre Puvis de Chavannes - The Sacred Grove, Beloved of the Arts and the Muses - 1922.445 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81572": {
+      "file": "James McNeill Whistler - Trouville (Grey and Green, the Silver Sea) - 1922.448 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81574": {
+      "file": "James McNeill Whistler - Grey and Silver- Old Battersea Reach - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "81576": {
+      "file": "Anders Zorn - Mrs. Potter Palmer - 1922.450 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "84088": {
+      "file": "James McNeill Whistler - Violet and Silver - The Deep Sea - 1955.743 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "86323": {
+      "file": "Guercino - The Entombment - 1956.128 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "86983": {
+      "file": "Goya - Dream of Flogging, 1961.785.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "87000": {
+      "file": "Camille Pissarro, Haymaking at Éragny, 1892, 1961.791, Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "87008": {
+      "file": "Katsushika Hokusai - Shower Below the Summit (Sanka hakuu), from the series Thirty-six Views of Mount Fuji (Fugaku sanjur... - Google Art Project.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "87088": {
+      "file": "Claude Monet - Water Lily Pond - 1933.441 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "87760": {
+      "file": "Lucas Cranach d.Ä. - Bildnis der Magdalene von Sachsen (Art Institute of Chicago).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "88632": {
+      "file": "Jacques Louis David - Madame François Buron - 1963.205 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "89043": {
+      "file": "Francisco José de Goya y Lucientes - Portrait of General José Manuel Romero - 1970.1036 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "89595": {
+      "file": "Shirabyoshi Dancer in Asazuma Boat.png",
+      "via": "commons source link",
+      "license": "CC0"
+    },
+    "90048": {
+      "file": "Distant View of Niagara Falls 1830 Thomas Cole.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "93342": {
+      "file": "Gustave Courbet - Rêverie (1862).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "93450": {
+      "file": "Francisco José de Goya y Lucientes - Winter Scene - 1990.558 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "93900": {
+      "file": "Jean Honoré Fragonard - Portrait of a Man in Spanish Costume - 1977.123 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "94127": {
+      "file": "George Inness - Crossing the Ford - 1977.487 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "94239": {
+      "file": "Théodore Rousseau - Landscape - 1977.604 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "94240": {
+      "file": "Odilon Redon - Flowers, Poppies and Daisies - 1977.605 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "94241": {
+      "file": "Félix Edouard Vallotton - Madame Vallotton and her Niece, Germaine Aghion - 1977.606 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "94842": {
+      "file": "Charles François Daubigny - Houses in Optevoz, France - 1894.1045 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "95183": {
+      "file": "Édouard Manet - Beggar with a Duffle Coat (Philosopher) - 1910.304 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "95998": {
+      "file": "Rembrandt Harmensz. van Rijn - Old Man with a Gold Chain - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "96559": {
+      "file": "Alfred Sisley - A Turn in the Road - 1947.112 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "100342": {
+      "file": "Peter Paul Rubens - Saint Francis - 1983.372 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "105462": {
+      "file": "Childe Hassam - The Little Pond, Appledore - 1986.421 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "105600": {
+      "file": "Mrs. Philip Dupont, c. 1778, by Thomas Gainsborough - Art Institute of Chicago - DSC09480.JPG",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "105945": {
+      "file": "Frans Hals - Portrait of a Lady - 1954.287 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "106573": {
+      "file": "Lucas van Leyden 040.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "107862": {
+      "file": "Childe Hassam - Bailey's Beach, Newport, R.I. - 1936.243 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "107938": {
+      "file": "Jean Antoine Watteau - Fête champêtre (Pastoral Gathering) - 1954.295 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "109300": {
+      "file": "Goya - Be Careful with that Step!, 1958.542R.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "109780": {
+      "file": "George Bellows - Love of Winter, 1914.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "109819": {
+      "file": "Piet Mondrian - Lozenge Composition with Yellow, Black, Blue, Red, and Gray - 1957.307 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "109938": {
+      "file": "Joseph Mallord William Turner - Valley of Aosta, Snowstorm, Avalanche, and Thunderstorm - 1947.513 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110541": {
+      "file": "Camille Pissarro - Le Crystal Palace, Londres.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110561": {
+      "file": "George Inness - A Silver Morning - 1925.38 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110663": {
+      "file": "Eugène Delacroix - Combat du Giaour et Hassan (1826).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110761": {
+      "file": "John Singer Sargent - Venetian Glass Workers - 1933.1217 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110879": {
+      "file": "Chicago art inst singer sargent m dyer.JPG",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "110982": {
+      "file": "Odilon Redon - Still Life with Flowers - 1988.141.22 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111074": {
+      "file": "Francesco Guardi - The Grand Canal, Venice - 1951.21 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111317": {
+      "file": "Jean Auguste Dominique Ingres - Amédée-David, the Comte de Pastoret - 1971.452 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111436": {
+      "file": "Paul Cézanne - The Basket of Apples - 1926.252 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111442": {
+      "file": "Mary Cassatt - The Child's Bath - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111478": {
+      "file": "James McNeill Whistler - Portrait of Dr. William McNeill Whistler - 1977.235 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111559": {
+      "file": "Francisco José de Goya y Lucientes - Boy on a Ram - 1979.479 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111610": {
+      "file": "Francesco Guardi - The Garden of Palazzo Contarini dal Zaffo - 1991.112 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111630": {
+      "file": "Johan Barthold Jongkind - The Church of Overschie - 1933.1129 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111646": {
+      "file": "Jean François Millet - Woman Feeding Chickens - 1894.1064 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111648": {
+      "file": "Jean François Millet - Peasants Bringing Home a Calf Born in the Fields - 1894.1063 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "111718": {
+      "file": "Lucas Cranach the Elder - Adam - Google Art Project.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "113101": {
+      "file": "Toulouse-Lautrec - Landscape with Church (verso), 1885-88, 1935.309.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "113710": {
+      "file": "Boucher - Study of a Triton, 1748-53.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "117476": {
+      "file": "Adriaen van Ostade - Merrymakers in an Inn - 1894.1028 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "118979": {
+      "file": "Art Institute of Chicago-1141.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "120172": {
+      "file": "Jusepe de Ribera - Penitent Saint Peter - 1993.60 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "120296": {
+      "file": "William Merritt Chase - Wind-Swept Sands - 1991.249 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "121628": {
+      "file": "John Singer Sargent - Rehearsal of the Pasdeloup Orchestra at the Cirque d'Hiver - 81.1972 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "121629": {
+      "file": "Sargent - Life Study (Study of an Egyptian Girl).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "122130": {
+      "file": "Paul Signac - Les Andelys, Côte d'Aval - 1993.208 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "129519": {
+      "file": "John Everett Millais - The Young Mother, 1856 (The Etching Club, 1857).jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "129849": {
+      "file": "Vasily Kandinsky - Houses at Murnau - 1994.33 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "144358": {
+      "file": "Redon - False Glory, c. 1885.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    },
+    "144467": {
+      "file": "Piet Mondrian - Farm near Duivendrecht - 2001.479 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "145807": {
+      "file": "John Singer Sargent - Thistles - 1996.446 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "145808": {
+      "file": "Sargent - Study of Two Bedouins, 1905-6, 1996.447.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "146701": {
+      "file": "Albert Bierstadt - Mountain Brook - 1997.365 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "151108": {
+      "file": "George Inness - The Mill Pond - 1911.30 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "153798": {
+      "file": "Berthe Morisot - Woman in a Garden - 1999.363 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "153799": {
+      "file": "Fodbad.jpg",
+      "via": "wikidata P4610",
+      "license": "CC0"
+    },
+    "153993": {
+      "file": "Gustave Courbet - Falaise au bord de la mer (1865).jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "154121": {
+      "file": "Gustave Caillebotte - Calf's Head and Ox Tongue - 1999.561 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "154235": {
+      "file": "Edvard Munch - The Girl by the Window - 2000.50 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "159722": {
+      "file": "John Singer Sargent - Mrs. Charles Deering (Marion Denison Whipple) - 9.2002 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "191183": {
+      "file": "Sargent - Madame Paul Escudier (Louise Lefevre), 1882, 2007.391.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "193926": {
+      "file": "Théodore Rousseau - View of Saleve, near Geneva - 2008.399 - Art Institute of Chicago.jpg",
+      "via": "wikidata P4610",
+      "license": "Public domain"
+    },
+    "196175": {
+      "file": "François Boucher - Academic Study of a Reclining Male Nude, c1750 -Art Institute of Chicago 2009.42.jpg",
+      "via": "commons source link",
+      "license": "Public domain"
+    }
+  },
+  "missing": [
+    "branch-of-the-seine-near-giverny-mist",
+    "bust-of-paris",
+    "head-of-medusa",
+    "otafuku-throwing-black-beans-to-chase-away-the-demons-on-new-year-s-eve-senmen-o",
+    "still-life-with-geranium",
+    "the-actor-bando-mitsugoro-ii-as-ishii-genzo",
+    "waterloo-bridge-gray-weather"
+  ]
+}

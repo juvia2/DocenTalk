@@ -55,10 +55,6 @@
       "title": "잔 벤츠의 초상",
       "description": null
     },
-    "at-the-circus-the-bareback-rider-au-cirque-ecuyere": {
-      "title": "서커스에서, 안장 없이 말을 타는 곡마사",
-      "description": null
-    },
     "may-belfort": {
       "title": "메이 벨포트",
       "description": "1895년 나이트클럽 레 데카당에서 발견한 가수 메이 벨포트를 그린 그림이다. 그녀는 곧 화가가 즐겨 그린 모델이 되었고, 여기서 공연의 상징이 된 주름 장식 드레스와 보닛 차림이다."
@@ -115,14 +111,6 @@
       "title": "릴리 그르니에 부인(앞면), 교회가 있는 풍경(뒷면)",
       "description": null
     },
-    "at-the-circus-fernando-medrano-with-a-piglet": {
-      "title": "페르낭도 서커스에서, 새끼 돼지와 함께 있는 메드라노",
-      "description": null
-    },
-    "la-macarona-in-the-costume-of-a-jockey": {
-      "title": "기수 차림의 라 마카로나",
-      "description": null
-    },
     "madame-thadee-natanson-misia-godebska-1872-1950-at-the-theater": {
       "title": "극장의 타데 나탕송 부인, 미시아 고뎁스카",
       "description": null
@@ -141,6 +129,18 @@
     },
     "woman-in-the-garden-of-monsieur-forest": {
       "title": "포레 씨의 정원에 있는 여인",
+      "description": null
+    },
+    "emilie": {
+      "title": "에밀리",
+      "description": null
+    },
+    "the-streetwalker": {
+      "title": "거리의 여인",
+      "description": null
+    },
+    "henri-gabriel-ibels-1867-1936": {
+      "title": "앙리가브리엘 이벨스",
       "description": null
     }
   }

@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2-draft",
  "record_status": "draft_requires_human_review",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
  "default_content_rights": {
   "applies_to": [
@@ -406,28 +406,6 @@
    "usage_terms_url": "https://www.metmuseum.org/hubs/open-access",
    "credit_line": "Purchase, Florence B. Selden Bequest, 1997",
    "description_basis": null
-  },
-  {
-   "slug": "upraised-right-hand-with-palm-facing-outward-study-for-saint-peter",
-   "artist_slug": "raphael",
-   "movement_slug": "italian-renaissance",
-   "title": "손바닥을 밖으로 향해 들어 올린 오른손, 성 베드로 습작",
-   "title_en": "Upraised Right Hand, with Palm Facing Outward: Study for Saint Peter",
-   "year_label": "1518/20",
-   "year_start": 1518,
-   "medium": "Black chalk, heightened with white chalk and lead white, partially oxidized, over stylus underdrawing, on cream laid paper",
-   "dimensions": "28.6 × 19.7 cm (11 5/16 × 7 13/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/f00f93d0-ed84-aaea-d93a-b3417e97dd62/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/114932",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1993.248.1813",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/114932",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "The Leonora Hall Gurley Memorial Collection",
-   "description_basis": null
   }
  ],
  "documents": [
@@ -435,7 +413,7 @@
    "document_key": "bio",
    "doc_type": "artist_bio",
    "title": "라파엘로의 생애와 작품 세계",
-   "content": "라파엘로 산치오는 1483년 4월 6일 우르비노에서 태어나 1520년 4월 6일 로마에서 세상을 떠났다. 화가이자 건축가였고 궁정화가, 프레스코 화가, 조각가, 디자이너로도 기록되며 시인과 고고학자로도 분류된다. 그는 페데리코 다 몬테펠트로 공작이 다스리던 시절 예술과 문화의 중심지였던 고향 우르비노에서 수련했다.\n\n1495년 무렵 페루자로 옮겨 피에트로 페루지노의 공방에 들어갔고, 시에나에 머문 뒤 1504년 가을에는 피렌체에 자리 잡았다. 그곳에서 레오나르도 다빈치, 미켈란젤로, 프라 바르톨로메오, 마사초의 작품을 연구했다. 1504년부터 1507년까지 그린 성모 그림으로 특히 잘 알려졌고, 로마 바티칸 궁에서는 교황 율리오 2세가 주문한 프레스코를 그렸다. 1514년 건축가 도나토 브라만테가 세상을 떠나자 교황은 라파엘로를 수석 건축가로 임명했다.\n\n클리블랜드 미술관은 그를 전성기 르네상스에서 가장 존경받은 이탈리아 화가이자 건축가의 한 사람으로 꼽는다. 또 그의 양식은 형태의 명료함과 조화로운 구성에 바탕을 두었고, 그가 죽은 뒤에는 매너리즘과 바로크 화가들이 그의 작품을 높이 평가했다고 설명한다.\n\n여기 실린 18점은 1504년 무렵부터 1520년까지의 작품이다. 알바 성모, 작은 카우퍼 성모, 성 게오르기우스와 용 같은 패널 유화가 7점이고, 금속첨필, 붉은 분필, 검은 분필, 펜과 잉크로 그린 소묘가 11점이다. 소묘에는 성모자와 아기 그리스도, 성 베드로를 위한 손 습작처럼 습작이 많다.",
+   "content": "라파엘로 산치오는 1483년 4월 6일 우르비노에서 태어나 1520년 4월 6일 로마에서 세상을 떠났다. 화가이자 건축가였고 궁정화가, 프레스코 화가, 조각가, 디자이너로도 기록되며 시인과 고고학자로도 분류된다. 그는 페데리코 다 몬테펠트로 공작이 다스리던 시절 예술과 문화의 중심지였던 고향 우르비노에서 수련했다.\n\n1495년 무렵 페루자로 옮겨 피에트로 페루지노의 공방에 들어갔고, 시에나에 머문 뒤 1504년 가을에는 피렌체에 자리 잡았다. 그곳에서 레오나르도 다빈치, 미켈란젤로, 프라 바르톨로메오, 마사초의 작품을 연구했다. 1504년부터 1507년까지 그린 성모 그림으로 특히 잘 알려졌고, 로마 바티칸 궁에서는 교황 율리오 2세가 주문한 프레스코를 그렸다. 1514년 건축가 도나토 브라만테가 세상을 떠나자 교황은 라파엘로를 수석 건축가로 임명했다.\n\n클리블랜드 미술관은 그를 전성기 르네상스에서 가장 존경받은 이탈리아 화가이자 건축가의 한 사람으로 꼽는다. 또 그의 양식은 형태의 명료함과 조화로운 구성에 바탕을 두었고, 그가 죽은 뒤에는 매너리즘과 바로크 화가들이 그의 작품을 높이 평가했다고 설명한다.\n\n여기 실린 17점은 1504년 무렵부터 1520년까지의 작품이다. 알바 성모, 작은 카우퍼 성모, 성 게오르기우스와 용 같은 패널 유화가 7점이고, 금속첨필, 붉은 분필, 검은 분필, 펜과 잉크로 그린 소묘가 10점이다. 소묘에는 성모자와 아기 그리스도 습작처럼 습작이 많다.",
    "artist_slugs": [
     "raphael"
    ],

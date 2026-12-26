@@ -44,10 +44,6 @@
       "title": "허드슨강을 거슬러",
       "description": null
     },
-    "dance-at-insane-asylum": {
-      "title": "정신병원의 춤",
-      "description": null
-    },
     "seated-boy": {
       "title": "앉아 있는 소년",
       "description": "석판화 스플린터 비치나 강변, 또는 관련 그림 속 소년들을 위한 습작으로 보인다. 빠른 스케치로 소년의 마르고 다부진 몸과 재빠른 눈길을 잡아냈다."
@@ -142,6 +138,10 @@
     },
     "the-eve-of-victory": {
       "title": "승리 전야",
+      "description": null
+    },
+    "two-dogs": {
+      "title": "개 두 마리",
       "description": null
     }
   }

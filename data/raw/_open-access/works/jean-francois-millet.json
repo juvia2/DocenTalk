@@ -466,27 +466,6 @@
    "slug": "retreat-from-the-storm"
   },
   {
-   "source": "aic",
-   "id": "136977",
-   "title": "Landscape - Hillside in Gruchy, Normandy",
-   "date": "1869/70",
-   "year": 1869,
-   "medium": "Pen and brown ink on cream laid paper",
-   "dimensions": "30.4 × 36.5 cm (12 × 14 3/8 in.)",
-   "kind": "drawing",
-   "classification": "Drawing and Watercolor",
-   "credit": "Gift of Marjorie Blum-Kovler Collection and the Harry and Maribel G. Blum Foundation",
-   "accession": "1995.54",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/136977",
-   "api_url": "https://api.artic.edu/api/v1/artworks/136977",
-   "image_url": "https://www.artic.edu/iiif/2/514411b3-2930-9245-f9cf-ec8b6c42fb6c/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": "Famous as a painter of rural life, in the late 1860s Millet focused on the spa town of Vichy in south central France, where his ailing wife sought a cure in thermal springs. This striking ink drawing may depict Vichy or Millet’s home of Gruchy, Normandy, where he stayed in 1870–71, during the Franco-Prussian War. Here the landscape—with an unusually raised horizon line—dominates rural life.",
-   "description_license": "CC BY 4.0 · Art Institute of Chicago",
-   "slug": "landscape-hillside-in-gruchy-normandy"
-  },
-  {
    "source": "cma",
    "id": "138515",
    "title": "First Steps",
@@ -674,6 +653,27 @@
    "description_en": null,
    "description_license": null,
    "slug": "shepherd-returning-with-his-flock"
+  },
+  {
+   "source": "nga",
+   "id": "168822",
+   "title": "Falling Leaves",
+   "date": "c. 1866",
+   "year": 1861,
+   "medium": "pastel and conté crayon on wove paper",
+   "dimensions": "Unframed: 14 1/2 x 17 in. (36.8 x 43.2 cm)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Corcoran Collection (William A. Clark Collection, 1926)",
+   "accession": "2014.136.180",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.168822.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/54ff8adf-7b80-4dff-b216-7bc5d2d6ee8a/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "falling-leaves"
   }
  ]
 }

@@ -21,56 +21,8 @@
  ],
  "confusable": [],
  "artworks": {
-  "evening-snow-on-a-floss-shaper-nurioke-no-bosetsu-from-the-series-eight-views-of": {
-   "title": "솜 펴는 틀의 저녁 눈, 《객실 팔경》",
-   "description": null
-  },
   "the-poetess-ono-no-komachi": {
    "title": "여류 시인 오노노 고마치",
-   "description": null
-  },
-  "ono-no-komachi-washing-the-book": {
-   "title": "책을 씻는 오노노 고마치",
-   "description": null
-  },
-  "ono-no-komachi-praying-for-rain": {
-   "title": "비를 비는 오노노 고마치",
-   "description": null
-  },
-  "catching-fireflies": {
-   "title": "반딧불이 잡기",
-   "description": null
-  },
-  "parody-of-act-vii-of-the-storehouse-of-loyal-retainers-chushingura": {
-   "title": "주신구라 제7막의 패러디",
-   "description": null
-  },
-  "ono-no-komachi-by-the-waterfall-shimizu-komachi-from-the-series-the-seven-fashio": {
-   "title": "폭포 곁의 오노노 고마치, 《풍류 일곱 고마치》",
-   "description": null
-  },
-  "parrot-komachi-omu-komachi-from-the-series-the-seven-fashionable-aspects-of-koma": {
-   "title": "앵무 고마치, 《풍류 일곱 고마치》",
-   "description": null
-  },
-  "ono-no-komachi-at-seki-temple-seki-from-the-series-the-seven-fashionable-aspects": {
-   "title": "세키데라의 오노노 고마치, 《풍류 일곱 고마치》",
-   "description": null
-  },
-  "searching-for-fireflies": {
-   "title": "반딧불이 찾기",
-   "description": null
-  },
-  "an-inauspicious-day": {
-   "title": "불길한 날",
-   "description": null
-  },
-  "sugawara-michizane-going-into-exile": {
-   "title": "유배 길에 오르는 스가와라노 미치자네",
-   "description": null
-  },
-  "beauty-and-morning-glories": {
-   "title": "미인과 나팔꽃",
    "description": null
   },
   "courtesan-dreaming-of-her-childhood": {
@@ -129,16 +81,64 @@
    "title": "눈 속 우산 아래의 미인",
    "description": null
   },
-  "the-heron-maiden": {
-   "title": "백로 처녀",
+  "woman-and-maid-servant": {
+   "title": "여인과 시녀",
    "description": null
   },
-  "ise-from-an-untitled-series-of-thirty-six-immortal-poets": {
-   "title": "이세, 《삼십육가선》",
+  "young-woman-admiring-a-snow-rabbit": {
+   "title": "눈토끼를 바라보는 젊은 여인",
    "description": null
   },
-  "double-flowered-cherry-motoura-of-the-minami-yamasakiya-minami-yamasakiya-uchi-m": {
-   "title": "겹벚꽃에 비긴 미나미야마사키야의 모토우라, 《꽃에 비긴 우키요 미인》",
+  "woman-running-past-a-willow-tree-in-a-breeze": {
+   "title": "바람 부는 버드나무 곁을 달려가는 여인",
+   "description": null
+  },
+  "young-man-playing-football": {
+   "title": "공차기를 하는 젊은이",
+   "description": null
+  },
+  "woman-watching-young-couple-embrace-on-a-veranda": {
+   "title": "툇마루에서 껴안는 젊은 남녀를 지켜보는 여인",
+   "description": null
+  },
+  "a-girl-dressing-in-pink": {
+   "title": "분홍 옷을 입는 소녀",
+   "description": null
+  },
+  "drinking-a-cup-of-wine-before-retiring-for-bed-from-an-untitled-series": {
+   "title": "잠자리에 들기 전의 술 한 잔",
+   "description": null
+  },
+  "the-priest-kukai-by-the-tama-river-at-mt-koya-from-the-series-the-six-tama-river": {
+   "title": "고야산 다마강 가의 고승 구카이, 《여섯 다마강》",
+   "description": null
+  },
+  "the-courtesan-writing-from-a-book-from-the-series-a-collection-of-beautiful-wome": {
+   "title": "책을 보며 글을 쓰는 유녀, 《요시와라 미인 모음》",
+   "description": null
+  },
+  "the-courtesan-from-a-collection-of-beautiful-women-of-the-yoshiwara": {
+   "title": "유녀, 《요시와라 미인 모음》",
+   "description": null
+  },
+  "drawing-the-first-water-of-the-new-year": {
+   "title": "새해 첫물을 긷는 남녀",
+   "description": null
+  },
+  "a-young-komuso": {
+   "title": "젊은 허무승, 《여섯 다마강》",
+   "description": null
+  },
+  "visiting": {
+   "title": "방문, 《풍류 일곱 고마치》",
+   "description": null
+  },
+  "shimizu-temple": {
+   "title": "시미즈 절, 《풍류 일곱 고마치》",
+   "description": null
+  },
+  "a-young-woman-and-man-playing-shogi-japanese-chess-chunagon-kanesuke-from-a-ser": {
+   "title": "주나곤 가네스케: 일본 장기를 두는 젊은 남녀, 《삼십육가선》",
    "description": null
   }
  },

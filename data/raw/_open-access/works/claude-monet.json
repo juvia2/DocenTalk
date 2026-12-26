@@ -92,25 +92,25 @@
    "slug": "the-red-kerchief"
   },
   {
-   "source": "aic",
-   "id": "16564",
-   "title": "Branch of the Seine near Giverny (Mist)",
-   "date": "1897",
-   "year": 1897,
-   "medium": "Oil on canvas",
-   "dimensions": "89.9 × 92.7 cm (35 3/8 × 36 1/2 in.); Framed: 112.4 × 115.6 × 11.5 cm (44 1/4 × 45 1/2 × 4 1/2 in.)",
+   "source": "cma",
+   "id": "125234",
+   "title": "Low Tide at Pourville, near Dieppe, 1882",
+   "date": "1882",
+   "year": 1882,
+   "medium": "oil on fabric",
+   "dimensions": "Framed: 65.4 x 106.7 x 10.5 cm (25 3/4 x 42 x 4 1/8 in.); Unframed: 59.9 x 81.3 cm (23 9/16 x 32 in.)",
    "kind": "painting",
    "classification": "Painting",
-   "credit": "Mr. and Mrs. Martin A. Ryerson Collection",
-   "accession": "1933.1156",
+   "credit": "Gift of Mrs. Henry White Cannon",
+   "accession": "1947.196",
    "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/16564",
-   "api_url": "https://api.artic.edu/api/v1/artworks/16564",
-   "image_url": "https://www.artic.edu/iiif/2/838d8c33-a3b4-68ea-587b-87ceec2011af/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": "This placid landscape is the result of an energetic creative process. For months Claude Monet rose before dawn to travel by rowboat to the same location on the river Seine, where he painted 14 canvases simultaneously, reworking them as the light shifted. Although this painting appears hazy and vague, Monet made deliberate technical decisions—for instance, blurring a once-distinct horizon line with vigorously blended brushstrokes that grow looser as they radiate outward. Monet custom-ordered the nearly square canvas, an unusual shape that contributes to the disorienting nature of the scene, half of which represents a reflection on the water. By diffusing the landscape through these techniques, Monet attempted to capture the transience of light and mist, a theme he pursued throughout his career.",
-   "description_license": "CC BY 4.0 · Art Institute of Chicago",
-   "slug": "branch-of-the-seine-near-giverny-mist"
+   "page_url": "https://clevelandart.org/art/1947.196",
+   "api_url": "https://openaccess-api.clevelandart.org/api/artworks/125234",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1947.196/1947.196_web.jpg",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "description_en": "This is one of several views Claude Monet painted of Pourville, a fishing village on the north coast of France in Normandy. Pourville featured a boardwalk, a broad beach, and stunning cliffs. According to the artist's correspondence, the village was nothing special, but he was inspired by the landscape: \"One could not be any closer to the sea than I am, on the pebbled beach itself and the waves beat at the foot of the house.\" During the spring of 1882 in Pourville, Monet stayed in a small hotel similar to the dwellings seen at the foot of the cliff to the right in this painting.",
+   "description_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "slug": "low-tide-at-pourville-near-dieppe-1882"
   }
  ]
 }

@@ -84,10 +84,6 @@
       "title": "파란 안락의자에 앉은 어린 소녀",
       "description": null
     },
-    "susan-in-a-straw-bonnet": {
-      "title": "밀짚 보닛을 쓴 수전",
-      "description": null
-    },
     "after-dinner-coffee-recto": {
       "title": "식후 커피, 앞면",
       "description": "부드러운 방식제 에칭과 애쿼틴트로 만든 판화 식후 커피를 위한 습작이다. 카사트는 1880년 제5회 인상주의 전시에서 처음 판화를 선보였다."
@@ -142,6 +138,10 @@
     },
     "the-fitting-verso": {
       "title": "옷 맞추기, 뒷면",
+      "description": null
+    },
+    "susan-on-a-balcony-holding-a-dog-recto": {
+      "title": "발코니에서 개를 안은 수전, 앞면",
       "description": null
     }
   }

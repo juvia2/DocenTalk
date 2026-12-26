@@ -55,22 +55,6 @@
       "title": "칼에 기댄 성녀 카타리나",
       "description": null
     },
-    "saint-catherine-baldung": {
-      "title": "성녀 카타리나",
-      "description": null
-    },
-    "saint-barbara": {
-      "title": "성녀 바르바라",
-      "description": null
-    },
-    "caspar-hedio": {
-      "title": "카스파르 헤디오",
-      "description": null
-    },
-    "madonna-and-child-on-a-grassy-bench": {
-      "title": "풀밭 벤치에 앉은 성모자",
-      "description": null
-    },
     "the-bewitched-groom": {
       "title": "마법에 걸린 마부",
       "description": "마녀가 말의 힘을 빌려 마법을 부려 마부를 쓰러뜨린 것으로 보이는 수수께끼 같은 장면이다. 마부 뒤 벽에 발둥의 문장이 있고 마부의 얼굴도 화가의 초상과 닮아 자전적 의미가 담겼을 수 있다."
@@ -141,6 +125,22 @@
     },
     "christopher-margrave-of-baden": {
       "title": "바덴 변경백 크리스토프",
+      "description": null
+    },
+    "the-crucifixion-baldung": {
+      "title": "십자가 처형",
+      "description": null
+    },
+    "christ-on-the-pillar": {
+      "title": "기둥에 묶인 그리스도",
+      "description": null
+    },
+    "the-three-fates-lachesis-atropos-and-clotho": {
+      "title": "운명의 세 여신 라케시스, 아트로포스, 클로토",
+      "description": null
+    },
+    "group-of-seven-horses-in-woods": {
+      "title": "숲속의 일곱 마리 말",
       "description": null
     }
   }

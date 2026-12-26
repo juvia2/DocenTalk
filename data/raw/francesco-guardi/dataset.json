@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2-draft",
  "record_status": "draft_requires_human_review",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
  "default_content_rights": {
   "applies_to": [
@@ -647,50 +647,6 @@
    "description_basis": null
   },
   {
-   "slug": "capriccio-with-a-squall-on-the-lagoon",
-   "artist_slug": "francesco-guardi",
-   "movement_slug": "veduta",
-   "title": "석호에 돌풍이 부는 카프리치오",
-   "title_en": "Capriccio with a Squall on the Lagoon",
-   "year_label": "1775/80",
-   "year_start": 1775,
-   "medium": "Pen and brown ink and brush and brown wash, over black chalk, on ivory laid paper",
-   "dimensions": "27.1 × 38.5 cm (10 11/16 × 15 3/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/289a458c-a109-feef-1eca-b439607cd062/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/29410",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1968.309",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/29410",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Purchased with funds provided by the Joseph and Helen Regenstein Foundation",
-   "description_basis": null
-  },
-  {
-   "slug": "view-of-campo-san-zanipolo-with-the-temporary-platform-erected-for-the-visit-of",
-   "artist_slug": "francesco-guardi",
-   "movement_slug": "veduta",
-   "title": "교황 비오 6세 방문을 위해 세운 임시 단상이 있는 산차니폴로 광장",
-   "title_en": "View of Campo San Zanipolo with the Temporary Platform Erected for the Visit of Pope Pius VI",
-   "year_label": "1782",
-   "year_start": 1782,
-   "medium": "Pen and brown ink and brush and brown wash, with traces of black chalk, on ivory laid paper",
-   "dimensions": "32.3 × 34.1 cm (12 3/4 × 13 7/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/d208ef4a-4f73-7d73-9059-4daac0c4a4d6/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/202291",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "2019.850",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/202291",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Gift of Richard and Mary L. Gray",
-   "description_basis": null
-  },
-  {
    "slug": "piazza-san-marco-venice",
    "artist_slug": "francesco-guardi",
    "movement_slug": "veduta",
@@ -714,6 +670,53 @@
     "source_url": "https://clevelandart.org/art/1951.83",
     "license": "CC0 1.0 · The Cleveland Museum of Art"
    }
+  },
+  {
+   "slug": "a-procession-of-triumphal-cars-in-the-piazza-san-marco-venice-celebrating-the-vi",
+   "artist_slug": "francesco-guardi",
+   "movement_slug": "veduta",
+   "title": "북방 백작 부부의 방문을 기념하는 베네치아 산마르코 광장의 개선 마차 행렬(앞면), 아치 스케치 세 점(뒷면)",
+   "title_en": "A Procession of Triumphal Cars in the Piazza San Marco, Venice, Celebrating the Visit of the Conti del Nord (recto); Three Sketches of Arches (verso)",
+   "year_label": "1782",
+   "year_start": 1782,
+   "medium": "pen and brown ink with brush and brown wash",
+   "dimensions": "25.9 x 36.8 cm (10 3/16 x 14 1/2 in.)",
+   "collection": "클리블랜드 미술관",
+   "description": "1782년 러시아 대공 파벨 페트로비치와 마리아 표도로브나의 베네치아 방문 축하 행사 끝에서 둘째 날, 산마르코 광장을 지난 행렬을 기록한 소묘이다. 과르디는 행렬을 최대한 담으려고 광장 오른쪽 건물의 원근을 조정했다.",
+   "image_url": "https://openaccess-cdn.clevelandart.org/1955.164/1955.164_web.jpg",
+   "image_source_url": "https://clevelandart.org/art/1955.164",
+   "image_license": "CC0 1.0 · The Cleveland Museum of Art",
+   "is_featured": false,
+   "object_number": "1955.164",
+   "image_api_url": "https://openaccess-api.clevelandart.org/api/artworks/132644",
+   "usage_terms_url": "https://www.clevelandart.org/open-access",
+   "credit_line": "John L. Severance Fund",
+   "description_basis": {
+    "source_url": "https://clevelandart.org/art/1955.164",
+    "license": "CC0 1.0 · The Cleveland Museum of Art"
+   }
+  },
+  {
+   "slug": "the-fortress-of-san-andrea-from-the-lagoon",
+   "artist_slug": "francesco-guardi",
+   "movement_slug": "veduta",
+   "title": "석호에서 본 산탄드레아 요새",
+   "title_en": "The Fortress of San Andrea from the Lagoon",
+   "year_label": "1780s",
+   "year_start": 1780,
+   "medium": "pen and brown ink with brown and gray wash over black on laid paper, with some white gouache",
+   "dimensions": "29.6 × 45.8 cm (11 5/8 × 18 1/16 in.)",
+   "collection": "National Gallery of Art, Washington, D.C.",
+   "description": null,
+   "image_url": "https://api.nga.gov/iiif/10e63dd7-b595-406f-8ab5-629a855b940d/full/!1280,1280/0/default.jpg",
+   "image_source_url": "https://www.nga.gov/collection/art-object-page.47099.html",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "is_featured": false,
+   "object_number": "1963.15.13",
+   "image_api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "usage_terms_url": "https://www.nga.gov/open-access-images.html",
+   "credit_line": "Samuel H. Kress Collection",
+   "description_basis": null
   }
  ],
  "documents": [

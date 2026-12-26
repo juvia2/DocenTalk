@@ -119,14 +119,6 @@
       "title": "숲이 우거진 고지 풍경",
       "description": null
     },
-    "a-sunlit-path-through-a-wood": {
-      "title": "햇살 비치는 숲길",
-      "description": null
-    },
-    "wooded-landscape-with-stream": {
-      "title": "개울이 있는 숲 풍경",
-      "description": null
-    },
     "mrs-sarah-siddons": {
       "title": "세라 시돈스 부인",
       "description": "유명 배우 세라 시돈스의 완성 초상과 아주 가까운 습작이다. 게인즈버러는 보통 준비 소묘 없이 캔버스에 바로 그렸기 때문에 이런 소묘는 매우 드물다."
@@ -141,6 +133,14 @@
     },
     "wooded-upland-landscape-with-a-bridge": {
       "title": "다리가 있는 숲 우거진 고지 풍경",
+      "description": null
+    },
+    "woods-near-a-village-with-rabbit-catchers-and-their-greyhounds": {
+      "title": "토끼 사냥꾼과 그레이하운드가 있는 마을 근처 숲",
+      "description": null
+    },
+    "river-landscape-with-a-bridge-and-a-church": {
+      "title": "다리와 교회가 있는 강 풍경",
       "description": null
     }
   }

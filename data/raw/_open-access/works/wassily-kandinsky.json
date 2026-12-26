@@ -168,48 +168,6 @@
    "description_en": null,
    "description_license": null,
    "slug": "houses-at-murnau"
-  },
-  {
-   "source": "aic",
-   "id": "150806",
-   "title": "Untitled",
-   "date": "September 1, 1916",
-   "year": 1916,
-   "medium": "Pen and brush and black ink, gray wash, with touches of graphite, on cream wove paper",
-   "dimensions": "25.3 × 34.2 cm (10 × 13 1/2 in.)",
-   "kind": "drawing",
-   "classification": "Drawing and Watercolor",
-   "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection",
-   "accession": "1998.701",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/150806",
-   "api_url": "https://api.artic.edu/api/v1/artworks/150806",
-   "image_url": "https://www.artic.edu/iiif/2/49386c47-95b8-f868-e849-5dd583e2026a/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": null,
-   "description_license": null,
-   "slug": "untitled"
-  },
-  {
-   "source": "aic",
-   "id": "44014",
-   "title": "Klänge",
-   "date": "1907–12, published 1913",
-   "year": 1913,
-   "medium": "Book with fifty-six woodcuts, forty-four in black and twelve in color, on cream laid paper",
-   "dimensions": "Book, closed: 28.3 × 28.3 × 2 cm (11 3/16 × 11 3/16 × 13/16 in.)",
-   "kind": "print",
-   "classification": "Book",
-   "credit": "Harold Joachim Purchase Fund",
-   "accession": "1973.63",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/44014",
-   "api_url": "https://api.artic.edu/api/v1/artworks/44014",
-   "image_url": "https://www.artic.edu/iiif/2/f1a9dda2-96c3-9fee-5eee-de7b812521dd/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": null,
-   "description_license": null,
-   "slug": "klange"
   }
  ]
 }

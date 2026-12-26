@@ -1,7 +1,7 @@
 {
  "schema_version": "0.2-draft",
  "record_status": "draft_requires_human_review",
- "collected_at": "2026-12-23",
+ "collected_at": "2026-12-25",
  "scope_note": "공개 소장처(CC0·공공누리 제1유형) 작품 카드와 작가 소개. 작품 정보·이미지는 소장처 원문, 한국어 제목·소개는 출처 자료를 근거로 Claude가 쓴 초안이다. 작품 해설 문서는 아직 없다.",
  "default_content_rights": {
   "applies_to": [
@@ -428,50 +428,6 @@
    }
   },
   {
-   "slug": "france-champagne",
-   "artist_slug": "pierre-bonnard",
-   "movement_slug": "nabis",
-   "title": "프랑스 샹파뉴",
-   "title_en": "France-Champagne",
-   "year_label": "1889–91",
-   "year_start": 1889,
-   "medium": "Lithograph in yellow, orange, and black on cream wove paper",
-   "dimensions": "77.4 × 57.8 cm (30 1/2 × 22 13/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/c8586651-ca04-0f5b-c312-5cbf059bb276/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/116238",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1991.218",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/116238",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Purchased with funds provided by Dr. and Mrs. Martin Gecht",
-   "description_basis": null
-  },
-  {
-   "slug": "the-bridge-from-some-aspects-of-paris-life",
-   "artist_slug": "pierre-bonnard",
-   "movement_slug": "nabis",
-   "title": "다리, 《파리 생활의 몇 가지 모습》",
-   "title_en": "The Bridge, from Some Aspects of Paris Life",
-   "year_label": "1896–97",
-   "year_start": 1896,
-   "medium": "Lithograph on off-white China paper",
-   "dimensions": "27 × 41 cm (10 11/16 × 16 3/16 in.)",
-   "collection": "시카고 미술관",
-   "description": null,
-   "image_url": "https://www.artic.edu/iiif/2/e7356b0e-6a6a-b673-92c3-0e629a30c1ad/full/843,/0/default.jpg",
-   "image_source_url": "https://www.artic.edu/artworks/117730",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "is_featured": false,
-   "object_number": "1992.151",
-   "image_api_url": "https://api.artic.edu/api/v1/artworks/117730",
-   "usage_terms_url": "https://www.artic.edu/open-access/open-access-images",
-   "credit_line": "Gift of Sally Fairweather",
-   "description_basis": null
-  },
-  {
    "slug": "the-boulevards",
    "artist_slug": "pierre-bonnard",
    "movement_slug": "nabis",
@@ -653,7 +609,7 @@
    "document_key": "bio",
    "doc_type": "artist_bio",
    "title": "피에르 보나르의 생애와 작품 세계",
-   "content": "피에르 보나르는 법학을 공부하던 1887년 파리의 아카데미 쥘리앙에서 미술 수업을 시작했고, 그곳에서 폴 세뤼지에와 이론가이자 화가인 모리스 드니를 만나 평생 친구가 되었다. 법학 학위를 받은 1889년에는 카페 볼피니 전시에서 고갱의 작품을 보고 깊은 인상을 받았다. 퐁타방에서 고갱에게 배우고 돌아온 세뤼지에가 나비파를 만들자 드니, 폴 랑송, 앙리가브리엘 이벨스와 함께 창립 회원이 되었다. 이 모임은 1891년 첫 전시를 열었다.\n\n클리블랜드 미술관은 나비파가 아카데미의 자연주의에 반대하고, 단순한 소묘와 평평한 색면, 굵은 윤곽선이 특징인 장식적 양식을 지향했다고 설명한다. 1890년대 보나르의 그림은 고갱과 일본 판화의 영향으로 장식적 성격을 띠었고, 그는 스테인드글라스, 가구, 도자기, 병풍에도 손을 댔다. 그와 에두아르 뷔야르의 실내화는 흔히 앵티미슴으로 불렸다. 1891년부터 만든 포스터와 석판화는 친구 툴루즈로트레크에게 영감을 주었다.\n\n1900년 무렵 나비파가 흩어진 뒤 1905~1910년에 뷔야르와 함께 영국, 벨기에, 네덜란드, 스페인, 이탈리아의 미술관을 돌았다. 이후 그림은 인상주의에 가까워졌지만 색은 더 표현적이고, 구도는 문과 창, 가구 같은 실내 요소로 단단히 짜였다. 사진도 많이 활용했다. 1920년 이후 전시를 활발히 열어 국제적 명성을 얻었고 1926년 미국을 여행했다.\n\n여기 실린 26점은 대부분 1890년대 석판화이며, 1899년 파리 거리 풍경을 담은 컬러 석판화 연작이 특히 많다.",
+   "content": "피에르 보나르는 법학을 공부하던 1887년 파리의 아카데미 쥘리앙에서 미술 수업을 시작했고, 그곳에서 폴 세뤼지에와 이론가이자 화가인 모리스 드니를 만나 평생 친구가 되었다. 법학 학위를 받은 1889년에는 카페 볼피니 전시에서 고갱의 작품을 보고 깊은 인상을 받았다. 퐁타방에서 고갱에게 배우고 돌아온 세뤼지에가 나비파를 만들자 드니, 폴 랑송, 앙리가브리엘 이벨스와 함께 창립 회원이 되었다. 이 모임은 1891년 첫 전시를 열었다.\n\n클리블랜드 미술관은 나비파가 아카데미의 자연주의에 반대하고, 단순한 소묘와 평평한 색면, 굵은 윤곽선이 특징인 장식적 양식을 지향했다고 설명한다. 1890년대 보나르의 그림은 고갱과 일본 판화의 영향으로 장식적 성격을 띠었고, 그는 스테인드글라스, 가구, 도자기, 병풍에도 손을 댔다. 그와 에두아르 뷔야르의 실내화는 흔히 앵티미슴으로 불렸다. 1891년부터 만든 포스터와 석판화는 친구 툴루즈로트레크에게 영감을 주었다.\n\n1900년 무렵 나비파가 흩어진 뒤 1905~1910년에 뷔야르와 함께 영국, 벨기에, 네덜란드, 스페인, 이탈리아의 미술관을 돌았다. 이후 그림은 인상주의에 가까워졌지만 색은 더 표현적이고, 구도는 문과 창, 가구 같은 실내 요소로 단단히 짜였다. 사진도 많이 활용했다. 1920년 이후 전시를 활발히 열어 국제적 명성을 얻었고 1926년 미국을 여행했다.\n\n여기 실린 24점은 대부분 1890년대 석판화이며, 1899년 파리 거리 풍경을 담은 석판화 연작이 특히 많다.",
    "artist_slugs": [
     "pierre-bonnard"
    ],

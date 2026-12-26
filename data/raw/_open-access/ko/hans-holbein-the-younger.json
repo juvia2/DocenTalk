@@ -101,46 +101,6 @@
    "title": "책과 칼을 든 성 바울",
    "description": null
   },
-  "the-cardinal": {
-   "title": "추기경",
-   "description": null
-  },
-  "adam-and-eve-driven-out-of-paradise": {
-   "title": "낙원에서 쫓겨나는 아담과 하와",
-   "description": null
-  },
-  "dance-of-death-plate-39-from-woodcuts-from-books-of-the-xvi-century": {
-   "title": "죽음의 춤, 《16세기 책의 목판화》 도판 39",
-   "description": null
-  },
-  "illustration-from-a-german-bible-plate-38-from-woodcuts-from-books-of-the-xvi-ce": {
-   "title": "독일어 성경 삽화, 《16세기 책의 목판화》 도판 38",
-   "description": null
-  },
-  "the-monk": {
-   "title": "수도사",
-   "description": null
-  },
-  "the-physician": {
-   "title": "의사",
-   "description": null
-  },
-  "jonah-outside-ninevah-recto-habakkuk-carrying-bread-to-reapers-verso": {
-   "title": "니네베 밖의 요나(앞면), 추수하는 이들에게 빵을 나르는 하바쿡(뒷면)",
-   "description": null
-  },
-  "typus-cosmographicus-universalis-sim-grynaeus-novus-orbis-basileae-1532": {
-   "title": "세계 지도, 그리나이우스의 신세계 바젤 1532년판",
-   "description": null
-  },
-  "the-duchess": {
-   "title": "공작 부인",
-   "description": null
-  },
-  "pharoah-s-dream-recto-jacob-adopts-sons-of-joseph-verso": {
-   "title": "파라오의 꿈(앞면), 요셉의 아들들을 입양하는 야곱(뒷면)",
-   "description": null
-  },
   "dance-of-death-the-abbot": {
    "title": "수도원장, 《죽음의 춤》",
    "description": null
@@ -155,6 +115,34 @@
   },
   "dance-of-death-the-pastor": {
    "title": "교구 사제, 《죽음의 춤》",
+   "description": null
+  },
+  "dance-of-death-the-duchess": {
+   "title": "공작 부인, 《죽음의 춤》",
+   "description": null
+  },
+  "dance-of-death-the-merchant": {
+   "title": "상인, 《죽음의 춤》",
+   "description": null
+  },
+  "dance-of-death-adam-tilling-the-ground": {
+   "title": "땅을 가는 아담, 《죽음의 춤》",
+   "description": null
+  },
+  "the-dance-of-death-adam-tilling-the-earth": {
+   "title": "땅을 일구는 아담, 《죽음의 춤》",
+   "description": null
+  },
+  "dance-of-death-the-pope": {
+   "title": "교황, 《죽음의 춤》",
+   "description": null
+  },
+  "the-dance-of-death-expulsion-from-paradise-adam-cultivating-the-ground": {
+   "title": "낙원에서의 추방과 밭을 가꾸는 아담, 《죽음의 춤》",
+   "description": null
+  },
+  "dance-of-death-the-canon": {
+   "title": "참사회원, 《죽음의 춤》",
    "description": null
   }
  }

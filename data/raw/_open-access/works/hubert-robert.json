@@ -472,27 +472,6 @@
    "slug": "wandering-minstrels"
   },
   {
-   "source": "aic",
-   "id": "213933",
-   "title": "The Nest Robber",
-   "date": "1780s",
-   "year": 1780,
-   "medium": "Red chalk, with touches of orange chalk, with touches of pen and brown ink, on cream laid paper, incised with a compass, laid down on blue wove board",
-   "dimensions": "Primary support: 36.3 × 28.7 cm (14 5/16 × 11 5/16 in.); Secondary support: 44.5 × 37 cm (17 9/16 × 14 5/8 in.)",
-   "kind": "drawing",
-   "classification": "Drawing and Watercolor",
-   "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection",
-   "accession": "2013.1013",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/213933",
-   "api_url": "https://api.artic.edu/api/v1/artworks/213933",
-   "image_url": "https://www.artic.edu/iiif/2/7bcac5b9-1437-6f1f-0e99-fefe99c5b5b1/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": "Hubert Robert began drawing red chalk landscapes as a student in Italy and continued to do so throughout his life, drawing from nature and from his imagination. This charming drawing from his mature career offers a Rococo amorous theme favored by Robert’s predecessors Antoine Watteau and François Boucher—that of bird-catching. The inscription on the rock is from Virgil and translates to “So you not for yourselves build nests, O birds,” a call to be unselfish with one’s creations.",
-   "description_license": "CC BY 4.0 · Art Institute of Chicago",
-   "slug": "the-nest-robber"
-  },
-  {
    "source": "cma",
    "id": "108829",
    "title": "Vaulted Staircase",
@@ -680,6 +659,27 @@
    "description_en": null,
    "description_license": null,
    "slug": "statue-of-abundance-recto"
+  },
+  {
+   "source": "nga",
+   "id": "62996",
+   "title": "A Decorative Sculpture with a Woman Seen from Behind",
+   "date": "1754/1765",
+   "year": 1754,
+   "medium": "graphite on laid paper",
+   "dimensions": "Overall: 6.7 x 12.7 cm (2 5/8 x 5 in.)\nsupport: 15.6 x 21.5 cm (6 1/8 x 8 7/16 in.)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Julius S. Held Collection, Ailsa Mellon Bruce Fund",
+   "accession": "1984.3.25",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.62996.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/ae03244d-166d-4321-be36-082919235762/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "a-decorative-sculpture-with-a-woman-seen-from-behind"
   }
  ]
 }

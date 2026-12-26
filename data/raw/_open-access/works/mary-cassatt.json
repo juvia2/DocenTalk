@@ -369,27 +369,6 @@
    "slug": "little-girl-in-a-blue-armchair"
   },
   {
-   "source": "aic",
-   "id": "68384",
-   "title": "Susan in a Straw Bonnet",
-   "date": "c. 1883",
-   "year": 1878,
-   "medium": "Pastel on paper",
-   "dimensions": "62.3 × 51.2 cm (24 1/2 × 20 1/8 in.)",
-   "kind": "drawing",
-   "classification": "Drawing and Watercolor",
-   "credit": "Gift of Kate L. Brewster",
-   "accession": "1950.119",
-   "highlight": false,
-   "page_url": "https://www.artic.edu/artworks/68384",
-   "api_url": "https://api.artic.edu/api/v1/artworks/68384",
-   "image_url": "https://www.artic.edu/iiif/2/a67e56f3-b839-d9d5-a9d5-88986039902e/full/843,/0/default.jpg",
-   "image_license": "CC0 1.0 · Art Institute of Chicago",
-   "description_en": "Mary Cassatt preferred to use friends, relatives, and close acquaintances as her models. Susan was a cousin of Cassatt’s housekeeper Mathilde Valet and frequently posed for Cassatt in the early 1880s.",
-   "description_license": "CC BY 4.0 · Art Institute of Chicago",
-   "slug": "susan-in-a-straw-bonnet"
-  },
-  {
    "source": "cma",
    "id": "166894",
    "title": "After-Dinner Coffee (recto)",
@@ -682,6 +661,27 @@
    "description_en": null,
    "description_license": null,
    "slug": "the-fitting-verso"
+  },
+  {
+   "source": "nga",
+   "id": "42952",
+   "title": "Susan on a Balcony Holding a Dog [recto]",
+   "date": "c. 1883",
+   "year": 1883,
+   "medium": "graphite on wove paper",
+   "dimensions": "sheet: 31.2 × 24.4 cm (12 5/16 × 9 5/8 in.)",
+   "kind": "drawing",
+   "classification": "Drawing",
+   "credit": "Rosenwald Collection",
+   "accession": "1954.12.9.a",
+   "highlight": false,
+   "page_url": "https://www.nga.gov/collection/art-object-page.42952.html",
+   "api_url": "https://github.com/NationalGalleryOfArt/opendata",
+   "image_url": "https://api.nga.gov/iiif/23e8a847-221d-42a4-8e58-4905ac3b13cf/full/!1280,1280/0/default.jpg",
+   "image_license": "CC0 1.0 · National Gallery of Art, Washington",
+   "description_en": null,
+   "description_license": null,
+   "slug": "susan-on-a-balcony-holding-a-dog-recto"
   }
  ]
 }

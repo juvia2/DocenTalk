@@ -8,7 +8,7 @@
   "summary": "카날레토(1697~1768)는 베네치아에서 태어나 베네치아에서 세상을 떠난 베네치아 화가로, 본명은 조반니 안토니오 카날이다. 화가이자 소묘가, 에칭 작가로 일했고 베네치아와 영국에서 활동했다. 베네치아의 광장과 운하를 유화와 펜 소묘로 많이 남겼다. 실제 장소와 상상의 건축을 섞은 카프리치오도 즐겨 그렸다.",
   "bio": {
     "title": "카날레토의 생애와 작품 세계",
-    "content": "카날레토는 1697년 베네치아에서 태어나 1768년 베네치아에서 세상을 떠난 베네치아 화가로, 본명은 조반니 안토니오 카날이다. 화가이자 소묘가, 에칭 작가로 일했고 베네치아와 영국에서 활동했다.\n\n여기 실린 작품 30점은 유화 13점, 소묘 16점, 에칭 1점이다. 유화의 중심은 베네치아의 도시 풍경이다. 1720년대 말의 산마르코 광장, 1730년대에 그린 대운하와 산타마리아 조베니고 광장, 산탄젤로 광장, 1740년대 초반 몰로에서 바라본 대운하 입구와 산마르코 광장이 있다. 1741~1742년 무렵에는 파도바의 포르타 포르텔로도 유화로 그렸다.\n\n영국에서 활동한 흔적도 작품에 남아 있다. 1748년 유화 워릭성과 1752년 소묘 워릭성 동쪽 정면, 1754년 무렵의 영국 풍경 카프리치오 두 점이 그것이다. 제목에 카프리치오나 상상의 풍경이라고 붙은 작품도 많아, 석호 옆의 수문과 기둥과 성당, 석호 가의 무덤, 폐허가 된 고전 신전, 로마 개선문을 그린 그림이 있다. 1741년 에칭은 실제 장소에서 가져온 풍경과 상상으로 지어낸 풍경을 함께 모은 《풍경》 연작의 한 장이다.\n\n소묘는 대부분 펜과 갈색 잉크에 회색 담채를 더한 것이다. 1720년 무렵의 건축 스케치와 아치가 가로지르는 거리, 성당 근처의 다리에서 시작해, 1750~1760년대 파도바의 바킬리오네강과 프로쿠라티에 누오베의 안뜰을 거쳐 1765~1766년 두칼레 궁전 앞 기름진 목요일 축제와 예수 승천 대축일 축제 장면까지 이어진다. 파이프 담배를 피우는 남자처럼 인물을 그린 소묘도 있다.",
+    "content": "카날레토는 1697년 베네치아에서 태어나 1768년 베네치아에서 세상을 떠난 베네치아 화가로, 본명은 조반니 안토니오 카날이다. 화가이자 소묘가, 에칭 작가로 일했고 베네치아와 영국에서 활동했다.\n\n여기 실린 작품 30점은 유화 13점, 소묘 12점, 에칭 5점이다. 유화의 중심은 베네치아의 도시 풍경이다. 1720년대 말의 산마르코 광장, 1730년대에 그린 대운하와 산타마리아 조베니고 광장, 산탄젤로 광장, 1740년대 초반 몰로에서 바라본 대운하 입구와 산마르코 광장이 있다. 1741~1742년 무렵에는 파도바의 포르타 포르텔로도 유화로 그렸다.\n\n영국에서 활동한 흔적도 작품에 남아 있다. 1748년 유화 워릭성과 1752년 소묘 워릭성 동쪽 정면, 1754년 무렵의 영국 풍경 카프리치오 두 점이 그것이다. 제목에 카프리치오나 상상의 풍경이라고 붙은 작품도 많아, 석호 옆의 수문과 기둥과 성당, 석호 가의 무덤, 로마 개선문을 그린 그림이 있다. 1741년 에칭은 실제 장소에서 가져온 풍경과 상상으로 지어낸 풍경을 함께 모은 《풍경》 연작의 한 장이다.\n\n소묘는 대부분 펜과 갈색 잉크에 회색 담채를 더한 것이다. 1720년대의 로마 개선문이 있는 카프리치오와 석호 가의 화려한 정자에서 시작해, 1750~1760년대 파도바의 바킬리오네강과 프로쿠라티에 누오베의 안뜰을 거쳐 1765~1766년 두칼레 궁전 앞 기름진 목요일 축제와 예수 승천 대축일 축제 장면까지 이어진다. 파이프 담배를 피우는 남자처럼 인물을 그린 소묘도 있다.",
     "source_url": "http://vocab.getty.edu/page/ulan/500115269",
     "source_name": "게티 연구소 ULAN"
   },
@@ -82,10 +82,6 @@
       "title": "석호 가의 무덤이 있는 상상 풍경",
       "description": null
     },
-    "capriccio-a-street-crossed-by-arches-recto-sketches-of-doorway-staircase-and-sec": {
-      "title": "카프리치오, 아치가 가로지르는 거리, 뒷면은 건물의 출입구와 계단, 2층 스케치",
-      "description": null
-    },
     "ascension-day-festival-at-venice": {
       "title": "베네치아의 예수 승천 대축일 축제",
       "description": null
@@ -96,26 +92,6 @@
     },
     "the-giovedi-grasso-festival-before-the-ducal-palace-in-venice": {
       "title": "베네치아 두칼레 궁전 앞의 기름진 목요일 축제",
-      "description": null
-    },
-    "a-bridge-near-a-church-in-venice": {
-      "title": "베네치아 성당 근처의 다리",
-      "description": null
-    },
-    "capriccio-a-ruined-classical-temple": {
-      "title": "카프리치오, 폐허가 된 고전 신전",
-      "description": null
-    },
-    "architectural-sketches": {
-      "title": "건축 스케치",
-      "description": null
-    },
-    "the-riva-degli-schiavoni-seen-from-the-market-at-the-pier": {
-      "title": "부두 시장에서 본 리바 델리 스키아보니",
-      "description": null
-    },
-    "architectural-sketches-canaletto": {
-      "title": "건축 스케치",
       "description": null
     },
     "capriccio-with-a-roman-triumphal-arch": {
@@ -140,6 +116,30 @@
     },
     "piazza-san-marco-from-the-southwest-corner-with-the-procuratie-nuove-on-the-righ": {
       "title": "오른쪽에 프로쿠라티에 누오베가 있는 남서쪽 모퉁이에서 본 산마르코 광장",
+      "description": null
+    },
+    "interior-of-the-basilica-of-san-marco-showing-the-crossing-and-the-choir": {
+      "title": "산마르코 대성당 내부, 교차부와 성가대석",
+      "description": null
+    },
+    "a-venetian-interior-with-a-young-man-seated-by-the-fire": {
+      "title": "불가에 앉은 젊은이가 있는 베네치아 실내",
+      "description": null
+    },
+    "title-plate": {
+      "title": "표제 판화",
+      "description": null
+    },
+    "la-torre-di-malghera": {
+      "title": "말게라 탑",
+      "description": null
+    },
+    "mestre": {
+      "title": "메스트레",
+      "description": null
+    },
+    "al-dolo": {
+      "title": "돌로에서",
       "description": null
     }
   }

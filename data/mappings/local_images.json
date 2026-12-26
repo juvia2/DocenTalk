@@ -1,7 +1,7 @@
 {
   "_note": "scripts/build_local_images.py 가 만든다. 원천 이미지 주소(source)가 그대로일 때만 전처리가 프론트 정적 사본(thumb)으로 바꾼다.",
   "long_side": 1280,
-  "generated": "2026-11-16",
+  "generated": "2026-12-25",
   "artworks": {
     "baekcheongyo": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-008-0001.jpg",
@@ -38,6 +38,62 @@
     "danballyeong-manggeumgangsan": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-013-0001.jpg",
       "thumb": "/images/artworks/danballyeong-manggeumgangsan.jpg"
+    },
+    "gang-se-hwang-1259": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/duk003/2017/0511154643860/duk003319-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-1259.jpg"
+    },
+    "gang-se-hwang-162361": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo005/2016/1114125941596/koo005213-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-162361.jpg"
+    },
+    "gang-se-hwang-198899": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo009/2016/1114191010679/koo009941-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-198899.jpg"
+    },
+    "gang-se-hwang-2033": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu002/2019/0801101001680/ssu002672-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-2033.jpg"
+    },
+    "gang-se-hwang-205267": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo009/2016/1114191010679/koo009942-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-205267.jpg"
+    },
+    "gang-se-hwang-35822445": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo005/2016/1114125941596/koo005663-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-35822445.jpg"
+    },
+    "gang-se-hwang-35823662": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo005/2016/1114173344302/koo005832-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-35823662.jpg"
+    },
+    "gang-se-hwang-35997322": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo000/2019/0926164351933/koo010041-000-90000.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-35997322.jpg"
+    },
+    "gang-se-hwang-36560665": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo010/2024/0802130216625/koo010562-000-80000.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-36560665.jpg"
+    },
+    "gang-se-hwang-46549": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo009/2016/1114191010679/koo009707-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-46549.jpg"
+    },
+    "gang-se-hwang-6053": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu08/ssu14079.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-6053.jpg"
+    },
+    "gang-se-hwang-67352": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo009/2016/1114191010679/koo009706-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-67352.jpg"
+    },
+    "gang-se-hwang-8274": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo004/2016/1114103541741/koo004292-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-8274.jpg"
+    },
+    "gang-se-hwang-83165": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo003/2016/1114103541741/koo003896-00-00.jpg",
+      "thumb": "/images/artworks/gang-se-hwang-83165.jpg"
     },
     "geumgang-naesan-chongdo": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-011-0001.jpg",
@@ -87,6 +143,34 @@
       "source": "https://www.museum.go.kr/relic_image/PS01001001/lkh000/2023/0106142242505/lkh000001-000-80001.jpg",
       "thumb": "/images/artworks/inwangjesaekdo.jpg"
     },
+    "jang-seung-eop-36549302": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1223161457215/jng009801-000-70000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36549302.jpg"
+    },
+    "jang-seung-eop-36549304": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1223161733375/jng009803-000-70000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36549304.jpg"
+    },
+    "jang-seung-eop-36549314": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227090958561/jng009813-000-80000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36549314.jpg"
+    },
+    "jang-seung-eop-36549481": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng000/2024/0131085320405/jng009980-000-80000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36549481.jpg"
+    },
+    "jang-seung-eop-36549489": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227103006104/jng009988-000-80000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36549489.jpg"
+    },
+    "jang-seung-eop-36558666": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/lkh000/2023/0106140830040/lkh003602-000-80000.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-36558666.jpg"
+    },
+    "jang-seung-eop-84099": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu06/ssu11454.jpg",
+      "thumb": "/images/artworks/jang-seung-eop-84099.jpg"
+    },
     "jangansa": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-005-0001.jpg",
       "thumb": "/images/artworks/jangansa.jpg"
@@ -114,6 +198,106 @@
     "jumak": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/bon006/2016/1213161649247/bon006504-08-01.jpg",
       "thumb": "/images/artworks/jumak.jpg"
+    },
+    "kim-deuk-sin-36549357": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202090112725/jng009856-000-80000.jpg",
+      "thumb": "/images/artworks/kim-deuk-sin-36549357.jpg"
+    },
+    "kim-jeong-hui-112655": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo02/koo03120.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-112655.jpg"
+    },
+    "kim-jeong-hui-181112": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/jng009052.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-181112.jpg"
+    },
+    "kim-jeong-hui-36516218": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng010/2020/0929142445174/jng010000-000-00001.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36516218.jpg"
+    },
+    "kim-jeong-hui-36548997": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo010/2021/0915111636631/koo010430-000-00000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36548997.jpg"
+    },
+    "kim-jeong-hui-36549300": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1201171635088/jng009799-000-80100.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549300.jpg"
+    },
+    "kim-jeong-hui-36549365": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202091134762/jng009864-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549365.jpg"
+    },
+    "kim-jeong-hui-36549379": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202092500258/jng009878-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549379.jpg"
+    },
+    "kim-jeong-hui-36549383": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202092720220/jng009882-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549383.jpg"
+    },
+    "kim-jeong-hui-36549385": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202093006038/jng009884-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549385.jpg"
+    },
+    "kim-jeong-hui-36549388": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1207091352399/jng009887-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549388.jpg"
+    },
+    "kim-jeong-hui-36549432": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1207112724623/jng009931-000-80100.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549432.jpg"
+    },
+    "kim-jeong-hui-36549437": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227093316754/jng009936-000-70000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549437.jpg"
+    },
+    "kim-jeong-hui-36549454": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1210163243804/jng009953-000-90000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549454.jpg"
+    },
+    "kim-jeong-hui-36549480": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1210164349377/jng009979-000-80000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549480.jpg"
+    },
+    "kim-jeong-hui-36549500": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227103502492/jng009999-000-70000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36549500.jpg"
+    },
+    "kim-jeong-hui-36561014": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/koo000/2026/0721162708386/koo010575-000-00000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-36561014.jpg"
+    },
+    "kim-jeong-hui-499": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/bon005/2016/1124093013018/bon005112-000-0001.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-499.jpg"
+    },
+    "kim-jeong-hui-7219": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/don003/2017/0510144810123/don003802-00-00.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-7219.jpg"
+    },
+    "kim-jeong-hui-7220": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/don003/2016/1124102233444/don003528-000-0001.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-7220.jpg"
+    },
+    "kim-jeong-hui-8137": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2017/0511100021142/duk000900-00-00.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-8137.jpg"
+    },
+    "kim-jeong-hui-8141": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/don003/2017/0510144810123/don003440-00-00.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-8141.jpg"
+    },
+    "kim-jeong-hui-8143": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/don003/2017/0510144810123/don003355-00-00.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-8143.jpg"
+    },
+    "kim-jeong-hui-8273": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/don003/2017/0510144810123/don003419-00-00.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-8273.jpg"
+    },
+    "kim-jeong-hui-96745": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu000/2024/1220150258687/ssu014141-000-70000.jpg",
+      "thumb": "/images/artworks/kim-jeong-hui-96745.jpg"
     },
     "munamgwan-ilchul": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-004-0001.jpg",
@@ -191,6 +375,34 @@
       "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2016/1123173124470/duk000903-006-0001.jpg",
       "thumb": "/images/artworks/sijungdae.jpg"
     },
+    "sim-sa-jeong-211646": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng000/2019/0926105106805/jng007075-000-90000.jpg",
+      "thumb": "/images/artworks/sim-sa-jeong-211646.jpg"
+    },
+    "sim-sa-jeong-36549392": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227092300342/jng009891-000-70000.jpg",
+      "thumb": "/images/artworks/sim-sa-jeong-36549392.jpg"
+    },
+    "sim-sa-jeong-36549403": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1207103136434/jng009902-000-80000.jpg",
+      "thumb": "/images/artworks/sim-sa-jeong-36549403.jpg"
+    },
+    "sim-sa-jeong-36549487": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1227102621904/jng009986-000-70000.jpg",
+      "thumb": "/images/artworks/sim-sa-jeong-36549487.jpg"
+    },
+    "sim-sa-jeong-5816": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/bon000/2019/0925130214812/bon002385-000-80001.jpg",
+      "thumb": "/images/artworks/sim-sa-jeong-5816.jpg"
+    },
+    "sin-yun-bok-109850": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2019/0925162303635/duk001103-000-80001.jpg",
+      "thumb": "/images/artworks/sin-yun-bok-109850.jpg"
+    },
+    "sin-yun-bok-36549355": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/jng009/2021/1202090010798/jng009854-000-80000.jpg",
+      "thumb": "/images/artworks/sin-yun-bok-36549355.jpg"
+    },
     "sinhaenggil": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/bon006/2016/1213161649247/bon006504-19-01.jpg",
       "thumb": "/images/artworks/sinhaenggil.jpg"
@@ -226,6 +438,10 @@
     "umulga": {
       "source": "https://www.museum.go.kr/relic_image/PS01001001/bon006/2016/1213161649247/bon006504-11-01.jpg",
       "thumb": "/images/artworks/umulga.jpg"
+    },
+    "yun-du-seo-2386": {
+      "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu08/ssu15103.jpg",
+      "thumb": "/images/artworks/yun-du-seo-2386.jpg"
     }
   }
 }

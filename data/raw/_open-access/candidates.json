@@ -260,7 +260,8 @@
    "names": [
     "Jacob van Ruisdael",
     "Jacob Isaacksz. van Ruisdael"
-   ]
+   ],
+   "rijks": "Jacob Isaacksz. van Ruisdael"
   },
   {
    "slug": "nicolas-poussin",
@@ -611,7 +612,8 @@
    "slug": "paul-signac",
    "names": [
     "Paul Signac"
-   ]
+   ],
+   "rijks": "Paul Signac"
   },
   {
    "slug": "henri-de-toulouse-lautrec",
@@ -761,7 +763,8 @@
    "slug": "edvard-munch",
    "names": [
     "Edvard Munch"
-   ]
+   ],
+   "rijks": "Edvard Munch"
   },
   {
    "slug": "james-ensor",
@@ -799,7 +802,8 @@
    "slug": "max-liebermann",
    "names": [
     "Max Liebermann"
-   ]
+   ],
+   "rijks": "Max Liebermann"
   },
   {
    "slug": "lovis-corinth",
@@ -859,7 +863,8 @@
    "slug": "gustave-dore",
    "names": [
     "Gustave Doré"
-   ]
+   ],
+   "rijks": "Gustave Doré"
   },
   {
    "slug": "auguste-rodin",
@@ -1042,7 +1047,8 @@
    "slug": "toshusai-sharaku",
    "names": [
     "Tōshūsai Sharaku"
-   ]
+   ],
+   "rijks": "Toshusai Sharaku"
   },
   {
    "slug": "utagawa-kunisada",

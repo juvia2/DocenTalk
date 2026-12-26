@@ -15,7 +15,6 @@
 {"slug": "artemisia-gentileschi", "name": "아르테미시아 젠틸레스키", "status": "pending_review", "aliases": ["아르테미시아", "아르테미시아 젠틸레스키", "아르테미지아 젠틸레스키", "Artemisia Gentileschi", "Artemisia"], "confusable": ["오라치오 젠틸레스키 (아버지, 다른 작가)"]}
 {"slug": "auguste-rodin", "name": "오귀스트 로댕", "status": "pending_review", "aliases": ["로댕", "오귀스트 로댕", "로뎅", "오귀스트 로뎅", "Auguste Rodin", "Rodin"], "confusable": []}
 {"slug": "berthe-morisot", "name": "베르트 모리조", "status": "pending_review", "aliases": ["모리조", "베르트 모리조", "베르트 모리소", "모리소", "Berthe Morisot", "Morisot"], "confusable": []}
-{"slug": "camille-claudel", "name": "카미유 클로델", "status": "pending_review", "aliases": ["클로델", "카미유 클로델", "까미유 끌로델", "카미유 끌로델", "Camille Claudel", "Claudel"], "confusable": []}
 {"slug": "camille-corot", "name": "카미유 코로", "status": "pending_review", "aliases": ["코로", "카미유 코로", "까미유 코로", "장바티스트 카미유 코로", "장 바티스트 카미유 코로", "Camille Corot", "Jean-Baptiste-Camille Corot", "Corot"], "confusable": ["카미유 피사로 (같은 이름, 다른 작가)"]}
 {"slug": "camille-pissarro", "name": "카미유 피사로", "status": "pending_review", "aliases": ["카미유 피사로", "까미유 피사로", "카밀 피사로", "Camille Pissarro"], "confusable": ["카미유 코로 (같은 이름, 다른 작가)"]}
 {"slug": "canaletto", "name": "카날레토", "status": "pending_review", "aliases": ["카날레토", "카나레토", "조반니 안토니오 카날", "안토니오 카날", "Canaletto", "Giovanni Antonio Canal"], "confusable": []}

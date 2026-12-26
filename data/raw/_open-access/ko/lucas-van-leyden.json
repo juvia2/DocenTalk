@@ -22,30 +22,6 @@
   ],
   "confusable": [],
   "artworks": {
-    "solomon-s-idolatry": {
-      "title": "솔로몬의 우상 숭배",
-      "description": null
-    },
-    "the-musicians": {
-      "title": "악사들",
-      "description": null
-    },
-    "the-baptism-of-christ-in-the-river-jordan": {
-      "title": "요르단강에서 받는 그리스도의 세례",
-      "description": null
-    },
-    "david-playing-the-harp-before-saul": {
-      "title": "사울 앞에서 하프를 타는 다윗",
-      "description": null
-    },
-    "the-expulsion-from-paradise": {
-      "title": "낙원 추방",
-      "description": null
-    },
-    "young-man-with-a-skull": {
-      "title": "해골을 든 젊은이",
-      "description": null
-    },
     "the-round-passion-christ-carrying-the-cross": {
       "title": "십자가를 지고 가는 그리스도, 《둥근 수난》",
       "description": null
@@ -140,6 +116,30 @@
     },
     "the-scoffing-of-christ": {
       "title": "조롱당하는 그리스도",
+      "description": null
+    },
+    "the-musicians-leyden": {
+      "title": "음악가들",
+      "description": "한 남자가 류트 줄 하나를 뜯으며 줄감개를 돌려 음을 맞추고, 곁의 여인은 주로 춤곡에 쓰이던 세 줄짜리 레벡을 켠다. 남자의 옷차림은 15세기 말 궁정 계층의 복식을 닮았고, 이 판화는 부부의 화합과 오랜 정절을 그린 것으로 해석되어 왔다."
+    },
+    "christ-before-annas": {
+      "title": "안나스 앞에 선 그리스도",
+      "description": null
+    },
+    "the-captivity": {
+      "title": "붙잡히는 그리스도",
+      "description": null
+    },
+    "christ-in-gethsemane-agony-in-the-garden": {
+      "title": "겟세마니 동산에서 고뇌하는 그리스도",
+      "description": null
+    },
+    "the-baptism-of-christ-in-the-jordan": {
+      "title": "요르단강에서 세례받는 그리스도",
+      "description": null
+    },
+    "the-adoration-of-the-magi-leyden": {
+      "title": "동방박사의 경배",
       "description": null
     }
   }

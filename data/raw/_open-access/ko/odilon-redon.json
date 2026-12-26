@@ -98,14 +98,6 @@
       "title": "거짓 영광",
       "description": null
     },
-    "the-die-also-called-the-weight-of-passions": {
-      "title": "주사위, 또는 정념의 무게",
-      "description": null
-    },
-    "primitive-being": {
-      "title": "원시의 존재",
-      "description": null
-    },
     "violette-heymann": {
       "title": "비올레트 에망",
       "description": "르동이 말년에 주력한 꽃과 함께 있는 여인 초상 파스텔 주문작이다. 파리의 수집가 마르셀 카페레의 어린 조카가 화사한 꽃 사이에서 꿈꾸듯 앞을 바라본다."
@@ -140,6 +132,14 @@
     },
     "leon-fayet": {
       "title": "레옹 파이예로 추정되는 초상",
+      "description": null
+    },
+    "saint-george-and-the-dragon-redon": {
+      "title": "성 게오르기우스와 용",
+      "description": null
+    },
+    "the-headhunter-and-his-family": {
+      "title": "머리 사냥꾼과 그 가족",
       "description": null
     }
   }

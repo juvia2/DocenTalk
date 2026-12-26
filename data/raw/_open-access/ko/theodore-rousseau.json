@@ -104,10 +104,6 @@
       "title": "연못",
       "description": null
     },
-    "in-the-forest-of-fontainbleau": {
-      "title": "퐁텐블로 숲에서",
-      "description": null
-    },
     "the-fisherman-le-pecheur": {
       "title": "낚시꾼",
       "description": "파리 근교에서 그린 것으로 보이는 루소의 초기 소묘이다. 나무와 앞쪽의 풀과 바위, 쉬고 있는 낚시꾼의 소박한 모습을 아주 세밀하게 그렸다."
@@ -132,16 +128,20 @@
       "title": "세 인물과 개가 있는 풍경",
       "description": null
     },
-    "fishing-boats-at-granville": {
-      "title": "그랑빌의 어선들",
-      "description": null
-    },
     "landscape-rousseau-cma-166881": {
       "title": "풍경",
       "description": null
     },
     "cliffs-of-malbec-at-mont-dore-the-auvergne": {
       "title": "오베르뉴 몽도르의 말베크 절벽",
+      "description": null
+    },
+    "wheatfields": {
+      "title": "밀밭",
+      "description": null
+    },
+    "trees-in-a-thicket": {
+      "title": "덤불 속 나무들",
       "description": null
     }
   }

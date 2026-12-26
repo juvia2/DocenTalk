@@ -8,7 +8,7 @@
   "summary": "야코프 판 라위스달(1628~1682)은 하를럼에서 태어나 암스테르담에서 활동한 네덜란드의 풍경화가이자 에칭 화가이다. 폭포, 모래 언덕, 숲, 탁 트인 전경까지 폭넓은 풍경을 그렸다. 1657년 무렵 암스테르담으로 옮겨 유화 700여 점 가운데 대부분을 그곳에서 남겼다.",
   "bio": {
     "title": "야코프 판 라위스달의 생애와 작품 세계",
-    "content": "야코프 판 라위스달은 1628년 또는 1629년 하를럼에서 태어나 1682년 암스테르담에서 세상을 떠났다. 북유럽 풍경화의 발상지로 일컬어지는 하를럼에서 자랐고, 1640년대에 삼촌 살로몬 판 라위스달에게 배운 것으로 보인다. 친구 니콜라스 베르험과 독일을 여행하며 수련을 마쳤다. 1657년 무렵 암스테르담으로 옮겨 유화 700여 점, 드로잉 100여 점, 판화 13점 가운데 대부분을 그곳에서 완성했다. 암스테르담에서 가장 아끼던 제자 메인더르트 호베마를 받았는데, 호베마는 스승의 큰 숲 풍경을 따라 그렸다.\n\n시카고 미술관은 라위스달이 회화와 드로잉, 판화에서 인간과 자연 사이의 긴장을 장대하게 담아냈다고 설명한다. 같은 미술관은 《에그몬트 성의 폐허가 있는 풍경》에서 지평선을 낮춰 성을 웅장하게 보이게 하고 흐린 하늘 아래 두었으며, 폐허를 뒤덮는 초목과 솟아오르는 대각선으로 자연을 인간이 다스릴 수 없는 힘으로 그렸다고 본다. 이런 시간의 흐름에 대한 성찰이 암스테르담의 부유한 후원자들에게 호응을 얻었으리라는 것도 시카고 미술관의 해석이다.\n\n판화에서도 빛과 그림자가 두드러진다. 에칭 《작은 다리》에서는 앞쪽의 풀잎과 집 널빤지를 하나하나 세밀하게 새기고 배경은 비워 두었다. 시카고 미술관은 그의 회화와, 그보다는 덜하지만 판화가 존 컨스터블, 장프랑수아 밀레, 토머스 콜 같은 풍경화가에게 영향을 주었다고 소개한다.\n\n여기 실린 작품은 1640년대 후반부터 1670년대까지의 유화와 분필 드로잉, 에칭이 고루 섞여 있으며, 밀밭과 숲, 폭포, 급류가 자주 나온다.",
+    "content": "야코프 판 라위스달은 1628년 또는 1629년 하를럼에서 태어나 1682년 암스테르담에서 세상을 떠났다. 북유럽 풍경화의 발상지로 일컬어지는 하를럼에서 자랐고, 1640년대에 삼촌 살로몬 판 라위스달에게 배운 것으로 보인다. 친구 니콜라스 베르험과 독일을 여행하며 수련을 마쳤다. 1657년 무렵 암스테르담으로 옮겨 유화 700여 점, 드로잉 100여 점, 판화 13점 가운데 대부분을 그곳에서 완성했다. 암스테르담에서 가장 아끼던 제자 메인더르트 호베마를 받았는데, 호베마는 스승의 큰 숲 풍경을 따라 그렸다.\n\n시카고 미술관은 라위스달이 회화와 드로잉, 판화에서 인간과 자연 사이의 긴장을 장대하게 담아냈다고 설명한다. 같은 미술관은 《에그몬트 성의 폐허가 있는 풍경》에서 지평선을 낮춰 성을 웅장하게 보이게 하고 흐린 하늘 아래 두었으며, 폐허를 뒤덮는 초목과 솟아오르는 대각선으로 자연을 인간이 다스릴 수 없는 힘으로 그렸다고 본다. 이런 시간의 흐름에 대한 성찰이 암스테르담의 부유한 후원자들에게 호응을 얻었으리라는 것도 시카고 미술관의 해석이다.\n\n판화에서도 빛과 그림자가 두드러진다. 에칭 《작은 다리》에서는 앞쪽의 풀잎과 집 널빤지를 하나하나 세밀하게 새기고 배경은 비워 두었다. 시카고 미술관은 그의 회화와, 그보다는 덜하지만 판화가 존 컨스터블, 장프랑수아 밀레, 토머스 콜 같은 풍경화가에게 영향을 주었다고 소개한다.\n\n여기 실린 작품은 1640년대 중반부터 1670년대까지의 유화가 가장 많고 분필 드로잉과 에칭이 함께 있으며, 밀밭과 숲, 폭포, 급류가 자주 나온다.",
     "source_url": "https://www.artic.edu/artworks/60755",
     "source_name": "시카고 미술관"
   },
@@ -30,20 +30,20 @@
     "grainfields": {"title": "곡식밭", "description": null},
     "mountain-torrent": {"title": "산골 급류", "description": null},
     "old-trees-along-a-bank": {"title": "둑을 따라 선 고목들", "description": null},
-    "landscape-with-figure-resting-under-tree-by-stream": {"title": "개울가 나무 아래 쉬는 사람이 있는 풍경", "description": null},
     "house-among-trees-at-right-man-and-dog-on-a-footbridge": {"title": "나무 사이의 집과 오른쪽 다리 위의 남자와 개", "description": null},
     "dredging-a-canal": {"title": "운하 준설", "description": null},
-    "cottage-at-the-top-of-a-hill": {"title": "언덕 꼭대기의 오두막", "description": null},
     "the-three-oaks": {"title": "세 그루 참나무", "description": null},
     "the-little-bridge": {"title": "작은 다리", "description": null},
     "grain-field-at-the-edge-of-a-wood-corn-field": {"title": "숲 가장자리의 곡식밭", "description": null},
     "a-forest-marsh-with-travelers-on-a-bank-the-travelers": {"title": "둑 위에 나그네들이 있는 숲속 늪", "description": null},
     "cottage-on-a-hill": {"title": "언덕 위의 오두막", "description": null},
-    "the-little-bridge-ruisdael": {"title": "작은 다리", "description": null},
     "the-wheat-field": {"title": "밀밭", "description": null},
     "the-little-bridge-ruisdael-cma-123384": {"title": "작은 다리", "description": null},
     "two-peasants-and-their-dog": {"title": "두 농부와 개", "description": null},
     "the-great-beech-two-farmers-with-their-dog": {"title": "큰 너도밤나무와 개를 데린 두 농부", "description": null},
-    "the-little-bridge-le-petit-pont": {"title": "작은 다리", "description": null}
+    "the-little-bridge-le-petit-pont": {"title": "작은 다리", "description": null},
+    "view-of-haarlem-from-the-northwest-with-the-bleaching-fields-in-the-foreground": {"title": "앞쪽에 표백장이 있는, 북서쪽에서 본 하를럼 풍경", "description": null},
+    "the-windmill-at-wijk-bij-duurstede": {"title": "베이크 베이 뒤르스테더의 풍차", "description": null},
+    "mountainous-landscape-with-waterfall": {"title": "폭포가 있는 산악 풍경", "description": null}
   }
 }

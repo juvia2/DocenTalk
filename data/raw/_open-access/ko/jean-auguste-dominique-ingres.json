@@ -33,8 +33,6 @@
     "odalisque-in-grisaille": {"title": "그리자유 오달리스크", "description": null},
     "the-virgin-adoring-the-host": {"title": "성체를 경배하는 성모", "description": null},
     "aretino-in-the-studio-of-tintoretto": {"title": "틴토레토의 작업실을 찾은 아레티노", "description": null},
-    "portrait-of-jean-louis-robin": {"title": "장루이 로뱅의 초상", "description": null},
-    "comtesse-charles-d-agoult-born-marie-de-flavigny-and-her-daughter-claire-d-agoul": {"title": "샤를 다구 백작부인과 딸 클레르 다구", "description": null},
     "madame-desire-raoul-rochette": {"title": "데지레 라울로셰트 부인", "description": "앵그르가 유명 고고학자인 모델의 남편에게 선물로 그려 준 연필 초상으로, 오른쪽 아래에 헌정 문구가 있다. 모델은 조각가 장앙투안 우동의 막내딸이며, 지우거나 고친 흔적 없이 단호한 선으로 그렸다."},
     "study-of-hands": {"title": "손 습작", "description": "파리 생페르디낭 예배당 스테인드글라스 연작을 위한 준비 습작으로, 네 쌍의 손이 화면 아래로 리듬감 있게 흘러내린다. 앵그르는 연필로 라파엘로의 금속필 드로잉을 의도적으로 따랐다."},
     "sketch-for-madame-moitessier": {"title": "무아테시에 부인 스케치", "description": null},
@@ -44,6 +42,8 @@
     "mrs-charles-badham": {"title": "찰스 배덤 부인", "description": null},
     "two-studies-of-virgil": {"title": "베르길리우스 습작 둘", "description": null},
     "mademoiselle-mary-de-borderieux": {"title": "메리 드 보르드리외 양으로 추정되는 초상", "description": null},
-    "dr-louis-martinet": {"title": "루이 마르티네 박사", "description": null}
+    "dr-louis-martinet": {"title": "루이 마르티네 박사", "description": null},
+    "self-portrait-ingres": {"title": "자화상", "description": null},
+    "henri-labrouste": {"title": "앙리 라브루스트", "description": null}
   }
 }
