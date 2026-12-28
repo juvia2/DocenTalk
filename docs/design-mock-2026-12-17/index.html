@@ -14,6 +14,7 @@
   --dark-2: #2A2724;
   --hanji: #E9E3D8;       /* 밝은 보관 구간 */
   --hanji-2: #DED6C8;
+  --paper: #D9CEBB;       /* 전시 홍보란: 그림의 종이와 이어지는 따뜻한 종이색 */
   --cream: #ECE6DA; --cream-70: rgba(236,230,218,.7); --cream-45: rgba(236,230,218,.56);
   --ink: #262421; --ink-70: rgba(38,36,33,.7); --ink-45: rgba(38,36,33,.66);
   --seal: #9E4B3B;        /* 낙관의 주사색을 눌러 쓴 단 하나의 포인트 */
@@ -40,7 +41,10 @@ section { scroll-margin-top: 64px; }
 .hdr.scrolled { background: rgba(30,28,26,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line-d); }
 .hdr.light { color: var(--ink); }
 .hdr.light.scrolled { background: rgba(233,227,216,.78); border-color: var(--line-l); }
-.brand { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-right: auto; letter-spacing: -.2px; }
+/* 로고: 앱의 lockup PNG를 투명 배경·흰 선으로 바꾼 것(정사각 로고는 헤더 높이에선 글자가 안 읽혀 첫 화면 막에 쓴다). 밝은 구간에서는 반전해 검은 선 */
+.brand { margin-right: auto; display: flex; align-items: center; }
+.brand img { height: 36px; width: auto; display: block; transition: filter .4s; }
+.hdr.light .brand img { filter: invert(1); }
 .nav { display: flex; gap: 26px; font-size: 14px; }
 .nav a { position: relative; opacity: .7; padding: 4px 0; transition: opacity .25s; }
 .nav a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 1.5px; width: 100%; background: var(--seal); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
@@ -48,19 +52,25 @@ section { scroll-margin-top: 64px; }
 .nav a.on::after { transform: scaleX(1); }
 .hdr .pill { font-size: 12px; border: 1px solid currentColor; opacity: .8; padding: 4px 11px; border-radius: 999px; }
 
+/* ───── 0. 첫 막: 로딩 화면의 정사각 로고가 어둠 속에 떴다가 조명이 켜지며 사라진다 ───── */
+:root { --boot: .9s; }   /* 무대 애니메이션을 이만큼 늦춘다 */
+.splash { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--dark); animation: curtain .8s var(--ease) 1.2s forwards; pointer-events: none; }
+.splash img { height: clamp(150px, 24vh, 230px); width: auto; opacity: 0; transform: scale(.96); animation: rise .9s var(--ease) .1s forwards; }
+@keyframes curtain { to { opacity: 0; visibility: hidden; } }
+
 /* ───── 1. 오늘의 한 점 = 도슨트의 시선: 그림 프레임은 한 번만, 고정. 글만 바뀐다 ───── */
 .show { height: 300svh; }   /* 100svh 무대 + 다섯 상태(제목·정거장 4) × 40svh 스크롤 */
 .pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: 64px var(--pad) 0; overflow: hidden; }
 .show.ea .pin { grid-template-columns: auto minmax(0, 1.15fr) minmax(280px, .85fr); }
 /* 동아시아 작품: 제목을 족자의 제발처럼 세로로 세운다 */
-.vtitle { writing-mode: vertical-rl; display: flex; gap: 20px; align-self: start; padding-top: 2vh; opacity: 0; animation: rise 1.1s var(--ease) 1s forwards; }
+.vtitle { writing-mode: vertical-rl; display: flex; gap: 20px; align-self: start; padding-top: 2vh; opacity: 0; animation: rise 1.1s var(--ease) calc(var(--boot) + 1s) forwards; }
 .vtitle h1 { font-family: var(--serif); font-size: clamp(48px, 6vw, 84px); font-weight: 500; line-height: 1; letter-spacing: .06em; white-space: nowrap; }
 .vtitle .sub { font-size: 13px; color: var(--cream-70); letter-spacing: .14em; padding-top: 8px; white-space: nowrap; }
 .stage { display: grid; place-items: center; }
 .stage .win { position: relative; --ar: 1280 / 1184; width: min(100%, calc((100svh - 160px) * var(--ar))); aspect-ratio: var(--ar); overflow: hidden; box-shadow: 0 40px 80px -36px rgba(0,0,0,.9); }
 .stage .zoom { width: 100%; height: 100%; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--z, 1)); transition: transform 1.6s var(--ease), transform-origin 1.6s var(--ease); will-change: transform; }
 .stage img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: settle 7s var(--ease) forwards; }
-.stage .win::after { content: ''; position: absolute; inset: 0; background: var(--dark); animation: lights 2.2s var(--ease) .2s forwards; pointer-events: none; }
+.stage .win::after { content: ''; position: absolute; inset: 0; background: var(--dark); animation: lights 2.2s var(--ease) calc(var(--boot) + .2s) forwards; pointer-events: none; }
 @keyframes settle { to { transform: scale(1); } }
 @keyframes lights { to { opacity: 0; } }
 @keyframes rise { to { opacity: 1; transform: none; } }
@@ -81,15 +91,15 @@ section { scroll-margin-top: 64px; }
 .stop .go { display: inline-block; align-self: flex-start; margin-top: 22px; padding: 10px 18px; background: var(--cream); color: var(--dark); font-size: 14px; }
 /* 첫 상태: 작품 라벨. 처음 켜질 때만 줄줄이 떠오른다 */
 .stop.lead-in > * { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
-.stop.lead-in > :nth-child(1) { animation-delay: .9s } .stop.lead-in > :nth-child(2) { animation-delay: 1.05s } .stop.lead-in > :nth-child(3) { animation-delay: 1.2s } .stop.lead-in > :nth-child(4) { animation-delay: 1.35s } .stop.lead-in > :nth-child(5) { animation-delay: 1.5s } .stop.lead-in > :nth-child(6) { animation-delay: 1.65s }
+.stop.lead-in > :nth-child(1) { animation-delay: calc(var(--boot) + .9s) } .stop.lead-in > :nth-child(2) { animation-delay: calc(var(--boot) + 1.05s) } .stop.lead-in > :nth-child(3) { animation-delay: calc(var(--boot) + 1.2s) } .stop.lead-in > :nth-child(4) { animation-delay: calc(var(--boot) + 1.35s) } .stop.lead-in > :nth-child(5) { animation-delay: calc(var(--boot) + 1.5s) } .stop.lead-in > :nth-child(6) { animation-delay: calc(var(--boot) + 1.65s) }
 .kicker { font-size: 13px; color: var(--cream-70); letter-spacing: .04em; }
 .stop h1 { font-family: var(--serif); font-size: clamp(40px, 5.2vw, 72px); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 14px; }
 .show.ea .stop h1, .show.ea .stop .kicker { display: none; }
 .stop .meta { color: var(--cream-70); font-size: 14px; }
 /* 서양 작품: 원제를 작게 한 줄 */
 .stop .orig { font-size: 13px; color: var(--cream-45); letter-spacing: .01em; margin: -6px 0 12px; }
-.leaf .cap i, .work figcaption i { display: block; font-style: normal; font-size: 12px; letter-spacing: .01em; margin: 1px 0 3px; }
-.leaf .cap i { color: var(--cream-45); } .work figcaption i { color: var(--ink-45); }
+.work figcaption i { display: block; font-style: normal; font-size: 12px; letter-spacing: .01em; margin: 1px 0 3px; }
+.work figcaption i { color: var(--ink-45); }
 .stop .meta b { color: var(--cream); font-weight: 500; }
 .stop .crowd { font-size: 13.5px; max-width: none; margin-bottom: 18px; }
 .stop .lead { font-family: var(--serif); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; margin: 18px 0 14px; max-width: 32ch; color: var(--cream); }
@@ -100,11 +110,11 @@ section { scroll-margin-top: 64px; }
 .hint { position: absolute; left: 28px; bottom: -34px; font-size: 12px; color: var(--cream-45); opacity: 0; transition: opacity .5s; }
 .hint.on { opacity: 1; }
 
-/* ───── 2. 이 그림 앞에 남긴 말들: 관람객의 한 줄이 세 기둥으로 서고, 스크롤에 따라 기둥마다 다른 속도로 흐른다 ───── */
+/* ───── 2. 이 그림 앞에 남긴 말들(오늘의 한 점 바로 아래): 관람객의 한 줄이 세 기둥으로 서고, 스크롤에 따라 기둥마다 다른 속도로 흐른다 ───── */
 .murmur { position: relative; padding: 96px var(--pad) 40px; overflow: hidden; --sp: 0; }
-.murmur .sec-h h2, .picks .sec-h h2 { color: var(--cream); }
-.murmur .sec-h p, .picks .sec-h p { color: var(--cream-70); }
-.murmur .sec-h a, .picks .sec-h a { color: var(--cream); border-color: var(--cream-45); }
+.murmur .sec-h h2 { color: var(--cream); }
+.murmur .sec-h p { color: var(--cream-70); }
+.murmur .sec-h a { color: var(--cream); border-color: var(--cream-45); }
 .murmur .sec-h p b { color: var(--cream); font-weight: 500; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 26px; transform: translateY(calc(var(--sp) * var(--k))); will-change: transform; }
@@ -116,40 +126,25 @@ section { scroll-margin-top: 64px; }
 .note footer b { font-weight: 500; color: var(--cream-70); }
 .note footer .mine { color: var(--seal); }
 
-/* ───── 3. 취향이 이어지는 다음 그림: 어둠 속에 걸린 세 점에 스크롤로 올라오는 만큼 조명이 열린다 ───── */
-.picks { padding: 72px var(--pad) 104px; }
-.picks .sec-h { margin-bottom: 52px; }
-.screen { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); }
-.leaf { display: block; --lit: 0; }
-.leaf .art { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #141311; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
-.leaf img { width: 100%; height: 100%; object-fit: cover; filter: brightness(calc(.18 + .82 * var(--lit))) saturate(calc(.6 + .4 * var(--lit))); transform: scale(calc(1.06 - .06 * var(--lit))); transition: filter .25s linear, transform .25s linear; }
-/* 조명: 가운데 위에서 열리는 원 */
-.leaf .art::after { content: ''; position: absolute; inset: -10%; background: radial-gradient(ellipse at 50% 38%, transparent calc(var(--lit) * 70%), rgba(20,19,17,.92) calc(var(--lit) * 70% + 28%)); transition: background .25s linear; pointer-events: none; }
-.leaf .cap { padding-top: 18px; opacity: calc(var(--lit) * var(--lit)); transform: translateY(calc((1 - var(--lit)) * 10px)); transition: opacity .25s linear, transform .25s linear; }
-.leaf b { display: block; font-family: var(--serif); font-size: clamp(19px, 1.6vw, 24px); font-weight: 500; line-height: 1.3; }
-.leaf span { display: block; font-size: 13px; color: var(--cream-70); margin-top: 2px; }
-.leaf .why { font-size: 13.5px; color: var(--cream-70); margin-top: 12px; padding-left: 10px; border-left: 2px solid var(--seal); max-width: 30ch; }
-.leaf .why b { display: inline; font: inherit; color: var(--cream); }
 
-/* ───── 3d. 지금 열리는 전시 ───── */
 
-/* ───── 3b. 지금 열리는 전시: 그림 한 점을 크게, 옆에 전시 정보. 그림은 스크롤에 조금 늦게 따라온다 ───── */
-.now { background: var(--dark-2); border-top: 1px solid var(--line-d); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: min(72svh, 620px); --sp: 0; }
+/* ───── 3. 지금 열리는 전시: 종이 톤의 포스터. 그림의 종이가 섹션의 종이에 녹아든다. 그림은 스크롤에 조금 늦게 따라온다 ───── */
+.now { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: min(72svh, 620px); --sp: 0; }
 .now .pic { position: relative; overflow: hidden; }
-.now .pic img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: 50% 30%; transform: translateY(calc(var(--sp) * 36px)); will-change: transform; }
-.now .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, var(--dark-2)); pointer-events: none; }
-.now .pic figcaption { position: absolute; left: var(--pad); bottom: 18px; font-size: 12px; color: var(--cream); background: rgba(30,28,26,.72); padding: 4px 10px; backdrop-filter: blur(6px); }
+.now .pic img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; object-position: 50% 30%; mix-blend-mode: multiply; transform: translateY(calc(var(--sp) * 36px)); will-change: transform; }
+.now .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, var(--paper)); pointer-events: none; }
+.now .pic figcaption { position: absolute; left: var(--pad); bottom: 18px; font-size: 12px; color: var(--ink); background: rgba(233,227,216,.78); padding: 4px 10px; backdrop-filter: blur(6px); }
 .now .info { display: flex; flex-direction: column; justify-content: center; padding: 56px var(--pad) 56px clamp(24px, 4vw, 64px); }
-.now .tag { align-self: flex-start; font-size: 12.5px; color: var(--seal-l); border: 1px solid var(--seal-l); padding: 5px 12px; margin-bottom: 22px; }
+.now .tag { align-self: flex-start; font-size: 12.5px; color: var(--seal); border: 1px solid var(--seal); padding: 5px 12px; margin-bottom: 22px; }
 .now h2 { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); font-weight: 500; line-height: 1.2; }
-.now .where { margin-top: 12px; font-size: 14.5px; color: var(--cream-70); }
-.now .where b { color: var(--cream); font-weight: 500; }
-.now p.desc { margin-top: 22px; max-width: 42ch; color: var(--cream-70); font-size: 15px; }
-.now .act { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 30px; font-size: 13.5px; color: var(--cream-70); }
-.now .act a.b { background: var(--cream); color: var(--dark); padding: 11px 20px; font-size: 14px; }
-.now .act a.l { color: var(--cream); border-bottom: 1px solid var(--cream-45); }
+.now .where { margin-top: 12px; font-size: 14.5px; color: var(--ink-70); }
+.now .where b { color: var(--ink); font-weight: 500; }
+.now p.desc { margin-top: 22px; max-width: 42ch; color: var(--ink-70); font-size: 15px; }
+.now .act { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 30px; font-size: 13.5px; color: var(--ink-70); }
+.now .act a.b { background: var(--ink); color: var(--hanji); padding: 11px 20px; font-size: 14px; }
+.now .act a.l { color: var(--ink); border-bottom: 1px solid var(--ink-45); }
 .now .act .faces { display: inline-flex; margin-right: 6px; }
-.now .act .faces i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--dark-2); background: #6B5E52; margin-left: -7px; }
+.now .act .faces i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--paper); background: #6B5E52; margin-left: -7px; }
 .now .act .faces i:nth-child(2) { background: #8A6F5B; } .now .act .faces i:nth-child(3) { background: #4E5C58; }
 .now .act .faces i:first-child { margin-left: 0; }
 
@@ -218,6 +213,7 @@ section { scroll-margin-top: 64px; }
 @media (max-width: 760px) {
   .nav, .hdr .pill { display: none; }
   .hdr { height: 56px; }
+  .brand img { height: 28px; }
   .pin, .show.ea .pin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 14px; padding: 62px var(--pad) 70px; align-items: start; }
   .vtitle { display: none; }
   .show.ea .stop h1, .show.ea .stop .kicker { display: block; }
@@ -236,13 +232,9 @@ section { scroll-margin-top: 64px; }
   .col:nth-child(1) { --k: 0px; } .col:nth-child(2) { --k: 0px; padding-top: 0; } .col:nth-child(3) { --k: 0px; padding-top: 0; }
   .note q { font-size: 16px; }
   .murmur .more { margin-top: 20px; }
-  .picks { padding: 56px var(--pad) 80px; }
-  .picks .sec-h { margin-bottom: 32px; }
-  .screen { grid-template-columns: 1fr; gap: 36px; }
-  .leaf .art { aspect-ratio: 4 / 3; }
   .now { grid-template-columns: 1fr; min-height: 0; }
   .now .pic { aspect-ratio: 16 / 10; }
-  .now .pic::after { background: linear-gradient(transparent 60%, var(--dark-2)); }
+  .now .pic::after { background: linear-gradient(transparent 60%, var(--paper)); }
   .now .info { padding: 28px var(--pad) 40px; }
   .now h2 { font-size: 28px; }
   .wall { --cm: 3.1px; padding: 64px 0 56px; }
@@ -262,16 +254,19 @@ section { scroll-margin-top: 64px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .stop.lead-in > *, .vtitle, .work { opacity: 1; transform: none; }
-  .leaf { --lit: 1 !important; } .murmur, .now { --sp: 0 !important; }
+  .splash { display: none; }
+  .murmur, .now { --sp: 0 !important; }
 }
 </style>
 </head>
 <body>
 
+<div class="splash" aria-hidden="true"><img src="img/docentalk-logo-alpha.png" alt=""></div>
+
 <header class="hdr" id="hdr">
-  <a class="brand" href="#top">Docentalk</a>
+  <a class="brand" href="#top"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
   <nav class="nav" aria-label="주 메뉴">
-    <a class="on" href="#top">발견하기</a><a href="#">작품 리스트</a><a href="#">감상 피드</a><a href="#">내 피드</a>
+    <a class="on" href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a href="me.html">내 피드</a>
   </nav>
   <span class="pill">EN</span>
 </header>
@@ -327,19 +322,7 @@ section { scroll-margin-top: 64px; }
   </div>
 </section>
 
-<!-- 2. 지금 열리는 전시: 홍보 목적이라 무대 바로 다음에 둔다 -->
-<section class="now" id="now" aria-label="지금 열리는 전시">
-  <figure class="pic"><img src="img/seolsongdo.jpg" alt="" loading="lazy"><figcaption>이인상, 설송도 (부분) · 12월 28일까지 전시</figcaption></figure>
-  <div class="info">
-    <span class="tag">지금 열리는 전시</span>
-    <h2>아는 사람만 아는 문인화가, 이인상</h2>
-    <p class="where"><b>국립중앙박물관 서화1실</b> · 2026.11.27 – 2027.3.14</p>
-    <p class="desc">능호관 이인상(1710~1760)의 그림과 글씨 22점을 한자리에서 봅니다. 눈 내린 소나무를 그린 《설송도》는 12월 28일까지만 걸려요. 전시장에서 위치를 확인하면 작품마다 도슨트 가이드가 열리고, 관람 기록이 내 피드에 남아요.</p>
-    <div class="act"><a class="b" href="#">전시 보기</a><span><span class="faces" aria-hidden="true"><i></i><i></i><i></i></span>관람평 12</span><a class="l" href="#">다른 전시 보기</a></div>
-  </div>
-</section>
-
-<!-- 3. 이 그림 앞에 남긴 말들 -->
+<!-- 2. 이 그림 앞에 남긴 말들: 오늘의 한 점 바로 아래 -->
 <section class="murmur" id="murmur" aria-label="이 그림 앞에 남긴 말들">
   <div class="sec-h"><div><h2>이 그림 앞에 남긴 말들</h2><p>오늘 <b>128명</b>이 《금강내산총도》를 봤고, 그중 아홉 사람이 한 줄을 남겼어요.</p></div><a href="#">나도 한 줄 남기기</a></div>
   <div class="cols">
@@ -356,19 +339,23 @@ section { scroll-margin-top: 64px; }
   <a class="more" href="#">아홉 줄 모두 보기</a>
 </section>
 
-<!-- 4. 취향이 이어지는 다음 그림 -->
-<section class="picks" id="picks" aria-label="취향이 이어지는 다음 그림">
-  <div class="sec-h"><div><h2>취향이 이어지는 다음 그림</h2><p>좋아요와 감상 기록, 같은 그림을 본 사람들의 다음 선택으로 골랐어요.</p></div><a href="#">추천 다시 불러오기</a></div>
-  <div class="screen" id="screen">
-    <a class="leaf" href="#"><div class="art"><img src="img/danballyeong-manggeumgangsan.jpg" alt="" loading="lazy"></div><div class="cap"><b>단발령에서 바라본 금강산</b><span>정선, 1711</span><p class="why">《총석정》을 좋아요한 <b>41명 중 28명</b>이 다음으로 본 그림</p></div></a>
-    <a class="leaf" href="#"><div class="art"><img src="img/klimt-pond.jpg" alt="" loading="lazy"></div><div class="cap"><b>연못가의 아침</b><i>A Morning by the Pond</i><span>구스타프 클림트, 1899</span><p class="why">오래 본 실레의 가을 나무와 같은 <b>레오폴트 미술관</b> 소장</p></div></a>
-    <a class="leaf" href="#"><div class="art"><img src="img/daejanggan.jpg" alt="" loading="lazy"></div><div class="cap"><b>대장간</b><span>김홍도, 18세기</span><p class="why">팔로우한 김홍도의 풍속도첩 중 <b>아직 보지 않은</b> 그림</p></div></a>
+<!-- 3. 지금 열리는 전시: 홍보란, 방명록 다음·전시 벽 앞 -->
+<section class="now" id="now" data-tone="light" aria-label="지금 열리는 전시">
+  <figure class="pic"><img src="img/seolsongdo.jpg" alt="" loading="lazy"><figcaption>이인상, 설송도 (부분) · 12월 28일까지 전시</figcaption></figure>
+  <div class="info">
+    <span class="tag">지금 열리는 전시</span>
+    <h2>아는 사람만 아는 문인화가, 이인상</h2>
+    <p class="where"><b>국립중앙박물관 서화1실</b> · 2026.11.27 – 2027.3.14</p>
+    <p class="desc">능호관 이인상(1710~1760)의 그림과 글씨 22점을 한자리에서 봅니다. 눈 내린 소나무를 그린 《설송도》는 12월 28일까지만 걸려요. 전시장에서 위치를 확인하면 작품마다 도슨트 가이드가 열리고, 관람 기록이 내 피드에 남아요.</p>
+    <div class="act"><a class="b" href="#">전시 보기</a><span><span class="faces" aria-hidden="true"><i></i><i></i><i></i></span>관람평 12</span><a class="l" href="#">다른 전시 보기</a></div>
   </div>
 </section>
 
 
-<!-- 5. 전시 벽 -->
-<section class="wall" id="archive" aria-label="둘러볼 수 있는 작품">
+
+
+<!-- 4. 전시 벽 -->
+<section class="wall" id="archive" data-tone="light" aria-label="둘러볼 수 있는 작품">
   <div class="sec-h">
     <div><h2>둘러볼 수 있는 작품</h2><p>실제 크기 비율로 걸었습니다. 옆으로 걸으면 가운데 그림에 불이 들어오고, 낙관을 눌러 좋아요를 남깁니다.</p></div>
     <div class="tools"><a href="#">작품 리스트에서 더 보기</a><button class="arr" id="prev" aria-label="이전 작품"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arr" id="next" aria-label="다음 작품"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -405,10 +392,10 @@ section { scroll-margin-top: 64px; }
 
 <nav class="tabs" aria-label="모바일 메뉴">
   <span class="ind" id="ind"></span>
-  <a class="on" href="#top"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
-  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
-  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
-  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+  <a class="on" href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a href="me.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
 </nav>
 <button class="totop" id="totop" aria-label="맨 위로">위로</button>
 
@@ -488,10 +475,10 @@ section { scroll-margin-top: 64px; }
   }
 
   // 헤더: 스크롤 시 유리판, 밝은 구간에선 글자색 반전
-  const hdr = $('#hdr'), archiveTop = () => $('#archive').getBoundingClientRect().top;
+  const hdr = $('#hdr'), lightSecs = $$('[data-tone="light"]');
   const onScroll = () => {
     hdr.classList.toggle('scrolled', scrollY > 24);
-    hdr.classList.toggle('light', archiveTop() <= 64 && $('#archive').getBoundingClientRect().bottom > 64);
+    hdr.classList.toggle('light', lightSecs.some(el => { const r = el.getBoundingClientRect(); return r.top <= 64 && r.bottom > 64; }));
     $('#totop').classList.toggle('show', scrollY > innerHeight * 1.5);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -519,19 +506,12 @@ section { scroll-margin-top: 64px; }
   $('#cue').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: show.offsetTop + (show.offsetHeight - innerHeight) * (1.2 / stops.length), behavior: reduce ? 'auto' : 'smooth' }); });
 
   // 방명록 벽: 화면 가운데 기준 위치(-1~1)를 기둥 시차에, 병풍: 들어온 만큼 펼친다
-  const murmur = $('#murmur'), now = $('#now'), leaves = $$('.leaf');
-  const ease = t => 1 - Math.pow(1 - t, 3);
+  const murmur = $('#murmur'), now = $('#now');
   const drive = () => {
     const m = murmur.getBoundingClientRect();
     if (m.bottom > 0 && m.top < innerHeight) murmur.style.setProperty('--sp', ((m.top + m.height / 2 - innerHeight / 2) / innerHeight).toFixed(3));
     const n = now.getBoundingClientRect();
     if (n.bottom > 0 && n.top < innerHeight) now.style.setProperty('--sp', ((n.top + n.height / 2 - innerHeight / 2) / innerHeight).toFixed(3));
-    const stagger = innerWidth > 760 ? .14 : 0;
-    leaves.forEach((l, i) => {
-      const r = l.getBoundingClientRect();
-      const t = Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .54) - i * stagger));
-      l.style.setProperty('--lit', ease(t).toFixed(3));
-    });
   };
   if (!reduce) { addEventListener('scroll', drive, { passive: true }); addEventListener('resize', drive); drive(); }
 
