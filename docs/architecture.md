@@ -66,7 +66,7 @@ flowchart LR
 | 프론트 | Vercel `<your-web-domain>` | 빌드 때 `ARTLOG_DEMO=false`, `API_BASE_URL=https://<your-api-domain>/` |
 | 백엔드 | Railway `<your-api-domain>` (`/api/health`로 확인) | `TIDB_*`, `OPENAI_API_KEY`, `CHROMA_*`, Firebase, `CORS_ORIGINS` |
 | 벡터 검색 | Chroma Cloud (`CHROMA_DATABASE`에 지정한 DB) | `CHROMA_API_KEY`(비밀값) · `CHROMA_TENANT` · `CHROMA_DATABASE` |
-| DB | TiDB Cloud Starter `docentalk` | TLS 필수, `pool_recycle=300`, `pool_pre_ping`. 새 DB는 `alembic upgrade head`로 생성 |
+| DB | TiDB Cloud Starter `docentalk` | TLS 필수, `pool_recycle=300`, `pool_pre_ping`, 60초마다 놀고 있는 연결 핑·240초 넘은 연결 미리 교체(`app/db/keepalive.py`). 새 DB는 `alembic upgrade head`로 생성 |
 | 임베딩 | Voyage AI `voyage-4` (1024차원) | `VOYAGE_API_KEY`, `EMBEDDING_MODEL` |
 
 Chroma는 Railway에 직접 띄우는 대신 **Chroma Cloud**를 씁니다. 직접 띄운 Chroma 1.x에는 자체 인증이 없어 공개 주소를 열면 누구나 데이터를 지울 수 있지만, Cloud는 API 키로 보호되고 서버를 관리할 필요가 없습니다. TiDB에 원본이 있으므로 Cloud가 비거나 다른 곳으로 옮겨도 `sync_chroma`로 복원됩니다. 코드는 Cloud, 직접 띄운 서버(`CHROMA_HOST`), 로컬 폴더(`CHROMA_PATH`)를 모두 지원합니다.

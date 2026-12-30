@@ -58,3 +58,11 @@ Railway HTTP 로그(`railway logs --http --since … --json`)의 `upstreamRqDura
 
 - 연결이 살아 있을 때 서버 시간이 크게 줄었다. 전시 목록은 2.7초에서 0.7초로, 작품 목록은 응답이 12배 커졌는데도 서버 1초 안팎이다.
 - 쉬었다 부를 때는 여전히 2~3초다. 남은 원인은 5분 넘은 DB 연결을 버리고 새로 맺는 시간(`pool_recycle=300`, 엔진 두 벌)이다. 다음 조치 후보는 위 3번(연결 유지)이고, 코드 변경이라 별도 결정이 필요하다.
+
+## 조치 2: DB 연결 유지 (2026-12-31, 코드)
+- 공식 문서 확인(docs.pingcap.com/tidbcloud/serverless-limitations): AWS 공개 주소는 340초 동안 오가는 게 없으면 연결을 끊고, TCP keep-alive로는 막을 수 없다. 연결 최대 수명은 5분부터 시작하라고 권장한다. 그래서 `pool_recycle=300`은 그대로 둔다.
+- `backend/app/db/keepalive.py`를 새로 만들었다. 앱이 떠 있는 동안 60초마다 본 DB와 전시 DB 엔진의 놀고 있는 연결을 모두 꺼내, 만든 지 240초가 넘은 연결은 새로 맺고 전부 `SELECT 1`을 보낸 뒤 돌려놓는다. 연결을 버리고 새로 맺는 일을 사용자 요청 대신 이 작업이 한다. 실패해도 경고 로그만 남기고 다음 주기에 다시 한다.
+- 연결한 곳: `app/db/session.py`·`app/exhibitions/registry.py`(엔진마다 `track_age`), `app/main.py` lifespan(작업 시작·종료).
+- 검증: `tests/test_db_keepalive.py` 4개(놀고 있는 연결 핑·풀 크기 그대로, 오래된 연결 교체, 빈 풀은 아무것도 안 엶, 실패 뒤에도 계속 돎). 전체 pytest·ruff 통과.
+- 로컬에서 실제 TiDB 접속은 SSL 인증서 확인 오류로 못 했다(로컬 인증서 문제, 이번 변경과 무관). 운영 효과는 배포 뒤 "6분 40초 쉬고 동시 6개"를 다시 재서 확인한다.
+- 운영 배포는 승인 대기.

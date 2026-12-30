@@ -16,6 +16,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import PROJECT_ROOT, get_settings
+from app.db.keepalive import track_age
 
 log = logging.getLogger(__name__)
 
@@ -70,6 +71,7 @@ def session_factory(site: Site) -> sessionmaker[Session]:
         pool_recycle=300,
         connect_args=settings.tidb_connect_args,
     )
+    track_age(engine)
     return sessionmaker(bind=engine, class_=Session, autoflush=False, expire_on_commit=False)
 
 
