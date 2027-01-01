@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docentalk 시안 — 나의 피드 D · 아카이브</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* 시안 D. 나의 피드 = 내 취향으로 묶은 아카이브. AI 한 줄 → 폴더(핵심) → 가장 반응이 좋은 글 → 이 달의 날짜 띠 */
+body { background: var(--hanji); color: var(--ink); }
+.k { font-size: 12.5px; letter-spacing: .02em; color: var(--ink-70); }
+
+/* 1. 머리: 이름, AI 한 줄, 내 숫자 */
+.head { padding: 128px var(--pad) 48px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px clamp(28px, 4vw, 64px); align-items: end; }
+.face { position: relative; width: clamp(120px, 12vw, 168px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--hanji-2); box-shadow: 0 1px 2px rgba(38,36,33,.12), 0 24px 40px -28px rgba(38,36,33,.6); }
+.face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.face button { position: absolute; inset: auto 0 0 0; padding: 9px 0 11px; font-size: 12px; color: var(--hanji); background: rgba(38,36,33,.6); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.face:hover button, .face button:focus-visible, .touch .face button { opacity: 1; }
+.head > * { opacity: 0; transform: translateY(10px); animation: up 1s var(--ease) forwards; animation-delay: calc(.3s + var(--i, 0) * .12s); }
+@keyframes up { to { opacity: 1; transform: none; } }
+.head h1 { font-family: var(--serif); font-size: clamp(30px, 2.8vw, 40px); font-weight: 500; line-height: 1.2; margin-top: 10px; }
+.head .epi { display: block; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 38px); line-height: 1.5; letter-spacing: -.01em; margin-top: 22px; max-width: 24ch; }
+.head .by { font-size: 12.5px; color: var(--ink-70); margin-top: 12px; }
+.head .by button { color: var(--ink); border-bottom: 1px solid var(--line-l); margin-left: 8px; }
+.head .me { font-size: 13px; color: var(--ink-70); text-align: right; line-height: 1.9; }
+.head .me b { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--ink); margin-right: 4px; }
+.head .me span { display: block; }
+.head .me a { color: var(--ink); border-bottom: 1px solid var(--line-l); margin-left: 12px; }
+
+/* 2. 아카이브: 폴더마다 자기 벽 색의 표지. 한 줄에 네 개가 보인다 */
+.arch { padding: 72px var(--pad) 80px; }
+.arch .sec-h p { color: var(--ink-70); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+.fold { display: block; color: inherit; }
+.fold .wall { position: relative; aspect-ratio: 4 / 3; background: var(--wall, #3A3330); overflow: hidden; transition: transform .6s var(--ease); }
+.fold .wall::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.28), transparent 45%), radial-gradient(60% 50% at 50% 0%, rgba(255,244,222,.14), transparent 70%); pointer-events: none; }
+.fold .wall img { position: absolute; height: calc(var(--h) * 1%); width: auto; left: var(--x); top: var(--y); box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 24px 36px -22px rgba(0,0,0,.9); transition: transform .7s var(--ease); }
+.fold:hover .wall img { transform: translateY(-3%); }
+.fold:hover .wall img:nth-child(2) { transition-delay: .05s; } .fold:hover .wall img:nth-child(3) { transition-delay: .1s; }
+.fold .wall .n { position: absolute; right: 14px; bottom: 12px; z-index: 2; font-size: 11.5px; color: rgba(236,230,218,.85); letter-spacing: .04em; }
+.fold b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.3; margin-top: 18px; }
+.fold b .ai { font-family: var(--sans); font-size: 11px; letter-spacing: .04em; color: var(--seal); border: 1px solid var(--seal); padding: 1px 6px; margin-left: 8px; vertical-align: middle; }
+.fold q { display: block; font-family: var(--serif); font-size: 15px; line-height: 1.7; margin-top: 6px; color: var(--ink); }
+.fold .m { font-size: 12.5px; color: var(--ink-70); margin-top: 10px; line-height: 1.8; }
+.fold .m span.ai { color: var(--seal); }
+.arch .all { display: flex; gap: 28px; margin-top: 36px; font-size: 14px; }
+.arch .all a { border-bottom: 1px solid var(--line-l); }
+
+/* 3. 가장 반응이 좋은 글 */
+.essay { padding: 88px var(--pad) 96px; border-top: 1px solid var(--line-l); display: grid; grid-template-columns: minmax(220px, 26%) minmax(0, 62ch) 1fr; gap: clamp(28px, 5vw, 80px); }
+.essay .side { font-size: 13.5px; color: var(--ink-70); line-height: 1.7; }
+.essay .side .k { display: block; margin-bottom: 14px; }
+.essay .side h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.essay .side .t { margin-top: 10px; }
+.essay .side img { width: 150px; margin-top: 24px; box-shadow: 0 1px 2px rgba(38,36,33,.12), 0 14px 24px -18px rgba(38,36,33,.5); }
+.essay .body { font-family: var(--serif); font-size: 17.5px; line-height: 1.95; }
+.essay .body p + p { margin-top: 1.3em; }
+.essay .foot { font-family: var(--sans); font-size: 13px; color: var(--ink-70); margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line-l); display: flex; gap: 18px; }
+.essay .foot a { color: var(--ink); border-bottom: 1px solid var(--line-l); }
+.essay .marg { font-size: 13px; color: var(--ink-70); line-height: 1.65; align-self: end; max-width: 26ch; }
+.essay .marg h3 { font-size: 12.5px; font-weight: 500; color: var(--ink); margin-bottom: 14px; letter-spacing: .02em; }
+.essay .marg q { display: block; }
+.essay .marg b { font-weight: 500; color: var(--ink); }
+.essay .marg .m + .m { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-l); }
+.essay .marg time { display: block; font-size: 12px; color: var(--ink-45); margin-top: 2px; }
+
+/* 4. 이 달: 날짜 띠(어두운 띠) */
+.month { background: var(--dark); color: var(--cream); padding: 56px var(--pad) 64px; }
+.month .mh { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
+.month h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.month .mh span { font-size: 13px; color: var(--cream-70); }
+.month .mh .nv { margin-left: auto; display: flex; gap: 18px; font-size: 13px; color: var(--cream-70); }
+.strip { display: grid; grid-template-columns: repeat(31, 1fr); border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); }
+.strip a { display: grid; grid-template-rows: 54px 20px; align-items: end; justify-items: center; gap: 8px; padding: 10px 0; color: var(--cream-45); font-family: var(--serif); font-size: 12.5px; font-variant-numeric: tabular-nums; border-left: 1px solid transparent; transition: background .3s; }
+.strip a + a { border-left-color: rgba(236,230,218,.06); }
+.strip a img { width: 70%; max-width: 30px; height: auto; max-height: 54px; object-fit: cover; align-self: end; transition: transform .5s var(--ease); }
+.strip a.v { color: var(--cream); }
+.strip a:hover { background: rgba(236,230,218,.04); }
+.strip a:hover img { transform: translateY(-3px); }
+.strip a.t span { position: relative; }
+.strip a.t span::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; border-radius: 50%; background: var(--seal-l); transform: translateX(-50%); }
+.strip a.x { color: var(--seal-l); }
+.month .note { font-size: 13px; color: var(--cream-70); margin-top: 14px; }
+.month .note b { color: var(--seal-l); font-weight: 500; }
+
+@media (max-width: 1000px) {
+  .essay { grid-template-columns: 1fr; gap: 36px; } .essay .marg { max-width: 60ch; }
+}
+@media (max-width: 760px) {
+  .head { grid-template-columns: 1fr; padding: 92px var(--pad) 40px; gap: 20px; align-items: start; } .face { width: 96px; }
+  .head .me { text-align: left; }
+  .arch { padding: 48px var(--pad) 56px; } .grid { grid-template-columns: 1fr 1fr; gap: 16px; } .fold b { font-size: 17px; } .fold q { font-size: 13.5px; }
+  .essay { padding: 56px var(--pad) 120px; } .essay .body { font-size: 16.5px; }
+  .month { padding: 40px var(--pad) 48px; }
+  .month .mh { flex-wrap: wrap; gap: 6px 14px; } .month h2 { font-size: 22px; white-space: nowrap; } .month .mh span { white-space: nowrap; }
+  .strip { grid-template-columns: repeat(31, 44px); overflow-x: auto; scrollbar-width: none; } .strip a { grid-template-rows: 44px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .head > * { opacity: 1; transform: none; animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a class="on" href="me.html">내 피드</a></nav>
+  <span class="pill">EN</span>
+</header>
+
+<!-- 1. 머리 -->
+<section class="head" data-tone="light" aria-label="나의 피드">
+  <figure class="face" style="--i:0"><img src="img/rembrandt-bathing.jpg" alt="지우의 프로필 사진"><button type="button">사진 바꾸기</button></figure>
+  <div style="--i:1">
+    <p class="k">나의 피드 · 2026년 11월부터</p>
+    <h1>지우</h1>
+    <q class="epi">조용한 물가와 겨울 나무 앞에 오래 서 있는 사람</q>
+    <p class="by">감상 42편과 폴더 3개로 AI가 쓴 한 줄<button>다시 쓰기</button></p>
+  </div>
+  <p class="me" style="--i:2"><span><b>42</b>감상 · <b>18</b>좋아요 · <b>3</b>폴더</span><span>팔로워 12 · 팔로잉 9 · 이번 주 내 폴더를 본 사람 57</span><span><a href="#">프로필 고치기</a><a href="#">공개 범위</a></span></p>
+</section>
+
+<!-- 2. 이 달: 감상 이력 -->
+<section class="month" aria-label="이 달의 감상">
+  <div class="mh"><h2>2026년 12월</h2><span>12일 · 31회 감상 · 글 9편</span><div class="nv"><a href="#">11월</a><a href="#">1월</a></div></div>
+  <div class="strip" id="strip"></div>
+  <p class="note">12월 14일은 <b>전시 관람</b>. 점이 찍힌 날은 오늘입니다.</p>
+</section>
+
+<!-- 3. 아카이브 -->
+<section class="arch" data-tone="light" aria-label="아카이브 폴더">
+  <div class="sec-h"><div><h2>아카이브</h2><p>관심 가는 작품을 골라 내 시각과 주제대로 묶은 폴더. 들어가면 작품이 둥글게 돌고, 꾸미기로 벽 색과 메모를 바꿉니다.</p></div><a href="#">새 폴더</a></div>
+  <div class="grid">
+    <a class="fold" href="folder.html"><div class="wall" style="--wall:#2E3436"><img src="img/seolsongdo.jpg" alt="" style="--h:82;--x:9%;--y:9%"><img src="img/chongseokjeong.jpg" alt="" style="--h:46;--x:38%;--y:18%"><img src="img/geumgang-naesan-chongdo.jpg" alt="" style="--h:40;--x:66%;--y:40%"><span class="n">7점</span></div><b>비어 있는 자리</b><q>그리지 않은 곳이 그림이 되는 순간. 눈, 안개, 물.</q><p class="m">공개 · 이번 주 34명이 봄 · 답 5</p></a>
+    <a class="fold" href="folder.html"><div class="wall" style="--wall:#3B3129"><img src="img/klimt-pond.jpg" alt="" style="--h:56;--x:8%;--y:12%"><img src="img/monet-sunrise.jpg" alt="" style="--h:40;--x:52%;--y:8%"><img src="img/rembrandt-bathing.jpg" alt="" style="--h:52;--x:62%;--y:40%"><span class="n">5점</span></div><b>물에 비친 쪽이 더 또렷한</b><q>실제보다 반영이 먼저 보이는 그림.</q><p class="m">공개 · 느린산책, 하루한점이 담아감</p></a>
+    <a class="fold" href="folder.html"><div class="wall" style="--wall:#4A4036"><img src="img/gilssam.jpg" alt="" style="--h:52;--x:8%;--y:10%"><img src="img/daejanggan.jpg" alt="" style="--h:46;--x:42%;--y:30%"><img src="img/byeotajak.jpg" alt="" style="--h:50;--x:70%;--y:12%"><span class="n">6점</span></div><b>일하는 사람을 보는 사람</b><q>일보다 구경꾼이 먼저 보이는 풍속화.</q><p class="m">나만 보기 · <span class="ai">공개하기</span></p></a>
+    <a class="fold" href="folder.html"><div class="wall" style="--wall:#2F3A3C"><img src="img/schiele-tree.jpg" alt="" style="--h:54;--x:8%;--y:12%"><img src="img/almond-blossom.jpg" alt="" style="--h:40;--x:50%;--y:8%"><img src="img/seolsongdo.jpg" alt="" style="--h:60;--x:74%;--y:30%"><span class="n">3점</span></div><b>선 하나로 서 있는 나무<span class="ai">AI 제안</span></b><q>좋아요한 그림 가운데 가지만 남은 나무 세 점이 모였습니다.</q><p class="m"><span class="ai">폴더로 만들기</span> · 지우기</p></a>
+  </div>
+  <p class="all"><a href="#">좋아요한 작품 18점</a><a href="#">폴더에 아직 담지 않은 5점</a></p>
+</section>
+
+<!-- 4. 가장 반응이 좋은 글 -->
+<section class="essay" data-tone="light" aria-label="가장 반응이 좋은 글">
+  <aside class="side">
+    <span class="k">가장 반응이 좋은 글</span>
+    <h2>설송도 앞에서</h2>
+    <p class="t">이인상, 설송도<br>지우 · 12월 14일 · 국립중앙박물관 서화1실에서</p>
+    <img src="img/seolsongdo.jpg" alt="">
+  </aside>
+  <article class="body">
+    <p>눈은 칠한 것이 아니라 남긴 것이었다. 가까이 가서야 알았다. 솔잎 사이의 흰 부분은 종이 그대로이고, 먹이 그 둘레를 비켜 간 자리였다. 그러니까 이 그림에서 눈은 그려진 적이 없다. 그려지지 않은 자리가 눈이 된 것이다.</p>
+    <p>그 사실을 알고 나니 소나무의 자세가 달라 보였다. 눈의 무게를 버티는 것이 아니라, 비어 있는 자리를 받치고 서 있는 나무. 화가가 끝까지 붓을 대지 않은 곳을 나무가 대신 지키고 있다는 생각이 들어서, 한참을 그 앞에 서 있었다.</p>
+    <p class="foot"><span>128명이 읽음</span><span>답 9</span><a href="#">답 쓰기</a><a href="#">그림 보기</a><a href="#">글 42편 모두</a></p>
+  </article>
+  <aside class="marg">
+    <h3>이 글에 달린 말</h3>
+    <div class="m"><q>저도 14일에 서화1실 갔었는데, 같은 시간에 서 있었을지도.</q><b>담</b><time>12월 15일</time></div>
+    <div class="m"><q>"그려지지 않은 자리가 눈이 된다"는 문장 때문에 다시 보러 갑니다.</q><b>느린산책</b><time>12월 16일</time></div>
+    <div class="m"><q>수묵에서 여백을 이렇게 읽을 수 있다는 걸 처음 알았어요.</q><b>하루한점</b><time>어제</time></div>
+  </aside>
+</section>
+
+<footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
+
+<nav class="tabs" aria-label="모바일 메뉴">
+  <span class="ind p4"></span>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a class="on" href="me.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+</nav>
+<nav class="vsw" aria-label="시안 고르기"><a href="me.html">현재</a><a href="me-a.html">A 소장록</a><a href="me-b.html">B 감상 일지</a><a href="me-c.html">C 두 시선</a><a class="on" href="me-d.html">D 아카이브</a><a href="me-e.html">E 흰 벽</a></nav>
+<button class="totop" id="totop" aria-label="맨 위로">위로</button>
+<script src="base.js"></script>
+<script>
+// 날짜 띠: 본 날에 그날의 그림 한 장
+(() => {
+  const seen = { 2:'gilssam', 3:'byeotajak', 5:'gilssam', 8:'monet-sunrise', 9:'cezanne-apples', 11:'schiele-tree', 12:'almond-blossom', 13:'chongseokjeong', 14:'seolsongdo', 15:'rembrandt-bathing', 16:'klimt-pond', 17:'geumgang-naesan-chongdo' };
+  const strip = document.getElementById('strip');
+  strip.innerHTML = Array.from({ length: 31 }, (_, i) => {
+    const d = i + 1, img = seen[d];
+    const cls = (img ? 'v' : '') + (d === 18 ? ' t' : '') + (d === 14 ? ' x' : '');
+    return `<a class="${cls}" href="#" aria-label="12월 ${d}일${img ? ' 감상' : ''}">${img ? `<img src="img/${img}.jpg" alt="">` : '<span></span>'}<span>${d}</span></a>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docentalk 시안 — 나의 피드</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* ───── 나의 피드: 어두운 명패 + 밝은 보관함 ───── */
+.profile { padding: 112px var(--pad) 48px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.profile .big { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 40px; background: #6F5747; color: var(--cream); }
+.profile h1 { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); font-weight: 500; line-height: 1.15; }
+.profile .since { font-size: 13.5px; color: var(--cream-45); margin-top: 2px; }
+.profile .intro { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.profile .intro q { font-family: var(--serif); font-size: clamp(17px, 1.4vw, 21px); color: var(--cream); }
+.profile .intro .ai { font-size: 12px; color: var(--seal-l); border: 1px solid var(--seal-l); padding: 2px 9px; border-radius: 999px; }
+.profile .intro button { font-size: 13px; color: var(--cream-70); border-bottom: 1px solid var(--cream-45); }
+.profile .stats { display: flex; gap: 26px; font-size: 13px; color: var(--cream-70); white-space: nowrap; }
+.profile .stats b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--cream); line-height: 1.1; }
+.sub { position: sticky; top: 64px; z-index: 20; display: flex; gap: 28px; padding: 0 var(--pad); background: var(--hanji); border-bottom: 1px solid var(--line-l); font-size: 14px; }
+.sub a { padding: 16px 0 14px; color: var(--ink-70); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sub a.on { color: var(--ink); border-color: var(--seal); }
+.box { padding: 64px var(--pad); border-bottom: 1px solid var(--line-l); }
+.box:last-of-type { border-bottom: 0; padding-bottom: 96px; }
+
+/* 감상 캘린더: 본 날에 먹점이 찍힌다 */
+.calwrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 48px; }
+.cal .mh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+.cal .mh h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.cal .mh span { font-size: 13.5px; color: var(--ink-70); }
+.cal .mh .nav2 { margin-left: auto; display: flex; gap: 6px; }
+.cal .mh .nav2 button { width: 32px; height: 32px; border: 1px solid var(--line-l); border-radius: 50%; display: grid; place-items: center; }
+.cal .mh .nav2 svg { width: 14px; height: 14px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.days .wd { font-size: 12px; color: var(--ink-45); text-align: center; padding-bottom: 4px; }
+.days .d { aspect-ratio: 1; display: grid; place-items: center; position: relative; font-size: 13px; color: var(--ink-70); border: 1px solid transparent; }
+.days .d.v::after { content: ''; position: absolute; width: calc(10px + var(--n) * 5px); height: calc(10px + var(--n) * 5px); border-radius: 50%; background: var(--ink); opacity: .14; }
+.days .d.v { color: var(--ink); }
+.days .d.sel { border-color: var(--seal); color: var(--seal); }
+.days .d.today::before { content: ''; position: absolute; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--seal); }
+.days .d.sel::after { background: var(--seal); opacity: .18; }
+.cal .lg { font-size: 12.5px; color: var(--ink-45); margin-top: 12px; }
+.day h2 { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.day p { font-size: 13.5px; color: var(--ink-70); margin-top: 2px; }
+.day .items { display: grid; gap: 12px; margin-top: 18px; }
+.day .items a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; font-size: 13.5px; }
+.day .items img { width: 64px; height: 64px; object-fit: cover; }
+.day .items b { display: block; font-family: var(--serif); font-size: 16px; font-weight: 500; }
+.day .items span { color: var(--ink-70); }
+.day .items em { display: block; font-style: normal; font-size: 12px; color: var(--ink-45); }
+.day .all { display: inline-block; margin-top: 18px; font-size: 13.5px; color: var(--seal); border-bottom: 1px solid currentColor; }
+
+/* 공개 감상 */
+.mine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.mp { border-top: 1px solid var(--line-l); padding-top: 14px; }
+.mp a.w { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-70); }
+.mp a.w img { width: 56px; height: 56px; object-fit: cover; }
+.mp a.w b { display: block; font-family: var(--serif); font-size: 15.5px; color: var(--ink); font-weight: 500; }
+.mp q { display: block; margin-top: 12px; font-family: var(--serif); font-size: 17px; line-height: 1.65; }
+.mp .meta { margin-top: 10px; font-size: 12.5px; color: var(--ink-45); display: flex; gap: 12px; }
+.mp .meta .pv { color: var(--seal); }
+
+/* 아카이브 폴더: 그림 세 장이 겹쳐 꽂힌 서랍 */
+.folders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.fd { display: block; padding: 18px; border: 1px solid var(--line-l); background: rgba(255,255,255,.3); transition: transform .5s var(--ease); }
+.fd:hover { transform: translateY(-3px); }
+.fd .fan { position: relative; height: 128px; margin-bottom: 16px; }
+.fd .fan img { position: absolute; top: 0; width: 68%; height: 128px; object-fit: cover; box-shadow: 0 10px 24px -14px rgba(38,36,33,.7); background: #fff; }
+.fd .fan img:nth-child(1) { left: 0; z-index: 3; } .fd .fan img:nth-child(2) { left: 16%; z-index: 2; transform: translateY(6px); opacity: .85; } .fd .fan img:nth-child(3) { left: 32%; z-index: 1; transform: translateY(12px); opacity: .7; }
+.fd b { display: block; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.3; }
+.fd span { display: block; font-size: 12.5px; color: var(--ink-70); margin-top: 3px; }
+.fd .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; margin-bottom: 8px; border: 1px solid var(--line-l); color: var(--ink-70); }
+.fd .tag.ai { color: var(--seal); border-color: var(--seal); }
+.fd.new { display: grid; place-items: center; border-style: dashed; background: none; color: var(--ink-70); font-size: 14px; min-height: 230px; }
+
+/* 관심 작가 */
+.alist { display: flex; flex-wrap: wrap; gap: 12px; }
+.alist a { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 1px solid var(--line-l); background: rgba(255,255,255,.3); font-size: 13px; color: var(--ink-70); }
+.alist img { width: 40px; height: 40px; object-fit: cover; }
+.alist b { display: block; font-family: var(--serif); font-size: 16px; color: var(--ink); font-weight: 500; }
+
+/* 다녀온 전시 */
+.visit { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 26px; align-items: start; padding: 22px; border: 1px solid var(--line-l); background: var(--paper); max-width: 760px; }
+.visit img { width: 140px; height: 180px; object-fit: cover; object-position: 50% 20%; mix-blend-mode: multiply; }
+.visit .stamp { position: absolute; right: 22px; top: 22px; width: 54px; height: 54px; border: 2px solid var(--seal); color: var(--seal); display: grid; place-items: center; font-size: 12px; writing-mode: vertical-rl; letter-spacing: .14em; transform: rotate(-8deg); opacity: .9; }
+.visit { position: relative; }
+.visit b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.3; padding-right: 70px; }
+.visit .w { font-size: 13.5px; color: var(--ink-70); margin-top: 4px; }
+.visit q { display: block; margin-top: 14px; font-family: var(--serif); font-size: 16.5px; line-height: 1.65; }
+.visit .meta { margin-top: 12px; font-size: 12.5px; color: var(--ink-70); }
+.visit .meta a { color: var(--ink); margin-left: 10px; border-bottom: 1px solid currentColor; }
+
+@media (max-width: 1000px) { .folders { grid-template-columns: repeat(2, 1fr); } .mine { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 760px) {
+  .profile { padding: 84px var(--pad) 32px; grid-template-columns: 1fr; gap: 16px; }
+  .profile .big { width: 64px; height: 64px; font-size: 28px; }
+  .profile .stats { gap: 18px; flex-wrap: wrap; }
+  .sub { top: 56px; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .sub a { white-space: nowrap; padding: 13px 0 11px; }
+  .box { padding: 44px var(--pad); } .box:last-of-type { padding-bottom: 120px; }
+  .calwrap { grid-template-columns: 1fr; gap: 30px; }
+  .folders { grid-template-columns: 1fr; }
+  .visit { grid-template-columns: 1fr; } .visit img { width: 100%; height: 160px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a class="on" href="me.html">내 피드</a>
+  </nav>
+  <span class="pill">EN</span>
+</header>
+
+<section class="profile" aria-label="나의 피드">
+  <span class="big" aria-hidden="true">지</span>
+  <div>
+    <h1>지우</h1>
+    <p class="since">2026년 11월부터 · 팔로잉/팔로워 공개</p>
+    <div class="intro"><q>조용한 물가와 겨울 나무 앞에 오래 서 있는 사람</q><span class="ai">AI 취향</span><button>AI 한 줄 소개 업데이트</button></div>
+  </div>
+  <div class="stats"><span><b>42</b>감상</span><span><b>18</b>좋아요한 작품</span><span><b>12</b>팔로워</span><span><b>9</b>팔로잉</span><span><b>1</b>다녀온 전시</span></div>
+</section>
+
+<nav class="sub" aria-label="나의 피드 구역">
+  <a class="on" href="#cal">감상 캘린더</a><a href="#posts">공개 감상</a><a href="#folders">아카이브 폴더</a><a href="#artists">관심 작가</a><a href="#visits">다녀온 전시</a>
+</nav>
+
+<div data-tone="light">
+<!-- 감상 캘린더 -->
+<section class="box" id="cal" aria-label="감상 캘린더">
+  <div class="calwrap">
+    <div class="cal rv">
+      <div class="mh"><h2>2026년 12월</h2><span>12일의 감상 · 총 31회 감상</span><div class="nav2"><button aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      <div class="days">
+        <span class="wd">일</span><span class="wd">월</span><span class="wd">화</span><span class="wd">수</span><span class="wd">목</span><span class="wd">금</span><span class="wd">토</span>
+        <span></span><span></span>
+        <span class="d">1</span><span class="d v" style="--n:3">2</span><span class="d v" style="--n:2">3</span><span class="d">4</span><span class="d v" style="--n:1">5</span>
+        <span class="d">6</span><span class="d">7</span><span class="d v" style="--n:4">8</span><span class="d v" style="--n:2">9</span><span class="d">10</span><span class="d v" style="--n:3">11</span><span class="d v" style="--n:1">12</span>
+        <span class="d v" style="--n:2">13</span><span class="d">14</span><span class="d v" style="--n:4">15</span><span class="d v" style="--n:1">16</span><span class="d v sel" style="--n:5">17</span><span class="d v today" style="--n:3">18</span><span class="d">19</span>
+        <span class="d">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span><span class="d">24</span><span class="d">25</span><span class="d">26</span>
+        <span class="d">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span><span class="d">31</span>
+      </div>
+      <p class="lg">먹점이 클수록 그날 더 많이 봤어요.</p>
+    </div>
+    <div class="day rv" style="--d:.1s">
+      <h2>12월 17일의 작품</h2>
+      <p>이날 5회 감상</p>
+      <div class="items">
+        <a href="#"><img src="img/geumgang-naesan-chongdo.jpg" alt=""><div><b>금강내산총도</b><span>정선</span><em>도슨트 투어 4정거장 · 한 줄 남김</em></div></a>
+        <a href="#"><img src="img/klimt-pond.jpg" alt=""><div><b>연못가의 아침</b><span>클림트</span><em>2회 감상 · 좋아요</em></div></a>
+        <a href="#"><img src="img/daejanggan.jpg" alt=""><div><b>대장간</b><span>김홍도</span><em>추천에서 열어 봄</em></div></a>
+      </div>
+      <a class="all" href="#">전체 3점 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 공개 감상 -->
+<section class="box" id="posts" aria-label="공개 감상">
+  <div class="sec-h"><div><h2>공개 감상</h2><p>작품마다 한 편. 공개한 감상은 감상 피드에도 올라가요.</p></div><a href="feed.html">감상 피드로</a></div>
+  <div class="mine">
+    <article class="mp rv"><a class="w" href="#"><img src="img/klimt-pond.jpg" alt=""><div><b>연못가의 아침</b>클림트, 1899</div></a><q>물에 비친 나무가 실제 나무보다 또렷해요. 어느 쪽을 그리고 싶었던 걸까.</q><div class="meta"><span>3시간 전</span><span>좋아요 2</span></div></article>
+    <article class="mp rv" style="--d:.08s"><a class="w" href="#"><img src="img/schiele-tree.jpg" alt=""><div><b>흔들리는 공기 속의 가을 나무</b>실레, 1912</div></a><q>겨울에 보니 가을 나무가 아니라 겨울 나무예요. 제목의 괄호가 이해됐어요.</q><div class="meta"><span>12월 11일</span><span>좋아요 6</span></div></article>
+    <article class="mp rv" style="--d:.16s"><a class="w" href="#"><img src="img/seolsongdo.jpg" alt=""><div><b>설송도</b>이인상 · 전시작</div></a><q>눈을 그린 게 아니라 남긴 거라는 설명을 듣고 나서야 흰 자리가 보였어요.</q><div class="meta"><span>12월 14일</span><span class="pv">나만 보는 감상</span></div></article>
+  </div>
+</section>
+
+<!-- 아카이브 폴더 -->
+<section class="box" id="folders" aria-label="아카이브 폴더">
+  <div class="sec-h"><div><h2>아카이브 폴더</h2><p>좋아요는 기본 폴더에 자동으로 담기고, 분위기가 모이면 AI가 폴더를 만들어요.</p></div><a href="#">새 전시</a></div>
+  <div class="folders">
+    <a class="fd rv" href="#"><div class="fan"><img src="img/klimt-pond.jpg" alt=""><img src="img/rembrandt-bathing.jpg" alt=""><img src="img/chongseokjeong.jpg" alt=""></div><span class="tag">기본</span><b>좋아요한 작품</b><span>18점 · 좋아요를 누르면 자동으로 담겨요</span></a>
+    <a class="fd rv" href="#" style="--d:.08s"><div class="fan"><img src="img/klimt-pond.jpg" alt=""><img src="img/monet-sunrise.jpg" alt=""><img src="img/geumgang-naesan-chongdo.jpg" alt=""></div><span class="tag ai">AI 취향</span><b>잔잔한 물가의 저녁</b><span>6점 · 아직 보지 않은 그림 2점 포함</span></a>
+    <a class="fd rv" href="#" style="--d:.16s"><div class="fan"><img src="img/schiele-tree.jpg" alt=""><img src="img/seolsongdo.jpg" alt=""><img src="img/almond-blossom.jpg" alt=""></div><span class="tag ai">AI 취향</span><b>선 하나로 서 있는 나무</b><span>4점 · 아직 보지 않은 그림 1점 포함</span></a>
+    <a class="fd rv" href="#" style="--d:.24s"><div class="fan"><img src="img/gilssam.jpg" alt=""><img src="img/daejanggan.jpg" alt=""><img src="img/byeotajak.jpg" alt=""></div><span class="tag">내가 만든 전시</span><b>일하는 사람들</b><span>5점 · 나만 보기</span></a>
+  </div>
+</section>
+
+<!-- 관심 작가 -->
+<section class="box" id="artists" aria-label="관심 작가">
+  <div class="sec-h"><div><h2>관심 작가</h2><p>팔로우한 작가의 새 해설과 아직 보지 않은 그림을 추천에 먼저 올려요.</p></div><a href="list.html#artists">작가 둘러보기</a></div>
+  <div class="alist">
+    <a class="rv" href="#"><img src="img/chongseokjeong.jpg" alt=""><div><b>정선</b>작품 36 · 아직 보지 않은 29</div></a>
+    <a class="rv" href="#" style="--d:.06s"><img src="img/schiele-tree.jpg" alt=""><div><b>에곤 실레</b>작품 28 · 아직 보지 않은 25</div></a>
+    <a class="rv" href="#" style="--d:.12s"><img src="img/klimt-pond.jpg" alt=""><div><b>구스타프 클림트</b>작품 19 · 아직 보지 않은 14</div></a>
+    <a class="rv" href="#" style="--d:.18s"><img src="img/daejanggan.jpg" alt=""><div><b>김홍도</b>작품 42 · 아직 보지 않은 37</div></a>
+  </div>
+</section>
+
+<!-- 다녀온 전시 -->
+<section class="box" id="visits" aria-label="다녀온 전시">
+  <div class="sec-h"><div><h2>다녀온 전시</h2><p>전시장에서 위치를 확인하면 이곳에 관람 기록이 남아요.</p></div></div>
+  <article class="visit rv">
+    <img src="img/seolsongdo.jpg" alt="">
+    <div>
+      <span class="stamp" aria-hidden="true">관람</span>
+      <b>아는 사람만 아는 문인화가, 이인상</b>
+      <p class="w">국립중앙박물관 서화1실 · 2026.12.14 관람 · 작품 9점 열람</p>
+      <q>설송도 앞에서 제일 오래 섰다. 눈이 칠한 게 아니라 남긴 거라는 걸 알고 나니 종이가 다르게 보였다.</q>
+      <p class="meta">관람평 남김 · 12월 14일<a href="#">고치기</a></p>
+    </div>
+  </article>
+</section>
+</div>
+
+<footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
+
+<nav class="tabs" aria-label="모바일 메뉴">
+  <span class="ind p4"></span>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a class="on" href="me.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+</nav>
+<button class="totop" id="totop" aria-label="맨 위로">위로</button>
+
+<script src="base.js"></script>
+<script>
+// 구역 탭: 보고 있는 구역에 표시
+(() => {
+  const links = [...document.querySelectorAll('.sub a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.box').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

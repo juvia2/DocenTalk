@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docentalk 시안 — 나의 피드 C · 두 시선</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* 시안 C. 두 시선: 같은 그림 앞에 선 두 사람의 글을 나란히. 그림은 화면 가득, 글은 그 아래 두 단 */
+.k { font-size: 12.5px; letter-spacing: .02em; color: var(--cream-45); }
+
+/* 1. 그림 한 점이 화면을 채운다 */
+.cover { position: relative; height: 100svh; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; transform: scale(1.04); animation: in 2.2s var(--ease) .1s forwards; }
+@keyframes in { to { opacity: 1; transform: none; } }
+.cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,28,26,.92) 0%, rgba(30,28,26,.35) 34%, rgba(30,28,26,0) 60%), linear-gradient(to bottom, rgba(30,28,26,.5), transparent 24%); }
+.cover .cap { position: absolute; left: var(--pad); right: var(--pad); bottom: 64px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; opacity: 0; animation: in 1.2s var(--ease) 1s forwards; }
+.cover h1 { font-family: var(--serif); font-size: clamp(36px, 4.6vw, 68px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+.cover h1 i { display: block; font-style: normal; font-size: clamp(13px, 1vw, 15px); color: var(--cream-70); margin-top: 14px; font-family: var(--sans); letter-spacing: 0; }
+.cover .cap p { font-size: 14px; color: var(--cream-70); max-width: 30ch; text-align: right; line-height: 1.7; }
+.cover .cap p b { color: var(--cream); font-weight: 500; }
+
+/* 2. 두 글: 가는 선을 사이에 둔 두 단 */
+.two { padding: 80px var(--pad) 96px; display: grid; grid-template-columns: 1fr 1px 1fr; gap: clamp(32px, 5vw, 88px); }
+.two .rule { background: var(--line-l); }
+.two .who { display: flex; align-items: baseline; gap: 12px; font-size: 13px; color: var(--ink-70); margin-bottom: 26px; }
+.two .who b { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--ink); }
+.two .who .me { color: var(--seal); }
+.two .body { font-family: var(--serif); font-size: 17px; line-height: 1.95; max-width: 36ch; }
+.two .body p + p { margin-top: 1.2em; }
+.two .foot { font-size: 13px; color: var(--ink-70); margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line-l); display: flex; gap: 18px; max-width: 36ch; }
+.two .foot a { color: var(--ink); border-bottom: 1px solid var(--line-l); }
+.more { padding: 0 var(--pad) 88px; display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--ink-70); }
+.more .avs { display: flex; }
+.more .avs span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 13px; background: var(--hanji-2); color: var(--ink); border: 2px solid var(--hanji); margin-right: -8px; }
+.more a { color: var(--ink); border-bottom: 1px solid var(--line-l); }
+
+/* 3. 겹치는 시선: 사람마다 같이 좋아한 그림이 한 줄로 */
+.overlap { padding: 80px var(--pad) 88px; border-top: 1px solid var(--line-d); }
+.ov { display: grid; grid-template-columns: minmax(200px, 24%) 1fr auto; gap: 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line-d); color: inherit; }
+.ov:last-of-type { border-bottom: 1px solid var(--line-d); }
+.ov b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+.ov small { display: block; font-size: 13px; color: var(--cream-70); margin-top: 4px; }
+.ov .th { display: flex; gap: 10px; }
+.ov .th img { height: 72px; width: auto; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 14px 24px -16px rgba(0,0,0,.9); transition: transform .5s var(--ease); }
+.ov:hover .th img { transform: translateY(-3px); }
+.ov .fw { font-size: 13px; color: var(--cream); border-bottom: 1px solid var(--line-d); white-space: nowrap; }
+.ov .fw.on { color: var(--cream-70); border-color: transparent; }
+
+/* 4. 지우의 글: 세 편 */
+.mine { padding: 80px var(--pad) 96px; border-top: 1px solid var(--line-d); }
+.mrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px); }
+.mi { display: block; color: inherit; }
+.mi .pic { height: 300px; display: flex; align-items: flex-end; }
+.mi img { max-height: 100%; width: auto; max-width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 30px 50px -30px rgba(0,0,0,.9); transition: transform .6s var(--ease); }
+.mi:hover img { transform: translateY(-4px); }
+.mi b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; margin-top: 22px; line-height: 1.35; }
+.mi small { display: block; font-size: 12.5px; color: var(--cream-70); margin-top: 4px; }
+.mi p { font-family: var(--serif); font-size: 15.5px; line-height: 1.8; margin-top: 14px; color: var(--cream); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mi .meta { font-size: 12.5px; color: var(--cream-45); margin-top: 12px; }
+.mine .all { display: inline-block; margin-top: 40px; font-size: 14px; color: var(--cream); border-bottom: 1px solid var(--line-d); }
+
+/* 5. 폴더: 밝은 보관 구간 */
+.keep { padding: 80px var(--pad) 104px; }
+.frow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.fd { display: block; color: var(--ink); }
+.fd .st { position: relative; aspect-ratio: 5 / 4; }
+.fd .st img { position: absolute; width: 62%; height: 80%; object-fit: cover; outline: 4px solid var(--hanji); box-shadow: 0 1px 2px rgba(38,36,33,.12), 0 16px 28px -20px rgba(38,36,33,.6); transition: transform .6s var(--ease); }
+.fd .st img:first-child { left: 0; top: 12%; }
+.fd .st img:last-child { right: 0; top: 0; }
+.fd:hover .st img:first-child { transform: translate(-3%, 2%); }
+.fd:hover .st img:last-child { transform: translate(3%, -2%); }
+.fd b { display: block; font-family: var(--serif); font-size: 18px; font-weight: 500; margin-top: 20px; }
+.fd span { font-size: 12.5px; color: var(--ink-70); }
+.fd span.ai { color: var(--seal); }
+
+@media (max-width: 1000px) {
+  .two { grid-template-columns: 1fr; gap: 48px; } .two .rule { height: 1px; }
+  .mrow { grid-template-columns: 1fr 1fr; }
+  .frow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .cover { height: 82svh; }
+  .cover .cap { flex-direction: column; align-items: flex-start; bottom: 40px; }
+  .cover .cap p { text-align: left; }
+  .two { padding: 56px var(--pad) 48px; gap: 36px; } .two .body { font-size: 16px; }
+  .more { padding-bottom: 56px; flex-wrap: wrap; }
+  .overlap, .mine { padding: 56px var(--pad) 64px; }
+  .ov { grid-template-columns: 1fr auto; gap: 14px 16px; padding: 20px 0; }
+  .ov .th { grid-column: 1 / -1; } .ov .th img { height: 56px; }
+  .mrow { grid-template-columns: 1fr; gap: 40px; } .mi .pic { height: 240px; }
+  .keep { padding: 56px var(--pad) 120px; } .frow { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .cover img, .cover .cap { opacity: 1; transform: none; animation: none; } }
+</style>
+</head>
+<body class="on-dark">
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a class="on" href="me.html">내 피드</a></nav>
+  <span class="pill">EN</span>
+</header>
+
+<!-- 1. 화면 가득 한 점 -->
+<section class="cover" aria-label="이번 주의 그림">
+  <img src="img/monet-sunrise.jpg" alt="모네, 인상, 해돋이">
+  <div class="cap">
+    <h1>인상, 해돋이<i>클로드 모네, 1872 · 캔버스에 유채 · 50 × 65 cm</i></h1>
+    <p><b>지우</b>와 <b>느린산책</b>이 같은 주에 이 그림 앞에 섰습니다.<br>두 사람의 글을 나란히 둡니다.</p>
+  </div>
+</section>
+
+<!-- 2. 두 글 -->
+<section class="two" data-tone="light" aria-label="두 사람의 글">
+  <article>
+    <p class="who"><b>지우</b><span class="me">나</span><span>12월 8일</span></p>
+    <div class="body">
+      <p>해는 이 그림에서 가장 작고 가장 밝다. 나머지는 전부 안개에 눌려 있는데, 그 작은 주황 하나가 화면 전체의 온도를 정한다.</p>
+      <p>물에 비친 해가 실제 해보다 길다. 하늘의 해는 점이고 물의 해는 선이다. 모네는 해를 그린 것이 아니라 해가 물에 닿아 늘어나는 시간을 그렸다.</p>
+    </div>
+    <p class="foot"><span>37명이 읽음</span><span>답 1</span><a href="#">고쳐 쓰기</a></p>
+  </article>
+  <div class="rule" aria-hidden="true"></div>
+  <article>
+    <p class="who"><b>느린산책</b><span>12월 10일</span></p>
+    <div class="body">
+      <p>이 그림을 볼 때마다 배 두 척이 먼저 보인다. 해가 아니라. 검은 배는 안개 속에서 유일하게 윤곽이 있는 것이고, 그래서 눈이 거기에 가서 쉰다.</p>
+      <p>지우님 글을 읽고 나서야 해가 보였다. 같은 그림인데 한 사람은 가장 밝은 데를 보고 한 사람은 가장 어두운 데를 본다. 그게 이 그림이 백오십 년을 버틴 이유일지도.</p>
+    </div>
+    <p class="foot"><span>29명이 읽음</span><span>답 2</span><a href="#">답하기</a></p>
+  </article>
+</section>
+<div class="more" data-tone="light"><span class="avs"><span>하</span><span>묵</span><span>담</span><span>바</span></span><span>이 그림에 글을 남긴 사람 14명</span><a href="#">모두 읽기</a><a href="#">나란히 볼 다른 그림 고르기</a></div>
+
+<!-- 3. 겹치는 시선 -->
+<section class="overlap" aria-label="겹치는 시선">
+  <div class="sec-h"><div><h2>지우와 겹치는 시선</h2><p>내가 좋아요한 18점을 같이 좋아하는 사람과, 겹치는 그림입니다.</p></div></div>
+  <a class="ov" href="#"><span><b>느린산책</b><small>7점이 겹침 · 물가 그림을 같이 봅니다</small></span><span class="th"><img src="img/klimt-pond.jpg" alt=""><img src="img/monet-sunrise.jpg" alt=""><img src="img/chongseokjeong.jpg" alt=""><img src="img/schiele-tree.jpg" alt=""></span><span class="fw on">팔로잉</span></a>
+  <a class="ov" href="#"><span><b>하루한점</b><small>5점이 겹침 · 매일 한 점씩 씁니다</small></span><span class="th"><img src="img/monet-sunrise.jpg" alt=""><img src="img/klimt-pond.jpg" alt=""><img src="img/almond-blossom.jpg" alt=""></span><span class="fw">팔로우</span></a>
+  <a class="ov" href="#"><span><b>묵향</b><small>4점이 겹침 · 수묵만 봅니다</small></span><span class="th"><img src="img/seolsongdo.jpg" alt=""><img src="img/gilssam.jpg" alt=""><img src="img/geumgang-naesan-chongdo.jpg" alt=""></span><span class="fw">팔로우</span></a>
+  <a class="ov" href="#"><span><b>담</b><small>3점이 겹침 · 12월 14일 같은 전시에 있었습니다</small></span><span class="th"><img src="img/seolsongdo.jpg" alt=""><img src="img/daejanggan.jpg" alt=""></span><span class="fw">팔로우</span></a>
+</section>
+
+<!-- 4. 지우의 글 -->
+<section class="mine" aria-label="지우의 글">
+  <div class="sec-h"><div><h2>지우의 글 42편</h2><p>그림마다 한 편. 공개한 글은 감상 피드에도 오릅니다.</p></div><a href="feed.html">감상 피드로</a></div>
+  <div class="mrow">
+    <a class="mi" href="#"><div class="pic"><img src="img/geumgang-naesan-chongdo.jpg" alt=""></div><b>금강내산총도</b><small>정선, 1711</small><p>산을 그린 것이 아니라 산의 개수를 센 그림 같다. 뾰족한 봉우리를 하나하나 세우고 나서야 그 사이에 안개를 넣었다.</p><span class="meta">12월 17일 · 답 4 · 읽음 61</span></a>
+    <a class="mi" href="#"><div class="pic"><img src="img/rembrandt-bathing.jpg" alt=""></div><b>개울에서 목욕하는 여인</b><small>렘브란트, 1654</small><p>치마를 걷어 올린 손이 이 그림의 전부다. 얼굴은 그늘에 있고 물은 거의 그려지지 않았는데, 흰 옷자락을 쥔 손만은 붓질이 굵고 빠르다.</p><span class="meta">12월 15일 · 답 2 · 읽음 44</span></a>
+    <a class="mi" href="#"><div class="pic"><img src="img/seolsongdo.jpg" alt=""></div><b>설송도</b><small>이인상, 18세기</small><p>눈은 칠한 것이 아니라 남긴 것이었다. 가까이 가서야 알았다. 솔잎 사이의 흰 부분은 종이 그대로이고, 먹이 그 둘레를 비켜 간 자리였다.</p><span class="meta">12월 14일 · 답 9 · 읽음 128</span></a>
+  </div>
+  <a class="all" href="#">42편 모두 보기</a>
+</section>
+
+<!-- 5. 폴더 -->
+<section class="keep" data-tone="light" aria-label="폴더">
+  <div class="sec-h"><div><h2>폴더</h2><p>좋아요는 기본 폴더에 담기고, 분위기가 모이면 AI가 폴더를 하나 더 엽니다.</p></div><a href="#">새 폴더</a></div>
+  <div class="frow">
+    <a class="fd" href="#"><div class="st"><img src="img/rembrandt-bathing.jpg" alt=""><img src="img/klimt-pond.jpg" alt=""></div><b>좋아요한 작품</b><span>18점 · 공개</span></a>
+    <a class="fd" href="#"><div class="st"><img src="img/monet-sunrise.jpg" alt=""><img src="img/geumgang-naesan-chongdo.jpg" alt=""></div><b>잔잔한 물가의 저녁</b><span class="ai">AI가 묶음</span><span> · 6점</span></a>
+    <a class="fd" href="#"><div class="st"><img src="img/almond-blossom.jpg" alt=""><img src="img/schiele-tree.jpg" alt=""></div><b>선 하나로 서 있는 나무</b><span class="ai">AI가 묶음</span><span> · 4점</span></a>
+    <a class="fd" href="#"><div class="st"><img src="img/daejanggan.jpg" alt=""><img src="img/byeotajak.jpg" alt=""></div><b>일하는 사람들</b><span>5점 · 나만 보기</span></a>
+  </div>
+</section>
+
+<footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
+
+<nav class="tabs" aria-label="모바일 메뉴">
+  <span class="ind p4"></span>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a class="on" href="me.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+</nav>
+<nav class="vsw" aria-label="시안 고르기"><a href="me.html">현재</a><a href="me-a.html">A 소장록</a><a href="me-b.html">B 감상 일지</a><a class="on" href="me-c.html">C 두 시선</a><a href="me-d.html">D 아카이브</a><a href="me-e.html">E 흰 벽</a></nav>
+<button class="totop" id="totop" aria-label="맨 위로">위로</button>
+<script src="base.js"></script>
+</body>
+</html>
