@@ -1,5 +1,6 @@
 """Movement, artist and artwork lists and details."""
 
+import time
 from typing import Any
 
 from sqlalchemy.orm import Session
@@ -75,6 +76,19 @@ def get_artist(db: Session, artist_id: int, lang: Lang = "ko") -> ArtistDetail:
     return artist_card(artist, lang, ArtistDetail)
 
 
+# 작품 목록(3,351점)은 데이터를 적재할 때만 바뀌는데, 만들 때마다 서버에서 1초 넘게 걸린다.
+# 그래서 만든 결과를 언어·필터별로 기억해 두고 이 시간이 지나면 다시 만든다. 적재 직후 새 목록을
+# 바로 보이려면 서버를 재시작한다(적재 뒤 Chroma 재구성 때문에 어차피 재시작한다).
+ARTWORK_LIST_TTL_SECONDS = 600
+ARTWORK_LIST_MAX_ENTRIES = 512  # 필터 값은 요청하는 쪽이 정하므로 항목 수를 묶어 메모리가 끝없이 늘지 않게 한다
+_artwork_lists: dict[tuple, tuple[float, tuple[ArtworkCard, ...]]] = {}
+_now = time.monotonic
+
+
+def clear_artwork_list_cache() -> None:
+    _artwork_lists.clear()
+
+
 def list_artworks(
     db: Session,
     *,
@@ -82,6 +96,20 @@ def list_artworks(
     movement_id: int | None = None,
     collection: str | None = None,
     lang: Lang = "ko",
+) -> list[ArtworkCard]:
+    key = (artist_id, movement_id, collection, lang)
+    hit = _artwork_lists.get(key)
+    if hit is not None and _now() - hit[0] < ARTWORK_LIST_TTL_SECONDS:
+        return list(hit[1])
+    cards = _build_artwork_list(db, artist_id, movement_id, collection, lang)
+    if len(_artwork_lists) >= ARTWORK_LIST_MAX_ENTRIES:
+        _artwork_lists.clear()
+    _artwork_lists[key] = (_now(), tuple(cards))
+    return cards
+
+
+def _build_artwork_list(
+    db: Session, artist_id: int | None, movement_id: int | None, collection: str | None, lang: Lang
 ) -> list[ArtworkCard]:
     rows = catalog_repository.list_artworks(
         db,
