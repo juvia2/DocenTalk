@@ -6,7 +6,7 @@
 - 검증(2026-12-16 `main`에서 재실행): pytest 573 · ruff · `flutter analyze` · `flutter test --platform chrome` 32 통과. Codex 리뷰 3건 반영. 로컬 Docker 리허설(잠금·검토 코드·12점·한/모바일 화면) 통과(12-14). 스테이징 스크립트 예행 통과(12-16).
 - **막힌 것**: Anthropic API 크레딧 부족(2026-12-16 재확인, 여전히 400). Railway는 Free 플랜이라 새 프로젝트 생성 불가(`docs/troubleshooting-2026-12-14-deploy.md`). 합친 규칙(프롬프트 1.9.0·검사 1.5.0)의 실제 답변 평가, 검사기 시험 세트, 전시 도슨트 답변 확인이 모두 안 됐다. `VERIFIER_MODEL`은 기본 빈 값이라 문장 검사는 꺼져 있다(켤지는 승인 항목).
 - 검수 대기 26건 숫자 대조 정리(2026-12-16, data 미수정, 크레딧은 이날 다시 확인해도 부족): `docs/troubleshooting-2026-12-16-pending-doc-numbers.md`.
-- **운영 서버 응답 지연(2026-12-18)**: Railway 서버(미국 동부)와 TiDB(도쿄)가 멀어 DB를 쓰는 요청이 0.6~4초, 5분 넘게 쉬었다 오면 3~4초. 12-18 오후의 61.8초는 로컬 네트워크 문제였다. 2026-12-28 서버를 싱가포르로 옮겨 연결 상태 지연이 줄었다(전시 목록 2.7→0.7초). 쉬었다 올 때 2~3초는 남아 2026-12-31 DB 연결 유지 코드를 넣었다(`app/db/keepalive.py`, 운영 배포 승인 대기). `docs/troubleshooting-2026-12-18-railway-slow-response.md`.
+- **운영 서버 응답 지연(2026-12-18)**: Railway 서버(미국 동부)와 TiDB(도쿄)가 멀어 DB를 쓰는 요청이 0.6~4초, 5분 넘게 쉬었다 오면 3~4초. 12-18 오후의 61.8초는 로컬 네트워크 문제였다. 2026-12-28 서버를 싱가포르로 옮겨 연결 상태 지연이 줄었다(전시 목록 2.7→0.7초). 쉬었다 올 때 2~3초는 남아 2026-12-31 DB 연결 유지 코드(`app/db/keepalive.py`)를 넣고 2027-01-01 운영 배포했다. 쉬고 온 첫 요청이 서버 기준 1.4초→0.2초. 남은 병목은 작품 목록 1.23MB(3,351점). `docs/troubleshooting-2026-12-18-railway-slow-response.md`.
 - 승인·결정이 필요한 것은 한 장에 모았다: `docs/morning-approval-2026-12-14.md`.
 - NVIDIA 4종×3스타일 비교(Claude 기준선 없음): `docs/nvidia-mode-placement-2026-12-14.md`. NVIDIA 중에서는 super만 후보, 배치는 승인 대기.
 - **NVIDIA 병행안 C 적용(2026-12-17)**: 로컬·시험은 `LLM_PROVIDER=nvidia`(super)로 기능 확인, 운영은 claude 그대로. 채팅 스트리밍 경로도 NVIDIA로 동작하고(완성 답을 문장 단위로 송출, 15초마다 SSE 주석 keepalive), 호출마다 `NVIDIA_CALL_LOG`(JSONL)에 모델·소요 초·토큰이 쌓인다. 아래 "2026-12-17" 절 참고.
