@@ -348,3 +348,8 @@
 ## 2026-12-28 운영 서버 지역을 싱가포르로 옮김
 - Railway `docentalk-api`를 미국 동부(`iad`)에서 `asia-southeast1`로 옮겼다. DB(TiDB `ap-northeast-1` 도쿄)와 한국 사용자에게 가까운 쪽에 둔다. DB는 옮기지 않는다.
 - 근거와 측정값: `docs/troubleshooting-2026-12-18-railway-slow-response.md`.
+
+## 2027-01-01 내 피드 새 디자인은 E(흰 벽)안, 다녀온 전시는 12월 띠 안 카드(L) (사용자 결정)
+- `docs/design-mock-2026-12-17/me-e.html`(+`folder-e.html`)이 내 피드의 기준 시안이다. 다녀온 전시는 별도 구역 없이 12월 날짜 띠에서 전시 간 날이 카드(대표작·전시명·점수·관람평 여부)로 넓어지는 L안. 한 줄 목록·입장권·낙관·기간 띠·숫자 줄·아카이브 벽·전시 방·그날 기록 등 11안은 모두 탈락("공간 차지가 크고 별로").
+- 시안 배포는 운영 `main`이 아니라 `origin/main`에서 딴 `mock-preview` 가지의 Vercel 미리보기로 한다(Claude의 판단). 이유: `main`에 승인 대기 중인 운영 DB 수정(60645ef)이 미푸시로 있어 같이 나가면 안 된다. Flutter 앱 반영은 별도 작업.
+

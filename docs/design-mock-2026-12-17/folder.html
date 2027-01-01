@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docentalk 시안 — 아카이브 폴더 · 비어 있는 자리</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* 폴더 안: 내 벽 색 위에서 작품이 둥글게 돌고, 앞에 온 작품의 메모가 옆에 선다. '꾸미기'를 켜면 제목·서문·메모가 바로 고쳐지고 벽 색·배치·표지를 고른다 */
+:root { --wall: #2E3436; --tfont: var(--serif); }
+body { background: var(--wall); transition: background .6s; }
+.k { font-size: 12.5px; letter-spacing: .02em; color: var(--cream-45); }
+[contenteditable="true"] { outline: 0; box-shadow: inset 0 -1px 0 var(--seal-l); cursor: text; }
+[contenteditable="true"]:empty::before { content: attr(data-ph); color: var(--cream-45); }
+
+/* 1. 폴더 머리 */
+.top { padding: 112px var(--pad) 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+.top .crumb { display: flex; gap: 10px; font-size: 13px; color: var(--cream-70); }
+.top .crumb a { border-bottom: 1px solid var(--line-d); }
+.top h1 { width: fit-content; max-width: 100%; font-family: var(--tfont); font-size: clamp(34px, 4vw, 58px); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; margin-top: 14px; }
+.top .pre { display: block; width: fit-content; font-family: var(--serif); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75; margin-top: 14px; max-width: 44ch; color: var(--cream); }
+.top .meta { font-size: 13px; color: var(--cream-70); margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.top .meta b { color: var(--cream); font-weight: 500; }
+.top .acts { display: flex; gap: 10px; }
+.top .acts button { font-size: 13px; padding: 9px 16px; border: 1px solid var(--line-d); color: var(--cream); border-radius: 999px; transition: background .25s, color .25s; }
+.top .acts button.on, .top .acts button:hover { background: var(--cream); color: var(--dark); border-color: var(--cream); }
+
+/* 2. 무대: 원형 회전 */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 30%); gap: 32px; padding: 24px var(--pad) 48px; align-items: center; }
+.ring { position: relative; height: min(62vh, 560px); perspective: 1600px; touch-action: pan-y; user-select: none; cursor: grab; }
+.ring.drag { cursor: grabbing; }
+.ring::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 8%; height: 18%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.45), transparent 70%); pointer-events: none; }
+.it { position: absolute; left: 50%; top: 50%; --u: 1px; width: calc(var(--w, 220) * var(--u)); margin-left: calc(var(--w, 220) * var(--u) / -2); transform: translate(-50%, -50%); will-change: transform; transition: filter .3s; }
+.it img { width: 100%; height: auto; display: block; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 40px 60px -34px rgba(0,0,0,.9); pointer-events: none; }
+.it .x { position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%; background: var(--seal); color: var(--hanji); font-size: 14px; line-height: 1; display: none; }
+.edit .it .x { display: grid; place-items: center; }
+.it.cover::after { content: '표지'; position: absolute; left: 0; bottom: 100%; margin-bottom: 8px; font-size: 11px; letter-spacing: .06em; color: var(--seal-l); border: 1px solid var(--seal-l); padding: 1px 6px; }
+.ring .hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 12px; color: var(--cream-45); white-space: nowrap; }
+.front { align-self: center; }
+.front .no { font-family: var(--serif); font-size: 13px; color: var(--cream-45); }
+.front h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.3; margin-top: 4px; }
+.front h2 small { display: block; font-family: var(--sans); font-size: 13px; color: var(--cream-70); margin-top: 6px; }
+.front .note { font-family: var(--serif); font-size: 16.5px; line-height: 1.85; margin-top: 20px; min-height: 3.7em; max-width: 30ch; }
+.front .by { font-size: 12.5px; color: var(--cream-45); margin-top: 12px; }
+.front .by a { color: var(--cream-70); border-bottom: 1px solid var(--line-d); margin-left: 10px; }
+.front .dots { display: flex; gap: 8px; margin-top: 24px; }
+.front .dots button { width: 7px; height: 7px; border-radius: 50%; background: var(--cream-45); opacity: .5; transition: opacity .3s, transform .3s; }
+.front .dots button.on { opacity: 1; transform: scale(1.35); background: var(--cream); }
+
+/* 벽 배치(꾸미기에서 고를 수 있는 다른 배치) */
+.stage[data-layout="wall"] .ring { height: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px; align-items: end; perspective: none; cursor: default; }
+.stage[data-layout="wall"] .it { position: static; width: auto; margin: 0; transform: none !important; filter: none !important; opacity: 1 !important; }
+.stage[data-layout="wall"] .ring::after, .stage[data-layout="wall"] .ring .hint { display: none; }
+
+/* 3. 작품별 메모 */
+.notes { padding: 48px var(--pad) 72px; border-top: 1px solid var(--line-d); }
+.notes .sec-h p { color: var(--cream-70); }
+.nrow { display: grid; grid-template-columns: 72px minmax(160px, 22%) 1fr auto; gap: 24px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line-d); }
+.nrow:last-of-type { border-bottom: 1px solid var(--line-d); }
+.nrow img { width: 100%; max-height: 90px; object-fit: contain; object-position: left top; }
+.nrow b { display: block; font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.35; }
+.nrow small { display: block; font-size: 12.5px; color: var(--cream-70); margin-top: 3px; }
+.nrow p { font-family: var(--serif); font-size: 15.5px; line-height: 1.8; max-width: 52ch; }
+.nrow p:empty::before { color: var(--cream-45); }
+.nrow .ord { display: none; gap: 6px; }
+.edit .nrow .ord { display: flex; }
+.nrow .ord button { width: 28px; height: 28px; border: 1px solid var(--line-d); border-radius: 50%; color: var(--cream-70); font-size: 12px; }
+.notes .add { display: none; margin-top: 24px; font-size: 14px; color: var(--cream); border-bottom: 1px solid var(--line-d); }
+.edit .notes .add { display: inline-block; }
+
+/* 4. 이 폴더에 달린 말: 밝은 보관 구간 */
+.talk { padding: 72px var(--pad) 104px; display: grid; grid-template-columns: minmax(0, 60ch) 1fr; gap: clamp(32px, 6vw, 96px); }
+.talk .m { padding: 18px 0; border-top: 1px solid var(--line-l); font-size: 14px; line-height: 1.7; color: var(--ink); }
+.talk .m:last-of-type { border-bottom: 1px solid var(--line-l); }
+.talk .m b { font-weight: 500; } .talk .m time { font-size: 12px; color: var(--ink-45); margin-left: 8px; }
+.talk .m q { display: block; font-family: var(--serif); font-size: 16px; margin-top: 4px; }
+.talk .w { font-size: 13.5px; color: var(--ink-70); line-height: 1.8; align-self: end; }
+.talk .w input { width: 100%; border-bottom: 1px solid var(--line-l); padding: 10px 0; font-size: 15px; color: var(--ink); caret-color: var(--seal); }
+.talk .w input::placeholder { color: var(--ink-45); }
+.talk .same { margin-top: 28px; }
+.talk .same a { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; color: var(--ink); border-bottom: 1px solid var(--line-l); }
+
+/* 5. 꾸미기 판 */
+.deco { position: fixed; right: 16px; top: 80px; z-index: 28; width: 272px; padding: 20px 20px 22px; background: rgba(30,28,26,.86); backdrop-filter: blur(14px); border: 1px solid var(--line-d); color: var(--cream); font-size: 13px; transform: translateX(20px); opacity: 0; pointer-events: none; transition: opacity .35s, transform .45s var(--ease); }
+.edit .deco { transform: none; opacity: 1; pointer-events: auto; }
+.deco h3 { font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+.deco .tip { color: var(--cream-70); font-size: 12.5px; line-height: 1.6; }
+.deco .f { margin-top: 18px; }
+.deco .f > span { display: block; color: var(--cream-70); font-size: 12px; margin-bottom: 8px; }
+.deco .sw { display: flex; gap: 8px; }
+.deco .sw button { width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 2px solid transparent; }
+.deco .sw button.on { border-color: var(--cream); }
+.deco .seg { display: inline-flex; border: 1px solid var(--line-d); border-radius: 999px; padding: 2px; }
+.deco .seg button { padding: 5px 12px; border-radius: 999px; color: var(--cream-70); }
+.deco .seg button.on { background: var(--cream); color: var(--dark); }
+.deco .save { margin-top: 22px; width: 100%; padding: 10px; background: var(--cream); color: var(--dark); border-radius: 999px; font-weight: 500; }
+
+@media (max-width: 1000px) { .stage { grid-template-columns: 1fr; } .talk { grid-template-columns: 1fr; } .deco { top: auto; bottom: 80px; right: 12px; left: 12px; width: auto; } }
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr; padding-top: 84px; } .top .acts { order: -1; }
+  .ring { height: 52vh; } .it { --u: .62px; }
+  .nrow { grid-template-columns: 56px 1fr; } .nrow p { grid-column: 1 / -1; } .nrow .ord { grid-column: 2; }
+  .notes, .talk { padding-left: var(--pad); padding-right: var(--pad); } .talk { padding-bottom: 120px; }
+}
+</style>
+</head>
+<body class="on-dark">
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a class="on" href="me-d.html">내 피드</a></nav>
+  <span class="pill">EN</span>
+</header>
+
+<!-- 1. 폴더 머리 -->
+<section class="top" aria-label="폴더">
+  <div>
+    <p class="crumb"><a href="me-d.html">지우의 아카이브</a><span>·</span><span>폴더</span></p>
+    <h1 id="title">비어 있는 자리</h1>
+    <q class="pre" id="pre">그리지 않은 곳이 그림이 되는 순간. 눈, 안개, 물. 화가가 붓을 멈춘 자리를 모았다.</q>
+    <p class="meta"><span><b>7점</b></span><span>공개</span><span>이번 주 <b>34명</b>이 봄</span><span>느린산책, 담이 담아감</span><span>2026년 12월 14일 만듦</span></p>
+  </div>
+  <div class="acts"><button type="button" id="editBtn" aria-pressed="false">꾸미기</button><button type="button">작품 담기</button><button type="button">공유</button></div>
+</section>
+
+<!-- 2. 무대 -->
+<section class="stage" id="stage" data-layout="ring" aria-label="작품">
+  <div class="ring" id="ring">
+    <figure class="it cover" data-i="0" style="--w:110"><img src="img/seolsongdo.jpg" alt="설송도"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="1" style="--w:200"><img src="img/chongseokjeong.jpg" alt="총석정"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="2" style="--w:210"><img src="img/geumgang-naesan-chongdo.jpg" alt="금강내산총도"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="3" style="--w:230"><img src="img/monet-sunrise.jpg" alt="인상, 해돋이"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="4" style="--w:200"><img src="img/danballyeong-manggeumgangsan.jpg" alt="단발령에서 바라본 금강산"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="5" style="--w:190"><img src="img/klimt-pond.jpg" alt="연못가의 아침"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <figure class="it" data-i="6" style="--w:320"><img src="img/chuseongbudo.jpg" alt="추성부도"><button class="x" type="button" aria-label="폴더에서 빼기">×</button></figure>
+    <p class="hint">끌어서 돌리고, 그림을 누르면 앞으로 옵니다</p>
+  </div>
+  <div class="front" aria-live="polite">
+    <p class="no"><span id="fno">1</span> / 7</p>
+    <h2 id="ftitle">설송도<small>이인상, 18세기</small></h2>
+    <p class="note" id="fnote" data-ph="이 그림을 왜 여기 담았는지 적어 두세요">눈은 칠한 것이 아니라 남긴 것이었다. 솔잎 사이의 흰 부분은 종이 그대로이고, 먹이 그 둘레를 비켜 간 자리였다.</p>
+    <p class="by">지우의 메모 · 12월 14일<a href="#">글 전체 읽기</a><a href="#">그림 보기</a></p>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- 3. 작품별 메모 -->
+<section class="notes" id="notes" aria-label="작품별 메모">
+  <div class="sec-h"><div><h2>작품별 메모</h2><p>그림마다 해석, 분석, 감상을 적어 둡니다. 공개 폴더면 이 메모도 같이 보입니다.</p></div><a href="#" id="editLink">꾸미기에서 고치기</a></div>
+  <div id="nlist"></div>
+  <a class="add" href="#">작품 담기</a>
+</section>
+
+<!-- 4. 이 폴더에 달린 말 -->
+<section class="talk" data-tone="light" aria-label="이 폴더에 달린 말">
+  <div>
+    <div class="sec-h"><div><h2>이 폴더에 달린 말</h2></div></div>
+    <div class="m"><b>느린산책</b><time>12월 16일</time><q>'비어 있는 자리'라는 이름으로 모아 놓으니 모네가 왜 여기 있는지 알겠어요. 안개도 그리지 않은 자리네요.</q></div>
+    <div class="m"><b>담</b><time>12월 15일</time><q>설송도 메모 보고 저도 폴더 하나 열었어요. 제 건 '눈 온 날'.</q></div>
+    <div class="m"><b>묵향</b><time>12월 15일</time><q>총석정도 기둥 사이 안개가 종이 그대로죠. 이 폴더, 담아 갑니다.</q></div>
+  </div>
+  <div class="w">
+    <input type="text" placeholder="이 폴더에 한마디" aria-label="이 폴더에 한마디">
+    <p class="same">이 폴더를 담아 간 사람<br><a href="#">느린산책</a><a href="#">담</a><a href="#">묵향</a></p>
+  </div>
+</section>
+
+<!-- 5. 꾸미기 판 -->
+<aside class="deco" id="deco" aria-label="꾸미기">
+  <h3>꾸미기</h3>
+  <p class="tip">제목·서문·메모를 바로 눌러 고치고, 그림을 끌어 앞에 둘 것을 정하세요.</p>
+  <div class="f"><span>벽 색</span><div class="sw" id="sw"><button type="button" class="on" style="--c:#2E3436" aria-label="청회색"></button><button type="button" style="--c:#3B3129" aria-label="갈색"></button><button type="button" style="--c:#4A4036" aria-label="흙색"></button><button type="button" style="--c:#2F3A3C" aria-label="녹회색"></button><button type="button" style="--c:#1E1C1A" aria-label="먹색"></button><button type="button" style="--c:#5A3A36" aria-label="주사색"></button></div></div>
+  <div class="f"><span>배치</span><div class="seg" id="lay"><button type="button" class="on" data-l="ring">원형</button><button type="button" data-l="wall">벽</button></div></div>
+  <div class="f"><span>제목 글꼴</span><div class="seg" id="fnt"><button type="button" class="on" data-f="serif">세리프</button><button type="button" data-f="sans">고딕</button></div></div>
+  <div class="f"><span>표지</span><p class="tip">꾸미기 중에 그림을 두 번 누르면 표지가 됩니다.</p></div>
+  <div class="f"><span>공개</span><div class="seg" id="vis"><button type="button" class="on">공개</button><button type="button">팔로워</button><button type="button">나만</button></div></div>
+  <button type="button" class="save" id="save">저장하고 나가기</button>
+</aside>
+
+<footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
+
+<nav class="tabs" aria-label="모바일 메뉴">
+  <span class="ind p4"></span>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a class="on" href="me-d.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+</nav>
+<button class="totop" id="totop" aria-label="맨 위로">위로</button>
+<script src="base.js"></script>
+<script>
+// 원형 회전: 각 그림이 원 위를 돌되 늘 정면을 본다. 앞에 온 그림이 커지고 밝아진다
+(() => {
+  const $ = s => document.querySelector(s);
+  const works = [
+    { t: '설송도', a: '이인상, 18세기', n: '눈은 칠한 것이 아니라 남긴 것이었다. 솔잎 사이의 흰 부분은 종이 그대로이고, 먹이 그 둘레를 비켜 간 자리였다.' },
+    { t: '총석정', a: '정선, 1711', n: '기둥 바위 사이의 안개는 그리지 않았다. 비단 그대로 둔 자리가 바다가 되고 하늘이 된다.' },
+    { t: '금강내산총도', a: '정선, 1711', n: '봉우리를 전부 세운 뒤에야 그 사이에 안개를 넣었다. 안개가 아니라 비워 둔 자리.' },
+    { t: '인상, 해돋이', a: '클로드 모네, 1872', n: '해 말고는 아무것도 또렷하지 않다. 안개는 칠한 것이라기보다 덜 칠한 것.' },
+    { t: '단발령에서 바라본 금강산', a: '정선, 1711', n: '' },
+    { t: '연못가의 아침', a: '구스타프 클림트, 1899', n: '하늘은 그리지 않았다. 물에 비친 하늘만 있다.' },
+    { t: '추성부도', a: '김홍도, 1805', n: '두루마리의 긴 여백이 가을 소리가 지나가는 길.' },
+  ];
+  const ring = $('#ring'), items = [...ring.querySelectorAll('.it')], n = items.length, step = Math.PI * 2 / n;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let base = 0, vel = reduce ? 0 : 0.0028, target = null, dragging = false, lastX = 0, moved = 0, front = -1;
+  const R = () => Math.min(ring.clientWidth, 900) * 0.36;
+  const dots = $('#dots');
+  dots.innerHTML = works.map((w, i) => `<button type="button" aria-label="${w.t}"></button>`).join('');
+  const dotBtns = [...dots.children];
+
+  function showFront(i) {
+    if (i === front) return; front = i;
+    const w = works[i];
+    $('#fno').textContent = i + 1;
+    $('#ftitle').innerHTML = `${w.t}<small>${w.a}</small>`;
+    const note = $('#fnote'); note.textContent = w.n; note.dataset.i = i;
+    dotBtns.forEach((b, j) => b.classList.toggle('on', j === i));
+  }
+  function frame() {
+    if (!dragging) {
+      if (target !== null) { const d = target - base; base += d * 0.08; if (Math.abs(d) < 0.002) { base = target; target = null; } }
+      else base += vel;
+    }
+    const r = R(); let best = -1, bestZ = -Infinity;
+    items.forEach((el, i) => {
+      const a = base + i * step, x = Math.sin(a) * r, z = Math.cos(a) * r, k = (z / r + 1) / 2; // k: 0 뒤 ~ 1 앞
+      el.style.transform = `translate3d(${x}px, ${(1 - k) * 24}px, ${z}px) translateY(-50%) scale(${0.62 + k * 0.5})`;
+      el.style.zIndex = Math.round(k * 100);
+      el.style.filter = `brightness(${0.45 + k * 0.6})`;
+      if (z > bestZ) { bestZ = z; best = i; }
+    });
+    showFront(best);
+    requestAnimationFrame(frame);
+  }
+  const goTo = i => { const cur = base; let t = -i * step; while (t < cur - Math.PI) t += Math.PI * 2; while (t > cur + Math.PI) t -= Math.PI * 2; target = t; };
+  ring.addEventListener('pointerdown', e => { if (document.getElementById('stage').dataset.layout !== 'ring') return; dragging = true; moved = 0; lastX = e.clientX; ring.classList.add('drag'); ring.setPointerCapture(e.pointerId); });
+  ring.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); base += dx * 0.006; });
+  ring.addEventListener('pointerup', e => { dragging = false; ring.classList.remove('drag'); const it = e.target.closest('.it'); if (it && moved < 6) { if (e.target.classList.contains('x')) { it.remove(); return; } goTo(+it.dataset.i); } });
+  ring.addEventListener('pointercancel', () => { dragging = false; ring.classList.remove('drag'); });
+  ring.addEventListener('mouseenter', () => { vel = 0; }); ring.addEventListener('mouseleave', () => { vel = reduce ? 0 : 0.0028; });
+  ring.addEventListener('dblclick', e => { const it = e.target.closest('.it'); if (it && document.body.classList.contains('edit')) { items.forEach(x => x.classList.remove('cover')); it.classList.add('cover'); } });
+  dotBtns.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+  requestAnimationFrame(frame);
+
+  // 작품별 메모 목록
+  const list = $('#nlist');
+  list.innerHTML = works.map((w, i) => `<div class="nrow"><img src="${items[i].querySelector('img').src}" alt=""><span><b>${w.t}</b><small>${w.a}</small></span><p data-ph="해석, 분석, 감상을 적어 두세요" data-i="${i}">${w.n}</p><span class="ord"><button type="button" aria-label="위로">↑</button><button type="button" aria-label="아래로">↓</button></span></div>`).join('');
+  list.addEventListener('click', e => { const b = e.target.closest('.ord button'); if (!b) return; const row = b.closest('.nrow'); b.textContent === '↑' ? row.previousElementSibling?.before(row) : row.nextElementSibling?.after(row); });
+
+  // 꾸미기: 켜면 제목·서문·메모가 바로 고쳐지고, 판이 열린다
+  const editBtn = $('#editBtn');
+  const setEdit = on => {
+    document.body.classList.toggle('edit', on); editBtn.setAttribute('aria-pressed', on); editBtn.classList.toggle('on', on);
+    ['#title', '#pre', '#fnote', ...[...list.querySelectorAll('p')].map(() => null)].forEach(s => s && ($(s).contentEditable = on));
+    list.querySelectorAll('p').forEach(p => p.contentEditable = on);
+    if (on) { vel = 0; target = -front * step; }
+  };
+  editBtn.addEventListener('click', () => setEdit(!document.body.classList.contains('edit')));
+  $('#editLink').addEventListener('click', e => { e.preventDefault(); setEdit(true); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#save').addEventListener('click', () => setEdit(false));
+  // 메모를 고치면 앞 그림 설명과 목록이 같이 바뀐다
+  document.addEventListener('input', e => { const p = e.target.closest('[data-i]'); if (!p) return; works[+p.dataset.i].n = p.textContent; if (p.id === 'fnote') list.querySelector(`p[data-i="${p.dataset.i}"]`).textContent = p.textContent; else if (+p.dataset.i === front) $('#fnote').textContent = p.textContent; });
+  $('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); document.documentElement.style.setProperty('--wall', getComputedStyle(b).getPropertyValue('--c')); });
+  $('#lay').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); $('#stage').dataset.layout = b.dataset.l; });
+  $('#fnt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); document.documentElement.style.setProperty('--tfont', b.dataset.f === 'sans' ? 'var(--sans)' : 'var(--serif)'); });
+  $('#vis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); });
+})();
+</script>
+</body>
+</html>

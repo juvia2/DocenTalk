@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docentalk 시안 — 나의 피드 B · 감상 일지</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* 시안 B. 감상 일지: 문예지처럼. 날짜가 난외에 서고, 글이 본문이고, 그림은 글 옆에 한 점씩 */
+.k { font-size: 12.5px; letter-spacing: .02em; color: var(--cream-45); }
+
+/* 1. 오늘의 일지 */
+.today { min-height: 100svh; display: grid; grid-template-columns: minmax(300px, 46%) 1fr; gap: clamp(32px, 6vw, 96px); padding: 128px var(--pad) 80px; align-items: center; }
+.today .text > * { opacity: 0; transform: translateY(10px); animation: up 1s var(--ease) forwards; animation-delay: calc(.5s + var(--i, 0) * .12s); }
+@keyframes up { to { opacity: 1; transform: none; } }
+.today h1 { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 52px); font-weight: 400; line-height: 1.2; letter-spacing: -.01em; margin-top: 12px; }
+.today h1 small { display: block; font-size: 15px; color: var(--cream-70); font-family: var(--sans); margin-top: 10px; letter-spacing: 0; }
+.today .body { font-family: var(--serif); font-size: 17px; line-height: 1.95; margin-top: 36px; max-width: 34ch; color: var(--cream); }
+.today .body p + p { margin-top: 1.2em; }
+.today .foot { display: flex; flex-wrap: wrap; gap: 8px 18px; white-space: nowrap; font-size: 13px; color: var(--cream-70); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line-d); max-width: 34ch; }
+.today .foot a { color: var(--cream); border-bottom: 1px solid var(--line-d); }
+.today .plate { justify-self: center; width: min(100%, 70vh); }
+.today .plate img { width: 100%; height: auto; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 40px 60px -34px rgba(0,0,0,.9); opacity: 0; filter: brightness(.6); transform: scale(1.02); animation: lit 1.8s var(--ease) .2s forwards; }
+@keyframes lit { 30% { opacity: 1; } to { opacity: 1; filter: none; transform: none; } }
+.today .plate figcaption { margin-top: 16px; font-size: 13px; color: var(--cream-70); line-height: 1.6; opacity: 0; animation: up 1s var(--ease) 1.3s forwards; }
+.today .plate figcaption b { font-family: var(--serif); font-size: 16px; font-weight: 500; color: var(--cream); margin-right: 8px; }
+.today .plate figcaption i { font-style: normal; color: var(--cream-45); font-size: 12px; }
+
+/* 2. 이 달: 날짜 띠. 본 날은 작은 도판이 선다 */
+.month { padding: 56px var(--pad) 64px; border-top: 1px solid var(--line-d); }
+.month .mh { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
+.month h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.month .mh span { font-size: 13px; color: var(--cream-70); }
+.month .mh .nv { margin-left: auto; display: flex; gap: 18px; font-size: 13px; color: var(--cream-70); }
+.strip { display: grid; grid-template-columns: repeat(31, 1fr); gap: 0; border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); }
+.strip a { display: grid; grid-template-rows: 54px 20px; align-items: end; justify-items: center; gap: 8px; padding: 10px 0 10px; color: var(--cream-45); font-family: var(--serif); font-size: 12.5px; font-variant-numeric: tabular-nums; border-left: 1px solid transparent; transition: background .3s; }
+.strip a + a { border-left-color: rgba(236,230,218,.06); }
+.strip a img { width: 70%; max-width: 30px; height: auto; max-height: 54px; object-fit: cover; align-self: end; transition: transform .5s var(--ease); }
+.strip a.v { color: var(--cream); }
+.strip a:hover { background: rgba(236,230,218,.04); }
+.strip a:hover img { transform: translateY(-3px); }
+.strip a.t span { position: relative; }
+.strip a.t span::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; border-radius: 50%; background: var(--seal-l); transform: translateX(-50%); }
+.strip a.x { color: var(--seal-l); }
+.month .note { font-size: 13px; color: var(--cream-70); margin-top: 14px; }
+.month .note b { color: var(--seal-l); font-weight: 500; }
+
+/* 3. 지난 일지: 왼쪽 난외에 날짜, 글, 오른쪽에 그림과 달린 말 */
+.entries { padding: 56px var(--pad) 72px; }
+.entry { display: grid; grid-template-columns: minmax(120px, 14%) minmax(0, 52ch) 1fr; gap: clamp(28px, 4vw, 72px); padding: 56px 0; border-top: 1px solid var(--line-d); }
+.entry .d { font-family: var(--serif); font-size: 15px; color: var(--cream-70); line-height: 1.6; position: sticky; top: 96px; align-self: start; }
+.entry .d b { display: block; font-size: 34px; font-weight: 400; color: var(--cream); line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.entry h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.35; }
+.entry h3 small { display: block; font-family: var(--sans); font-size: 13px; color: var(--cream-70); margin-top: 6px; }
+.entry .body { font-family: var(--serif); font-size: 16.5px; line-height: 1.95; margin-top: 22px; color: var(--cream); }
+.entry .body p + p { margin-top: 1.2em; }
+.entry .foot { font-size: 13px; color: var(--cream-70); margin-top: 24px; display: flex; gap: 18px; }
+.entry .foot a { color: var(--cream); border-bottom: 1px solid var(--line-d); }
+.entry .r { display: grid; grid-template-rows: auto 1fr; gap: 28px; align-content: start; }
+.entry .r img { width: min(100%, 300px); height: auto; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 30px 50px -30px rgba(0,0,0,.9); transition: transform .6s var(--ease); }
+.entry:hover .r img { transform: translateY(-3px); }
+.entry .marg { font-size: 13px; color: var(--cream-70); line-height: 1.65; max-width: 30ch; }
+.entry .marg .m + .m { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-d); }
+.entry .marg q { display: block; }
+.entry .marg b { color: var(--cream); font-weight: 500; }
+.entry .marg time { font-size: 12px; color: var(--cream-45); margin-left: 8px; }
+.entry .marg a { color: var(--seal-l); display: inline-block; margin-top: 10px; }
+.entries .all { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--cream); border-bottom: 1px solid var(--line-d); }
+
+/* 4. 폴더와 같이 보는 사람: 밝은 보관 구간 */
+.keep { padding: 80px var(--pad) 104px; display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(40px, 7vw, 120px); }
+.keep h2 { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.3; }
+.keep .lead { font-size: 13.5px; color: var(--ink-70); margin: 6px 0 26px; }
+.frow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
+.fd { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; color: var(--ink); }
+.fd .st { position: relative; aspect-ratio: 1; }
+.fd .st img { position: absolute; width: 70%; height: 78%; object-fit: cover; outline: 3px solid var(--hanji); box-shadow: 0 1px 2px rgba(38,36,33,.12), 0 14px 24px -18px rgba(38,36,33,.6); }
+.fd .st img:first-child { left: 0; bottom: 0; }
+.fd .st img:last-child { right: 0; top: 0; }
+.fd b { display: block; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.3; }
+.fd span { font-size: 12.5px; color: var(--ink-70); }
+.fd span.ai { color: var(--seal); }
+.pp { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line-l); font-size: 13px; color: var(--ink-70); }
+.pp:last-of-type { border-bottom: 1px solid var(--line-l); }
+.pp b { display: block; font-size: 15px; font-weight: 500; color: var(--ink); }
+.pp .th { display: flex; gap: 4px; }
+.pp .th img { width: 30px; height: 30px; object-fit: cover; }
+
+@media (max-width: 1000px) {
+  .entry { grid-template-columns: minmax(90px, 12%) 1fr; }
+  .entry .r { grid-column: 2; }
+  .keep { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .today { grid-template-columns: 1fr; min-height: 0; padding: 88px var(--pad) 56px; gap: 36px; }
+  .today .plate { width: min(100%, 76vw); order: -1; }
+  .month { padding: 48px var(--pad) 56px; }
+  .month .mh { flex-wrap: wrap; gap: 6px 14px; } .month h2 { font-size: 22px; white-space: nowrap; } .month .mh span { white-space: nowrap; }
+  .strip { grid-template-columns: repeat(31, 44px); overflow-x: auto; scrollbar-width: none; }
+  .strip a { grid-template-rows: 44px 20px; }
+  .entries { padding: 40px var(--pad) 56px; }
+  .entry { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+  .entry .d { position: static; display: flex; align-items: baseline; gap: 10px; }
+  .entry .d b { font-size: 26px; margin: 0; }
+  .entry .r { grid-column: 1; }
+  .frow { grid-template-columns: 1fr; }
+  .keep { padding: 56px var(--pad) 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .today .text > *, .today .plate img, .today .plate figcaption { opacity: 1; transform: none; filter: none; animation: none; } }
+</style>
+</head>
+<body class="on-dark">
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html"><img src="img/docentalk-lockup-alpha.png" alt="Docentalk"></a>
+  <nav class="nav" aria-label="주 메뉴"><a href="index.html">발견하기</a><a href="list.html">작품 리스트</a><a href="feed.html">감상 피드</a><a class="on" href="me.html">내 피드</a></nav>
+  <span class="pill">EN</span>
+</header>
+
+<!-- 1. 오늘의 일지 -->
+<section class="today" aria-label="오늘의 일지">
+  <div class="text">
+    <p class="k" style="--i:0">지우의 감상 일지 · 42번째</p>
+    <h1 style="--i:1">12월 17일, 금강내산총도 앞에서<small>정선, 1711 · 비단에 채색 · 국립중앙박물관 소장</small></h1>
+    <div class="body" style="--i:2">
+      <p>산을 그린 것이 아니라 산의 개수를 센 그림 같다. 뾰족한 봉우리를 하나하나 세우고 나서야 그 사이에 안개를 넣었다. 그래서 멀리서 보면 한 덩어리인데, 가까이 가면 전부 따로 서 있다.</p>
+      <p>정선은 이 산을 걸어서 봤을 것이다. 그런데 그림은 하늘에서 본 것처럼 그려져 있다. 걸으면서 본 것을 전부 기억했다가 한 자리에 올려놓은 지도. 그 욕심이 좋았다.</p>
+    </div>
+    <p class="foot" style="--i:3"><span>어제 씀</span><span>61명이 읽음</span><span>답 4</span><a href="#">고쳐 쓰기</a><a href="#">그림 보기</a></p>
+  </div>
+  <figure class="plate">
+    <img src="img/geumgang-naesan-chongdo.jpg" alt="정선, 금강내산총도">
+    <figcaption><b>금강내산총도</b>정선, 1711<br><i>이 그림 앞에 선 사람 · 느린산책, 하루한점, 묵향 외 1명</i></figcaption>
+  </figure>
+</section>
+
+<!-- 2. 이 달 -->
+<section class="month" aria-label="이 달의 감상">
+  <div class="mh"><h2>2026년 12월</h2><span>12일 · 31회 감상 · 글 9편</span><div class="nv"><a href="#">11월</a><a href="#">1월</a></div></div>
+  <div class="strip" id="strip"></div>
+  <p class="note">12월 14일은 <b>전시 관람</b>. 점이 찍힌 날은 오늘입니다.</p>
+</section>
+
+<!-- 3. 지난 일지 -->
+<section class="entries" aria-label="지난 일지">
+  <article class="entry">
+    <div class="d"><b>15</b>12월 · 월요일</div>
+    <div>
+      <h3>개울에서 목욕하는 여인<small>렘브란트, 1654</small></h3>
+      <div class="body">
+        <p>치마를 걷어 올린 손이 이 그림의 전부다. 얼굴은 그늘에 있고 물은 거의 그려지지 않았는데, 흰 옷자락을 쥔 손만은 붓질이 굵고 빠르다.</p>
+        <p>조심스러운 사람을 조심스럽지 않은 붓으로 그렸다. 그래서 더 조심스러워 보인다. 붓이 서두른 만큼 사람은 느려진다.</p>
+      </div>
+      <p class="foot"><span>44명이 읽음</span><span>답 2</span><a href="#">고쳐 쓰기</a></p>
+    </div>
+    <div class="r">
+      <img src="img/rembrandt-bathing.jpg" alt="">
+      <div class="marg">
+        <div class="m"><q>"붓이 서두른 만큼 사람은 느려진다" 이 문장 오래 남네요.</q><b>하루한점</b><time>12월 16일</time></div>
+        <div class="m"><q>저는 반대로 물에 비친 다리가 먼저 보였어요. 다시 가서 손을 볼게요.</q><b>묵향</b><time>12월 16일</time></div>
+        <a href="#">답하기</a>
+      </div>
+    </div>
+  </article>
+  <article class="entry">
+    <div class="d"><b>14</b>12월 · 일요일<br><span style="color:var(--seal-l)">전시 관람</span></div>
+    <div>
+      <h3>설송도<small>이인상, 18세기 · 국립중앙박물관 서화1실에서</small></h3>
+      <div class="body">
+        <p>눈은 칠한 것이 아니라 남긴 것이었다. 가까이 가서야 알았다. 솔잎 사이의 흰 부분은 종이 그대로이고, 먹이 그 둘레를 비켜 간 자리였다. 그러니까 이 그림에서 눈은 그려진 적이 없다. 그려지지 않은 자리가 눈이 된 것이다.</p>
+        <p>그 사실을 알고 나니 소나무의 자세가 달라 보였다. 눈의 무게를 버티는 것이 아니라, 비어 있는 자리를 받치고 서 있는 나무.</p>
+      </div>
+      <p class="foot"><span>128명이 읽음</span><span>답 9</span><a href="#">고쳐 쓰기</a></p>
+    </div>
+    <div class="r">
+      <img src="img/seolsongdo.jpg" alt="" style="width:min(100%,200px)">
+      <div class="marg">
+        <div class="m"><q>저도 14일에 서화1실 갔었는데, 같은 시간에 서 있었을지도.</q><b>담</b><time>12월 15일</time></div>
+        <div class="m"><q>"그려지지 않은 자리가 눈이 된다"는 문장 때문에 다시 보러 갑니다.</q><b>느린산책</b><time>12월 16일</time></div>
+        <a href="#">답 9개 모두 보기</a>
+      </div>
+    </div>
+  </article>
+  <article class="entry">
+    <div class="d"><b>11</b>12월 · 목요일</div>
+    <div>
+      <h3>흔들리는 공기 속의 가을 나무<small>에곤 실레, 1912</small></h3>
+      <div class="body">
+        <p>잎이 하나도 없는데 제목은 가을이다. 가지가 바람에 눕는 방향이 전부 같아서 공기가 보인다. 나무를 그린 것이 아니라 나무를 지나가는 것을 그렸다.</p>
+      </div>
+      <p class="foot"><span>52명이 읽음</span><span>답 3</span><a href="#">고쳐 쓰기</a></p>
+    </div>
+    <div class="r">
+      <img src="img/schiele-tree.jpg" alt="">
+      <div class="marg">
+        <div class="m"><q>겨울 나무라는 말에 동의. 지우님 폴더 이름이 '겨울 나무'여도 되겠어요.</q><b>느린산책</b><time>12월 12일</time></div>
+        <a href="#">답하기</a>
+      </div>
+    </div>
+  </article>
+  <a class="all" href="#">일지 42편 모두 보기</a>
+</section>
+
+<!-- 4. 보관 -->
+<section class="keep" data-tone="light" aria-label="폴더와 같이 보는 사람">
+  <div>
+    <h2>폴더</h2>
+    <p class="lead">좋아요는 기본 폴더에 담기고, 분위기가 모이면 AI가 폴더를 하나 더 엽니다.</p>
+    <div class="frow">
+      <a class="fd" href="#"><div class="st"><img src="img/rembrandt-bathing.jpg" alt=""><img src="img/klimt-pond.jpg" alt=""></div><span><b>좋아요한 작품</b><span>18점 · 공개</span></span></a>
+      <a class="fd" href="#"><div class="st"><img src="img/monet-sunrise.jpg" alt=""><img src="img/geumgang-naesan-chongdo.jpg" alt=""></div><span><b>잔잔한 물가의 저녁</b><span class="ai">AI가 묶음</span><span> · 6점</span></span></a>
+      <a class="fd" href="#"><div class="st"><img src="img/almond-blossom.jpg" alt=""><img src="img/schiele-tree.jpg" alt=""></div><span><b>선 하나로 서 있는 나무</b><span class="ai">AI가 묶음</span><span> · 4점</span></span></a>
+      <a class="fd" href="#"><div class="st"><img src="img/daejanggan.jpg" alt=""><img src="img/byeotajak.jpg" alt=""></div><span><b>일하는 사람들</b><span>5점 · 나만 보기</span></span></a>
+    </div>
+  </div>
+  <div>
+    <h2>같은 그림 앞에 섰던 사람</h2>
+    <p class="lead">내가 좋아요한 18점 가운데 여러 점을 같이 좋아하는 사람입니다.</p>
+    <a class="pp" href="#"><span><b>느린산책</b>겹치는 그림 7점 · 팔로잉</span><span class="th"><img src="img/klimt-pond.jpg" alt=""><img src="img/chongseokjeong.jpg" alt=""><img src="img/schiele-tree.jpg" alt=""></span></a>
+    <a class="pp" href="#"><span><b>하루한점</b>겹치는 그림 5점</span><span class="th"><img src="img/monet-sunrise.jpg" alt=""><img src="img/klimt-pond.jpg" alt=""></span></a>
+    <a class="pp" href="#"><span><b>묵향</b>겹치는 그림 4점</span><span class="th"><img src="img/seolsongdo.jpg" alt=""><img src="img/gilssam.jpg" alt=""></span></a>
+    <a class="pp" href="#"><span><b>담</b>겹치는 그림 3점 · 12월 14일 같은 전시</span><span class="th"><img src="img/seolsongdo.jpg" alt=""></span></a>
+  </div>
+</section>
+
+<footer class="ftr"><span>© 2026 DOCENTALK · 그림을 만나고, 나의 시선을 기록합니다.</span><span>작품 이미지: 국립중앙박물관 공공누리, 각 소장처 공개 이미지</span></footer>
+
+<nav class="tabs" aria-label="모바일 메뉴">
+  <span class="ind p4"></span>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>발견하기</a>
+  <a href="list.html"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>작품 리스트</a>
+  <a href="feed.html"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>감상 피드</a>
+  <a class="on" href="me.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 피드</a>
+</nav>
+<nav class="vsw" aria-label="시안 고르기"><a href="me.html">현재</a><a href="me-a.html">A 소장록</a><a class="on" href="me-b.html">B 감상 일지</a><a href="me-c.html">C 두 시선</a><a href="me-d.html">D 아카이브</a><a href="me-e.html">E 흰 벽</a></nav>
+<button class="totop" id="totop" aria-label="맨 위로">위로</button>
+<script src="base.js"></script>
+<script>
+// 날짜 띠: 본 날에 그날의 그림 한 장
+(() => {
+  const seen = { 2:'gilssam', 3:'byeotajak', 5:'gilssam', 8:'monet-sunrise', 9:'cezanne-apples', 11:'schiele-tree', 12:'almond-blossom', 13:'chongseokjeong', 14:'seolsongdo', 15:'rembrandt-bathing', 16:'klimt-pond', 17:'geumgang-naesan-chongdo' };
+  const strip = document.getElementById('strip');
+  strip.innerHTML = Array.from({ length: 31 }, (_, i) => {
+    const d = i + 1, img = seen[d];
+    const cls = (img ? 'v' : '') + (d === 18 ? ' t' : '') + (d === 14 ? ' x' : '');
+    return `<a class="${cls}" href="#" aria-label="12월 ${d}일${img ? ' 감상' : ''}">${img ? `<img src="img/${img}.jpg" alt="">` : '<span></span>'}<span>${d}</span></a>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>
